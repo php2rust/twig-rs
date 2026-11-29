@@ -229,9 +229,8 @@ fn template_sets(data: &str, out: &str, name: &str, legacy: bool) {
                 )
             })
             .collect();
-        let strings: Vec<(Option<Vec<u8>>, Vec<u8>)> = set["strings"]
-            .as_array()
-            .map(|strings| {
+        let strings: Vec<(Option<Vec<u8>>, Vec<u8>)> =
+            set["strings"].as_array().map_or_default(|strings| {
                 strings
                     .iter()
                     .map(|pair| {
@@ -241,8 +240,7 @@ fn template_sets(data: &str, out: &str, name: &str, legacy: bool) {
                         )
                     })
                     .collect()
-            })
-            .unwrap_or_default();
+            });
         match twig::compiler::compile_set_with(&env, &templates, &strings, legacy) {
             Ok(module) => {
                 let _ = writeln!(

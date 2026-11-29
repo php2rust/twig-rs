@@ -238,8 +238,7 @@ fn trim(s: &[u8]) -> &[u8] {
 
 fn list(json: &Json) -> Vec<Vec<u8>> {
     json.as_array()
-        .map(|a| a.iter().map(bytes).collect())
-        .unwrap_or_default()
+        .map_or_default(|a| a.iter().map(bytes).collect())
 }
 
 enum Outcome {

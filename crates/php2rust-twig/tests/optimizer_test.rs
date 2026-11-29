@@ -40,7 +40,7 @@ fn testRenderBlockOptimizer() {
     let node = stream.get_node("body").unwrap().get_node("0").unwrap();
 
     assert!(node.is(NodeClass::BlockReferenceExpression));
-    assert!(matches!(node.get_attr("output").unwrap(), Attr::Bool(true)));
+    std::assert_matches!(node.get_attr("output").unwrap(), Attr::Bool(true));
 }
 
 #[test]
@@ -60,7 +60,7 @@ fn testRenderParentBlockOptimizer() {
         .unwrap();
 
     assert!(node.is(NodeClass::ParentExpression));
-    assert!(matches!(node.get_attr("output").unwrap(), Attr::Bool(true)));
+    std::assert_matches!(node.get_attr("output").unwrap(), Attr::Bool(true));
 }
 
 #[test]

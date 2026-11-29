@@ -229,8 +229,7 @@ pub fn extract_arguments(
         if extracted.len() + min < required {
             let name = params
                 .get(min + extracted.len())
-                .map(|p| to_snake_case(p.name.as_bytes()))
-                .unwrap_or_default();
+                .map_or_default(|p| to_snake_case(p.name.as_bytes()));
             return Err(syntax(format!(
                 "Value for argument \"{}\" is required for {kind} \"{call_name}\".",
                 text(&name)

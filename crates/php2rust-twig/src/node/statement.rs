@@ -477,7 +477,7 @@ impl Node {
         if ctype_space(&data) {
             return true;
         }
-        if self.repr().windows(3).any(|w| w == b"\xEF\xBB\xBF") {
+        if self.repr().array_windows().any(|w| w == b"\xEF\xBB\xBF") {
             let rest = data.get(3..).unwrap_or_default();
             if rest.is_empty() || ctype_space(rest) {
                 return true;
