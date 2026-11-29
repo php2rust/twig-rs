@@ -42,8 +42,7 @@ impl SafeAnalysisNodeVisitor {
             .data
             .get(&node.id())
             .filter(|(weak, _)| weak.upgrade().is_some())
-            .map(|(_, s)| s.clone())
-            .unwrap_or_default();
+            .map_or_default(|(_, s)| s.clone());
         if contains(&safe, b"html_attr") {
             safe.push(b"html".to_vec());
             safe.push(b"html_attr_relaxed".to_vec());

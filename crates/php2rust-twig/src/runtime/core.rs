@@ -728,9 +728,7 @@ pub fn format_date(call: &Call<'_>, args: Vec<Value>) -> R {
         return Ok(Value::String(PhpString::from(interval.format(&format))));
     }
     let converted = converted(call, &date, &arg(&args, 2))?;
-    let formatted = php_date::object::date_of(&converted)
-        .map(|d| d.format(&format))
-        .unwrap_or_default();
+    let formatted = php_date::object::date_of(&converted).map_or_default(|d| d.format(&format));
     Ok(Value::String(PhpString::from(formatted)))
 }
 
