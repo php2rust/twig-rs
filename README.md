@@ -10,7 +10,7 @@ twig/twig pin what the tests leave open. Not affiliated with or endorsed by
 the Twig Team or Symfony.
 
 Part of the php2rust project. The crates came from
-[symfony-rs](https://github.com/php2rust/symfony-rs), with their git
+[symfony--symfony-rs](https://github.com/php2rust/symfony--symfony-rs), with their git
 history. PHP's own behaviour (values, arrays, dates, regex, iconv) comes
 from [php2rust/compatibility-tools](https://github.com/php2rust/compatibility-tools).
 
@@ -27,16 +27,15 @@ crates.io (`publish = false`); use a git dependency pinned to a commit:
 
 ```toml
 [dependencies]
-php2rust-twig = { git = "https://github.com/php2rust/twig-rs", rev = "<commit>" }
+php2rust-twig = { git = "https://github.com/php2rust/twigphp--Twig-rs", rev = "<commit>" }
 ```
 
 The library is named `twig`, as the compiled templates call it
 (`::twig::runtime::...`). Its `trigger_deprecation()` comes from
 `php2rust-symfony-deprecation-contracts` in
-[php2rust/symfony-deprecation-contracts-rs](https://github.com/php2rust/symfony-deprecation-contracts-rs). A
+[php2rust/symfony--symfony-rs](https://github.com/php2rust/symfony--symfony-rs). A
 workspace that uses Twig takes that crate from the same git source, so
-that one deprecation handler sees all deprecations. Twig does not depend
-on symfony-rs.
+that one deprecation handler sees all deprecations.
 
 To change php2rust/compatibility-tools and see the result here at once,
 add an uncommitted `.cargo/config.toml`:
@@ -52,9 +51,9 @@ When the change is merged there, update `rev` in the root `Cargo.toml`.
 
 The small Twig extra packages (`twig/intl-extra`, `twig/string-extra`,
 `twig/markdown-extra`, `twig/html-extra`, `twig/cssinliner-extra` and the
-others) go into this repository as crates of their own, named from the PHP
-package (`php2rust-twig-intl-extra` and so on). A large extra can get a
-repository of its own. None is ported yet; `parity/packages.tsv` lists them.
+others) live under Twig's upstream `extra/` directory and can go into this
+repository as crates named from the PHP package. None is ported yet;
+`parity/packages.tsv` lists them.
 
 ## Checks
 
