@@ -36,6 +36,7 @@ use crate::source::Source;
 use crate::token::Token;
 
 /// A child node's or array element's key: PHP's int or string array key.
+///
 /// A string that is a canonical decimal int is stored as the int, as PHP
 /// does (`$nodes['0']` is `$nodes[0]`). Strings are bytes: a name token
 /// can hold any byte from 0x7f up.

@@ -1,8 +1,9 @@
-//! The node class hierarchy of `twig/twig` `src/Node`: each class with its
-//! parent, whether it is abstract, and the interfaces it implements
-//! (inherited ones included), as `instanceof` sees them. Derived from the
-//! class declarations; the classes' constructors and behaviour are in the
-//! sibling modules.
+//! The node class hierarchy of `twig/twig` `src/Node`.
+//!
+//! Each class with its parent, whether it is abstract, and the interfaces
+//! it implements (inherited ones included), as `instanceof` sees them.
+//! Derived from the class declarations; the classes' constructors and
+//! behaviour are in the sibling modules.
 //!
 //! Upstream: none
 

@@ -1,7 +1,9 @@
-//! The runtime the compiled templates call: the PHP expressions and
-//! statements the PHP compiler writes inline (`$context['x'] ?? null`,
-//! `foreach`, array literals, operators), as functions, and the
-//! re-exports the generated code uses (`use ::twig::runtime as rt;`).
+//! The runtime the compiled templates call.
+//!
+//! The PHP expressions and statements the PHP compiler writes inline
+//! (`$context['x'] ?? null`, `foreach`, array literals, operators), as
+//! functions, and the re-exports the generated code uses (`use
+//! ::twig::runtime as rt;`).
 //!
 //! The PHP code of the callables (`CoreExtension`, `EscaperRuntime`) is
 //! ported in the submodules.
@@ -82,10 +84,12 @@ impl<'a> Call<'a> {
     }
 }
 
-/// A Twig callable compiled to Rust: the call, then the arguments in PHP
-/// order (the callable's bound arguments, the input of a filter or test,
-/// then the template arguments; a variadic callable gets the extra
-/// arguments as one trailing array, or spread for a PHP variadic).
+/// A Twig callable compiled to Rust.
+///
+/// It gets the call, then the arguments in PHP order (the callable's bound
+/// arguments, the input of a filter or test, then the template arguments; a
+/// variadic callable gets the extra arguments as one trailing array, or
+/// spread for a PHP variadic).
 pub type Callable = fn(&Call<'_>, Vec<Value>) -> R;
 
 /// A string literal.
@@ -568,10 +572,11 @@ pub fn runtime_error(message: Vec<u8>, line: i64, template: &Template) -> Error 
     Error::runtime(message, line, Some(template.source().clone()))
 }
 
-/// `SequenceDestructuringSetBinary`: `[$context['a'], $context['b']] =
-/// array_pad($v, 2, null)` for an array, or
-/// `CoreExtension::destructureSequence()` for a `\Traversable`. The value
-/// of the expression is the padded array or the sequence.
+/// `SequenceDestructuringSetBinary`.
+///
+/// `[$context['a'], $context['b']] = array_pad($v, 2, null)` for an array,
+/// or `CoreExtension::destructureSequence()` for a `\Traversable`. The
+/// value of the expression is the padded array or the sequence.
 pub fn destructure_sequence(context: &mut Context, names: &[Option<&[u8]>], value: Value) -> R {
     match &value {
         Value::Object(o) if o.instance_of("Traversable") => {

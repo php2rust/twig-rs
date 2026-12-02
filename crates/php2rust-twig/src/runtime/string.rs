@@ -1,6 +1,7 @@
-//! The multibyte string functions the core filters call (`mb_strlen()`,
-//! `mb_substr()`, `mb_strtoupper()`, `mb_strtolower()`,
-//! `mb_convert_case(MB_CASE_TITLE)`) and the character split of
+//! The multibyte string functions the core filters call.
+//!
+//! `mb_strlen()`, `mb_substr()`, `mb_strtoupper()`, `mb_strtolower()`,
+//! `mb_convert_case(MB_CASE_TITLE)`, and the character split of
 //! `CoreExtension::splitIntoCharacters()` (`preg_match_all('/./us')`).
 //!
 //! Only UTF-8 is read: another charset is read as UTF-8 (PHP converts

@@ -1,8 +1,9 @@
 //! Port of the extension of tests/IntegrationTest.php
-//! (`Twig\Tests\TwigTestExtension`): its filters, functions, tests and
-//! the `§` tag, each callable bound to a Rust function of
-//! [`crate::callables`] by path. The build script includes this file too,
-//! to compile the fixtures with the same definitions.
+//! (`Twig\Tests\TwigTestExtension`).
+//!
+//! Its filters, functions, tests and the `§` tag, each callable bound to a
+//! Rust function of [`crate::callables`] by path. The build script includes
+//! this file too, to compile the fixtures with the same definitions.
 //!
 //! [`extensions`] are the ones `IntegrationTest::getExtensions()` gives:
 //! the sandbox extension (off, with the test's policy) and this one.

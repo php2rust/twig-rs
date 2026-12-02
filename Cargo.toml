@@ -83,6 +83,8 @@ or_fun_call = "warn"
 useless_let_if_seq = "warn"
 # `Self` instead of repeating the type name inside its own impl.
 use_self = "warn"
+# A short first doc paragraph: the summary rustdoc shows in item lists.
+too_long_first_doc_paragraph = "warn"
 
 # Not enabled: exhaustive_enums and exhaustive_structs
 # (#apply-non_exhaustive-to-publicly-exposed-enums). They protect published APIs from

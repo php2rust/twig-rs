@@ -1,7 +1,8 @@
-//! Port of Twig\NodeVisitor\SandboxNodeVisitor.php: collects the tags,
-//! filters, functions and tests a module uses for the security check,
-//! and wraps the children that a node coerces to a string in a
-//! `CheckToStringNode`.
+//! Port of Twig\NodeVisitor\SandboxNodeVisitor.php.
+//!
+//! It collects the tags, filters, functions and tests a module uses for the
+//! security check, and wraps the children that a node coerces to a string
+//! in a `CheckToStringNode`.
 //!
 //! The lists go to the `CheckSecurityNode` added to `class_end`; PHP keeps
 //! them in private properties, here they are the node's attributes

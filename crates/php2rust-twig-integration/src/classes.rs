@@ -1,5 +1,6 @@
-//! Port of the test classes of tests/IntegrationTest.php that the
-//! fixtures' `--DATA--` sections create: `TwigTestFoo`, `ToStringStub`,
+//! Port of the test classes of tests/IntegrationTest.php.
+//!
+//! The fixtures' `--DATA--` sections create `TwigTestFoo`, `ToStringStub`,
 //! `CountableStub`, `IteratorAggregateStub`, `SimpleIteratorForTesting`
 //! and `MagicCallStub`, and the classes that some fixtures declare in
 //! their own `--DATA--`, as `php_value` objects. An object is immutable

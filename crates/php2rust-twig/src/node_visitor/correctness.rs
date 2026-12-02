@@ -1,7 +1,8 @@
-//! Port of Twig\NodeVisitor\CorrectnessNodeVisitor.php: the checks that
-//! need the whole module (content outside blocks in a child template,
-//! `extends` placement, `block` under an output tag, `extends`/`use`
-//! outside the root, macro calls without parentheses).
+//! Port of Twig\NodeVisitor\CorrectnessNodeVisitor.php.
+//!
+//! The checks that need the whole module (content outside blocks in a child
+//! template, `extends` placement, `block` under an output tag,
+//! `extends`/`use` outside the root, macro calls without parentheses).
 //!
 //! Upstream: twig/twig src/NodeVisitor/CorrectnessNodeVisitor.php
 

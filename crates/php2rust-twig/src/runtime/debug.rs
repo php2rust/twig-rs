@@ -9,10 +9,11 @@ use super::{Call, R};
 use crate::error::Error;
 use crate::template::TemplateWrapper;
 
-/// `DebugExtension::dump($env, $context, ...$vars)`: `var_dump()` of the
-/// arguments, or of the context without its templates; null when the
-/// environment is not in debug mode. An object is refused (a logic
-/// error): php2rust-value's `var_dump()` cannot print object handles.
+/// `DebugExtension::dump($env, $context, ...$vars)`.
+///
+/// `var_dump()` of the arguments, or of the context without its templates;
+/// null when the environment is not in debug mode. An object is refused (a
+/// logic error): php2rust-value's `var_dump()` cannot print object handles.
 pub fn dump(call: &Call<'_>, vars: Vec<Value>) -> R {
     if !call.env.is_debug() {
         return Ok(Value::Null);

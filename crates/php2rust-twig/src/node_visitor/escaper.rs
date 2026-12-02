@@ -1,5 +1,6 @@
-//! Port of Twig\NodeVisitor\EscaperNodeVisitor.php: auto-escaping. Each
-//! print gets an `escape` filter for the current strategy unless the safe
+//! Port of Twig\NodeVisitor\EscaperNodeVisitor.php: auto-escaping.
+//!
+//! Each print gets an `escape` filter for the current strategy unless the safe
 //! analysis shows the value is already safe; filters with a `pre_escape`
 //! option get their input escaped.
 //!

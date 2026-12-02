@@ -1,6 +1,8 @@
 //! The callables and tags that tests/Extension/SandboxTest.php adds to
 //! its environments (`addFunction()`, `addFilter()`, `addTest()`,
-//! `addTokenParser()`), as one extension: a Rust environment takes its
+//! `addTokenParser()`), as one extension.
+//!
+//! A Rust environment takes its
 //! callables when it is made, and the templates are compiled with them.
 //! Each callable is bound to a Rust function of [`crate::legacy_sandbox`]
 //! by path. The build script includes this file too.

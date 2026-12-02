@@ -1,5 +1,6 @@
-//! Port of the runtime methods of Twig\Extension\CoreExtension.php: the
-//! core filters, functions and tests, `getAttribute()`, and the helpers
+//! Port of the runtime methods of Twig\Extension\CoreExtension.php.
+//!
+//! The core filters, functions and tests, `getAttribute()`, and the helpers
 //! the compiled templates call (`ensureTraversable()`, `toArray()`,
 //! `inFilter()`, `compare()`, `matches()`).
 //!
@@ -730,8 +731,9 @@ fn converted(call: &Call<'_>, date: &Value, timezone: &Value) -> R<Value> {
     Ok(DateTime::object(parsed))
 }
 
-/// The `date` function (`convertDate($date = null, $timezone = null)`):
-/// a `DateTime` or `DateTimeImmutable` for a date, a timestamp, a date
+/// The `date` function (`convertDate($date = null, $timezone = null)`).
+///
+/// A `DateTime` or `DateTimeImmutable` for a date, a timestamp, a date
 /// text or null (now), in `$timezone` (null: the extension's zone; false:
 /// the date's own).
 pub fn convert_date(call: &Call<'_>, args: Vec<Value>) -> R {
@@ -923,11 +925,11 @@ fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
     haystack.windows(needle.len()).position(|w| w == needle)
 }
 
-/// The `striptags` filter.
-/// `convert_encoding`: `iconv($from, $to, $string ?? '')` (php2rust-iconv,
-/// as glibc converts); PHP's `false` from `iconv()` is the `TypeError` of
-/// the `string` return type. A charset php2rust-iconv does not convert is
-/// refused (a logic error).
+/// `convert_encoding`: `iconv($from, $to, $string ?? '')`.
+///
+/// php2rust-iconv converts as glibc does; PHP's `false` from `iconv()` is
+/// the `TypeError` of the `string` return type. A charset php2rust-iconv
+/// does not convert is refused (a logic error).
 pub fn convert_encoding(_: &Call<'_>, args: Vec<Value>) -> R {
     let string = string_or_empty(&arg(&args, 0))?;
     let to = string_of(&arg(&args, 1))?;

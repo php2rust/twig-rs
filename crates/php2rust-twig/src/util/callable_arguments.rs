@@ -107,10 +107,11 @@ fn required_count(params: &[Parameter]) -> usize {
         .map_or(0, |i| i + 1)
 }
 
-/// `ReflectionCallable::getTwigParameters()`: the parameters without the
-/// ones Twig passes itself (charset, environment, context, sandbox state,
-/// the callable's own `arguments`) and, with `strip_input`, the input
-/// value of a filter or test.
+/// `ReflectionCallable::getTwigParameters()`.
+///
+/// The parameters without the ones Twig passes itself (charset,
+/// environment, context, sandbox state, the callable's own `arguments`)
+/// and, with `strip_input`, the input value of a filter or test.
 pub fn twig_parameters<'a>(
     callable: &TwigCallable,
     params: &'a [Parameter],

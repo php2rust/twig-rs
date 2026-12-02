@@ -1,8 +1,10 @@
 //! The callables that tests/Sandbox/SandboxTest.php adds to its
-//! environments (`addFunction()`, `addTest()`), as one extension: a Rust
-//! environment takes its callables when it is made, and the templates are
-//! compiled with them. Each callable is bound to a Rust function of
-//! [`crate::sandbox`] by path. The build script includes this file too.
+//! environments (`addFunction()`, `addTest()`), as one extension.
+//!
+//! A Rust environment takes its callables when it is made, and the
+//! templates are compiled with them. Each callable is bound to a Rust
+//! function of [`crate::sandbox`] by path. The build script includes this
+//! file too.
 //!
 //! Upstream: twig/twig tests/Sandbox/SandboxTest.php
 
