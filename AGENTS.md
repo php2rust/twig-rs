@@ -48,7 +48,8 @@ in `parity/ported-test-audit.tsv`, excluded-test reasons in
 `parity/pending-test-audit.tsv`, and unmapped core source review in
 `parity/source-audit.tsv`. Mapped-source review progress is in
 `parity/mapped-source-audit.tsv`. Fixture exclusions are in
-`parity/fixture-audit.tsv`. Extra packages have separate parity ledgers.
+`parity/fixture-audit.tsv`. Extra-package fixtures are inventoried in
+`parity/extra-fixture-audit.tsv`; packages have separate parity ledgers.
 The audit is unfinished: an inventoried or reviewed row is not proof of
 behavioral parity. Preserve upstream assertions and record unresolved
 limits and validation evidence when implementing each feature.

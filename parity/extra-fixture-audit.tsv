@@ -1,0 +1,77 @@
+checkout	fixture	description	condition	data sections	exception	audit status
+html-extra	Tests/Fixtures/data_uri.test	"""data_uri"" filter"	none	1	no	source_reviewed
+html-extra	Tests/Fixtures/html_attr.test	"""html_attr"" function"	none	1	no	source_reviewed
+html-extra	Tests/Fixtures/html_attr_merge.test	"""html_attr_merge"" filter"	none	1	no	source_reviewed
+html-extra	Tests/Fixtures/html_classes.test	"""html_classes"" function"	none	1	no	source_reviewed
+html-extra	Tests/Fixtures/html_classes_with_unsupported_arg.test	"""html_classes"" function"	none	1	yes	source_reviewed
+html-extra	Tests/Fixtures/html_classes_with_unsupported_key.test	"""html_classes"" function"	none	1	yes	source_reviewed
+html-extra	Tests/Fixtures/html_cva.test	"""html_cva"" function"	none	1	no	source_reviewed
+html-extra	Tests/Fixtures/html_cva_pass_to_template.test	pass Cva object to template	none	1	no	source_reviewed
+intl-extra	Tests/Fixtures/country_name.test	"""country_name"" filter"	none	1	no	source_reviewed
+intl-extra	Tests/Fixtures/country_names.test	"""country_names"" function"	none	1	no	source_reviewed
+intl-extra	Tests/Fixtures/country_timezones.test	"""country_timezones"" function"	none	1	no	source_reviewed
+intl-extra	Tests/Fixtures/currency_name.test	"""currency_name"" filter"	none	1	no	source_reviewed
+intl-extra	Tests/Fixtures/currency_names.test	"""currency_names"" function"	none	1	no	source_reviewed
+intl-extra	Tests/Fixtures/currency_symbol.test	"""currency_symbol"" filter"	none	1	no	source_reviewed
+intl-extra	Tests/Fixtures/format_currency.test	"""format_currency"" filter"	none	1	no	source_reviewed
+intl-extra	Tests/Fixtures/format_date.test	"""format_date"" filter"	version_compare(Symfony\Component\Intl\Intl::getIcuVersion(), '72.1', '<')	1	no	source_reviewed
+intl-extra	Tests/Fixtures/format_date_ICU72.test	"""format_date"" filter"	version_compare(Symfony\Component\Intl\Intl::getIcuVersion(), '72.1', '>=')	1	no	source_reviewed
+intl-extra	Tests/Fixtures/format_date_php8.test	"""format_date"" filter"	PHP_VERSION_ID >= 80000 && version_compare(Symfony\Component\Intl\Intl::getIcuVersion(), '72.1', '<')	1	no	source_reviewed
+intl-extra	Tests/Fixtures/format_date_php8_ICU72.test	"""format_date"" filter"	PHP_VERSION_ID >= 80000 && version_compare(Symfony\Component\Intl\Intl::getIcuVersion(), '72.1', '>=')	1	no	source_reviewed
+intl-extra	Tests/Fixtures/format_list.test	"""format_list"" filter"	PHP_VERSION_ID < 80500	1	yes	source_reviewed
+intl-extra	Tests/Fixtures/format_list_php85.test	"""format_list"" filter"	PHP_VERSION_ID >= 80500	1	no	source_reviewed
+intl-extra	Tests/Fixtures/format_number.test	"""format_number"" filter"	none	1	no	source_reviewed
+intl-extra	Tests/Fixtures/language_name.test	"""language_name"" filter"	none	1	no	source_reviewed
+intl-extra	Tests/Fixtures/language_names.test	"""language_names"" function"	none	1	no	source_reviewed
+intl-extra	Tests/Fixtures/locale_name.test	"""locale_name"" filter"	none	1	no	source_reviewed
+intl-extra	Tests/Fixtures/locale_names.test	"""locale_names"" function"	none	1	no	source_reviewed
+intl-extra	Tests/Fixtures/script_names.test	"""script_names"" function"	none	1	no	source_reviewed
+intl-extra	Tests/Fixtures/timezone_name.test	"""timezone_name"" filter"	none	1	no	source_reviewed
+intl-extra	Tests/Fixtures/timezone_names.test	"""timezone_names"" function"	none	1	no	source_reviewed
+markdown-extra	Tests/Fixtures/html_to_markdown.test	"""html_to_markdown"" filter"	none	1	no	source_reviewed
+markdown-extra	Tests/Fixtures/html_to_markdown_escaping.test	"""html_to_markdown"" filter output is HTML-escaped by autoescape"	none	1	no	source_reviewed
+twig/extra/cache-extra	Tests/Fixtures/cache.test	"""cache"" tag"	none	1	no	source_reviewed
+twig/extra/cache-extra	Tests/Fixtures/cache_complex.test	"""cache"" tag"	none	1	no	source_reviewed
+twig/extra/cache-extra	Tests/Fixtures/cache_with_blocks.test	"""cache"" tag"	none	1	no	source_reviewed
+twig/extra/cache-extra	Tests/Fixtures/macro.test	"macro call inside ""cache"" tag"	none	1	no	source_reviewed
+twig/extra/cssinliner-extra	Tests/Fixtures/inline_css.test	"""inline_css"" filter"	none	1	no	source_reviewed
+twig/extra/html-extra	Tests/Fixtures/data_uri.test	"""data_uri"" filter"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/html-extra	Tests/Fixtures/html_attr.test	"""html_attr"" function"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/html-extra	Tests/Fixtures/html_attr_merge.test	"""html_attr_merge"" filter"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/html-extra	Tests/Fixtures/html_classes.test	"""html_classes"" function"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/html-extra	Tests/Fixtures/html_classes_with_unsupported_arg.test	"""html_classes"" function"	none	1	yes	identical_to_reviewed_pinned_fixture
+twig/extra/html-extra	Tests/Fixtures/html_classes_with_unsupported_key.test	"""html_classes"" function"	none	1	yes	identical_to_reviewed_pinned_fixture
+twig/extra/html-extra	Tests/Fixtures/html_cva.test	"""html_cva"" function"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/html-extra	Tests/Fixtures/html_cva_pass_to_template.test	pass Cva object to template	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/inky-extra	Tests/Fixtures/inky.test	"""inky_to_html"" filter"	none	1	no	source_reviewed
+twig/extra/intl-extra	Tests/Fixtures/country_name.test	"""country_name"" filter"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/country_names.test	"""country_names"" function"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/country_timezones.test	"""country_timezones"" function"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/currency_name.test	"""currency_name"" filter"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/currency_names.test	"""currency_names"" function"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/currency_symbol.test	"""currency_symbol"" filter"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/format_currency.test	"""format_currency"" filter"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/format_date.test	"""format_date"" filter"	version_compare(Symfony\Component\Intl\Intl::getIcuVersion(), '72.1', '<')	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/format_date_ICU72.test	"""format_date"" filter"	version_compare(Symfony\Component\Intl\Intl::getIcuVersion(), '72.1', '>=')	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/format_date_php8.test	"""format_date"" filter"	PHP_VERSION_ID >= 80000 && version_compare(Symfony\Component\Intl\Intl::getIcuVersion(), '72.1', '<')	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/format_date_php8_ICU72.test	"""format_date"" filter"	PHP_VERSION_ID >= 80000 && version_compare(Symfony\Component\Intl\Intl::getIcuVersion(), '72.1', '>=')	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/format_list.test	"""format_list"" filter"	PHP_VERSION_ID < 80500	1	yes	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/format_list_php85.test	"""format_list"" filter"	PHP_VERSION_ID >= 80500	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/format_number.test	"""format_number"" filter"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/language_name.test	"""language_name"" filter"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/language_names.test	"""language_names"" function"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/locale_name.test	"""locale_name"" filter"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/locale_names.test	"""locale_names"" function"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/script_names.test	"""script_names"" function"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/timezone_name.test	"""timezone_name"" filter"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/intl-extra	Tests/Fixtures/timezone_names.test	"""timezone_names"" function"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/markdown-extra	Tests/Fixtures/html_to_markdown.test	"""html_to_markdown"" filter"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/markdown-extra	Tests/Fixtures/html_to_markdown_escaping.test	"""html_to_markdown"" filter output is HTML-escaped by autoescape"	none	1	no	identical_to_reviewed_pinned_fixture
+twig/extra/string-extra	Tests/Fixtures/plural-invalid-language.test	"""plural"" filter"	none	1	yes	source_reviewed
+twig/extra/string-extra	Tests/Fixtures/plural.test	"""plural"" filter"	none	1	no	source_reviewed
+twig/extra/string-extra	Tests/Fixtures/plural_es.test	"""plural"" filter"	class_exists('Symfony\Component\String\Inflector\SpanishInflector')	1	no	source_reviewed
+twig/extra/string-extra	Tests/Fixtures/singular-invalid-language.test	"""singular"" filter"	none	1	yes	source_reviewed
+twig/extra/string-extra	Tests/Fixtures/singular.test	"""singular"" filter"	none	1	no	source_reviewed
+twig/extra/string-extra	Tests/Fixtures/singular_es.test	"""singular"" filter"	class_exists('Symfony\Component\String\Inflector\SpanishInflector')	1	no	source_reviewed
+twig/extra/string-extra	Tests/Fixtures/slug.test	"""slug"" filter"	none	1	no	source_reviewed
+twig/extra/string-extra	Tests/Fixtures/string.test	"""u"" filter"	none	1	no	source_reviewed

@@ -3,10 +3,10 @@ src/AbstractTwigCallable.php	AbstractTwigCallable	134	crates/php2rust-twig/src/c
 src/Compiler.php	Compiler	160	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
 src/DeprecatedCallableInfo.php	DeprecatedCallableInfo	44	crates/php2rust-twig/src/callable.rs	inventoried	Not reviewed
 src/Environment.php	Environment	489	crates/php2rust-twig/src/environment.rs crates/php2rust-twig/src/runtime/string_loader.rs	inventoried	Not reviewed
-src/Error/Error.php	Error	131	crates/php2rust-twig/src/error.rs	inventoried	Not reviewed
-src/Error/LoaderError.php	LoaderError	4	crates/php2rust-twig/src/error.rs	inventoried	Not reviewed
-src/Error/RuntimeError.php	RuntimeError	4	crates/php2rust-twig/src/error.rs	inventoried	Not reviewed
-src/Error/SyntaxError.php	SyntaxError	19	crates/php2rust-twig/src/error.rs	inventoried	Not reviewed
+src/Error/Error.php	Error	131	crates/php2rust-twig/src/error.rs	reviewed_with_findings	Rust error has no previous exception field and guess_line discards the original when wrapping; PHP preserves previous and guesses from backtraces.
+src/Error/LoaderError.php	LoaderError	4	crates/php2rust-twig/src/error.rs	reviewed_with_followup	Rust ErrorKind collapses PHP subclasses; class identity and refused-name/class accessors have analogues. Error chaining and inheritance adapter need execution checks.
+src/Error/RuntimeError.php	RuntimeError	4	crates/php2rust-twig/src/error.rs	reviewed_with_followup	Rust ErrorKind collapses PHP subclasses; class identity and refused-name/class accessors have analogues. Error chaining and inheritance adapter need execution checks.
+src/Error/SyntaxError.php	SyntaxError	19	crates/php2rust-twig/src/error.rs	reviewed_with_followup	Rust ErrorKind collapses PHP subclasses; class identity and refused-name/class accessors have analogues. Error chaining and inheritance adapter need execution checks.
 src/ExpressionParser/AbstractExpressionParser.php	AbstractExpressionParser	20	crates/php2rust-twig/src/expression_parser/mod.rs	inventoried	Not reviewed
 src/ExpressionParser/ExpressionParserDescriptionInterface.php	ExpressionParserDescriptionInterface	5	crates/php2rust-twig/src/expression_parser/mod.rs	inventoried	Not reviewed
 src/ExpressionParser/ExpressionParserInterface.php	ExpressionParserInterface	9	crates/php2rust-twig/src/expression_parser/mod.rs	inventoried	Not reviewed
@@ -37,12 +37,12 @@ src/Extension/EscaperExtension.php	EscaperExtension	118	crates/php2rust-twig/src
 src/Extension/ExtensionInterface.php	ExtensionInterface	20	crates/php2rust-twig/src/extension/mod.rs	inventoried	Not reviewed
 src/Extension/OptimizerExtension.php	OptimizerExtension	13	crates/php2rust-twig/src/extension/optimizer.rs	inventoried	Not reviewed
 src/Extension/SandboxExtension.php	SandboxExtension	84	crates/php2rust-twig/src/extension/sandbox.rs	inventoried	Not reviewed
-src/Extension/StringLoaderExtension.php	StringLoaderExtension	17	crates/php2rust-twig/src/extension/string_loader.rs crates/php2rust-twig/src/runtime/string_loader.rs	inventoried	Not reviewed
+src/Extension/StringLoaderExtension.php	StringLoaderExtension	17	crates/php2rust-twig/src/extension/string_loader.rs crates/php2rust-twig/src/runtime/string_loader.rs	reviewed_with_findings	Arbitrary runtime strings require dynamic PHP compilation; Rust supports only ahead-of-time known strings.
 src/ExtensionSet.php	ExtensionSet	400	crates/php2rust-twig/src/extension/mod.rs	inventoried	Not reviewed
-src/FileExtensionEscapingStrategy.php	FileExtensionEscapingStrategy	25	crates/php2rust-twig/src/file_extension_escaping_strategy.rs	inventoried	Not reviewed
+src/FileExtensionEscapingStrategy.php	FileExtensionEscapingStrategy	25	crates/php2rust-twig/src/file_extension_escaping_strategy.rs	reviewed_with_findings	PHP pathinfo is platform-dependent; Rust uses Linux basename rules. The 17 mapped test cases were separately compared.
 src/Lexer.php	Lexer	528	crates/php2rust-twig/src/lexer.rs	inventoried	Not reviewed
-src/Loader/ArrayLoader.php	ArrayLoader	39	crates/php2rust-twig/src/loader.rs	inventoried	Not reviewed
-src/Loader/LoaderInterface.php	LoaderInterface	10	crates/php2rust-twig/src/loader.rs	inventoried	Not reviewed
+src/Loader/ArrayLoader.php	ArrayLoader	39	crates/php2rust-twig/src/loader.rs	reviewed_with_findings	Compiled fixed entries replace mutable source registration, source cache key and freshness methods; source names use UTF-8 lossy conversion.
+src/Loader/LoaderInterface.php	LoaderInterface	10	crates/php2rust-twig/src/loader.rs	reviewed_with_findings	TemplateLoader exposes compiled, exists and source_context, not upstream cache-key or freshness methods.
 src/MacroNamespace.php	MacroNamespace	90	crates/php2rust-twig/src/macro_namespace.rs	inventoried	Not reviewed
 src/Markup.php	Markup	29	crates/php2rust-twig/src/markup.rs	reviewed_with_findings	Rust constructor accepts pre-cast strings and Markup::is uses concrete downcast; inspect subclass and charset compatibility.
 src/Node/AutoEscapeNode.php	AutoEscapeNode	15	crates/php2rust-twig/src/node/statement.rs	inventoried	Not reviewed
@@ -64,42 +64,42 @@ src/Node/Expression/ArrayExpression.php	ArrayExpression	116	crates/php2rust-twig
 src/Node/Expression/ArrowFunctionExpression.php	ArrowFunctionExpression	42	crates/php2rust-twig/src/node/expression.rs	inventoried	Not reviewed
 src/Node/Expression/AssignNameExpression.php	AssignNameExpression	26	crates/php2rust-twig/src/node/expression.rs	inventoried	Not reviewed
 src/Node/Expression/Binary/AbstractBinary.php	AbstractBinary	32	crates/php2rust-twig/src/node/expression.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/AddBinary.php	AddBinary	10	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/AndBinary.php	AndBinary	16	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/BitwiseAndBinary.php	BitwiseAndBinary	10	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/BitwiseOrBinary.php	BitwiseOrBinary	10	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/BitwiseXorBinary.php	BitwiseXorBinary	10	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/ConcatBinary.php	ConcatBinary	15	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/DivBinary.php	DivBinary	10	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
+src/Node/Expression/Binary/AddBinary.php	AddBinary	10	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
+src/Node/Expression/Binary/AndBinary.php	AndBinary	16	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
+src/Node/Expression/Binary/BitwiseAndBinary.php	BitwiseAndBinary	10	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
+src/Node/Expression/Binary/BitwiseOrBinary.php	BitwiseOrBinary	10	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
+src/Node/Expression/Binary/BitwiseXorBinary.php	BitwiseXorBinary	10	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
+src/Node/Expression/Binary/ConcatBinary.php	ConcatBinary	15	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
+src/Node/Expression/Binary/DivBinary.php	DivBinary	10	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
 src/Node/Expression/Binary/ElvisBinary.php	ElvisBinary	35	crates/php2rust-twig/src/node/expression.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/EndsWithBinary.php	EndsWithBinary	22	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/EqualBinary.php	EqualBinary	29	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/FloorDivBinary.php	FloorDivBinary	16	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/GreaterBinary.php	GreaterBinary	29	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/GreaterEqualBinary.php	GreaterEqualBinary	29	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/HasEveryBinary.php	HasEveryBinary	20	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/HasSomeBinary.php	HasSomeBinary	20	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/InBinary.php	InBinary	25	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/LessBinary.php	LessBinary	29	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/LessEqualBinary.php	LessEqualBinary	29	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/MatchesBinary.php	MatchesBinary	48	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/ModBinary.php	ModBinary	10	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/MulBinary.php	MulBinary	10	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/NotEqualBinary.php	NotEqualBinary	29	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/NotInBinary.php	NotInBinary	25	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/NotSameAsBinary.php	NotSameAsBinary	10	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
+src/Node/Expression/Binary/EndsWithBinary.php	EndsWithBinary	22	crates/php2rust-twig/src/compiler.rs	reviewed_with_findings	PHP skips evaluation of the right operand when the left is not a string; Rust generated function call evaluates both operands.
+src/Node/Expression/Binary/EqualBinary.php	EqualBinary	29	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
+src/Node/Expression/Binary/FloorDivBinary.php	FloorDivBinary	16	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared upstream node construction and generated operation with Rust compiler dispatch; delegated runtime and PHP coercion parity need separate verification.
+src/Node/Expression/Binary/GreaterBinary.php	GreaterBinary	29	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
+src/Node/Expression/Binary/GreaterEqualBinary.php	GreaterEqualBinary	29	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
+src/Node/Expression/Binary/HasEveryBinary.php	HasEveryBinary	20	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared upstream node construction and generated operation with Rust compiler dispatch; delegated runtime and PHP coercion parity need separate verification.
+src/Node/Expression/Binary/HasSomeBinary.php	HasSomeBinary	20	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared upstream node construction and generated operation with Rust compiler dispatch; delegated runtime and PHP coercion parity need separate verification.
+src/Node/Expression/Binary/InBinary.php	InBinary	25	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared upstream node construction and generated operation with Rust compiler dispatch; delegated runtime and PHP coercion parity need separate verification.
+src/Node/Expression/Binary/LessBinary.php	LessBinary	29	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
+src/Node/Expression/Binary/LessEqualBinary.php	LessEqualBinary	29	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
+src/Node/Expression/Binary/MatchesBinary.php	MatchesBinary	48	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared upstream node construction and generated operation with Rust compiler dispatch; delegated runtime and PHP coercion parity need separate verification.
+src/Node/Expression/Binary/ModBinary.php	ModBinary	10	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
+src/Node/Expression/Binary/MulBinary.php	MulBinary	10	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
+src/Node/Expression/Binary/NotEqualBinary.php	NotEqualBinary	29	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
+src/Node/Expression/Binary/NotInBinary.php	NotInBinary	25	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared upstream node construction and generated operation with Rust compiler dispatch; delegated runtime and PHP coercion parity need separate verification.
+src/Node/Expression/Binary/NotSameAsBinary.php	NotSameAsBinary	10	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared upstream node construction and generated operation with Rust compiler dispatch; delegated runtime and PHP coercion parity need separate verification.
 src/Node/Expression/Binary/NullCoalesceBinary.php	NullCoalesceBinary	48	crates/php2rust-twig/src/node/expression.rs	inventoried	Not reviewed
 src/Node/Expression/Binary/ObjectDestructuringSetBinary.php	ObjectDestructuringSetBinary	58	crates/php2rust-twig/src/node/expression.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/OrBinary.php	OrBinary	16	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/PowerBinary.php	PowerBinary	10	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/RangeBinary.php	RangeBinary	25	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/SameAsBinary.php	SameAsBinary	10	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
+src/Node/Expression/Binary/OrBinary.php	OrBinary	16	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
+src/Node/Expression/Binary/PowerBinary.php	PowerBinary	10	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
+src/Node/Expression/Binary/RangeBinary.php	RangeBinary	25	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared upstream node construction and generated operation with Rust compiler dispatch; delegated runtime and PHP coercion parity need separate verification.
+src/Node/Expression/Binary/SameAsBinary.php	SameAsBinary	10	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared upstream node construction and generated operation with Rust compiler dispatch; delegated runtime and PHP coercion parity need separate verification.
 src/Node/Expression/Binary/SequenceDestructuringSetBinary.php	SequenceDestructuringSetBinary	54	crates/php2rust-twig/src/node/expression.rs	inventoried	Not reviewed
 src/Node/Expression/Binary/SetBinary.php	SetBinary	22	crates/php2rust-twig/src/node/expression.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/SpaceshipBinary.php	SpaceshipBinary	15	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/StartsWithBinary.php	StartsWithBinary	22	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/SubBinary.php	SubBinary	10	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
-src/Node/Expression/Binary/XorBinary.php	XorBinary	16	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
+src/Node/Expression/Binary/SpaceshipBinary.php	SpaceshipBinary	15	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
+src/Node/Expression/Binary/StartsWithBinary.php	StartsWithBinary	22	crates/php2rust-twig/src/compiler.rs	reviewed_with_findings	PHP skips evaluation of the right operand when the left is not a string; Rust generated function call evaluates both operands.
+src/Node/Expression/Binary/SubBinary.php	SubBinary	10	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared PHP operator source and Rust compiler dispatch; shared runtime PHP coercions, errors and sandbox metadata remain to be verified.
+src/Node/Expression/Binary/XorBinary.php	XorBinary	16	crates/php2rust-twig/src/compiler.rs	reviewed_with_followup	Compared upstream node construction and generated operation with Rust compiler dispatch; delegated runtime and PHP coercion parity need separate verification.
 src/Node/Expression/BlockReferenceExpression.php	BlockReferenceExpression	67	crates/php2rust-twig/src/node/expression.rs	inventoried	Not reviewed
 src/Node/Expression/CallExpression.php	CallExpression	293	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
 src/Node/Expression/ConditionalExpression.php	ConditionalExpression	35	crates/php2rust-twig/src/compiler.rs	inventoried	Not reviewed
@@ -169,7 +169,7 @@ src/NodeTraverser.php	NodeTraverser	43	crates/php2rust-twig/src/node_visitor/mod
 src/NodeVisitor/CorrectnessNodeVisitor.php	CorrectnessNodeVisitor	177	crates/php2rust-twig/src/node_visitor/correctness.rs	inventoried	Not reviewed
 src/NodeVisitor/EscaperNodeVisitor.php	EscaperNodeVisitor	152	crates/php2rust-twig/src/node_visitor/escaper.rs	inventoried	Not reviewed
 src/NodeVisitor/NodeVisitorInterface.php	NodeVisitorInterface	9	crates/php2rust-twig/src/node_visitor/mod.rs	inventoried	Not reviewed
-src/NodeVisitor/OptimizerNodeVisitor.php	OptimizerNodeVisitor	136	crates/php2rust-twig/src/node_visitor/optimizer.rs	inventoried	Not reviewed
+src/NodeVisitor/OptimizerNodeVisitor.php	OptimizerNodeVisitor	136	crates/php2rust-twig/src/node_visitor/optimizer.rs	reviewed_with_findings	Public Rust new() does not call check_mode; PHP constructor validates and emits option deprecations. Compare loop state and custom node behavior in execution.
 src/NodeVisitor/SafeAnalysisNodeVisitor.php	SafeAnalysisNodeVisitor	120	crates/php2rust-twig/src/node_visitor/safe_analysis.rs	inventoried	Not reviewed
 src/NodeVisitor/SandboxNodeVisitor.php	SandboxNodeVisitor	208	crates/php2rust-twig/src/node_visitor/sandbox.rs	inventoried	Not reviewed
 src/Parser.php	Parser	490	crates/php2rust-twig/src/parser.rs	inventoried	Not reviewed
@@ -177,14 +177,14 @@ src/Runtime/EscaperRuntime.php	EscaperRuntime	205	crates/php2rust-twig/src/runti
 src/Sandbox/Sandbox.php	Sandbox	48	crates/php2rust-twig/src/sandbox/sandbox.rs	inventoried	Not reviewed
 src/Sandbox/SandboxInterface.php	SandboxInterface	12	crates/php2rust-twig/src/sandbox/sandbox.rs	inventoried	Not reviewed
 src/Sandbox/SecurityChecker.php	SecurityChecker	150	crates/php2rust-twig/src/sandbox/security_checker.rs	inventoried	Not reviewed
-src/Sandbox/SecurityError.php	SecurityError	5	crates/php2rust-twig/src/error.rs	inventoried	Not reviewed
-src/Sandbox/SecurityNotAllowedFilterError.php	SecurityNotAllowedFilterError	14	crates/php2rust-twig/src/error.rs	inventoried	Not reviewed
-src/Sandbox/SecurityNotAllowedFunctionError.php	SecurityNotAllowedFunctionError	14	crates/php2rust-twig/src/error.rs	inventoried	Not reviewed
-src/Sandbox/SecurityNotAllowedMethodError.php	SecurityNotAllowedMethodError	20	crates/php2rust-twig/src/error.rs	inventoried	Not reviewed
-src/Sandbox/SecurityNotAllowedPropertyError.php	SecurityNotAllowedPropertyError	20	crates/php2rust-twig/src/error.rs	inventoried	Not reviewed
-src/Sandbox/SecurityNotAllowedTagError.php	SecurityNotAllowedTagError	14	crates/php2rust-twig/src/error.rs	inventoried	Not reviewed
-src/Sandbox/SecurityNotAllowedTestError.php	SecurityNotAllowedTestError	14	crates/php2rust-twig/src/error.rs	inventoried	Not reviewed
-src/Sandbox/SecurityPolicy.php	SecurityPolicy	133	crates/php2rust-twig/src/sandbox/security_policy.rs	inventoried	Not reviewed
+src/Sandbox/SecurityError.php	SecurityError	5	crates/php2rust-twig/src/error.rs	reviewed_with_followup	Rust ErrorKind collapses PHP subclasses; class identity and refused-name/class accessors have analogues. Error chaining and inheritance adapter need execution checks.
+src/Sandbox/SecurityNotAllowedFilterError.php	SecurityNotAllowedFilterError	14	crates/php2rust-twig/src/error.rs	reviewed_with_followup	Rust ErrorKind collapses PHP subclasses; class identity and refused-name/class accessors have analogues. Error chaining and inheritance adapter need execution checks.
+src/Sandbox/SecurityNotAllowedFunctionError.php	SecurityNotAllowedFunctionError	14	crates/php2rust-twig/src/error.rs	reviewed_with_followup	Rust ErrorKind collapses PHP subclasses; class identity and refused-name/class accessors have analogues. Error chaining and inheritance adapter need execution checks.
+src/Sandbox/SecurityNotAllowedMethodError.php	SecurityNotAllowedMethodError	20	crates/php2rust-twig/src/error.rs	reviewed_with_followup	Rust ErrorKind collapses PHP subclasses; class identity and refused-name/class accessors have analogues. Error chaining and inheritance adapter need execution checks.
+src/Sandbox/SecurityNotAllowedPropertyError.php	SecurityNotAllowedPropertyError	20	crates/php2rust-twig/src/error.rs	reviewed_with_followup	Rust ErrorKind collapses PHP subclasses; class identity and refused-name/class accessors have analogues. Error chaining and inheritance adapter need execution checks.
+src/Sandbox/SecurityNotAllowedTagError.php	SecurityNotAllowedTagError	14	crates/php2rust-twig/src/error.rs	reviewed_with_followup	Rust ErrorKind collapses PHP subclasses; class identity and refused-name/class accessors have analogues. Error chaining and inheritance adapter need execution checks.
+src/Sandbox/SecurityNotAllowedTestError.php	SecurityNotAllowedTestError	14	crates/php2rust-twig/src/error.rs	reviewed_with_followup	Rust ErrorKind collapses PHP subclasses; class identity and refused-name/class accessors have analogues. Error chaining and inheritance adapter need execution checks.
+src/Sandbox/SecurityPolicy.php	SecurityPolicy	133	crates/php2rust-twig/src/sandbox/security_policy.rs	reviewed_with_findings	Four allow-list inputs required by Rust trait; PHP accepts three and emits 3.28 deprecation. UTF-8 class/name API and class hierarchy adapter need parity checks.
 src/Sandbox/SecurityPolicyInterface.php	SecurityPolicyInterface	7	crates/php2rust-twig/src/sandbox/mod.rs	inventoried	Not reviewed
 src/Sandbox/SourcePolicyInterface.php	SourcePolicyInterface	6	crates/php2rust-twig/src/sandbox/mod.rs	inventoried	Not reviewed
 src/Source.php	Source	31	crates/php2rust-twig/src/source.rs	reviewed_with_findings	Negative offsets return null upstream; Rust column accepts usize. Rust logical names require UTF-8.
@@ -214,7 +214,7 @@ src/TokenParser/TokenParserInterface.php	TokenParserInterface	11	crates/php2rust
 src/TokenParser/TypesTokenParser.php	TypesTokenParser	61	crates/php2rust-twig/src/token_parser/types.rs	inventoried	Not reviewed
 src/TokenParser/UseTokenParser.php	UseTokenParser	39	crates/php2rust-twig/src/token_parser/use_tag.rs	inventoried	Not reviewed
 src/TokenParser/WithTokenParser.php	WithTokenParser	29	crates/php2rust-twig/src/token_parser/with.rs	inventoried	Not reviewed
-src/TokenStream.php	TokenStream	75	crates/php2rust-twig/src/token_stream.rs	inventoried	Not reviewed
+src/TokenStream.php	TokenStream	75	crates/php2rust-twig/src/token_stream.rs	reviewed_with_findings	Requires source; null-source deprecation absent. Tokens returned by value; empty streams panic in current(); signed look offsets are unavailable.
 src/TwigFilter.php	TwigFilter	43	crates/php2rust-twig/src/callable.rs	inventoried	Not reviewed
 src/TwigFunction.php	TwigFunction	34	crates/php2rust-twig/src/callable.rs	inventoried	Not reviewed
 src/TwigMacro.php	TwigMacro	111	crates/php2rust-twig/src/twig_macro.rs	inventoried	Not reviewed
