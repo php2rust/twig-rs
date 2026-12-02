@@ -3,7 +3,6 @@
 //! as cases of one test. `false` is `None`.
 //!
 //! Upstream: twig/twig tests/FileExtensionEscapingStrategyTest.php
-#![allow(non_snake_case)]
 
 use twig::file_extension_escaping_strategy::guess;
 

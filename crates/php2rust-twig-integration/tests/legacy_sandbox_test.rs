@@ -12,7 +12,6 @@
 //!
 //! Upstream: twig/twig tests/Extension/SandboxTest.php
 
-#![allow(non_snake_case, clippy::unwrap_used, clippy::expect_used)]
 #![allow(
     clippy::struct_excessive_bools,
     clippy::needless_pass_by_value,

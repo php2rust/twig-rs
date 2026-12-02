@@ -4,7 +4,6 @@
 //! `__toString()` dumps.
 //!
 //! Upstream: twig/twig tests/NodeVisitor/CorrectnessTest.php
-#![allow(non_snake_case, clippy::unwrap_used, clippy::expect_used)]
 
 use std::sync::Arc;
 

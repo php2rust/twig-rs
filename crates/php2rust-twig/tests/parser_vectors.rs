@@ -10,7 +10,6 @@
 //! `data/parser_sandbox.json` the same with the sandbox visitor too.
 //!
 //! Upstream: none
-#![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use std::{collections::HashMap, rc::Rc};
 

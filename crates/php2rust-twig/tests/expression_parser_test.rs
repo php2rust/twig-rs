@@ -19,7 +19,6 @@
 //! port has no user node classes.
 //!
 //! Upstream: twig/twig tests/ExpressionParserTest.php
-#![allow(non_snake_case, clippy::unwrap_used, clippy::expect_used)]
 
 use std::rc::Rc;
 

@@ -3,7 +3,6 @@
 //! as cases of one test.
 //!
 //! Upstream: twig/twig tests/NodeVisitor/OptimizerTest.php
-#![allow(non_snake_case, clippy::unwrap_used, clippy::expect_used)]
 
 use twig::{
     Autoescape, Environment, EnvironmentOptions, Source,

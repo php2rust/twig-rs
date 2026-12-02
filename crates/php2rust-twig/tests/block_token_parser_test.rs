@@ -7,7 +7,6 @@
 //! testShortcutAssignmentNamedDocsRemainsValid.
 //!
 //! Upstream: twig/twig tests/TokenParser/BlockTokenParserTest.php
-#![allow(non_snake_case, clippy::unwrap_used, clippy::expect_used)]
 
 use twig::{
     Environment, Source,

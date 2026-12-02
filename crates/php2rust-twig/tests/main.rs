@@ -1,0 +1,26 @@
+//! The integration tests, built as one binary: one link instead of one per
+//! file. Each `tests/*.rs` file is a module; the shared helpers are
+//! compiled once here.
+//!
+//! Upstream: none
+
+#![allow(
+    clippy::expect_used,
+    clippy::unwrap_used,
+    non_snake_case,
+    reason = "test code; a panic is a test failure"
+)]
+
+mod block_token_parser_test;
+mod callable_parameters;
+mod correctness_test;
+mod expression_parser_test;
+mod file_extension_escaping_strategy_test;
+mod lexer_test;
+mod lexer_vectors;
+mod node_test;
+mod optimizer_test;
+mod parser_test;
+mod parser_vectors;
+mod safe_analysis_test;
+mod types_token_parser_test;
