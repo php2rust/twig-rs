@@ -6,7 +6,6 @@
 //! raise PHP warnings, so the test checks that it returns.
 //!
 //! Upstream: twig/twig tests/LexerTest.php
-#![allow(non_snake_case, clippy::unwrap_used, clippy::expect_used)]
 
 use twig::{Error, ErrorKind, Lexer, LexerOptions, Source, Token, TokenStream, TokenType};
 

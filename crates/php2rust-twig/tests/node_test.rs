@@ -11,7 +11,6 @@
 //! `deprecateNode()` are not ported, see the `node` module).
 //!
 //! Upstream: twig/twig tests/Node/NodeTest.php
-#![allow(non_snake_case, clippy::unwrap_used, clippy::expect_used)]
 
 use std::rc::Rc;
 

@@ -4,7 +4,6 @@
 //! (name, type, optional) rows in PHP order.
 //!
 //! Upstream: twig/twig tests/TokenParser/TypesTokenParserTest.php
-#![allow(non_snake_case, clippy::unwrap_used, clippy::expect_used)]
 
 use twig::{
     Environment, Source,

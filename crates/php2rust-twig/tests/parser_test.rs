@@ -6,7 +6,6 @@
 //!
 //!
 //! Upstream: twig/twig tests/ParserTest.php
-#![allow(non_snake_case, clippy::unwrap_used, clippy::expect_used)]
 
 use std::{cell::RefCell, rc::Rc, sync::Arc};
 

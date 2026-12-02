@@ -4,7 +4,6 @@
 //! there is no `gc_collect_cycles()`.
 //!
 //! Upstream: twig/twig tests/NodeVisitor/SafeAnalysisTest.php
-#![allow(non_snake_case, clippy::unwrap_used, clippy::expect_used)]
 
 use twig::{
     Environment, Source,
