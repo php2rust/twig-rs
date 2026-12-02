@@ -46,7 +46,8 @@ upstream test ledger is `parity/twig/twig.tsv`; assertion comparisons are
 in `parity/ported-test-audit.tsv`, excluded-test reasons in
 `parity/na-test-audit.tsv`, pending-test inventory in
 `parity/pending-test-audit.tsv`, and unmapped core source review in
-`parity/source-audit.tsv`. Fixture exclusions are in
+`parity/source-audit.tsv`. Mapped-source review progress is in
+`parity/mapped-source-audit.tsv`. Fixture exclusions are in
 `parity/fixture-audit.tsv`. Extra packages have separate parity ledgers.
 The audit is unfinished: an inventoried or reviewed row is not proof of
 behavioral parity. Preserve upstream assertions and record unresolved
