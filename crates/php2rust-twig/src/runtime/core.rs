@@ -1902,16 +1902,17 @@ pub fn php_sprintf(format: &[u8], values: &[Value]) -> R<Vec<u8>> {
             width = width * 10 + usize::from(d - b'0');
             i += 1;
         }
-        let mut precision: Option<usize> = None;
-        if format.get(i) == Some(&b'.') {
+        let precision = if format.get(i) == Some(&b'.') {
             i += 1;
             let mut p = 0usize;
             while let Some(d) = format.get(i).filter(|d| d.is_ascii_digit()) {
                 p = p * 10 + usize::from(d - b'0');
                 i += 1;
             }
-            precision = Some(p);
-        }
+            Some(p)
+        } else {
+            None
+        };
         let Some(&spec) = format.get(i) else {
             return Err(value_error("Missing format specifier at end of string"));
         };

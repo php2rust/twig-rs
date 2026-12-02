@@ -348,10 +348,11 @@ fn number(code: &[u8], at: usize) -> Option<usize> {
         len += 1 + frac;
     }
     if matches!(code.get(at + len), Some(b'e' | b'E')) {
-        let mut sign = 1;
-        if matches!(code.get(at + len + 1), Some(b'+' | b'-')) {
-            sign = 2;
-        }
+        let sign = if matches!(code.get(at + len + 1), Some(b'+' | b'-')) {
+            2
+        } else {
+            1
+        };
         if let Some(exp) = lnum(code, at + len + sign) {
             len += sign + exp;
         }
