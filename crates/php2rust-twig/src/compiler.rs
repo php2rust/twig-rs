@@ -69,18 +69,26 @@
 //! Upstream: twig/twig src/Node/Expression/NullCoalesceExpression.php
 //! Upstream: twig/twig src/Node/Expression/VariadicExpression.php
 
+use std::collections::{HashSet, VecDeque};
 use std::fmt::Write as _;
+use std::mem;
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
+use std::sync::Arc;
 
-use crate::{
-    callable::TwigCallable,
-    environment::Environment,
-    error::Error,
-    node::{
-        Attr, Key, Node, NodeClass,
-        expression::{RESERVED_NAME_PREFIX, constant},
-    },
-    util::callable_arguments::{Parameter, extract_arguments},
-};
+use php_value::object::EnumCase;
+
+use crate::callable::TwigCallable;
+use crate::environment::Environment;
+use crate::error::Error;
+use crate::node::expression::{RESERVED_NAME_PREFIX, constant};
+use crate::node::{Attr, Key, Node, NodeClass};
+use crate::runtime::string_loader;
+use crate::runtime::string_loader::CALLABLE;
+use crate::source::Source;
+use crate::util::callable_arguments::{Parameter, extract_arguments};
 
 type R<T = String> = Result<T, Error>;
 
@@ -664,7 +672,7 @@ impl<'a> Compiler<'a> {
 
     /// Compiles a statement body into a string, at the given indentation.
     fn body_code(&mut self, node: &Node, indentation: usize) -> R {
-        let saved = std::mem::replace(&mut self.indentation, indentation);
+        let saved = mem::replace(&mut self.indentation, indentation);
         let start = self.source.len();
         let result = self.compile_statement(node);
         let code = self.take_from(start);
@@ -814,7 +822,7 @@ impl<'a> Compiler<'a> {
             out.push_str(&compile_check_security(&check, self.last_debug_line));
         }
         out.push_str("    }\n\n");
-        for function in std::mem::take(&mut self.functions) {
+        for function in mem::take(&mut self.functions) {
             out.push_str(&function);
             out.push('\n');
         }
@@ -824,10 +832,10 @@ impl<'a> Compiler<'a> {
 
     /// Compiles the body of a generated method, with fresh line slots.
     fn method(&mut self, body: impl FnOnce(&mut Self) -> R<()>) -> R {
-        let saved_lines = std::mem::take(&mut self.lines);
+        let saved_lines = mem::take(&mut self.lines);
         let saved_slot = self.current_line_slot.take();
         let saved_scope = self.scope;
-        let saved_indentation = std::mem::replace(&mut self.indentation, 4);
+        let saved_indentation = mem::replace(&mut self.indentation, 4);
         self.scope = Scope::Method;
         let start = self.source.len();
         let result = body(self);
@@ -1151,7 +1159,7 @@ impl<'a> Compiler<'a> {
             if names.class() == NodeClass::Nodes || names.class() == NodeClass::Node {
                 names.child_nodes()
             } else {
-                vec![names.clone()]
+                vec![names]
             };
         if name_nodes.len() > 1 {
             let value_nodes = values.child_nodes();
@@ -1954,7 +1962,7 @@ impl<'a> Compiler<'a> {
             let mut current = inner.clone();
             while current.is(NodeClass::GetAttrExpression) {
                 if current.attr_true("null_safe") {
-                    null_safe_node = Some(current.clone());
+                    null_safe_node = Some(current);
                     break;
                 }
                 current = current.get_node("node")?;
@@ -2098,14 +2106,11 @@ impl<'a> Compiler<'a> {
         };
         if cases {
             return Ok(format!(
-                "rt::core::enum_cases_of(env, {})?",
+                "rt::core::enum_cases_of(env, {})",
                 byte_lit(&class)
             ));
         }
-        let Some(case) = objects
-            .first()
-            .and_then(|o| o.downcast_ref::<php_value::object::EnumCase>())
-        else {
+        let Some(case) = objects.first().and_then(|o| o.downcast_ref::<EnumCase>()) else {
             return Err(syntax(format!(
                 "The first argument of the \"enum\" function must be a non-empty enum, \"{name}\" given."
             )));
@@ -2307,7 +2312,7 @@ fn string_templates(module: &Node) -> Vec<(Vec<u8>, Option<Vec<u8>>)> {
         }
         if node.is(NodeClass::FunctionExpression)
             && let Some(Attr::Callable(callable)) = node.attr("twig_callable")
-            && callable.callable() == Some(crate::runtime::string_loader::CALLABLE)
+            && callable.callable() == Some(CALLABLE)
             && let Some(arguments) = node.node("arguments")
         {
             let mut template = None;
@@ -2385,6 +2390,10 @@ pub fn compile_set(env: &Environment, templates: &[(Vec<u8>, Vec<u8>)]) -> R {
 ///   PHP's loader compiles a template only when it is loaded.
 ///
 /// String templates that do not compile are always kept that way.
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
 pub fn compile_set_with(
     env: &Environment,
     templates: &[(Vec<u8>, Vec<u8>)],
@@ -2395,22 +2404,20 @@ pub fn compile_set_with(
     let mut entries = Vec::new();
     // the set's templates, then the string templates they pass to
     // `template_from_string()` (runtime/string_loader.rs)
-    let mut queue: std::collections::VecDeque<(Vec<u8>, Vec<u8>, bool)> = templates
+    let mut queue: VecDeque<(Vec<u8>, Vec<u8>, bool)> = templates
         .iter()
         .map(|(n, s)| (n.clone(), s.clone(), keep_failures))
         .collect();
-    let mut seen: std::collections::HashSet<Vec<u8>> =
-        templates.iter().map(|(n, _)| n.clone()).collect();
+    let mut seen: HashSet<Vec<u8>> = templates.iter().map(|(n, _)| n.clone()).collect();
     for (name, string) in strings {
-        let full = crate::runtime::string_loader::template_name(string, name.as_deref());
+        let full = string_loader::template_name(string, name.as_deref());
         if seen.insert(full.clone()) {
             queue.push_back((full, string.clone(), true));
         }
     }
     while let Some((name, source, from_string)) = queue.pop_front() {
-        let src =
-            crate::source::Source::new(source.clone(), String::from_utf8_lossy(&name).into_owned());
-        let arc = std::sync::Arc::new(src.clone());
+        let src = Source::new(source.clone(), String::from_utf8_lossy(&name).into_owned());
+        let arc = Arc::new(src.clone());
         // as `compileSource()`: errors get the source
         let mut strings = Vec::new();
         let compiled = env.parse_source(src).and_then(|module| {
@@ -2463,8 +2470,7 @@ pub fn compile_set_with(
             ));
         }
         for (string, string_name) in strings {
-            let full =
-                crate::runtime::string_loader::template_name(&string, string_name.as_deref());
+            let full = string_loader::template_name(&string, string_name.as_deref());
             if seen.insert(full.clone()) {
                 queue.push_back((full, string, true));
             }

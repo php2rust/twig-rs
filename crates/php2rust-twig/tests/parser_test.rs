@@ -7,19 +7,23 @@
 //!
 //! Upstream: twig/twig tests/ParserTest.php
 
-use std::{cell::RefCell, rc::Rc, sync::Arc};
+use std::cell::RefCell;
+use std::rc::Rc;
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
+use std::sync::Arc;
 
-use twig::{
-    Environment, Source,
-    error::{Error, ErrorKind},
-    extension::Extension,
-    node::{Attr, Key, Node, NodeClass, expression, statement},
-    node_visitor::NodeVisitor,
-    parser::Parser,
-    token::{Token, TokenType},
-    token_parser::TokenParser,
-    token_stream::TokenStream,
-};
+use twig::error::{Error, ErrorKind};
+use twig::extension::Extension;
+use twig::node::{Attr, Key, Node, NodeClass, expression, statement};
+use twig::node_visitor::NodeVisitor;
+use twig::parser::Parser;
+use twig::token::{Token, TokenType};
+use twig::token_parser::TokenParser;
+use twig::token_stream::TokenStream;
+use twig::{Environment, Source};
 
 fn env() -> Environment {
     Environment::new(Vec::new())
@@ -89,6 +93,10 @@ fn token(ty: TokenType, value: &str) -> Token {
     Token::new(ty, value, 1)
 }
 
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
 fn stream(tokens: Vec<Token>) -> TokenStream {
     TokenStream::new(tokens, Arc::new(Source::new("", "")))
 }

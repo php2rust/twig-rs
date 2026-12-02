@@ -18,16 +18,22 @@ pub mod class;
 pub mod expression;
 pub mod statement;
 
-use std::{
-    cell::RefCell,
-    fmt,
-    rc::{Rc, Weak},
-    sync::Arc,
-};
+use std::cell::RefCell;
+use std::rc::{Rc, Weak};
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
+use std::sync::Arc;
+use std::{fmt, str};
 
 pub use class::{NodeClass, NodeInterface};
+use php_value::{numeric, string};
 
-use crate::{callable::TwigCallable, error::Error, source::Source, token::Token};
+use crate::callable::TwigCallable;
+use crate::error::Error;
+use crate::source::Source;
+use crate::token::Token;
 
 /// A child node's or array element's key: PHP's int or string array key.
 /// A string that is a canonical decimal int is stored as the int, as PHP
@@ -56,11 +62,7 @@ impl Key {
             && digits.iter().all(u8::is_ascii_digit)
             && (digits == b"0" || digits[0] != b'0')
             && s != b"-0";
-        if canonical
-            && let Some(i) = std::str::from_utf8(s)
-                .ok()
-                .and_then(|t| t.parse::<i64>().ok())
-        {
+        if canonical && let Some(i) = str::from_utf8(s).ok().and_then(|t| t.parse::<i64>().ok()) {
             return Self::Int(i);
         }
         Self::Str(s.to_vec())
@@ -169,7 +171,7 @@ impl Attr {
             Self::Bool(b) => *b,
             Self::Int(i) => *i != 0,
             Self::Float(f) => *f != 0.0,
-            Self::Str(s) => php_value::string::truthy(s),
+            Self::Str(s) => string::truthy(s),
             Self::Array(a) => !a.is_empty(),
             Self::Callable(_) | Self::Node(_) => true,
         }
@@ -183,7 +185,7 @@ impl Attr {
             Self::Null | Self::Bool(false) => Some(Vec::new()),
             Self::Bool(true) => Some(b"1".to_vec()),
             Self::Int(i) => Some(i.to_string().into_bytes()),
-            Self::Float(f) => Some(php_value::numeric::float_to_string(*f).into_bytes()),
+            Self::Float(f) => Some(numeric::float_to_string(*f).into_bytes()),
             Self::Str(s) => Some(s.clone()),
             Self::Array(_) | Self::Callable(_) | Self::Node(_) => None,
         }
@@ -196,7 +198,7 @@ impl Attr {
             Self::Bool(b) => out.extend_from_slice(if *b { b"true" } else { b"false" }),
             Self::Int(i) => out.extend_from_slice(i.to_string().as_bytes()),
             Self::Float(f) => {
-                out.extend_from_slice(php_value::numeric::var_export_float(*f).as_bytes());
+                out.extend_from_slice(numeric::var_export_float(*f).as_bytes());
             }
             Self::Str(s) => {
                 out.push(b'\'');
@@ -262,6 +264,14 @@ impl From<Option<&str>> for Attr {
 }
 
 #[derive(Debug)]
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "mirrors the PHP class's bool properties and options"
+)]
 struct Data {
     class: NodeClass,
     nodes: Vec<(Key, Node)>,
@@ -591,11 +601,19 @@ impl Node {
 
     /// `getSourceContext()`.
     #[must_use]
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn source_context(&self) -> Option<Arc<Source>> {
         self.0.borrow().source.clone()
     }
 
     /// `setSourceContext()`: this node and all its descendants.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn set_source_context(&self, source: &Arc<Source>) {
         self.0.borrow_mut().source = Some(source.clone());
         for child in self.child_nodes() {

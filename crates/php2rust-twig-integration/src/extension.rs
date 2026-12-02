@@ -14,20 +14,17 @@
 
 use std::rc::Rc;
 
-use twig::{
-    Attr, TwigCallable,
-    callable::DeprecatedCallableInfo,
-    error::Error,
-    extension::Extension,
-    extension::sandbox::SandboxExtension,
-    node::{Node, expression, statement},
-    parser::Parser,
-    sandbox::SecurityPolicy,
-    token::Token,
-    token::TokenType,
-    token_parser::TokenParser,
-    util::callable_arguments::Parameter as P,
-};
+use twig::callable::DeprecatedCallableInfo;
+use twig::error::Error;
+use twig::extension::Extension;
+use twig::extension::sandbox::SandboxExtension;
+use twig::node::{Node, expression, statement};
+use twig::parser::Parser;
+use twig::sandbox::SecurityPolicy;
+use twig::token::{Token, TokenType};
+use twig::token_parser::TokenParser;
+use twig::util::callable_arguments::Parameter as P;
+use twig::{Attr, TwigCallable};
 
 const CLOSURE: Option<&str> = Some("{closure}");
 

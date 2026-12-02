@@ -9,13 +9,11 @@
 //!
 //! Upstream: twig/twig src/Util/CallableParameters.php
 
-use crate::{
-    callable::TwigCallable,
-    compiler::core_callable,
-    environment::Environment,
-    node::{Node, NodeClass},
-    util::callable_arguments::{Parameter, twig_parameters},
-};
+use crate::callable::TwigCallable;
+use crate::compiler::core_callable;
+use crate::environment::Environment;
+use crate::node::{Attr, Node, NodeClass};
+use crate::util::callable_arguments::{Parameter, twig_parameters};
 
 /// `(new ReflectionCallable($callable))->getTwigParameters()`, or `None`
 /// for a callable without a PHP callable (compiled by its node class) or
@@ -39,7 +37,7 @@ pub fn from_node(node: &Node, env: &Environment) -> Option<Vec<Parameter>> {
     if !filter && !function && !test {
         return None;
     }
-    let callable = if let Some(crate::node::Attr::Callable(c)) = node.attr("twig_callable") {
+    let callable = if let Some(Attr::Callable(c)) = node.attr("twig_callable") {
         c
     } else {
         let name = node.attr("name")?.to_php_string()?;

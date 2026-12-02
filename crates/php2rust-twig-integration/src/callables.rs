@@ -108,11 +108,19 @@ pub fn anon_foo(call: &Call<'_>, arguments: Vec<Value>) -> R {
 }
 
 /// `br()`.
+#[expect(
+    clippy::unnecessary_wraps,
+    reason = "a template callable: the runtime calls it through a fixed signature"
+)]
 pub fn br(_call: &Call<'_>, _arguments: Vec<Value>) -> R {
     Ok(s(b"<br />"))
 }
 
 /// The `deprecated_function` closure.
+#[expect(
+    clippy::unnecessary_wraps,
+    reason = "a template callable: the runtime calls it through a fixed signature"
+)]
 pub fn deprecated_function(_call: &Call<'_>, _arguments: Vec<Value>) -> R {
     Ok(s(b"foo"))
 }
@@ -123,6 +131,10 @@ pub fn is_multi_word(_call: &Call<'_>, arguments: Vec<Value>) -> R {
 }
 
 /// `dynamic_test($element, $item)`: `$element === $item`.
+#[expect(
+    clippy::unnecessary_wraps,
+    reason = "a template callable: the runtime calls it through a fixed signature"
+)]
 pub fn dynamic_test(_call: &Call<'_>, arguments: Vec<Value>) -> R {
     let a = arguments.first().cloned().unwrap_or(Value::Null);
     let b = arguments.get(1).cloned().unwrap_or(Value::Null);

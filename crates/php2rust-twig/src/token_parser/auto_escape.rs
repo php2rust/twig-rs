@@ -3,12 +3,10 @@
 //! Upstream: twig/twig src/TokenParser/AutoEscapeTokenParser.php
 
 use super::{TokenParser, error_here, line_of};
-use crate::{
-    error::Error,
-    node::{Attr, Node, NodeClass, statement},
-    parser::{EndTest, Parser},
-    token::{Token, TokenType},
-};
+use crate::error::Error;
+use crate::node::{Attr, Node, NodeClass, statement};
+use crate::parser::{EndTest, Parser};
+use crate::token::{Token, TokenType};
 
 /// `AutoEscapeTokenParser`.
 #[derive(Debug, Default)]

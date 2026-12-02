@@ -21,18 +21,35 @@
 // short names follow the PHP code.
 #![allow(clippy::needless_pass_by_value, clippy::many_single_char_names)]
 
-use std::{cmp::Ordering, fmt::Write as _, sync::Arc};
+use std::cmp::Ordering;
+use std::collections::hash_map::RandomState;
+use std::f64::consts::PI;
+use std::fmt::Write as _;
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
+use std::sync::Arc;
+use std::{iter, str};
 
-use php_value::{Key, PhpArray, PhpObject, PhpString, Thrown, Value, ops};
+use php_date::object as date_object;
+use php_date::object::DateTime;
+use php_value::constants::Registry;
+use php_value::date_interval::DateInterval;
+use php_value::json::EncodeFailure;
+use php_value::object::{self, ArrayIterator, ArrayObject};
+use php_value::url::QueryEncoding;
+use php_value::{
+    Key, PhpArray, PhpObject, PhpString, Thrown, Value, args, compare, json, numeric, ops, url,
+};
 
 use super::{Call, R, string as mb};
-use crate::{
-    environment::Environment,
-    error::{Error, ErrorKind},
-    markup::Markup,
-    source::Source,
-    template::{ARRAY_CALL, METHOD_CALL},
-};
+use crate::environment::Environment;
+use crate::error::{Error, ErrorKind};
+use crate::markup::Markup;
+use crate::sandbox;
+use crate::source::Source;
+use crate::template::{ARRAY_CALL, METHOD_CALL};
 
 /// The options of the core extension: `setDateFormat()`,
 /// `setNumberFormat()`, `setTimezone()`.
@@ -48,7 +65,7 @@ pub struct CoreOptions {
     pub constants: Vec<(Vec<u8>, Value)>,
     /// The application's enums, for `enum()`, `enum_cases()` and their
     /// `Class::CASE` constants.
-    pub enums: php_value::constants::Registry,
+    pub enums: Registry,
 }
 
 impl Default for CoreOptions {
@@ -58,7 +75,7 @@ impl Default for CoreOptions {
             number_format: (0, b".".to_vec(), b",".to_vec()),
             timezone: None,
             constants: Vec::new(),
-            enums: php_value::constants::Registry::empty(),
+            enums: Registry::empty(),
         }
     }
 }
@@ -93,6 +110,10 @@ impl Arrow {
 
     /// The arrow as a value.
     #[must_use]
+    #[expect(
+        clippy::disallowed_types,
+        reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
+    )]
     pub fn value(id: usize) -> Value {
         Value::Object(Arc::new(Self(id)))
     }
@@ -246,7 +267,7 @@ pub fn to_array(seq: &Value, preserve_keys: bool) -> R {
 fn array_of(seq: &Value, preserve_keys: bool) -> R<PhpArray> {
     match to_array(seq, preserve_keys)? {
         Value::Array(a) => Ok(a),
-        other => Ok(php_value::object::to_array(&other)),
+        other => Ok(object::to_array(&other)),
     }
 }
 
@@ -267,16 +288,16 @@ pub fn compare(a: &Value, b: &Value) -> i64 {
         let t = trim(s);
         let tv = Value::String(PhpString::from(t.clone()));
 
-        if php_value::numeric::is_numeric(&t) {
-            let as_int = php_value::numeric::string_to_int(&t);
-            if php_value::compare::loose_equals(&Value::Int(as_int), &tv) {
+        if numeric::is_numeric(&t) {
+            let as_int = numeric::string_to_int(&t);
+            if compare::loose_equals(&Value::Int(as_int), &tv) {
                 if swap {
                     as_int.cmp(&x) as i64
                 } else {
                     x.cmp(&as_int) as i64
                 }
             } else {
-                let f = php_value::numeric::string_to_float(&t);
+                let f = numeric::string_to_float(&t);
                 #[allow(clippy::cast_precision_loss)]
                 let xf = x as f64;
                 let (l, r) = if swap { (f, xf) } else { (xf, f) };
@@ -297,8 +318,8 @@ pub fn compare(a: &Value, b: &Value) -> i64 {
             return 1;
         }
         let t = trim(s);
-        if !php_value::numeric::is_numeric(&t) {
-            let l = Value::String(PhpString::from(php_value::numeric::float_to_string(x)));
+        if !numeric::is_numeric(&t) {
+            let l = Value::String(PhpString::from(numeric::float_to_string(x)));
             let rr = Value::String(PhpString::from(s));
             return if swap {
                 ops::spaceship(&rr, &l)
@@ -306,7 +327,7 @@ pub fn compare(a: &Value, b: &Value) -> i64 {
                 ops::spaceship(&l, &rr)
             };
         }
-        let f = php_value::numeric::string_to_float(&t);
+        let f = numeric::string_to_float(&t);
         let (l, r) = if swap { (f, x) } else { (x, f) };
         l.partial_cmp(&r).map_or(1, |o| o as i64)
     };
@@ -423,6 +444,10 @@ pub fn test_empty(_: &Call<'_>, args: Vec<Value>) -> R {
 }
 
 /// The `iterable` test (`is_iterable`).
+#[expect(
+    clippy::unnecessary_wraps,
+    reason = "a template callable: the runtime calls it through a fixed signature"
+)]
 pub fn is_iterable(_: &Call<'_>, args: Vec<Value>) -> R {
     Ok(Value::Bool(is_iterable_value(&arg(&args, 0))))
 }
@@ -438,7 +463,7 @@ pub fn test_sequence(_: &Call<'_>, args: Vec<Value>) -> R {
 pub fn test_mapping(_: &Call<'_>, args: Vec<Value>) -> R {
     let mut value = arg(&args, 0);
     if let Value::Object(o) = &value {
-        if let Some(a) = o.downcast_ref::<php_value::object::ArrayObject>() {
+        if let Some(a) = o.downcast_ref::<ArrayObject>() {
             value = Value::Array(a.storage().clone());
         } else if o.instance_of("Traversable") {
             value = to_array(&value, true)?;
@@ -469,7 +494,7 @@ pub fn abs(_: &Call<'_>, args: Vec<Value>) -> R {
     let number = match &value {
         Value::Int(_) | Value::Float(_) => value.clone(),
         Value::Bool(_) | Value::Null => Value::Int(ops::to_int(&value)),
-        Value::String(s) if php_value::numeric::is_numeric(s.as_bytes()) => ops::pos(&value)?,
+        Value::String(s) if numeric::is_numeric(s.as_bytes()) => ops::pos(&value)?,
         other => {
             return Err(type_error(format!(
                 "abs(): Argument #1 ($num) must be of type int|float, {} given",
@@ -636,7 +661,7 @@ fn timezone_argument(call: &Call<'_>, timezone: &Value) -> R<Option<php_date::Da
     match timezone {
         Value::Bool(false) => Ok(None),
         Value::Null => extension_timezone(call).map(Some),
-        other => match php_date::object::zone_of(other) {
+        other => match date_object::zone_of(other) {
             Some(zone) => Ok(Some(zone)),
             None => php_date::DateTimeZone::new(&text(&string_of(other)?))
                 .map(Some)
@@ -656,6 +681,10 @@ fn new_datetime(
 /// `convertDate()`, as a date and whether PHP gives a `DateTime` (a new
 /// object, or for `modify()` the clone to change) or the
 /// `DateTimeImmutable` itself.
+#[expect(
+    clippy::disallowed_types,
+    reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
+)]
 fn converted(call: &Call<'_>, date: &Value, timezone: &Value) -> R<Value> {
     use php_date::object::DateTime;
     let zone = timezone_argument(call, timezone)?;
@@ -714,7 +743,7 @@ pub fn convert_date(call: &Call<'_>, args: Vec<Value>) -> R {
 pub fn format_date(call: &Call<'_>, args: Vec<Value>) -> R {
     let date = arg(&args, 0);
     let interval = match &date {
-        Value::Object(o) => o.downcast_ref::<php_value::date_interval::DateInterval>(),
+        Value::Object(o) => o.downcast_ref::<DateInterval>(),
         _ => None,
     };
     let format = match arg(&args, 1) {
@@ -728,7 +757,7 @@ pub fn format_date(call: &Call<'_>, args: Vec<Value>) -> R {
         return Ok(Value::String(PhpString::from(interval.format(&format))));
     }
     let converted = converted(call, &date, &arg(&args, 2))?;
-    let formatted = php_date::object::date_of(&converted).map_or_default(|d| d.format(&format));
+    let formatted = date_object::date_of(&converted).map_or_default(|d| d.format(&format));
     Ok(Value::String(PhpString::from(formatted)))
 }
 
@@ -741,7 +770,7 @@ pub fn modify_date(call: &Call<'_>, args: Vec<Value>) -> R {
     let Value::Object(o) = &converted else {
         return Ok(converted);
     };
-    if let Some(mutable) = o.downcast_ref::<php_date::object::DateTime>() {
+    if let Some(mutable) = o.downcast_ref::<DateTime>() {
         mutable.modify(&modifier).map_err(|e| date_error(&e))?;
         return Ok(converted);
     }
@@ -757,26 +786,24 @@ pub fn modify_date(call: &Call<'_>, args: Vec<Value>) -> R {
 pub fn urlencode(_: &Call<'_>, args: Vec<Value>) -> R {
     let url = arg(&args, 0);
     if let Value::Array(a) = &url {
-        let query =
-            php_value::url::http_build_query_with(a, b"&", php_value::url::QueryEncoding::Rfc3986)
-                .unwrap_or_default();
+        let query = url::http_build_query_with(a, b"&", QueryEncoding::Rfc3986).unwrap_or_default();
         return Ok(Value::String(PhpString::from(query)));
     }
-    Ok(Value::String(PhpString::from(
-        php_value::url::rawurlencode(&string_or_empty(&url)?),
-    )))
+    Ok(Value::String(PhpString::from(url::rawurlencode(
+        &string_or_empty(&url)?,
+    ))))
 }
 
 /// The `json_encode` filter (`json_encode()`).
 pub fn json_encode(_: &Call<'_>, args: Vec<Value>) -> R {
     let flags = ops::to_int(&arg_or(&args, 1, Value::Int(0)));
     let depth = usize::try_from(ops::to_int(&arg_or(&args, 2, Value::Int(512)))).unwrap_or(512);
-    match php_value::json::encode(&arg(&args, 0), flags, depth) {
+    match json::encode(&arg(&args, 0), flags, depth) {
         Ok(encoded) => Ok(encoded
             .json
             .map_or(Value::Bool(false), |j| Value::String(PhpString::from(j)))),
-        Err(php_value::json::EncodeFailure::Thrown(t)) => Err(t.into()),
-        Err(php_value::json::EncodeFailure::Json { error, .. }) => Err(Error::exception(
+        Err(EncodeFailure::Thrown(t)) => Err(t.into()),
+        Err(EncodeFailure::Json { error, .. }) => Err(Error::exception(
             "JsonException",
             format!("{error}").into_bytes(),
         )),
@@ -954,9 +981,9 @@ pub fn trim(call: &Call<'_>, args: Vec<Value>) -> R {
     let s = string_or_empty(&value)?;
     let mask = charmask(&mask);
     let trimmed = match side.as_slice() {
-        b"both" => trim_bytes(&s, &mask, true, true),
-        b"left" => trim_bytes(&s, &mask, true, false),
-        b"right" => trim_bytes(&s, &mask, false, true),
+        b"both" => trim_bytes(&s, &mask, TrimSide::Both),
+        b"left" => trim_bytes(&s, &mask, TrimSide::Left),
+        b"right" => trim_bytes(&s, &mask, TrimSide::Right),
         _ => {
             return Err(runtime(
                 "Trimming side must be \"left\", \"right\" or \"both\".",
@@ -996,15 +1023,23 @@ fn charmask(chars: &[u8]) -> [bool; 256] {
     mask
 }
 
-fn trim_bytes(s: &[u8], mask: &[bool; 256], left: bool, right: bool) -> Vec<u8> {
+/// Which ends `trim_bytes()` trims: `trim()`, `ltrim()` or `rtrim()`.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum TrimSide {
+    Both,
+    Left,
+    Right,
+}
+
+fn trim_bytes(s: &[u8], mask: &[bool; 256], side: TrimSide) -> Vec<u8> {
     let mut start = 0;
     let mut end = s.len();
-    if left {
+    if side != TrimSide::Right {
         while start < end && mask[usize::from(s[start])] {
             start += 1;
         }
     }
-    if right {
+    if side != TrimSide::Left {
         while end > start && mask[usize::from(s[end - 1])] {
             end -= 1;
         }
@@ -1061,7 +1096,9 @@ pub fn spaceless(_: &Call<'_>, args: Vec<Value>) -> R {
     }
     let mask = charmask(DEFAULT_TRIM_CHARS);
     Ok(Value::String(PhpString::from(trim_bytes(
-        &out, &mask, true, true,
+        &out,
+        &mask,
+        TrimSide::Both,
     ))))
 }
 
@@ -1069,7 +1106,7 @@ pub fn spaceless(_: &Call<'_>, args: Vec<Value>) -> R {
 pub fn join(_: &Call<'_>, args: Vec<Value>) -> R {
     let mut value = arg(&args, 0);
     if !is_iterable_value(&value) {
-        value = Value::Array(php_value::object::to_array(&value));
+        value = Value::Array(object::to_array(&value));
     }
     let values: Vec<Value> = array_of(&value, false)?.values().cloned().collect();
     let glue = string_of(&arg_or(&args, 1, Value::from("")))?;
@@ -1420,7 +1457,7 @@ fn random_index(len: usize) -> usize {
     if len == 0 {
         return 0;
     }
-    let mut hasher = std::collections::hash_map::RandomState::new().build_hasher();
+    let mut hasher = RandomState::new().build_hasher();
     hasher.write_usize(len);
     usize::try_from(hasher.finish() % (len as u64)).unwrap_or(0)
 }
@@ -1629,6 +1666,10 @@ pub fn column(call: &Call<'_>, args: Vec<Value>) -> R {
 
 /// `checkArrow()`: a callable that is not a `\Closure` is refused in a
 /// sandbox, and deprecated elsewhere.
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
 fn check_arrow(
     env: &Environment,
     source: &Arc<Source>,
@@ -1654,6 +1695,10 @@ fn check_arrow(
 }
 
 /// The `filter` filter.
+#[expect(
+    clippy::disallowed_types,
+    reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
+)]
 pub fn filter(call: &Call<'_>, args: Vec<Value>) -> R {
     let array = arg(&args, 0);
     let arrow = arg(&args, 1);
@@ -1671,9 +1716,7 @@ pub fn filter(call: &Call<'_>, args: Vec<Value>) -> R {
         }
     }
     if is_traversable(&array) {
-        return Ok(Value::Object(Arc::new(
-            php_value::object::ArrayIterator::new(out),
-        )));
+        return Ok(Value::Object(Arc::new(ArrayIterator::new(out))));
     }
     Ok(Value::Array(out))
 }
@@ -1735,6 +1778,10 @@ pub fn reduce(call: &Call<'_>, args: Vec<Value>) -> R {
 }
 
 /// The `has some` operator (`arraySome()`).
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
 pub fn array_some(
     env: &Environment,
     source: &Arc<Source>,
@@ -1757,6 +1804,10 @@ pub fn array_some(
 }
 
 /// The `has every` operator (`arrayEvery()`).
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
 pub fn array_every(
     env: &Environment,
     source: &Arc<Source>,
@@ -1814,7 +1865,7 @@ pub fn php_sprintf(format: &[u8], values: &[Value]) -> R<Vec<u8>> {
             j += 1;
         }
         if j > i && format.get(j) == Some(&b'$') {
-            let n: usize = std::str::from_utf8(&format[i..j])
+            let n: usize = str::from_utf8(&format[i..j])
                 .ok()
                 .and_then(|t| t.parse().ok())
                 .unwrap_or(0);
@@ -1935,18 +1986,15 @@ pub fn php_sprintf(format: &[u8], values: &[Value]) -> R<Vec<u8>> {
         if body.len() < width {
             let fill = width - body.len();
             if left {
-                body.extend(std::iter::repeat_n(
-                    if pad == b'0' { b' ' } else { pad },
-                    fill,
-                ));
+                body.extend(iter::repeat_n(if pad == b'0' { b' ' } else { pad }, fill));
             } else if pad == b'0' && matches!(body.first(), Some(b'-' | b'+')) && spec != b's' {
                 let sign = body.remove(0);
                 let mut padded = vec![sign];
-                padded.extend(std::iter::repeat_n(b'0', fill));
+                padded.extend(iter::repeat_n(b'0', fill));
                 padded.extend(body);
                 body = padded;
             } else {
-                let mut padded: Vec<u8> = std::iter::repeat_n(pad, fill).collect();
+                let mut padded: Vec<u8> = iter::repeat_n(pad, fill).collect();
                 padded.extend(body);
                 body = padded;
             }
@@ -2030,7 +2078,7 @@ pub fn min(_: &Call<'_>, args: Vec<Value>) -> R {
 pub fn range_values(start: &Value, end: &Value, step: &Value) -> R {
     let step_f = ops::to_float(step);
     let step_is_float = matches!(step, Value::Float(f) if f.fract() != 0.0);
-    let char_range = |v: &Value| matches!(v, Value::String(s) if !s.is_empty() && !php_value::numeric::is_numeric(s.as_bytes()));
+    let char_range = |v: &Value| matches!(v, Value::String(s) if !s.is_empty() && !numeric::is_numeric(s.as_bytes()));
     if char_range(start) && char_range(end) && !step_is_float {
         let (Value::String(a), Value::String(b)) = (start, end) else {
             unreachable!();
@@ -2065,7 +2113,7 @@ pub fn range_values(start: &Value, end: &Value, step: &Value) -> R {
     }
     let number = |v: &Value| -> Value {
         match v {
-            Value::String(s) => match php_value::numeric::numeric_value(s.as_bytes()) {
+            Value::String(s) => match numeric::numeric_value(s.as_bytes()) {
                 Some(php_value::Number::Int(i)) => Value::Int(i),
                 Some(php_value::Number::Float(f)) => Value::Float(f),
                 None => Value::Int(0),
@@ -2267,12 +2315,10 @@ pub fn enum_constant(env: &Environment, name: &[u8]) -> R {
 }
 
 /// `Class::cases()` for an enum the compiler checked.
-pub fn enum_cases_of(env: &Environment, class: &[u8]) -> R {
+pub fn enum_cases_of(env: &Environment, class: &[u8]) -> Value {
     let options = env.core_options();
     let cases = options.enums.cases(&text(class)).unwrap_or_default();
-    Ok(Value::Array(PhpArray::list(
-        cases.iter().cloned().map(Value::Object),
-    )))
+    Value::Array(PhpArray::list(cases.iter().cloned().map(Value::Object)))
 }
 
 /// The `enum_cases` function (`enumCases($enum)`).
@@ -2281,7 +2327,7 @@ pub fn enum_cases(call: &Call<'_>, args: Vec<Value>) -> R {
     if !call.env.core_options().enums.enum_exists(&class) {
         return Err(runtime(format!("Enum \"{class}\" does not exist.")));
     }
-    enum_cases_of(call.env, class.as_bytes())
+    Ok(enum_cases_of(call.env, class.as_bytes()))
 }
 
 /// The `enum` function (`enum($enum)`): the enum's first case.
@@ -2306,7 +2352,7 @@ fn builtin_constant(name: &[u8]) -> Option<Value> {
         b"PHP_INT_MIN" => Value::Int(i64::MIN),
         b"PHP_INT_SIZE" => Value::Int(8),
         b"PHP_VERSION_ID" => Value::Int(80427),
-        b"M_PI" => Value::Float(std::f64::consts::PI),
+        b"M_PI" => Value::Float(PI),
         b"E_ALL" => Value::Int(32767),
         b"E_ERROR" => Value::Int(1),
         b"E_WARNING" => Value::Int(2),
@@ -2376,6 +2422,10 @@ pub fn constant(call: &Call<'_>, args: Vec<Value>) -> R {
 
 /// `include($env, $context, $template, $variables, $withContext,
 /// $ignoreMissing)`.
+#[expect(
+    clippy::fn_params_excessive_bools,
+    reason = "mirrors the PHP method's bool parameters"
+)]
 pub fn include_template(
     env: &Environment,
     context: &PhpArray,
@@ -2546,6 +2596,14 @@ fn class_methods(object: &dyn PhpObject) -> Vec<(String, String)> {
 /// $isDefinedTest, $ignoreStrictCheck, $sandboxed, $lineno)` (the sandbox
 /// is not ported: `$sandboxed` is false).
 #[allow(clippy::too_many_arguments, clippy::too_many_lines)]
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
+#[expect(
+    clippy::fn_params_excessive_bools,
+    reason = "mirrors the PHP method's bool parameters"
+)]
 pub fn get_attribute(
     env: &Environment,
     source: &Arc<Source>,
@@ -2561,12 +2619,12 @@ pub fn get_attribute(
     let error = |message: String| Error::runtime(message, lineno, Some(Arc::clone(source)));
     let lenient = ignore_strict_check || !env.is_strict_variables();
     let checker = if sandboxed {
-        Some(crate::runtime::sandbox::checker(env)?)
+        Some(super::sandbox::checker(env)?)
     } else {
         None
     };
     if let (Some(checker), Value::Object(i)) = (checker, item)
-        && crate::sandbox::instance_of(&**i, "Stringable")
+        && sandbox::instance_of(&**i, "Stringable")
     {
         checker.ensure_to_string_allowed(item.clone(), lineno, Some(source))?;
     }
@@ -2587,7 +2645,7 @@ pub fn get_attribute(
             array_item = Value::String(super::to_php_string(&array_item)?);
         }
         if let (Some(checker), Value::Object(o)) = (checker, object)
-            && crate::sandbox::instance_of(&**o, "ArrayAccess")
+            && sandbox::instance_of(&**o, "ArrayAccess")
             && !ARRAY_LIKE_CLASSES.contains(&o.class())
             && let Err(e) =
                 checker.check_property_allowed(&**o, &string_of(&array_item)?, lineno, Some(source))
@@ -2764,7 +2822,7 @@ pub fn get_attribute(
     } else if let Some(m) = lookup(&item_str.to_ascii_lowercase()) {
         (m, false)
     } else if lookup("__call").is_some() {
-        (item_str.clone(), true)
+        (item_str, true)
     } else {
         if is_defined_test {
             return Ok(Value::Bool(false));
@@ -2799,7 +2857,7 @@ pub fn get_attribute(
     let named = arguments.iter().any(|(k, _)| matches!(k, Key::Str(_)));
     let arguments: Vec<Value> = match o.method_parameters(&method) {
         Some(parameters) if named => {
-            php_value::args::bind(&format!("{}::{method}", o.class()), &parameters, arguments)?
+            args::bind(&format!("{}::{method}", o.class()), &parameters, arguments)?
         }
         _ => arguments.values().cloned().collect(),
     };

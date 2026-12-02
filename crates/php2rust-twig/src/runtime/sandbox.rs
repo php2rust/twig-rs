@@ -4,18 +4,20 @@
 //!
 //! Upstream: twig/twig src/Node/CheckSecurityNode.php src/Node/CheckSecurityCallNode.php src/Node/CheckToStringNode.php
 
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
 use std::sync::Arc;
 
 use php_value::Value;
 
 use super::R;
-use crate::{
-    environment::Environment,
-    error::{Error, ErrorKind},
-    extension::sandbox::SandboxExtension,
-    sandbox::SecurityChecker,
-    source::Source,
-};
+use crate::environment::Environment;
+use crate::error::{Error, ErrorKind};
+use crate::extension::sandbox::SandboxExtension;
+use crate::sandbox::SecurityChecker;
+use crate::source::Source;
 
 /// `$env->getExtension(SandboxExtension::class)->getChecker()`.
 pub fn checker(env: &Environment) -> R<&SecurityChecker> {
@@ -34,6 +36,10 @@ pub fn checker(env: &Environment) -> R<&SecurityChecker> {
 /// `$env->hasExtension(SandboxExtension::class) &&
 /// $env->getExtension(SandboxExtension::class)->getChecker()->isSandboxed($source)`.
 #[must_use]
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
 pub fn is_sandboxed(env: &Environment, source: &Arc<Source>) -> bool {
     env.sandbox()
         .is_some_and(|s| s.checker().is_sandboxed(Some(source)))
@@ -58,6 +64,10 @@ fn line_of(used: Used<'_>, name: Option<&[u8]>) -> Option<i64> {
 /// The generated `ensureSecurityChecked()` and `checkSecurity()`: when the
 /// template is sandboxed, the policy checks what it uses; an error gets
 /// the line of the first use.
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
 pub fn ensure_security_checked(
     env: &Environment,
     source: &Arc<Source>,
@@ -95,6 +105,10 @@ pub fn ensure_security_checked(
 
 /// The generated `checkTraitsAllowed()` of a template with `use`: the
 /// `use` tag alone is checked before the traits are loaded.
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
 pub fn check_traits_allowed(env: &Environment, source: &Arc<Source>, line: i64) -> R<()> {
     let sandbox = checker(env)?;
     if !sandbox.is_sandboxed(Some(source)) {
@@ -111,6 +125,10 @@ pub fn check_traits_allowed(env: &Environment, source: &Arc<Source>, line: i64) 
 }
 
 /// `CheckToStringNode`: `$this->sandbox->ensureToStringAllowed()`.
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
 pub fn ensure_to_string_allowed(
     env: &Environment,
     value: Value,
@@ -122,6 +140,10 @@ pub fn ensure_to_string_allowed(
 
 /// `CheckToStringNode` of a spread operand:
 /// `$this->sandbox->ensureSpreadAllowed()`.
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
 pub fn ensure_spread_allowed(
     env: &Environment,
     value: Value,

@@ -8,30 +8,40 @@
 //!
 //! Upstream: twig/twig src/Environment.php
 
-use std::{cell::RefCell, collections::HashMap, rc::Rc};
+use std::cell::{Ref, RefCell, RefMut};
+use std::collections::HashMap;
+use std::rc::Rc;
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use php_value::{PhpArray, PhpString, Value};
 
-use crate::{
-    callable::TwigCallable,
-    error::Error,
-    expression_parser::ExpressionParsers,
-    extension::{
-        Extension, ExtensionSet, core::CoreExtension, escaper::EscaperExtension,
-        optimizer::OptimizerExtension,
-    },
-    file_extension_escaping_strategy,
-    lexer::{Lexer, LexerOptions},
-    loader::TemplateLoader,
-    node::Node,
-    node_visitor::{self, NodeVisitor, optimizer::OptimizerNodeVisitor},
-    parser::Parser,
-    runtime::{core::CoreOptions, escaper::EscaperRuntime},
-    source::Source,
-    template::{Context, Template, TemplateWrapper},
-    token_parser::TokenParser,
-    token_stream::TokenStream,
-};
+use crate::callable::TwigCallable;
+use crate::error::Error;
+use crate::expression_parser::ExpressionParsers;
+use crate::extension::core::CoreExtension;
+use crate::extension::escaper::EscaperExtension;
+use crate::extension::optimizer::OptimizerExtension;
+use crate::extension::sandbox::SandboxExtension;
+use crate::extension::{Extension, ExtensionSet};
+use crate::file_extension_escaping_strategy;
+use crate::lexer::{Lexer, LexerOptions};
+use crate::loader::TemplateLoader;
+use crate::node::Node;
+use crate::node_visitor::optimizer::OptimizerNodeVisitor;
+use crate::node_visitor::{self, NodeVisitor};
+use crate::parser::Parser;
+use crate::runtime::core::{Arrow, CoreOptions, string_argument};
+use crate::runtime::escaper::EscaperRuntime;
+use crate::runtime::string_loader;
+use crate::source::Source;
+use crate::template::{Context, Template, TemplateWrapper};
+use crate::token_parser::TokenParser;
+use crate::token_stream::TokenStream;
 
 /// `Environment::VERSION`.
 pub const VERSION: &str = "3.30.0";
@@ -54,6 +64,10 @@ type TemplateKey = (Vec<u8>, Option<i64>);
 
 /// The `Environment` constructor options that change parsing.
 #[derive(Clone, Debug)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "mirrors the PHP class's bool properties and options"
+)]
 pub struct EnvironmentOptions {
     /// `autoescape`, default `'html'`.
     pub autoescape: Autoescape,
@@ -87,6 +101,10 @@ impl Default for EnvironmentOptions {
 pub type ArrowFn = dyn Fn(&Environment, &[Value]) -> Result<Value, Error>;
 
 /// `Environment`, for parsing.
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "mirrors the PHP class's bool properties and options"
+)]
 pub struct Environment {
     /// Which environment this is (PHP compares the objects): a
     /// `TemplateWrapper` works only with the environment that made it.
@@ -148,7 +166,7 @@ impl Environment {
     }
 
     fn build(extensions: Vec<Rc<dyn Extension>>, options: EnvironmentOptions) -> Self {
-        static NEXT_ID: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(1);
+        static NEXT_ID: AtomicUsize = AtomicUsize::new(1);
         let mut all: Vec<Rc<dyn Extension>> = vec![
             Rc::new(CoreExtension),
             Rc::new(EscaperExtension),
@@ -163,7 +181,7 @@ impl Environment {
             _ => options.charset.clone(),
         };
         Self {
-            id: NEXT_ID.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
+            id: NEXT_ID.fetch_add(1, Ordering::Relaxed),
             extension_set,
             lexer,
             autoescape: options.autoescape,
@@ -207,7 +225,7 @@ impl Environment {
     }
 
     /// `getExtension(SandboxExtension::class)`.
-    pub fn sandbox(&self) -> Option<&crate::extension::sandbox::SandboxExtension> {
+    pub fn sandbox(&self) -> Option<&SandboxExtension> {
         self.extension_set.sandbox()
     }
 
@@ -237,22 +255,22 @@ impl Environment {
     }
 
     /// `getExtension(CoreExtension::class)`'s date and number settings.
-    pub fn core_options(&self) -> std::cell::Ref<'_, CoreOptions> {
+    pub fn core_options(&self) -> Ref<'_, CoreOptions> {
         self.core.borrow()
     }
 
     /// `getExtension(CoreExtension::class)`'s settings, to change them.
-    pub fn core_options_mut(&self) -> std::cell::RefMut<'_, CoreOptions> {
+    pub fn core_options_mut(&self) -> RefMut<'_, CoreOptions> {
         self.core.borrow_mut()
     }
 
     /// `getRuntime(EscaperRuntime::class)`.
-    pub fn escaper(&self) -> std::cell::Ref<'_, EscaperRuntime> {
+    pub fn escaper(&self) -> Ref<'_, EscaperRuntime> {
         self.escaper.borrow()
     }
 
     /// `getRuntime(EscaperRuntime::class)`, to configure it.
-    pub fn escaper_mut(&self) -> std::cell::RefMut<'_, EscaperRuntime> {
+    pub fn escaper_mut(&self) -> RefMut<'_, EscaperRuntime> {
         self.escaper.borrow_mut()
     }
 
@@ -261,7 +279,7 @@ impl Environment {
     pub fn register_arrow(&self, arrow: Rc<ArrowFn>) -> Value {
         let mut arrows = self.arrows.borrow_mut();
         arrows.push(arrow);
-        crate::runtime::core::Arrow::value(arrows.len() - 1)
+        Arrow::value(arrows.len() - 1)
     }
 
     /// The arrow function a [`crate::runtime::core::Arrow`] value stands for.
@@ -309,12 +327,12 @@ impl Environment {
         template: &[u8],
         name: Option<&[u8]>,
     ) -> Result<TemplateWrapper, Error> {
-        let full = crate::runtime::string_loader::template_name(template, name);
+        let full = string_loader::template_name(template, name);
         if self
             .loader()
             .is_none_or(|loader| loader.compiled(&full, None).is_err())
         {
-            return Err(crate::runtime::string_loader::unknown_string());
+            return Err(string_loader::unknown_string());
         }
         self.load(&full)
     }
@@ -334,7 +352,7 @@ impl Environment {
             {
                 return Ok(wrapper.clone());
             }
-            let name = crate::runtime::core::string_argument(name)?;
+            let name = string_argument(name)?;
             listed.push(name.clone());
             if count != 1 && !self.loader().is_some_and(|l| l.exists(name.as_bytes())) {
                 continue;
@@ -357,8 +375,12 @@ impl Environment {
 
     /// `compileSource($source)`: the Rust code of a template (see
     /// [`crate::compiler`]).
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn compile_source(&self, source: Source) -> Result<String, Error> {
-        let arc = std::sync::Arc::new(source.clone());
+        let arc = Arc::new(source.clone());
         let compile = || -> Result<String, Error> {
             let module = self.parse_source(source)?;
             crate::compiler::Compiler::new(self).compile(&module)

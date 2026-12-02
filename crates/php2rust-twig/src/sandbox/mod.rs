@@ -15,12 +15,12 @@ pub mod security_checker;
 pub mod security_policy;
 
 use php_value::PhpObject;
-
 pub use sandbox::Sandbox;
 pub use security_checker::SecurityChecker;
 pub use security_policy::SecurityPolicy;
 
-use crate::{error::Error, source::Source};
+use crate::error::Error;
+use crate::source::Source;
 
 /// `SecurityPolicyInterface`.
 pub trait SecurityPolicyInterface {

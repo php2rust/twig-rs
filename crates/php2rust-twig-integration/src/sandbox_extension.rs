@@ -6,7 +6,9 @@
 //!
 //! Upstream: twig/twig tests/Sandbox/SandboxTest.php
 
-use twig::{TwigCallable, extension::Extension, util::callable_arguments::Parameter as P};
+use twig::TwigCallable;
+use twig::extension::Extension;
+use twig::util::callable_arguments::Parameter as P;
 
 const CLOSURE: Option<&str> = Some("{closure}");
 

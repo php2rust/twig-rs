@@ -3,13 +3,11 @@
 //! Upstream: twig/twig src/TokenParser/GuardTokenParser.php
 
 use super::TokenParser;
-use crate::{
-    error::Error,
-    node::Node,
-    parser::{EndTest, Parser},
-    token::{Token, TokenType},
-    token_stream::to_line,
-};
+use crate::error::Error;
+use crate::node::Node;
+use crate::parser::{EndTest, Parser};
+use crate::token::{Token, TokenType};
+use crate::token_stream::to_line;
 
 /// `GuardTokenParser`.
 #[derive(Debug, Default)]

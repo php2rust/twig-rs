@@ -15,20 +15,24 @@
 //!
 //! Upstream: twig/twig src/Template.php src/TemplateWrapper.php
 
-use std::{
-    cell::RefCell,
-    collections::HashMap,
-    fmt,
-    rc::{Rc, Weak},
-    sync::Arc,
-};
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::fmt;
+use std::rc::{Rc, Weak};
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
+use std::sync::Arc;
 
 use php_value::{PhpArray, PhpObject, PhpString, Value};
 
-use crate::{
-    environment::Environment, error::Error, macro_namespace::MacroNamespace, source::Source,
-    twig_macro::TwigMacro,
-};
+use crate::environment::Environment;
+use crate::error::Error;
+use crate::macro_namespace::MacroNamespace;
+use crate::runtime::core;
+use crate::source::Source;
+use crate::twig_macro::TwigMacro;
 
 /// A template context: PHP's `array $context`.
 pub type Context = PhpArray;
@@ -189,6 +193,10 @@ pub trait CompiledTemplate: Sync {
 }
 
 /// An instance of a compiled template (`Twig\Template`).
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
 pub struct Template {
     compiled: &'static dyn CompiledTemplate,
     /// [`Environment::id`] of the environment that loaded it.
@@ -217,6 +225,10 @@ impl fmt::Debug for Template {
 
 impl Template {
     /// `new $cls($env)`.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
+    )]
     pub fn new(
         compiled: &'static dyn CompiledTemplate,
         env: &Environment,
@@ -251,6 +263,10 @@ impl Template {
     }
 
     /// `getSourceContext()` (the `$this->source` property).
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn source(&self) -> &Arc<Source> {
         &self.source
     }
@@ -369,6 +385,10 @@ impl Template {
     /// `load()`: a template name, a `TemplateWrapper` or an array of
     /// names (`resolveTemplate()`), with the line to report on a loader
     /// error (-1: guess).
+    #[expect(
+        clippy::disallowed_types,
+        reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
+    )]
     pub fn load(
         &self,
         env: &Environment,
@@ -384,7 +404,7 @@ impl Template {
                 .downcast_ref::<TemplateWrapper>()
                 .map_or_else(|| unreachable!(), |w| w.unwrap_template(env)),
             other => {
-                let name = crate::runtime::core::string_argument(other)?;
+                let name = core::string_argument(other)?;
                 env.load_template(name.as_bytes(), index)
             }
         };
@@ -470,6 +490,10 @@ impl Template {
 
     /// `yieldBlock()` / `displayBlock()`.
     #[allow(clippy::too_many_arguments)] // the PHP parameters, and the output
+    #[expect(
+        clippy::disallowed_types,
+        reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
+    )]
     pub fn display_block(
         &self,
         env: &Environment,
@@ -551,6 +575,10 @@ impl Template {
     }
 
     /// `yieldParentBlock()` / `displayParentBlock()`.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
+    )]
     pub fn display_parent_block(
         &self,
         env: &Environment,
@@ -611,6 +639,10 @@ impl Template {
     }
 
     /// `throwUninitializedMacroNamespace()`.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
+    )]
     pub fn uninitialized_macro_namespace(&self, line: i64) -> Error {
         Error::runtime(
             format!(
@@ -658,6 +690,10 @@ impl TemplateWrapper {
 
     /// The wrapper as a value.
     #[must_use]
+    #[expect(
+        clippy::disallowed_types,
+        reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
+    )]
     pub fn value(self) -> Value {
         Value::Object(Arc::new(self))
     }

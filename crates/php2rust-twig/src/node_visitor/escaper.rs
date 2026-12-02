@@ -7,16 +7,11 @@
 
 use std::collections::HashMap;
 
-use super::{
-    NodeVisitor,
-    safe_analysis::{SafeAnalysisNodeVisitor, operand_names_to_escape},
-    traverse_for_visitor,
-};
-use crate::{
-    environment::Environment,
-    error::Error,
-    node::{Attr, Node, NodeClass, NodeInterface, expression},
-};
+use super::safe_analysis::{SafeAnalysisNodeVisitor, operand_names_to_escape};
+use super::{NodeVisitor, traverse_for_visitor};
+use crate::environment::Environment;
+use crate::error::Error;
+use crate::node::{Attr, Node, NodeClass, NodeInterface, expression};
 
 /// A strategy as the visitor holds it: `false` (no escaping) or a value
 /// PHP passes to a `string` parameter.

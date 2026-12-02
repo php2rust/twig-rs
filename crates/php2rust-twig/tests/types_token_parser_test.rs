@@ -5,10 +5,8 @@
 //!
 //! Upstream: twig/twig tests/TokenParser/TypesTokenParserTest.php
 
-use twig::{
-    Environment, Source,
-    node::{Attr, Node},
-};
+use twig::node::{Attr, Node};
+use twig::{Environment, Source};
 
 fn types_node(template: &str) -> Node {
     Environment::with_options(

@@ -10,6 +10,7 @@
 
 use super::Extension;
 use crate::callable::TwigCallable;
+use crate::runtime::string_loader::CALLABLE;
 
 /// `StringLoaderExtension`.
 #[derive(Debug, Clone, Copy, Default)]
@@ -21,12 +22,6 @@ impl Extension for StringLoaderExtension {
     }
 
     fn functions(&self) -> Vec<TwigCallable> {
-        vec![
-            TwigCallable::function(
-                "template_from_string",
-                Some(crate::runtime::string_loader::CALLABLE),
-            )
-            .needs_environment(),
-        ]
+        vec![TwigCallable::function("template_from_string", Some(CALLABLE)).needs_environment()]
     }
 }

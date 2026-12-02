@@ -9,6 +9,8 @@
 //!
 //! Upstream: none
 
+use std::str;
+
 use crate::error::Error;
 
 /// The characters of a string: each valid UTF-8 sequence, or each byte
@@ -18,7 +20,7 @@ pub fn chars(s: &[u8]) -> Vec<&[u8]> {
     let mut out = Vec::new();
     let mut rest = s;
     while !rest.is_empty() {
-        match std::str::from_utf8(rest) {
+        match str::from_utf8(rest) {
             Ok(valid) => {
                 let mut start = 0;
                 for (i, c) in valid.char_indices() {
@@ -30,7 +32,7 @@ pub fn chars(s: &[u8]) -> Vec<&[u8]> {
             }
             Err(e) => {
                 let valid_up_to = e.valid_up_to();
-                let valid = std::str::from_utf8(&rest[..valid_up_to]).unwrap_or_default();
+                let valid = str::from_utf8(&rest[..valid_up_to]).unwrap_or_default();
                 let mut start = 0;
                 for (i, c) in valid.char_indices() {
                     let end = i + c.len_utf8();
@@ -82,7 +84,7 @@ pub fn mb_substr(s: &[u8], start: i64, length: Option<i64>, _charset: &[u8]) -> 
 fn map_valid(s: &[u8], f: impl Fn(&str) -> String) -> Vec<u8> {
     let mut out = Vec::with_capacity(s.len());
     for c in chars(s) {
-        match std::str::from_utf8(c) {
+        match str::from_utf8(c) {
             Ok(text) => out.extend_from_slice(f(text).as_bytes()),
             Err(_) => out.push(b'?'),
         }
@@ -127,7 +129,7 @@ pub fn mb_title_case(s: &[u8], _charset: &[u8]) -> Vec<u8> {
     let mut out = Vec::with_capacity(s.len());
     let mut in_word = false;
     for c in chars(s) {
-        let Ok(text) = std::str::from_utf8(c) else {
+        let Ok(text) = str::from_utf8(c) else {
             out.push(b'?');
             in_word = false;
             continue;
@@ -167,7 +169,7 @@ fn title_case_char(c: char) -> String {
 /// `CoreExtension::splitIntoCharacters()`: the characters of a UTF-8
 /// string, an empty string giving one empty character.
 pub fn split_into_characters(s: &[u8], name: &str) -> Result<Vec<Vec<u8>>, Error> {
-    if std::str::from_utf8(s).is_err() {
+    if str::from_utf8(s).is_err() {
         return Err(Error::runtime(
             format!(
                 "Unable to split the string passed to \"{name}\" into characters: Malformed UTF-8 characters, possibly incorrectly encoded."

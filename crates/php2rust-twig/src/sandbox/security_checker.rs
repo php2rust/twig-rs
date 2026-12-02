@@ -8,16 +8,21 @@
 //!
 //! Upstream: twig/twig src/Sandbox/SecurityChecker.php
 
-use std::{
-    cell::{Cell, RefCell},
-    rc::Rc,
-    sync::Arc,
-};
+use std::cell::{Cell, RefCell};
+use std::fmt;
+use std::rc::Rc;
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
+use std::sync::Arc;
 
 use php_value::{PhpArray, PhpObject, Value};
 
 use super::{SecurityPolicyInterface, SourcePolicyInterface, instance_of};
-use crate::{error::Error, runtime::core::iterator_to_array, source::Source};
+use crate::error::{Error, ErrorKind};
+use crate::runtime::core::iterator_to_array;
+use crate::source::Source;
 
 /// `SecurityChecker`.
 pub struct SecurityChecker {
@@ -27,8 +32,8 @@ pub struct SecurityChecker {
     sandboxed: Cell<bool>,
 }
 
-impl std::fmt::Debug for SecurityChecker {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl fmt::Debug for SecurityChecker {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("SecurityChecker")
             .field("sandboxed_globally", &self.sandboxed_globally)
             .field("sandboxed", &self.sandboxed.get())
@@ -39,6 +44,10 @@ impl std::fmt::Debug for SecurityChecker {
 /// Objects already checked, by address (`SplObjectStorage`).
 type Seen = Vec<*const ()>;
 
+#[expect(
+    clippy::disallowed_types,
+    reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
+)]
 fn address(object: &Arc<dyn PhpObject>) -> *const () {
     Arc::as_ptr(object).cast::<()>()
 }
@@ -94,6 +103,10 @@ impl SecurityChecker {
     }
 
     /// `checkSecurity($tags, $filters, $functions, $tests, $source)`.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn check_security(
         &self,
         tags: &[Vec<u8>],
@@ -116,6 +129,10 @@ impl SecurityChecker {
     }
 
     /// `checkMethodAllowed($obj, $method, $lineno, $source)`.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn check_method_allowed(
         &self,
         object: &dyn PhpObject,
@@ -128,17 +145,14 @@ impl SecurityChecker {
         }
         self.security_policy()
             .check_method_allowed(object, method)
-            .map_err(|e| {
-                located(
-                    e,
-                    crate::error::ErrorKind::SecurityNotAllowedMethod,
-                    lineno,
-                    source,
-                )
-            })
+            .map_err(|e| located(e, ErrorKind::SecurityNotAllowedMethod, lineno, source))
     }
 
     /// `checkPropertyAllowed($obj, $property, $lineno, $source)`.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn check_property_allowed(
         &self,
         object: &dyn PhpObject,
@@ -151,20 +165,17 @@ impl SecurityChecker {
         }
         self.security_policy()
             .check_property_allowed(object, property)
-            .map_err(|e| {
-                located(
-                    e,
-                    crate::error::ErrorKind::SecurityNotAllowedProperty,
-                    lineno,
-                    source,
-                )
-            })
+            .map_err(|e| located(e, ErrorKind::SecurityNotAllowedProperty, lineno, source))
     }
 
     /// `ensureToStringAllowed($obj, $lineno, $source)`: checks
     /// `__toString()` on a `Stringable` object and on what an array or a
     /// `Traversable` holds; an `Iterator` is read into an array, which is
     /// returned in its place (unless the iterator is `Stringable`).
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn ensure_to_string_allowed(
         &self,
         value: Value,
@@ -176,6 +187,10 @@ impl SecurityChecker {
 
     /// `ensureSpreadAllowed($obj, $lineno, $source)`: a spread operand
     /// read into an array, with the policy run on every element.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn ensure_spread_allowed(
         &self,
         value: Value,
@@ -195,6 +210,10 @@ impl SecurityChecker {
         Ok(Value::Array(array))
     }
 
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     fn do_ensure_to_string_allowed(
         &self,
         value: Value,
@@ -215,14 +234,7 @@ impl SecurityChecker {
         if instance_of(&**object, "Stringable") {
             self.security_policy()
                 .check_method_allowed(&**object, b"__toString")
-                .map_err(|e| {
-                    located(
-                        e,
-                        crate::error::ErrorKind::SecurityNotAllowedMethod,
-                        lineno,
-                        source,
-                    )
-                })?;
+                .map_err(|e| located(e, ErrorKind::SecurityNotAllowedMethod, lineno, source))?;
         }
         if object.traverse().is_none() {
             return Ok(value);
@@ -245,6 +257,10 @@ impl SecurityChecker {
         Ok(Value::Array(array))
     }
 
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     fn ensure_to_string_allowed_for_array(
         &self,
         array: &PhpArray,
@@ -271,12 +287,11 @@ impl SecurityChecker {
 
 /// `catch (SecurityNotAllowed<X>Error $e) { $e->setSourceContext($source);
 /// $e->setTemplateLine($lineno); }`.
-fn located(
-    mut e: Error,
-    kind: crate::error::ErrorKind,
-    lineno: i64,
-    source: Option<&Arc<Source>>,
-) -> Error {
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
+fn located(mut e: Error, kind: ErrorKind, lineno: i64, source: Option<&Arc<Source>>) -> Error {
     if e.kind() == kind {
         e.set_source_context(source.cloned());
         e.set_template_line(lineno);

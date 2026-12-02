@@ -3,20 +3,17 @@
 //!
 //! Upstream: twig/twig src/ExpressionParser/Infix/ArgumentsTrait.php src/ExpressionParser/Infix/ArrowExpressionParser.php src/ExpressionParser/Infix/AssignmentExpressionParser.php src/ExpressionParser/Infix/BinaryOperatorExpressionParser.php src/ExpressionParser/Infix/ConditionalTernaryExpressionParser.php src/ExpressionParser/Infix/DotExpressionParser.php src/ExpressionParser/Infix/FilterExpressionParser.php src/ExpressionParser/Infix/FunctionExpressionParser.php src/ExpressionParser/Infix/IsExpressionParser.php src/ExpressionParser/Infix/IsNotExpressionParser.php src/ExpressionParser/Infix/SquareBracketExpressionParser.php
 
+use php_value::numeric::Number;
 use symfony_deprecation_contracts::trigger_deprecation;
 
 use super::{ExpressionParser, ParserKind};
-use crate::{
-    error::Error,
-    lexer::name_match_len,
-    node::{
-        Attr, Key, Node, NodeClass,
-        expression::{self, ANY_CALL, ARRAY_CALL, METHOD_CALL, MacroName},
-    },
-    parser::Parser,
-    token::{Token, TokenType, TokenValue},
-    token_stream::to_line,
-};
+use crate::error::Error;
+use crate::lexer::name_match_len;
+use crate::node::expression::{self, ANY_CALL, ARRAY_CALL, METHOD_CALL, MacroName};
+use crate::node::{Attr, Key, Node, NodeClass};
+use crate::parser::Parser;
+use crate::token::{Token, TokenType, TokenValue};
+use crate::token_stream::to_line;
 
 fn line_of(token: &Token) -> i64 {
     to_line(token.line())
@@ -312,8 +309,8 @@ pub(crate) fn constant_of(token: &Token) -> Node {
 pub(crate) fn token_attr(value: &TokenValue) -> Attr {
     match value {
         TokenValue::Bytes(b) => Attr::Str(b.clone()),
-        TokenValue::Number(php_value::numeric::Number::Int(i)) => Attr::Int(*i),
-        TokenValue::Number(php_value::numeric::Number::Float(f)) => Attr::Float(*f),
+        TokenValue::Number(Number::Int(i)) => Attr::Int(*i),
+        TokenValue::Number(Number::Float(f)) => Attr::Float(*f),
     }
 }
 
@@ -362,6 +359,10 @@ fn parse_square_bracket(parser: &mut Parser<'_>, expr: Node, token: &Token) -> R
 }
 
 /// `ArgumentsTrait::parseCallableArguments()`.
+#[expect(
+    clippy::fn_params_excessive_bools,
+    reason = "mirrors the PHP method's bool parameters"
+)]
 pub(crate) fn parse_callable_arguments(
     parser: &mut Parser<'_>,
     line: i64,

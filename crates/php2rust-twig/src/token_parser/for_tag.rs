@@ -3,12 +3,10 @@
 //! Upstream: twig/twig src/TokenParser/ForTokenParser.php
 
 use super::{TokenParser, line_of, parse_assignment_expression};
-use crate::{
-    error::Error,
-    node::{Node, expression, statement},
-    parser::{EndTest, Parser},
-    token::{Token, TokenType},
-};
+use crate::error::Error;
+use crate::node::{Node, expression, statement};
+use crate::parser::{EndTest, Parser};
+use crate::token::{Token, TokenType};
 
 /// `ForTokenParser`.
 #[derive(Debug, Default)]

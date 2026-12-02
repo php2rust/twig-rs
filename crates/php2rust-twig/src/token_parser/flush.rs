@@ -3,12 +3,10 @@
 //! Upstream: twig/twig src/TokenParser/FlushTokenParser.php
 
 use super::{TokenParser, line_of};
-use crate::{
-    error::Error,
-    node::{Node, statement},
-    parser::Parser,
-    token::{Token, TokenType},
-};
+use crate::error::Error;
+use crate::node::{Node, statement};
+use crate::parser::Parser;
+use crate::token::{Token, TokenType};
 
 /// `FlushTokenParser`.
 #[derive(Debug, Default)]

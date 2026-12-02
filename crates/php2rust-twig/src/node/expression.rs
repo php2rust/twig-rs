@@ -11,7 +11,8 @@
 use std::rc::Rc;
 
 use super::{Attr, Key, Node, NodeClass, NodeInterface};
-use crate::{callable::TwigCallable, error::Error};
+use crate::callable::TwigCallable;
+use crate::error::Error;
 
 /// `Template::ANY_CALL`.
 pub const ANY_CALL: &str = "any";

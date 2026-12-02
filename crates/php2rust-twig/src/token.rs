@@ -11,7 +11,10 @@
 
 use std::fmt;
 
-use php_value::{Value, compare::loose_equals, numeric::Number, string::PhpString};
+use php_value::Value;
+use php_value::compare::loose_equals;
+use php_value::numeric::{self, Number};
+use php_value::string::{self, PhpString};
 use symfony_deprecation_contracts::trigger_deprecation;
 
 /// `Token::*_TYPE`.
@@ -139,7 +142,7 @@ impl TokenValue {
     #[must_use]
     pub fn is_truthy(&self) -> bool {
         match self {
-            Self::Bytes(b) => php_value::string::truthy(b),
+            Self::Bytes(b) => string::truthy(b),
             Self::Number(Number::Int(i)) => *i != 0,
             Self::Number(Number::Float(f)) => *f != 0.0,
         }
@@ -162,7 +165,7 @@ impl TokenValue {
 pub(crate) fn number_to_bytes(n: Number) -> Vec<u8> {
     match n {
         Number::Int(i) => i.to_string().into_bytes(),
-        Number::Float(f) => php_value::numeric::float_to_string(f).into_bytes(),
+        Number::Float(f) => numeric::float_to_string(f).into_bytes(),
     }
 }
 
@@ -196,7 +199,7 @@ impl Values<'_> {
     fn is_truthy(self) -> bool {
         match self {
             Self::Any => false,
-            Self::One(v) => php_value::string::truthy(v),
+            Self::One(v) => string::truthy(v),
             Self::Many(v) => !v.is_empty(),
         }
     }

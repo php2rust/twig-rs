@@ -8,16 +8,14 @@
 //!
 //! Upstream: twig/twig src/Util/CallableArgumentsExtractor.php src/Util/ReflectionCallable.php
 
+use std::mem;
+
 use symfony_deprecation_contracts::trigger_deprecation;
 
-use crate::{
-    callable::TwigCallable,
-    error::Error,
-    node::{
-        Attr, Key, Node, NodeClass,
-        expression::{array_of_class, constant},
-    },
-};
+use crate::callable::TwigCallable;
+use crate::error::Error;
+use crate::node::expression::{array_of_class, constant};
+use crate::node::{Attr, Key, Node, NodeClass};
 
 /// A parameter of a PHP callable, as reflection shows it.
 #[derive(Debug, Clone)]
@@ -339,7 +337,7 @@ pub fn extract_arguments(
             NodeClass::ArrayExpression
         };
         let arbitrary = array_of_class(class, Vec::new(), node.line());
-        for (key, value) in std::mem::take(&mut extracted) {
+        for (key, value) in mem::take(&mut extracted) {
             match key {
                 Key::Int(_) => arbitrary.add_element(value, None),
                 Key::Str(normalized) => {

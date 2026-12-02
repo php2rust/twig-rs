@@ -4,16 +4,15 @@
 //! Upstream: twig/twig src/NodeVisitor/SafeAnalysisNodeVisitor.php
 
 use std::collections::HashMap;
+use std::rc::Rc;
 
 use symfony_deprecation_contracts::trigger_deprecation;
 
 use super::NodeVisitor;
-use crate::{
-    callable::TwigCallable,
-    environment::Environment,
-    error::Error,
-    node::{Attr, Node, NodeClass, NodeInterface, WeakNode},
-};
+use crate::callable::TwigCallable;
+use crate::environment::Environment;
+use crate::error::Error;
+use crate::node::{Attr, Node, NodeClass, NodeInterface, WeakNode};
 
 /// A list of strategy names (`['html', 'js']`, `['all']`).
 pub type Safe = Vec<Vec<u8>>;
@@ -77,11 +76,7 @@ impl SafeAnalysisNodeVisitor {
         })
     }
 
-    fn twig_callable(
-        node: &Node,
-        env: &Environment,
-        filter: bool,
-    ) -> Option<std::rc::Rc<TwigCallable>> {
+    fn twig_callable(node: &Node, env: &Environment, filter: bool) -> Option<Rc<TwigCallable>> {
         if let Some(Attr::Callable(c)) = node.attr("twig_callable") {
             return Some(c);
         }

@@ -7,7 +7,8 @@
 //! Upstream: none
 
 use serde_json::Value as Json;
-use twig::{Environment, util::callable_parameters};
+use twig::Environment;
+use twig::util::callable_parameters;
 
 #[test]
 fn core_parameters_match_php() {

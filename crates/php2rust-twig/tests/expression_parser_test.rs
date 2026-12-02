@@ -22,13 +22,11 @@
 
 use std::rc::Rc;
 
-use twig::{
-    Environment, Source, TwigCallable,
-    error::ErrorKind,
-    expression_parser::{ExpressionParser, ExpressionParserType, ParserKind},
-    extension::Extension,
-    node::{Node, NodeClass, expression},
-};
+use twig::error::{Error, ErrorKind};
+use twig::expression_parser::{ExpressionParser, ExpressionParserType, ParserKind};
+use twig::extension::Extension;
+use twig::node::{Attr, Node, NodeClass, expression};
+use twig::{Environment, Source, TwigCallable};
 
 /// `new Environment(new ArrayLoader(), ['cache' => false, 'autoescape' => false])`.
 fn env() -> Environment {
@@ -68,7 +66,7 @@ impl Extension for TestExtension {
     }
 }
 
-fn parse(env: &Environment, template: &str, name: &str) -> Result<Node, twig::error::Error> {
+fn parse(env: &Environment, template: &str, name: &str) -> Result<Node, Error> {
     env.parse_source(Source::new(template, name))
 }
 
@@ -104,7 +102,7 @@ fn assert_node_equals(expected: &Node, actual: &Node, template: &str) {
     );
 }
 
-fn c(value: impl Into<twig::node::Attr>) -> Node {
+fn c(value: impl Into<Attr>) -> Node {
     expression::constant(value, 1)
 }
 

@@ -4,11 +4,9 @@
 //!
 //! Upstream: twig/twig tests/NodeVisitor/OptimizerTest.php
 
-use twig::{
-    Autoescape, Environment, EnvironmentOptions, Source,
-    node::{Attr, Node, NodeClass},
-    node_visitor::optimizer::{OPTIMIZE_FOR, OptimizerNodeVisitor},
-};
+use twig::node::{Attr, Node, NodeClass};
+use twig::node_visitor::optimizer::{OPTIMIZE_FOR, OptimizerNodeVisitor};
+use twig::{Autoescape, Environment, EnvironmentOptions, Source};
 
 /// `new Environment(new ArrayLoader(), ['cache' => false, 'autoescape' => false])`.
 fn env_without_autoescape() -> Environment {

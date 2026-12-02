@@ -10,14 +10,16 @@ use std::collections::HashSet;
 use symfony_deprecation_contracts::trigger_deprecation;
 
 use super::{NodeVisitor, truthy_tag};
-use crate::{
-    environment::Environment,
-    error::Error,
-    node::{Node, NodeClass, NodeInterface},
-};
+use crate::environment::Environment;
+use crate::error::Error;
+use crate::node::{Node, NodeClass, NodeInterface};
 
 /// `CorrectnessNodeVisitor`.
 #[derive(Default)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "mirrors the PHP class's bool properties and options"
+)]
 pub struct CorrectnessNodeVisitor {
     /// `$rootNodes` (a `WeakMap` by identity); `None` outside a module.
     root_nodes: Option<Vec<Node>>,

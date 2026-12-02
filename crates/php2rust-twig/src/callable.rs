@@ -9,14 +9,14 @@
 //! Upstream: twig/twig src/AbstractTwigCallable.php src/TwigFilter.php src/TwigFunction.php src/TwigTest.php src/DeprecatedCallableInfo.php
 
 use std::fmt;
+use std::rc::Rc;
 
 use symfony_deprecation_contracts::trigger_deprecation;
 
-use crate::{
-    error::Error,
-    node::{Node, NodeClass},
-    parser::Parser,
-};
+use crate::error::Error;
+use crate::node::{Node, NodeClass};
+use crate::parser::Parser;
+use crate::util::callable_arguments::Parameter;
 
 /// Which of `TwigFilter`, `TwigFunction` and `TwigTest` a callable is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -160,7 +160,7 @@ pub struct TwigCallable {
     pub(crate) preserves_safety: Option<Vec<Vec<u8>>>,
     pub(crate) parser_callable: Option<ParserCallable>,
     pub(crate) one_mandatory_argument: bool,
-    rust: Option<std::rc::Rc<RustCallable>>,
+    rust: Option<Rc<RustCallable>>,
 }
 
 /// The Rust function that the compiler calls for a callable: a path to a
@@ -169,7 +169,7 @@ pub struct TwigCallable {
 #[derive(Debug, Clone)]
 pub struct RustCallable {
     pub path: String,
-    pub parameters: Vec<crate::util::callable_arguments::Parameter>,
+    pub parameters: Vec<Parameter>,
 }
 
 impl TwigCallable {
@@ -205,12 +205,8 @@ impl TwigCallable {
     /// Sets the Rust function that compiled templates call (this port
     /// does not call PHP callables).
     #[must_use]
-    pub fn rust(
-        mut self,
-        path: &str,
-        parameters: Vec<crate::util::callable_arguments::Parameter>,
-    ) -> Self {
-        self.rust = Some(std::rc::Rc::new(RustCallable {
+    pub fn rust(mut self, path: &str, parameters: Vec<Parameter>) -> Self {
+        self.rust = Some(Rc::new(RustCallable {
             path: path.to_owned(),
             parameters,
         }));

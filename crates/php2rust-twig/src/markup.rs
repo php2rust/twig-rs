@@ -2,9 +2,15 @@
 //!
 //! Upstream: twig/twig src/Markup.php
 
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
 use std::sync::Arc;
 
 use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value};
+
+use crate::runtime::string;
 
 /// `Twig\Markup`.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -26,6 +32,10 @@ impl Markup {
     }
 
     /// `new Markup(...)` as a value.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
+    )]
     pub fn value(content: impl Into<PhpString>, charset: impl Into<PhpString>) -> Value {
         Value::Object(Arc::new(Self::new(content, charset)))
     }
@@ -45,7 +55,7 @@ impl Markup {
     /// `count()`: `mb_strlen($content, $charset)`.
     #[must_use]
     pub fn count(&self) -> i64 {
-        crate::runtime::string::mb_strlen(self.content.as_bytes(), self.charset.as_bytes())
+        string::mb_strlen(self.content.as_bytes(), self.charset.as_bytes())
     }
 
     /// Whether a value is a `Markup`.

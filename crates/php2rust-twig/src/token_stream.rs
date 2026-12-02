@@ -6,16 +6,25 @@
 //!
 //! Upstream: twig/twig src/TokenStream.php
 
-use std::{fmt, sync::Arc};
+use std::fmt;
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
+use std::sync::Arc;
 
-use crate::{
-    error::Error,
-    source::Source,
-    token::{Token, TokenType},
-};
+use php_value::string;
+
+use crate::error::Error;
+use crate::source::Source;
+use crate::token::{Token, TokenType};
 
 /// A token stream: the tokens of one template and a cursor.
 #[derive(Debug, Clone)]
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
 pub struct TokenStream {
     tokens: Vec<Token>,
     current: usize,
@@ -26,6 +35,10 @@ impl TokenStream {
     /// `new TokenStream($tokens, $source)`. The last token should be
     /// `EOF_TYPE`, as the lexer makes it.
     #[must_use]
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn new(tokens: Vec<Token>, source: Arc<Source>) -> Self {
         Self {
             tokens,
@@ -111,7 +124,7 @@ impl TokenStream {
         };
         if !matches {
             let mut text = Vec::new();
-            if let Some(m) = message.filter(|m| php_value::string::truthy(m)) {
+            if let Some(m) = message.filter(|m| string::truthy(m)) {
                 text.extend_from_slice(m);
                 text.extend_from_slice(b". ");
             }
@@ -126,7 +139,7 @@ impl TokenStream {
             text.extend_from_slice(b" (\"");
             text.extend_from_slice(ty.to_english().as_bytes());
             text.extend_from_slice(b"\" expected");
-            if let Some(v) = value.filter(|v| php_value::string::truthy(v)) {
+            if let Some(v) = value.filter(|v| string::truthy(v)) {
                 text.extend_from_slice(b" with value \"");
                 text.extend_from_slice(v);
                 text.push(b'"');
@@ -194,6 +207,10 @@ impl TokenStream {
 
     /// `getSourceContext()`.
     #[must_use]
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn source_context(&self) -> &Arc<Source> {
         &self.source
     }

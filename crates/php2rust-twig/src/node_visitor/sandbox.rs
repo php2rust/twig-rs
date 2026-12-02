@@ -11,15 +11,16 @@
 //!
 //! Upstream: twig/twig src/NodeVisitor/SandboxNodeVisitor.php src/Node/CoercesChildrenToStringInterface.php
 
+use std::rc::Rc;
+
 use super::{NodeVisitor, truthy_tag};
-use crate::{
-    callable::TwigCallable,
-    environment::Environment,
-    error::Error,
-    node::{Attr, Key, Node, NodeClass, NodeInterface, statement},
-    template::ARRAY_CALL,
-    util::{callable_arguments::Parameter, callable_parameters},
-};
+use crate::callable::TwigCallable;
+use crate::environment::Environment;
+use crate::error::Error;
+use crate::node::{Attr, Key, Node, NodeClass, NodeInterface, statement};
+use crate::template::ARRAY_CALL;
+use crate::util::callable_arguments::Parameter;
+use crate::util::callable_parameters;
 
 /// Names in first-use order with the line of the first use.
 type Used = Vec<(Vec<u8>, i64)>;
@@ -48,7 +49,7 @@ fn name_of(node: &Node) -> Vec<u8> {
         .unwrap_or_default()
 }
 
-fn callable_attr(node: &Node, name: &str) -> Option<std::rc::Rc<TwigCallable>> {
+fn callable_attr(node: &Node, name: &str) -> Option<Rc<TwigCallable>> {
     match node.attr(name) {
         Some(Attr::Callable(c)) => Some(c),
         _ => None,
@@ -58,7 +59,7 @@ fn callable_attr(node: &Node, name: &str) -> Option<std::rc::Rc<TwigCallable>> {
 /// `isFilterAlwaysAllowedInSandbox()` and the function and test ones.
 fn callable_always_allowed(
     node: &Node,
-    lookup: impl Fn(&[u8]) -> Option<std::rc::Rc<TwigCallable>>,
+    lookup: impl Fn(&[u8]) -> Option<Rc<TwigCallable>>,
 ) -> bool {
     callable_attr(node, "twig_callable")
         .or_else(|| lookup(&name_of(node)))

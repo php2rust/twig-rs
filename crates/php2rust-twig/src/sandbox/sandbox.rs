@@ -15,12 +15,11 @@
 use std::rc::Rc;
 
 use super::SecurityPolicyInterface;
-use crate::{
-    environment::{Environment, EnvironmentOptions},
-    error::Error,
-    extension::{Extension, sandbox::SandboxExtension},
-    template::Context,
-};
+use crate::environment::{Environment, EnvironmentOptions};
+use crate::error::Error;
+use crate::extension::Extension;
+use crate::extension::sandbox::SandboxExtension;
+use crate::template::Context;
 
 /// `Sandbox`.
 pub struct Sandbox {

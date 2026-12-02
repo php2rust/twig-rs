@@ -8,11 +8,9 @@
 //!
 //! Upstream: twig/twig tests/TokenParser/BlockTokenParserTest.php
 
-use twig::{
-    Environment, Source,
-    error::ErrorKind,
-    node::{Node, NodeClass},
-};
+use twig::error::ErrorKind;
+use twig::node::{Node, NodeClass};
+use twig::{Environment, Source};
 
 /// `new Environment(new ArrayLoader(), ['autoescape' => false, 'optimizations' => $optimizations])`.
 fn env(optimizations: i64) -> Environment {
