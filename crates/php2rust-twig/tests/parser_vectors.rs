@@ -305,7 +305,7 @@ fn env_for(
     let autoescape = case
         .get("autoescape")
         .cloned()
-        .unwrap_or(Json::from("html"));
+        .unwrap_or_else(|| Json::from("html"));
     let optimizations = case
         .get("optimizations")
         .and_then(Json::as_i64)

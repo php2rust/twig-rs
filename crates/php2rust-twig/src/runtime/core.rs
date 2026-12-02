@@ -564,7 +564,7 @@ pub fn php_round(value: f64, places: i64) -> f64 {
         text.push(char::from(b'0' + d));
     }
     let _ = write!(text, "e{point}");
-    let rounded: f64 = text.parse().unwrap_or(value.abs());
+    let rounded: f64 = text.parse().unwrap_or_else(|_| value.abs());
     rounded.copysign(value)
 }
 

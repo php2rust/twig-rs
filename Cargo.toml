@@ -77,6 +77,8 @@ missing_panics_doc = "warn"
 # Nursery lints (clippy::nursery), enabled one at a time.
 # Moves code shared by every branch out of the `if`.
 branches_sharing_code = "warn"
+# Lazy `unwrap_or_else` instead of a call evaluated eagerly in `unwrap_or`.
+or_fun_call = "warn"
 
 # Not enabled: exhaustive_enums and exhaustive_structs
 # (#apply-non_exhaustive-to-publicly-exposed-enums). They protect published APIs from
