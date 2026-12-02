@@ -36,8 +36,7 @@ fn parse(template: &str, name: &str) -> Node {
 }
 
 fn doc(node: &Node) -> Option<String> {
-    node.documentation()
-        .map(|d| String::from_utf8_lossy(&d).into_owned())
+    node.documentation().map(String::from_utf8_lossy_owned)
 }
 
 fn content_block(module: &Node) -> Node {

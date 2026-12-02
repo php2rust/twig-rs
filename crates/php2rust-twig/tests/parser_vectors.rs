@@ -200,12 +200,7 @@ fn dump_node(
     line.extend_from_slice(key);
     let class = node.class().php_class();
     line.extend_from_slice(
-        format!(
-            " {} {}",
-            class.strip_prefix("Twig\\Node\\").unwrap_or(class),
-            node.line()
-        )
-        .as_bytes(),
+        format!(" {} {}", class.trim_prefix("Twig\\Node\\"), node.line()).as_bytes(),
     );
     if let Some(tag) = node.tag().filter(|t| !t.is_empty() && t != "0") {
         line.extend_from_slice(format!(" tag={tag}").as_bytes());
@@ -359,7 +354,7 @@ fn check_cases(data: &[Json], mode: Mode) {
         });
         let deprecations: Vec<String> = deprecations
             .into_iter()
-            .map(|d| String::from_utf8_lossy(&d.message).into_owned())
+            .map(|d| String::from_utf8_lossy_owned(d.message))
             .collect();
         let expected_deprecations: Vec<String> = case["deprecations"]
             .as_array()

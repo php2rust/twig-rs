@@ -304,7 +304,7 @@ pub fn macro_declaration(name: &[u8], lineno: i64) -> Node {
 pub const VARARGS_NAME: &str = "varargs";
 
 fn strip_reserved_prefix(name: &[u8]) -> &[u8] {
-    name.strip_prefix(RESERVED_NAME_PREFIX).unwrap_or(name)
+    name.trim_prefix(RESERVED_NAME_PREFIX)
 }
 
 /// `new MacroNode($name, $body, $arguments, $lineno, $variadicName)`.

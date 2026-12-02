@@ -908,7 +908,7 @@ impl Run<'_> {
         let comment = &self.code[self.cursor..start];
         if is_documentation {
             // support a symmetric "##}" closing marker
-            let documentation = comment.strip_suffix(b"#").unwrap_or(comment).to_vec();
+            let documentation = comment.trim_suffix(b"#").to_vec();
             self.add_documentation(&documentation);
         }
         self.move_cursor(comment.len() + len);

@@ -58,7 +58,7 @@ impl Key {
 
     /// PHP's key cast of a string.
     pub fn from_bytes(s: &[u8]) -> Self {
-        let digits = s.strip_prefix(b"-").unwrap_or(s);
+        let digits = s.trim_prefix(b"-");
         let canonical = !digits.is_empty()
             && digits.iter().all(u8::is_ascii_digit)
             && (digits == b"0" || digits[0] != b'0')

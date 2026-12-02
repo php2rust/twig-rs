@@ -2291,7 +2291,7 @@ pub fn php_constant(env: &Environment, name: &[u8]) -> Option<Value> {
     if let Some(value) = builtin_constant(name) {
         return Some(value);
     }
-    let name = name.strip_prefix(b"\\").unwrap_or(name);
+    let name = name.trim_prefix(b"\\");
     let options = env.core_options();
     options
         .constants

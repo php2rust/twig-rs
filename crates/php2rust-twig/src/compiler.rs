@@ -1827,7 +1827,7 @@ impl<'a> Compiler<'a> {
                     node.line()
                 );
                 let method = node.attr_bytes("method").unwrap_or_default();
-                let method = method.strip_prefix(b"macro_").unwrap_or(&method).to_vec();
+                let method = method.trim_prefix(b"macro_").to_vec();
                 if node.is_defined_test_enabled() {
                     format!(
                         "rt::Value::Bool({namespace}.has(env, {}, &context)?)",
@@ -2004,7 +2004,7 @@ impl<'a> Compiler<'a> {
     /// `GetAttrExpression::getVarName()`.
     fn null_safe_var(&mut self, node: &Node) -> String {
         if let Some(name) = node.attr_bytes("var_name") {
-            return String::from_utf8_lossy(&name).into_owned();
+            return String::from_utf8_lossy_owned(name);
         }
         let name = self.var_name();
         node.set_attr("var_name", Attr::Str(name.clone().into_bytes()));
@@ -2226,7 +2226,7 @@ fn indent_code(code: &str, levels: usize) -> String {
 fn dedent(code: &str) -> String {
     let mut out = String::with_capacity(code.len());
     for line in code.lines() {
-        out.push_str(line.strip_prefix("    ").unwrap_or(line));
+        out.push_str(line.trim_prefix("    "));
         out.push('\n');
     }
     out
