@@ -15,6 +15,8 @@ use crate::error::Error;
 use crate::expression_parser::{Associativity, ExpressionParser, ParserKind, PrecedenceChange};
 use crate::node::expression::{self, ANY_CALL};
 use crate::node::{Node, NodeClass};
+use crate::node_visitor::NodeVisitor;
+use crate::node_visitor::correctness::CorrectnessNodeVisitor;
 use crate::parser::Parser;
 use crate::token_parser::{self, TokenParser};
 use crate::util::callable_arguments::{Parameter, extract_arguments};
@@ -42,10 +44,8 @@ impl Extension for CoreExtension {
         CORE
     }
 
-    fn node_visitors(&self) -> Vec<Box<dyn crate::node_visitor::NodeVisitor>> {
-        vec![Box::new(
-            crate::node_visitor::correctness::CorrectnessNodeVisitor::default(),
-        )]
+    fn node_visitors(&self) -> Vec<Box<dyn NodeVisitor>> {
+        vec![Box::new(CorrectnessNodeVisitor::default())]
     }
 
     fn token_parsers(&self) -> Vec<Rc<dyn TokenParser>> {

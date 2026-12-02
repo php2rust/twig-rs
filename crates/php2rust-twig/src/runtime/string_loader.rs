@@ -12,10 +12,19 @@
 //!
 //! Upstream: twig/twig src/Extension/StringLoaderExtension.php src/Environment.php
 
+use std::rc::Rc;
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
+use std::sync::Arc;
+
 use php_value::Value;
 
 use super::{Call, R};
-use crate::error::Error;
+use crate::error::{Error, ErrorKind};
+use crate::source::Source;
+use crate::template::{Blocks, CompiledTemplate, Context, Template};
 
 /// The PHP callable of the function.
 pub const CALLABLE: &str = "Twig\\Extension\\StringLoaderExtension::templateFromString";
@@ -41,6 +50,10 @@ pub fn template_name(template: &[u8], name: Option<&[u8]>) -> Vec<u8> {
     clippy::needless_pass_by_value,
     reason = "the runtime functions share one signature"
 )]
+#[expect(
+    clippy::disallowed_types,
+    reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
+)]
 pub fn template_from_string(call: &Call<'_>, args: Vec<Value>) -> R {
     let template = match args.first() {
         Some(Value::String(s)) => s.as_bytes().to_vec(),
@@ -56,7 +69,7 @@ pub fn template_from_string(call: &Call<'_>, args: Vec<Value>) -> R {
         Some(value) => Some(super::bytes(value)?),
     };
     let wrapper = call.env.create_template(&template, name.as_deref())?;
-    Ok(Value::Object(std::sync::Arc::new(wrapper)))
+    Ok(Value::Object(Arc::new(wrapper)))
 }
 
 /// The error for a string template that was not compiled ahead of time.
@@ -84,41 +97,41 @@ fn argument_error(value: &Value) -> Error {
 pub struct FailedTemplate {
     pub name: &'static [u8],
     pub code: &'static [u8],
-    pub kind: crate::error::ErrorKind,
+    pub kind: ErrorKind,
     pub message: &'static [u8],
     pub line: i64,
     pub column: Option<usize>,
 }
 
-impl crate::template::CompiledTemplate for FailedTemplate {
+impl CompiledTemplate for FailedTemplate {
     fn template_name(&self) -> &'static [u8] {
         self.name
     }
 
-    fn source_context(&self) -> crate::source::Source {
-        crate::source::Source::new(self.code, String::from_utf8_lossy(self.name).into_owned())
+    fn source_context(&self) -> Source {
+        Source::new(self.code, String::from_utf8_lossy(self.name).into_owned())
     }
 
-    fn construct(
-        &self,
-        _this: &std::rc::Rc<crate::template::Template>,
-        _env: &crate::Environment,
-    ) -> Result<(), Error> {
+    #[expect(
+        clippy::disallowed_types,
+        reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
+    )]
+    fn construct(&self, _this: &Rc<Template>, _env: &crate::Environment) -> Result<(), Error> {
         Err(Error::new(
             self.kind,
             self.message,
             self.line,
-            Some(std::sync::Arc::new(self.source_context())),
+            Some(Arc::new(self.source_context())),
         )
         .with_column(self.column))
     }
 
     fn do_display(
         &self,
-        _this: &std::rc::Rc<crate::template::Template>,
+        _this: &Rc<Template>,
         _env: &crate::Environment,
-        _context: crate::template::Context,
-        _blocks: &crate::template::Blocks,
+        _context: Context,
+        _blocks: &Blocks,
         _out: &mut Vec<u8>,
     ) -> Result<(), Error> {
         Ok(())
@@ -127,10 +140,10 @@ impl crate::template::CompiledTemplate for FailedTemplate {
     fn call_block(
         &self,
         _name: &[u8],
-        _this: &std::rc::Rc<crate::template::Template>,
+        _this: &Rc<Template>,
         _env: &crate::Environment,
-        _context: crate::template::Context,
-        _blocks: &crate::template::Blocks,
+        _context: Context,
+        _blocks: &Blocks,
         _out: &mut Vec<u8>,
     ) -> Result<(), Error> {
         Ok(())

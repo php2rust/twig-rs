@@ -4,6 +4,7 @@
 //! Upstream: twig/twig src/NodeVisitor/SafeAnalysisNodeVisitor.php
 
 use std::collections::HashMap;
+use std::rc::Rc;
 
 use symfony_deprecation_contracts::trigger_deprecation;
 
@@ -75,11 +76,7 @@ impl SafeAnalysisNodeVisitor {
         })
     }
 
-    fn twig_callable(
-        node: &Node,
-        env: &Environment,
-        filter: bool,
-    ) -> Option<std::rc::Rc<TwigCallable>> {
+    fn twig_callable(node: &Node, env: &Environment, filter: bool) -> Option<Rc<TwigCallable>> {
         if let Some(Attr::Callable(c)) = node.attr("twig_callable") {
             return Some(c);
         }

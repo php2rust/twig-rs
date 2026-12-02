@@ -8,9 +8,15 @@
 //! Upstream: twig/twig src/Parser.php
 
 use std::collections::HashMap;
+use std::mem;
 use std::rc::Rc;
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
 use std::sync::Arc;
 
+use php_value::string;
 use symfony_deprecation_contracts::trigger_deprecation;
 
 use crate::callable::TwigCallable;
@@ -76,6 +82,10 @@ fn line_of(token: &Token) -> i64 {
 }
 
 impl<'env> Parser<'env> {
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn new(env: &'env Environment) -> Self {
         Self {
             env,
@@ -105,7 +115,7 @@ impl<'env> Parser<'env> {
 
     /// `parse($stream)`: a template.
     pub fn parse(&mut self, stream: TokenStream) -> Result<Node, Error> {
-        let previous = std::mem::replace(&mut self.stream, stream);
+        let previous = mem::replace(&mut self.stream, stream);
         let result = self.parse_current(None, false);
         self.stream = previous;
         result
@@ -126,7 +136,7 @@ impl<'env> Parser<'env> {
             self.last_embed_index = 0;
         }
         let ignore = self.state.ignore_unknown_twig_callables;
-        let saved = std::mem::replace(
+        let saved = mem::replace(
             &mut self.state,
             State {
                 imported_symbols: vec![Scope::new()],
@@ -543,6 +553,10 @@ impl<'env> Parser<'env> {
         self.stream().current()
     }
 
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     fn source(&self) -> Arc<Source> {
         self.stream().source_context().clone()
     }
@@ -550,7 +564,7 @@ impl<'env> Parser<'env> {
     /// `$src->getPath() ?: $src->getName()`.
     fn deprecation_file(&self) -> Vec<u8> {
         let source = self.source();
-        if php_value::string::truthy(source.path()) {
+        if string::truthy(source.path()) {
             source.path().to_vec()
         } else {
             source.name().as_bytes().to_vec()

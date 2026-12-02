@@ -13,8 +13,8 @@ pub mod infix;
 pub mod prefix;
 
 use std::cell::OnceCell;
-use std::fmt;
 use std::rc::Rc;
+use std::{fmt, iter};
 
 use symfony_deprecation_contracts::trigger_deprecation;
 
@@ -362,7 +362,7 @@ impl ExpressionParser {
         if self.kind == ParserKind::Literal {
             return Vec::new();
         }
-        std::iter::once(self.name.as_str())
+        iter::once(self.name.as_str())
             .chain(self.aliases.iter().map(String::as_str))
             .collect()
     }

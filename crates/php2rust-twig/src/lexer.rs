@@ -17,6 +17,12 @@
 //!
 //! Upstream: twig/twig src/Lexer.php
 
+use std::cmp::Reverse;
+use std::mem;
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
 use std::sync::Arc;
 
 use php_value::numeric::{Number, numeric_value};
@@ -163,7 +169,7 @@ impl Lexer {
             }
         }
         // arsort() by length is stable since PHP 8.0
-        unique.sort_by_key(|op| std::cmp::Reverse(op.len()));
+        unique.sort_by_key(|op| Reverse(op.len()));
         Self {
             options,
             operators: unique,
@@ -176,6 +182,10 @@ impl Lexer {
     }
 
     /// `tokenize()`.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn tokenize(&self, source: Source) -> Result<TokenStream, Error> {
         let source = Arc::new(source);
         let mut run = Run {
@@ -209,12 +219,16 @@ impl Lexer {
         if let Some((expect, lineno)) = run.brackets.pop() {
             return Err(run.unclosed(&expect, lineno));
         }
-        let tokens = std::mem::take(&mut run.tokens);
+        let tokens = mem::take(&mut run.tokens);
         Ok(TokenStream::new(tokens, source.clone()))
     }
 }
 
 /// The state of one `tokenize()` call.
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
 struct Run<'a> {
     lexer: &'a Lexer,
     o: &'a LexerOptions,

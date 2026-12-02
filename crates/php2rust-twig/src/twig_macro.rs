@@ -10,6 +10,11 @@
 
 use std::fmt;
 use std::rc::Rc;
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
+use std::sync::Arc;
 
 use php_value::{Key, PhpArray, Value};
 use symfony_deprecation_contracts::trigger_deprecation;
@@ -80,6 +85,10 @@ impl TwigMacro {
     }
 
     /// `callLegacy($arguments, $source, $lineno)`.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn call_legacy(
         &self,
         template: &Rc<Template>,
@@ -131,7 +140,7 @@ impl TwigMacro {
                 }
             }
         }
-        let source_arc = std::sync::Arc::new(source.clone());
+        let source_arc = Arc::new(source.clone());
         if misordered {
             return Err(Error::runtime(
                 format!(

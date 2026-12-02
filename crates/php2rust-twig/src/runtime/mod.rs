@@ -15,10 +15,16 @@ pub mod sandbox;
 pub mod string;
 pub mod string_loader;
 
+use std::cmp::Ordering;
 pub use std::rc::Rc;
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
 use std::sync::Arc;
 
 pub use php_value::{Key, PhpArray, PhpString, Value, ops};
+use php_value::{compare, object, string as php_string};
 
 pub use crate::environment::Environment;
 pub use crate::error::{Error, ErrorKind};
@@ -67,6 +73,10 @@ impl<'a> Call<'a> {
 
     /// `$this->source`.
     #[must_use]
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn source(&self) -> &Arc<Source> {
         self.template.source()
     }
@@ -95,6 +105,10 @@ pub fn get(context: &Context, name: &[u8]) -> Value {
 
 /// A variable in strict mode: `isset($context[$name]) ||
 /// array_key_exists($name, $context) ? $context[$name] : throw ...`.
+#[expect(
+    clippy::disallowed_types,
+    reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
+)]
 pub fn get_strict(context: &Context, name: &[u8], line: i64, template: &Template) -> R {
     match context.get(&Key::from_bytes(name)) {
         Some(value) => Ok(value.clone()),
@@ -162,37 +176,37 @@ pub fn truthy(value: &Value) -> bool {
 /// `$a == $b`.
 #[must_use]
 pub fn eq(a: &Value, b: &Value) -> Value {
-    Value::Bool(php_value::compare::loose_equals(a, b))
+    Value::Bool(compare::loose_equals(a, b))
 }
 
 /// `$a != $b`.
 #[must_use]
 pub fn ne(a: &Value, b: &Value) -> Value {
-    Value::Bool(!php_value::compare::loose_equals(a, b))
+    Value::Bool(!compare::loose_equals(a, b))
 }
 
 /// `$a < $b`.
 #[must_use]
 pub fn lt(a: &Value, b: &Value) -> Value {
-    Value::Bool(ops::compare(a, b) == std::cmp::Ordering::Less)
+    Value::Bool(ops::compare(a, b) == Ordering::Less)
 }
 
 /// `$a <= $b`.
 #[must_use]
 pub fn le(a: &Value, b: &Value) -> Value {
-    Value::Bool(ops::compare(a, b) != std::cmp::Ordering::Greater)
+    Value::Bool(ops::compare(a, b) != Ordering::Greater)
 }
 
 /// `$a > $b` (PHP compares `$b < $a`).
 #[must_use]
 pub fn gt(a: &Value, b: &Value) -> Value {
-    Value::Bool(ops::compare(b, a) == std::cmp::Ordering::Less)
+    Value::Bool(ops::compare(b, a) == Ordering::Less)
 }
 
 /// `$a >= $b` (PHP compares `$b <= $a`).
 #[must_use]
 pub fn ge(a: &Value, b: &Value) -> Value {
-    Value::Bool(ops::compare(b, a) != std::cmp::Ordering::Greater)
+    Value::Bool(ops::compare(b, a) != Ordering::Greater)
 }
 
 /// `$a <=> $b`.
@@ -239,7 +253,7 @@ pub fn ends_with(a: &Value, b: &Value) -> Value {
 pub fn true_test(value: &Value) -> bool {
     match value {
         Value::Object(o) => match o.downcast_ref::<Markup>() {
-            Some(markup) => php_value::string::truthy(markup.content().as_bytes()),
+            Some(markup) => php_string::truthy(markup.content().as_bytes()),
             None => true,
         },
         other => other.is_truthy(),
@@ -472,7 +486,7 @@ pub fn call_arrow(env: &Environment, arrow: &Value, arguments: &[Value]) -> R {
             })?;
             return f(env, arguments);
         }
-        if let Some(closure) = o.downcast_ref::<php_value::object::Closure>() {
+        if let Some(closure) = o.downcast_ref::<object::Closure>() {
             return Ok(closure.call(arguments));
         }
         return Err(Error::exception(
@@ -494,19 +508,14 @@ pub fn call_arrow(env: &Environment, arrow: &Value, arguments: &[Value]) -> R {
 fn call_php_function(name: &[u8], arguments: &[Value]) -> Option<R> {
     let arg = |i: usize| arguments.get(i).cloned().unwrap_or(Value::Null);
     let text = |i: usize| bytes(&arg(i));
-    let order = |o: std::cmp::Ordering| Value::Int(o as i64);
+    let order = |o: Ordering| Value::Int(o as i64);
     let result = match name.to_ascii_lowercase().as_slice() {
-        b"strnatcmp" => (|| Ok(order(php_value::string::strnatcmp(&text(0)?, &text(1)?))))(),
-        b"strnatcasecmp" => (|| {
-            Ok(order(php_value::string::strnatcasecmp(
-                &text(0)?,
-                &text(1)?,
-            )))
-        })(),
+        b"strnatcmp" => (|| Ok(order(php_string::strnatcmp(&text(0)?, &text(1)?))))(),
+        b"strnatcasecmp" => (|| Ok(order(php_string::strnatcasecmp(&text(0)?, &text(1)?))))(),
         b"strtoupper" => text(0).map(|t| s(&t.to_ascii_uppercase())),
         b"strtolower" => text(0).map(|t| s(&t.to_ascii_lowercase())),
-        b"trim" => text(0).map(|t| s(php_value::string::trim(&t))),
-        b"intval" => Ok(Value::Int(php_value::ops::to_int(&arg(0)))),
+        b"trim" => text(0).map(|t| s(php_string::trim(&t))),
+        b"intval" => Ok(Value::Int(ops::to_int(&arg(0)))),
         b"is_string" => Ok(Value::Bool(matches!(arg(0), Value::String(_)))),
         b"is_int" => Ok(Value::Bool(matches!(arg(0), Value::Int(_)))),
         _ => return None,

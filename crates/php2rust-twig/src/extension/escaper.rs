@@ -11,6 +11,8 @@ use std::rc::Rc;
 use super::Extension;
 use crate::callable::TwigCallable;
 use crate::node::{Node, NodeClass};
+use crate::node_visitor::NodeVisitor;
+use crate::node_visitor::escaper::EscaperNodeVisitor;
 use crate::token_parser::TokenParser;
 use crate::token_parser::auto_escape::AutoEscapeTokenParser;
 
@@ -25,10 +27,8 @@ impl Extension for EscaperExtension {
         "Twig\\Extension\\EscaperExtension"
     }
 
-    fn node_visitors(&self) -> Vec<Box<dyn crate::node_visitor::NodeVisitor>> {
-        vec![Box::new(
-            crate::node_visitor::escaper::EscaperNodeVisitor::default(),
-        )]
+    fn node_visitors(&self) -> Vec<Box<dyn NodeVisitor>> {
+        vec![Box::new(EscaperNodeVisitor::default())]
     }
 
     fn token_parsers(&self) -> Vec<Rc<dyn TokenParser>> {
@@ -53,6 +53,10 @@ impl Extension for EscaperExtension {
 /// `EscaperExtension::escapeFilterIsSafe()`: the strategy when the first
 /// argument is a constant, nothing when it is not, `html` without one.
 #[must_use]
+#[expect(
+    clippy::unnecessary_wraps,
+    reason = "an `is_safe` callback: `TwigCallable::safe_callback()` takes this fixed signature"
+)]
 pub fn escape_filter_is_safe(filter_args: &Node) -> Option<Vec<Vec<u8>>> {
     match filter_args.child_nodes().first() {
         Some(arg) if arg.is(NodeClass::ConstantExpression) => Some(vec![

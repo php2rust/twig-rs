@@ -5,6 +5,11 @@
 
 use std::fmt;
 use std::rc::Rc;
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
+use std::sync::Arc;
 
 use php_value::{PhpArray, Value};
 use symfony_deprecation_contracts::trigger_deprecation;
@@ -79,6 +84,10 @@ impl MacroNamespace {
     }
 
     /// `call($name, $arguments, $context, $line, $source)`.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn call(
         &self,
         env: &Environment,
@@ -116,7 +125,7 @@ impl MacroNamespace {
                 text(self.template.name())
             ),
             line,
-            Some(std::sync::Arc::new(source.clone())),
+            Some(Arc::new(source.clone())),
         ))
     }
 

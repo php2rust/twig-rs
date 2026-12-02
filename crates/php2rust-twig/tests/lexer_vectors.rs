@@ -9,6 +9,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::cast_possible_wrap)]
 
 use php_value::base64::decode;
+use php_value::numeric::Number;
 use serde_json::Value as Json;
 use twig::token::TokenType;
 use twig::{Lexer, LexerOptions, Source, TokenValue};
@@ -24,14 +25,12 @@ fn type_code(ty: TokenType) -> i64 {
 fn value(json: &Json) -> TokenValue {
     match json {
         Json::String(_) => TokenValue::Bytes(bytes(json)),
-        Json::Array(a) if a[0] == "int" => {
-            TokenValue::Number(php_value::numeric::Number::Int(a[1].as_i64().unwrap()))
-        }
+        Json::Array(a) if a[0] == "int" => TokenValue::Number(Number::Int(a[1].as_i64().unwrap())),
         Json::Array(a) => {
             let hex = a[1].as_str().unwrap();
             let bits = u64::from_str_radix(hex, 16).unwrap();
             // pack('E') is big-endian
-            TokenValue::Number(php_value::numeric::Number::Float(f64::from_bits(bits)))
+            TokenValue::Number(Number::Float(f64::from_bits(bits)))
         }
         _ => panic!("bad value {json}"),
     }

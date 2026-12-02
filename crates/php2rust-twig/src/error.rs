@@ -19,8 +19,14 @@
 //!
 //! Upstream: twig/twig src/Error/Error.php src/Error/SyntaxError.php src/Error/LoaderError.php src/Error/RuntimeError.php src/Sandbox/SecurityError.php src/Sandbox/SecurityNotAllowedTagError.php src/Sandbox/SecurityNotAllowedFilterError.php src/Sandbox/SecurityNotAllowedFunctionError.php src/Sandbox/SecurityNotAllowedTestError.php src/Sandbox/SecurityNotAllowedMethodError.php src/Sandbox/SecurityNotAllowedPropertyError.php
 
-use std::fmt;
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
 use std::sync::Arc;
+use std::{error, fmt};
+
+use php_value::string;
 
 use crate::source::Source;
 
@@ -108,6 +114,10 @@ impl ErrorKind {
 
 /// A Twig error: `Twig\Error\Error` or one of its subclasses.
 #[derive(Debug, Clone, PartialEq)]
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
 pub struct Error {
     kind: ErrorKind,
     /// The class of an `ErrorKind::Exception`.
@@ -132,6 +142,10 @@ struct Refused {
 
 impl Error {
     /// `new <Class>($message, $lineno, $source)`; `lineno` -1 means unknown.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn new(
         kind: ErrorKind,
         message: impl Into<Vec<u8>>,
@@ -153,6 +167,10 @@ impl Error {
     }
 
     /// `new SyntaxError($message, $lineno, $source)`.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn syntax(message: impl Into<Vec<u8>>, lineno: i64, source: Option<Arc<Source>>) -> Self {
         Self::new(ErrorKind::Syntax, message, lineno, source)
     }
@@ -168,11 +186,19 @@ impl Error {
     }
 
     /// `new RuntimeError($message, $lineno, $source)`.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn runtime(message: impl Into<Vec<u8>>, lineno: i64, source: Option<Arc<Source>>) -> Self {
         Self::new(ErrorKind::Runtime, message, lineno, source)
     }
 
     /// `new LoaderError($message, $lineno, $source)`.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn loader(message: impl Into<Vec<u8>>, lineno: i64, source: Option<Arc<Source>>) -> Self {
         Self::new(ErrorKind::Loader, message, lineno, source)
     }
@@ -241,6 +267,10 @@ impl Error {
     /// exception becomes a `RuntimeError` "An exception has been thrown
     /// during the rendering of a template".
     #[must_use]
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn guess_line(mut self, line: i64, source: &Arc<Source>) -> Self {
         if self.kind.is_twig_error() {
             if self.source.is_none() {
@@ -309,11 +339,19 @@ impl Error {
 
     /// `getSourceContext()`.
     #[must_use]
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn source_context(&self) -> Option<&Arc<Source>> {
         self.source.as_ref()
     }
 
     /// `setSourceContext()`.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     pub fn set_source_context(&mut self, source: Option<Arc<Source>>) {
         self.source = source;
         self.update_repr();
@@ -331,7 +369,7 @@ impl Error {
     pub fn add_suggestions(&mut self, name: &[u8], items: &[&[u8]]) {
         let mut alternatives: Vec<(&[u8], usize)> = Vec::new();
         for &item in items {
-            let lev = php_value::string::levenshtein(name, item);
+            let lev = string::levenshtein(name, item);
             #[allow(clippy::cast_precision_loss)]
             let close = lev as f64 <= name.len() as f64 / 3.0;
             if close || contains(item, name) {
@@ -399,7 +437,7 @@ impl fmt::Display for Error {
     }
 }
 
-impl std::error::Error for Error {}
+impl error::Error for Error {}
 
 impl From<php_value::Thrown> for Error {
     fn from(thrown: php_value::Thrown) -> Self {
@@ -411,6 +449,10 @@ impl From<php_value::Thrown> for Error {
 mod tests {
     use super::*;
 
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
     fn source() -> Arc<Source> {
         Arc::new(Source::new("", "index"))
     }

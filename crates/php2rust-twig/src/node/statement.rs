@@ -5,6 +5,10 @@
 //!
 //! Upstream: twig/twig src/Node/AutoEscapeNode.php src/Node/BlockNode.php src/Node/BlockReferenceNode.php src/Node/BodyNode.php src/Node/CaptureNode.php src/Node/CheckToStringNode.php src/Node/ConfigNode.php src/Node/DeprecatedNode.php src/Node/DoNode.php src/Node/EmbedNode.php src/Node/FlushNode.php src/Node/ForElseNode.php src/Node/ForLoopNode.php src/Node/ForNode.php src/Node/IfNode.php src/Node/ImportNode.php src/Node/IncludeNode.php src/Node/MacroDeclarationNode.php src/Node/MacroNode.php src/Node/MacrosNode.php src/Node/ModuleNode.php src/Node/PrintNode.php src/Node/SandboxNode.php src/Node/SetNode.php src/Node/TextNode.php src/Node/TypeNode.php src/Node/TypesNode.php src/Node/WithNode.php
 
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
 use std::sync::Arc;
 
 use super::expression::{self, RESERVED_NAME_PREFIX};
@@ -115,6 +119,10 @@ pub fn do_node(expr: Node, lineno: i64) -> Node {
 
 /// `new IncludeNode($expr, $variables, $only, $ignoreMissing, $lineno)`.
 #[must_use]
+#[expect(
+    clippy::fn_params_excessive_bools,
+    reason = "mirrors the PHP method's bool parameters"
+)]
 pub fn include(
     expr: Node,
     variables: Option<Node>,
@@ -132,6 +140,10 @@ pub fn include(
     )
 }
 
+#[expect(
+    clippy::fn_params_excessive_bools,
+    reason = "mirrors the PHP method's bool parameters"
+)]
 fn include_of_class(
     class: NodeClass,
     expr: Node,
@@ -157,6 +169,10 @@ fn include_of_class(
 
 /// `new EmbedNode($name, $index, $variables, $only, $ignoreMissing, $lineno)`.
 #[must_use]
+#[expect(
+    clippy::fn_params_excessive_bools,
+    reason = "mirrors the PHP method's bool parameters"
+)]
 pub fn embed(
     name: &[u8],
     index: i64,
@@ -360,6 +376,10 @@ pub fn macros(macros: Vec<(Key, Node)>) -> Node {
 
 /// `new ModuleNode($body, $parent, $blocks, $macros, $traits, $embeddedTemplates, $source)`.
 #[must_use]
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
 pub fn module(
     body: Node,
     parent: Option<Node>,

@@ -16,6 +16,10 @@ use crate::node::{Node, NodeClass, NodeInterface};
 
 /// `CorrectnessNodeVisitor`.
 #[derive(Default)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "mirrors the PHP class's bool properties and options"
+)]
 pub struct CorrectnessNodeVisitor {
     /// `$rootNodes` (a `WeakMap` by identity); `None` outside a module.
     root_nodes: Option<Vec<Node>>,

@@ -8,13 +8,14 @@
 //! Upstream: twig/twig src/Runtime/EscaperRuntime.php
 
 use std::collections::HashMap;
-use std::fmt;
 use std::fmt::Write as _;
+use std::{fmt, str};
 
-use php_value::{PhpString, Value};
+use php_value::{PhpString, Value, url};
 
 use crate::error::Error;
 use crate::markup::Markup;
+use crate::runtime;
 
 /// A custom escaper: the string and the charset.
 pub type EscaperFn = fn(&[u8], &[u8]) -> Result<Vec<u8>, Error>;
@@ -112,7 +113,7 @@ impl EscaperRuntime {
                 // the input as is (which can be of any type)
                 return Ok(other.clone());
             }
-            other => crate::runtime::to_php_string(other)?,
+            other => runtime::to_php_string(other)?,
         };
         if string.is_empty() {
             return Ok(Value::String(PhpString::default()));
@@ -128,7 +129,7 @@ impl EscaperRuntime {
             b"css" => css(valid_utf8(s)?),
             b"html_attr" => html_attr(valid_utf8(s)?, false),
             b"html_attr_relaxed" => html_attr(valid_utf8(s)?, true),
-            b"url" => php_value::url::rawurlencode(s),
+            b"url" => url::rawurlencode(s),
             _ => {
                 if let Some((_, escaper)) = self.escapers.iter().find(|(name, _)| name == strategy)
                 {
@@ -157,7 +158,7 @@ impl EscaperRuntime {
 }
 
 fn valid_utf8(s: &[u8]) -> Result<&str, Error> {
-    std::str::from_utf8(s).map_err(|_| {
+    str::from_utf8(s).map_err(|_| {
         Error::runtime(
             "The string to escape is not a valid UTF-8 string.",
             -1,

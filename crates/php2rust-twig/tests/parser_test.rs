@@ -9,6 +9,10 @@
 
 use std::cell::RefCell;
 use std::rc::Rc;
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
 use std::sync::Arc;
 
 use twig::error::{Error, ErrorKind};
@@ -89,6 +93,10 @@ fn token(ty: TokenType, value: &str) -> Token {
     Token::new(ty, value, 1)
 }
 
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
 fn stream(tokens: Vec<Token>) -> TokenStream {
     TokenStream::new(tokens, Arc::new(Source::new("", "")))
 }
