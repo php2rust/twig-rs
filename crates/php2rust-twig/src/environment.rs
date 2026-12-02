@@ -200,12 +200,12 @@ impl Environment {
 
     /// The environment's identity, for `TemplateWrapper::isOwnedBy()`.
     #[must_use]
-    pub fn id(&self) -> usize {
+    pub const fn id(&self) -> usize {
         self.id
     }
 
     /// `isDebug()`.
-    pub fn is_debug(&self) -> bool {
+    pub const fn is_debug(&self) -> bool {
         self.debug
     }
 
@@ -215,7 +215,7 @@ impl Environment {
     }
 
     /// `isStrictVariables()`.
-    pub fn is_strict_variables(&self) -> bool {
+    pub const fn is_strict_variables(&self) -> bool {
         self.strict_variables
     }
 
@@ -425,12 +425,12 @@ impl Environment {
     }
 
     /// `getExtensionSet()`.
-    pub fn extension_set(&self) -> &ExtensionSet {
+    pub const fn extension_set(&self) -> &ExtensionSet {
         &self.extension_set
     }
 
     /// `getLexer()`.
-    pub fn lexer(&self) -> &Lexer {
+    pub const fn lexer(&self) -> &Lexer {
         &self.lexer
     }
 
@@ -460,7 +460,7 @@ impl Environment {
     }
 
     /// `getExpressionParsers()`.
-    pub fn expression_parsers(&self) -> &ExpressionParsers {
+    pub const fn expression_parsers(&self) -> &ExpressionParsers {
         self.extension_set.expression_parsers()
     }
 

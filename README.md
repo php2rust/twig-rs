@@ -76,18 +76,26 @@ repository as crates named from the PHP package. None is ported yet;
 
 ## Checks
 
-There is no hosted CI. Run the checks locally:
+There is no hosted CI. Run every gate locally, from any directory:
 
 ```sh
-python scripts/dev_check.py full     # fmt, clippy -D warnings, tests, parity
+python scripts/port_check.py
 ```
+
+It runs `cargo +nightly fmt --check` (rustfmt.toml has nightly-only
+options), `cargo clippy --workspace --all-targets -- -D warnings` (the
+workspace has no optional features, so this covers `--all-features`),
+`cargo test --workspace --all-features`, the script tests and the
+sources, parity and classes checks. It reuses `dev_check.py full`, which
+runs the same with the pinned toolchain's `cargo fmt`. Every check runs
+even after a failure; the failures are listed at the end.
 
 or one at a time:
 
 ```sh
-cargo fmt --check
+cargo +nightly fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
+cargo test --workspace --all-features
 bash scripts/sources.sh --check      # parity/sources.tsv from `//! Upstream:` lines
 bash scripts/parity-check.sh         # parity/twig/twig.tsv against the tests
 python scripts/classes.py check      # parity/classes/ against parity/sources.tsv

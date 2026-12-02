@@ -23,7 +23,8 @@ pub fn parse(ep: &ExpressionParser, parser: &mut Parser<'_>, token: &Token) -> R
             class,
             operand_precedence,
         } => {
-            let operand = parser.parse_expression(operand_precedence.unwrap_or(ep.precedence()))?;
+            let operand =
+                parser.parse_expression(operand_precedence.unwrap_or_else(|| ep.precedence()))?;
             Ok(expression::unary(class, operand, line_of(token)))
         }
         ParserKind::Grouping => parse_grouping(ep, parser, token),

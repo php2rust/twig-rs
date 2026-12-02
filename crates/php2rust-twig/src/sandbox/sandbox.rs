@@ -56,7 +56,7 @@ impl Sandbox {
 
     /// The sandbox's environment.
     #[must_use]
-    pub fn environment(&self) -> &Environment {
+    pub const fn environment(&self) -> &Environment {
         &self.env
     }
 

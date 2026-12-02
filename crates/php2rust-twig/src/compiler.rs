@@ -559,7 +559,7 @@ pub struct Compiler<'a> {
 const LINE_MARK: char = '\u{1}';
 
 impl<'a> Compiler<'a> {
-    pub fn new(env: &'a Environment) -> Self {
+    pub const fn new(env: &'a Environment) -> Self {
         Self {
             env,
             source: String::new(),
@@ -574,7 +574,7 @@ impl<'a> Compiler<'a> {
     }
 
     #[must_use]
-    pub fn environment(&self) -> &Environment {
+    pub const fn environment(&self) -> &Environment {
         self.env
     }
 
@@ -599,11 +599,11 @@ impl<'a> Compiler<'a> {
         self
     }
 
-    fn indent(&mut self) {
+    const fn indent(&mut self) {
         self.indentation += 1;
     }
 
-    fn outdent(&mut self) {
+    const fn outdent(&mut self) {
         self.indentation = self.indentation.saturating_sub(1);
     }
 
@@ -1387,20 +1387,16 @@ impl<'a> Compiler<'a> {
                 format!("rt::load_optional(this, env, &{template}, {line}, {index})?")
             };
             self.line(&format!("if let Some(__t) = {load} {{"));
-            self.line(&format!(
-                "    __t.display(env, {variables}, &rt::Blocks::new(), out)?;"
-            ));
-            self.line("}");
         } else {
             self.line("{");
             self.line(&format!(
                 "    let __t = this.load(env, &{template}, {line}, {index})?;"
             ));
-            self.line(&format!(
-                "    __t.display(env, {variables}, &rt::Blocks::new(), out)?;"
-            ));
-            self.line("}");
         }
+        self.line(&format!(
+            "    __t.display(env, {variables}, &rt::Blocks::new(), out)?;"
+        ));
+        self.line("}");
         Ok(())
     }
 
@@ -1831,7 +1827,7 @@ impl<'a> Compiler<'a> {
                     node.line()
                 );
                 let method = node.attr_bytes("method").unwrap_or_default();
-                let method = method.strip_prefix(b"macro_").unwrap_or(&method).to_vec();
+                let method = method.trim_prefix(b"macro_").to_vec();
                 if node.is_defined_test_enabled() {
                     format!(
                         "rt::Value::Bool({namespace}.has(env, {}, &context)?)",
@@ -2008,7 +2004,7 @@ impl<'a> Compiler<'a> {
     /// `GetAttrExpression::getVarName()`.
     fn null_safe_var(&mut self, node: &Node) -> String {
         if let Some(name) = node.attr_bytes("var_name") {
-            return String::from_utf8_lossy(&name).into_owned();
+            return String::from_utf8_lossy_owned(name);
         }
         let name = self.var_name();
         node.set_attr("var_name", Attr::Str(name.clone().into_bytes()));
@@ -2216,13 +2212,11 @@ fn indent_code(code: &str, levels: usize) -> String {
     let pad = "    ".repeat(levels);
     let mut out = String::with_capacity(code.len());
     for line in code.lines() {
-        if line.is_empty() {
-            out.push('\n');
-        } else {
+        if !line.is_empty() {
             out.push_str(&pad);
             out.push_str(line);
-            out.push('\n');
         }
+        out.push('\n');
     }
     out
 }
@@ -2232,7 +2226,7 @@ fn indent_code(code: &str, levels: usize) -> String {
 fn dedent(code: &str) -> String {
     let mut out = String::with_capacity(code.len());
     for line in code.lines() {
-        out.push_str(line.strip_prefix("    ").unwrap_or(line));
+        out.push_str(line.trim_prefix("    "));
         out.push('\n');
     }
     out

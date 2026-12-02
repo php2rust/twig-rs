@@ -109,7 +109,7 @@ impl<'env> Parser<'env> {
 
     /// `getEnvironment()`.
     #[must_use]
-    pub fn environment(&self) -> &'env Environment {
+    pub const fn environment(&self) -> &'env Environment {
         self.env
     }
 
@@ -220,7 +220,7 @@ impl<'env> Parser<'env> {
 
     /// `shouldIgnoreUnknownTwigCallables()`.
     #[must_use]
-    pub fn should_ignore_unknown_twig_callables(&self) -> bool {
+    pub const fn should_ignore_unknown_twig_callables(&self) -> bool {
         self.state.ignore_unknown_twig_callables
     }
 
@@ -462,7 +462,7 @@ impl<'env> Parser<'env> {
 
     /// `isMainScope()`.
     #[must_use]
-    pub fn is_main_scope(&self) -> bool {
+    pub const fn is_main_scope(&self) -> bool {
         self.state.imported_symbols.len() == 1
     }
 
@@ -516,7 +516,7 @@ impl<'env> Parser<'env> {
 
     /// `hasInheritance()`.
     #[must_use]
-    pub fn has_inheritance(&self) -> bool {
+    pub const fn has_inheritance(&self) -> bool {
         self.state.parent.is_some() || !self.state.traits.is_empty()
     }
 
@@ -538,12 +538,12 @@ impl<'env> Parser<'env> {
 
     /// `getStream()`.
     #[must_use]
-    pub fn stream(&self) -> &TokenStream {
+    pub const fn stream(&self) -> &TokenStream {
         &self.stream
     }
 
     /// `getStream()`, to move through it.
-    pub fn stream_mut(&mut self) -> &mut TokenStream {
+    pub const fn stream_mut(&mut self) -> &mut TokenStream {
         &mut self.stream
     }
 

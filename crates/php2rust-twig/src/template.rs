@@ -108,7 +108,7 @@ impl Blocks {
     }
 
     #[must_use]
-    pub fn is_empty(&self) -> bool {
+    pub const fn is_empty(&self) -> bool {
         self.0.is_empty()
     }
 }
@@ -202,12 +202,12 @@ pub struct Template {
     /// [`Environment::id`] of the environment that loaded it.
     env_id: usize,
     source: Arc<Source>,
-    this: Weak<Template>,
+    this: Weak<Self>,
     /// `$this->parent`: `None` is null (not resolved yet), `Some(None)`
     /// is `false`.
     #[allow(clippy::option_option)]
-    parent: RefCell<Option<Option<Rc<Template>>>>,
-    parents: RefCell<Vec<(Vec<u8>, Rc<Template>)>>,
+    parent: RefCell<Option<Option<Rc<Self>>>>,
+    parents: RefCell<Vec<(Vec<u8>, Rc<Self>)>>,
     blocks: RefCell<Blocks>,
     traits: RefCell<Blocks>,
     trait_aliases: RefCell<HashMap<Vec<u8>, Vec<u8>>>,
@@ -267,7 +267,7 @@ impl Template {
         clippy::disallowed_types,
         reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
     )]
-    pub fn source(&self) -> &Arc<Source> {
+    pub const fn source(&self) -> &Arc<Source> {
         &self.source
     }
 
@@ -684,7 +684,7 @@ impl TemplateWrapper {
 
     /// `isOwnedBy($env)`.
     #[must_use]
-    pub fn is_owned_by(&self, env: &Environment) -> bool {
+    pub const fn is_owned_by(&self, env: &Environment) -> bool {
         self.env_id == env.id()
     }
 

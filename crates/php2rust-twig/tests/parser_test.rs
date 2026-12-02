@@ -70,7 +70,7 @@ fn deprecations_of(env: &Environment, template: &str) -> (Node, Vec<String>) {
     let module = result.unwrap_or_else(|e| panic!("{e}"));
     let messages = deprecations
         .into_iter()
-        .map(|d| String::from_utf8_lossy(&d.message).into_owned())
+        .map(|d| String::from_utf8_lossy_owned(d.message))
         .collect();
     (module, messages)
 }
@@ -110,8 +110,7 @@ fn child(node: &Node, name: impl Into<Key>) -> Node {
 }
 
 fn doc(node: &Node) -> Option<String> {
-    node.documentation()
-        .map(|d| String::from_utf8_lossy(&d).into_owned())
+    node.documentation().map(String::from_utf8_lossy_owned)
 }
 
 /// `collectExpressions()`: the number of macro references and of

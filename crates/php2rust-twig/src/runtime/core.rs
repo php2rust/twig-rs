@@ -1,5 +1,6 @@
-//! Port of the runtime methods of Twig\Extension\CoreExtension.php: the
-//! core filters, functions and tests, `getAttribute()`, and the helpers
+//! Port of the runtime methods of Twig\Extension\CoreExtension.php.
+//!
+//! The core filters, functions and tests, `getAttribute()`, and the helpers
 //! the compiled templates call (`ensureTraversable()`, `toArray()`,
 //! `inFilter()`, `compare()`, `matches()`).
 //!
@@ -104,7 +105,7 @@ pub struct Arrow(usize);
 
 impl Arrow {
     #[must_use]
-    pub fn id(self) -> usize {
+    pub const fn id(self) -> usize {
         self.0
     }
 
@@ -564,7 +565,7 @@ pub fn php_round(value: f64, places: i64) -> f64 {
         text.push(char::from(b'0' + d));
     }
     let _ = write!(text, "e{point}");
-    let rounded: f64 = text.parse().unwrap_or(value.abs());
+    let rounded: f64 = text.parse().unwrap_or_else(|_| value.abs());
     rounded.copysign(value)
 }
 
@@ -730,8 +731,9 @@ fn converted(call: &Call<'_>, date: &Value, timezone: &Value) -> R<Value> {
     Ok(DateTime::object(parsed))
 }
 
-/// The `date` function (`convertDate($date = null, $timezone = null)`):
-/// a `DateTime` or `DateTimeImmutable` for a date, a timestamp, a date
+/// The `date` function (`convertDate($date = null, $timezone = null)`).
+///
+/// A `DateTime` or `DateTimeImmutable` for a date, a timestamp, a date
 /// text or null (now), in `$timezone` (null: the extension's zone; false:
 /// the date's own).
 pub fn convert_date(call: &Call<'_>, args: Vec<Value>) -> R {
@@ -923,11 +925,11 @@ fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
     haystack.windows(needle.len()).position(|w| w == needle)
 }
 
-/// The `striptags` filter.
-/// `convert_encoding`: `iconv($from, $to, $string ?? '')` (php2rust-iconv,
-/// as glibc converts); PHP's `false` from `iconv()` is the `TypeError` of
-/// the `string` return type. A charset php2rust-iconv does not convert is
-/// refused (a logic error).
+/// `convert_encoding`: `iconv($from, $to, $string ?? '')`.
+///
+/// php2rust-iconv converts as glibc does; PHP's `false` from `iconv()` is
+/// the `TypeError` of the `string` return type. A charset php2rust-iconv
+/// does not convert is refused (a logic error).
 pub fn convert_encoding(_: &Call<'_>, args: Vec<Value>) -> R {
     let string = string_or_empty(&arg(&args, 0))?;
     let to = string_of(&arg(&args, 1))?;
@@ -1902,16 +1904,17 @@ pub fn php_sprintf(format: &[u8], values: &[Value]) -> R<Vec<u8>> {
             width = width * 10 + usize::from(d - b'0');
             i += 1;
         }
-        let mut precision: Option<usize> = None;
-        if format.get(i) == Some(&b'.') {
+        let precision = if format.get(i) == Some(&b'.') {
             i += 1;
             let mut p = 0usize;
             while let Some(d) = format.get(i).filter(|d| d.is_ascii_digit()) {
                 p = p * 10 + usize::from(d - b'0');
                 i += 1;
             }
-            precision = Some(p);
-        }
+            Some(p)
+        } else {
+            None
+        };
         let Some(&spec) = format.get(i) else {
             return Err(value_error("Missing format specifier at end of string"));
         };
@@ -2090,8 +2093,8 @@ pub fn range_values(start: &Value, end: &Value, step: &Value) -> R {
         }
         let step = u8::try_from(step).unwrap_or(u8::MAX);
         let mut out = Vec::new();
+        let mut c = a;
         if a <= b {
-            let mut c = a;
             loop {
                 out.push(Value::String(PhpString::from(vec![c])));
                 match c.checked_add(step) {
@@ -2100,7 +2103,6 @@ pub fn range_values(start: &Value, end: &Value, step: &Value) -> R {
                 }
             }
         } else {
-            let mut c = a;
             loop {
                 out.push(Value::String(PhpString::from(vec![c])));
                 match c.checked_sub(step) {
@@ -2289,7 +2291,7 @@ pub fn php_constant(env: &Environment, name: &[u8]) -> Option<Value> {
     if let Some(value) = builtin_constant(name) {
         return Some(value);
     }
-    let name = name.strip_prefix(b"\\").unwrap_or(name);
+    let name = name.trim_prefix(b"\\");
     let options = env.core_options();
     options
         .constants

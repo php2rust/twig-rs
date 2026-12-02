@@ -29,14 +29,15 @@ impl TokenParser for UseTokenParser {
         {
             loop {
                 let name = parser.stream_mut().expect(TokenType::Name)?.value_bytes();
-                let mut alias = name.clone();
-                if parser
+                let alias = if parser
                     .stream_mut()
                     .next_if_value(TokenType::Name, b"as")?
                     .is_some()
                 {
-                    alias = parser.stream_mut().expect(TokenType::Name)?.value_bytes();
-                }
+                    parser.stream_mut().expect(TokenType::Name)?.value_bytes()
+                } else {
+                    name.clone()
+                };
                 let key = Key::from_bytes(&name);
                 let value = expression::constant(Attr::Str(alias), -1);
                 if let Some(slot) = targets.iter_mut().find(|(k, _)| *k == key) {

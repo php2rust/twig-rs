@@ -16,33 +16,28 @@ pub struct IncludeTokenParser;
 pub(crate) fn parse_arguments(
     parser: &mut Parser<'_>,
 ) -> Result<(Option<Node>, bool, bool), Error> {
-    let mut ignore_missing = false;
-    if parser
+    let ignore_missing = parser
         .stream_mut()
         .next_if_value(TokenType::Name, b"ignore")?
-        .is_some()
-    {
+        .is_some();
+    if ignore_missing {
         parser
             .stream_mut()
             .expect_value(TokenType::Name, b"missing")?;
-        ignore_missing = true;
     }
-    let mut variables = None;
-    if parser
+    let variables = if parser
         .stream_mut()
         .next_if_value(TokenType::Name, b"with")?
         .is_some()
     {
-        variables = Some(parser.parse_expression(0)?);
-    }
-    let mut only = false;
-    if parser
+        Some(parser.parse_expression(0)?)
+    } else {
+        None
+    };
+    let only = parser
         .stream_mut()
         .next_if_value(TokenType::Name, b"only")?
-        .is_some()
-    {
-        only = true;
-    }
+        .is_some();
     parser.stream_mut().expect(TokenType::BlockEnd)?;
     Ok((variables, only, ignore_missing))
 }

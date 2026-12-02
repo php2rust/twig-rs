@@ -55,11 +55,12 @@ impl TokenParser for GuardTokenParser {
             parser.subparse_ignore_unknown_twig_callables(Some(fork), false)?;
             Node::empty(0)
         };
-        let mut else_node = Node::empty(0);
-        if parser.stream_mut().next()?.value_bytes() == b"else" {
+        let else_node = if parser.stream_mut().next()?.value_bytes() == b"else" {
             parser.stream_mut().expect(TokenType::BlockEnd)?;
-            else_node = parser.subparse(Some(EndTest::new("guard", decide_guard_end)), true)?;
-        }
+            parser.subparse(Some(EndTest::new("guard", decide_guard_end)), true)?
+        } else {
+            Node::empty(0)
+        };
         parser.stream_mut().expect(TokenType::BlockEnd)?;
         Ok(Node::list(vec![if exists { body } else { else_node }], 0))
     }

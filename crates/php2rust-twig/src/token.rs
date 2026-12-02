@@ -42,7 +42,7 @@ pub enum TokenType {
 impl TokenType {
     /// The PHP constant's value.
     #[must_use]
-    pub fn code(self) -> i64 {
+    pub const fn code(self) -> i64 {
         match self {
             Self::Eof => -1,
             Self::Text => 0,
@@ -91,7 +91,7 @@ impl TokenType {
 
     /// `Token::typeToEnglish($type)`.
     #[must_use]
-    pub fn to_english(self) -> &'static str {
+    pub const fn to_english(self) -> &'static str {
         match self {
             Self::Eof => "end of template",
             Self::Text => "text",
@@ -338,14 +338,14 @@ impl Token {
 
     /// `getLine()`.
     #[must_use]
-    pub fn line(&self) -> usize {
+    pub const fn line(&self) -> usize {
         self.lineno
     }
 
     /// `getOffset()`: the byte offset in the source, `None` for a token
     /// that was not lexed from a source.
     #[must_use]
-    pub fn offset(&self) -> Option<usize> {
+    pub const fn offset(&self) -> Option<usize> {
         self.offset
     }
 
@@ -358,13 +358,13 @@ impl Token {
     /// The type (`getType()`, deprecated upstream; the Rust parser needs
     /// it to match on tokens).
     #[must_use]
-    pub fn token_type(&self) -> TokenType {
+    pub const fn token_type(&self) -> TokenType {
         self.ty
     }
 
     /// `getValue()`.
     #[must_use]
-    pub fn value(&self) -> &TokenValue {
+    pub const fn value(&self) -> &TokenValue {
         &self.value
     }
 
@@ -376,7 +376,7 @@ impl Token {
 
     /// `toEnglish()`.
     #[must_use]
-    pub fn to_english(&self) -> &'static str {
+    pub const fn to_english(&self) -> &'static str {
         self.ty.to_english()
     }
 }

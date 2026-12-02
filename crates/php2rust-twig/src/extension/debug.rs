@@ -16,7 +16,7 @@ impl DebugExtension {
     /// SAPI (or Xdebug's HTML `var_dump()`): there, `dump`'s output is
     /// marked safe for HTML.
     #[must_use]
-    pub fn new(html_safe: bool) -> Self {
+    pub const fn new(html_safe: bool) -> Self {
         Self { html_safe }
     }
 }

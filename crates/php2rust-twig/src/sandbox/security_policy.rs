@@ -114,7 +114,7 @@ impl SecurityPolicy {
 
     /// `isStrict()`.
     #[must_use]
-    pub fn is_strict(&self) -> bool {
+    pub const fn is_strict(&self) -> bool {
         self.strict.get()
     }
 }

@@ -1,5 +1,6 @@
-//! Port of Twig\Extension\ExtensionInterface.php and Twig\ExtensionSet.php:
-//! the extensions an environment holds and the registry of their filters,
+//! Port of Twig\Extension\ExtensionInterface.php and Twig\ExtensionSet.php.
+//!
+//! The extensions an environment holds and the registry of their filters,
 //! functions, tests, tag parsers, expression parsers and node visitors.
 //!
 //! `getOperators()` (deprecated since 3.21) and the undefined-callable
@@ -232,7 +233,7 @@ impl ExtensionSet {
     }
 
     /// `getExpressionParsers()`.
-    pub fn expression_parsers(&self) -> &ExpressionParsers {
+    pub const fn expression_parsers(&self) -> &ExpressionParsers {
         &self.expression_parsers
     }
 

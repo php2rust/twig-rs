@@ -1,6 +1,7 @@
-//! The Rust side of tests/Extension/SandboxTest.php: the test's classes
-//! (`FooObject`, `MagicCallObject`, ...) and the functions of the
-//! callables it adds to its environments (see
+//! The Rust side of tests/Extension/SandboxTest.php.
+//!
+//! The test's classes (`FooObject`, `MagicCallObject`, ...) and the
+//! functions of the callables it adds to its environments (see
 //! [`crate::legacy_sandbox_extension`]).
 //!
 //! Upstream: twig/twig tests/Extension/SandboxTest.php

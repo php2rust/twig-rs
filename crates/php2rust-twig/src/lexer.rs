@@ -177,7 +177,7 @@ impl Lexer {
     }
 
     #[must_use]
-    pub fn options(&self) -> &LexerOptions {
+    pub const fn options(&self) -> &LexerOptions {
         &self.options
     }
 
@@ -247,17 +247,17 @@ struct Run<'a> {
 }
 
 /// PCRE2 `\s` without `/u`.
-fn is_space(b: u8) -> bool {
+const fn is_space(b: u8) -> bool {
     matches!(b, b' ' | b'\t' | b'\n' | 0x0b | 0x0c | b'\r')
 }
 
 /// The bytes `trim()`, `ltrim()` and `rtrim()` strip by default.
-fn is_trim_char(b: u8) -> bool {
+const fn is_trim_char(b: u8) -> bool {
     matches!(b, b' ' | b'\t' | b'\n' | b'\r' | b'\0' | 0x0b)
 }
 
 /// The bytes `rtrim($text, " \t\0\x0B")` strips.
-fn is_line_trim_char(b: u8) -> bool {
+const fn is_line_trim_char(b: u8) -> bool {
     matches!(b, b' ' | b'\t' | b'\0' | 0x0b)
 }
 
@@ -274,11 +274,11 @@ fn trim(text: &[u8]) -> &[u8] {
     rtrim_by(&text[start..], is_trim_char)
 }
 
-fn is_name_start(b: u8) -> bool {
+const fn is_name_start(b: u8) -> bool {
     b.is_ascii_alphabetic() || b == b'_' || b >= 0x7f
 }
 
-fn is_name_char(b: u8) -> bool {
+const fn is_name_char(b: u8) -> bool {
     is_name_start(b) || b.is_ascii_digit()
 }
 
@@ -348,10 +348,11 @@ fn number(code: &[u8], at: usize) -> Option<usize> {
         len += 1 + frac;
     }
     if matches!(code.get(at + len), Some(b'e' | b'E')) {
-        let mut sign = 1;
-        if matches!(code.get(at + len + 1), Some(b'+' | b'-')) {
-            sign = 2;
-        }
+        let sign = if matches!(code.get(at + len + 1), Some(b'+' | b'-')) {
+            2
+        } else {
+            1
+        };
         if let Some(exp) = lnum(code, at + len + sign) {
             len += sign + exp;
         }
@@ -907,7 +908,7 @@ impl Run<'_> {
         let comment = &self.code[self.cursor..start];
         if is_documentation {
             // support a symmetric "##}" closing marker
-            let documentation = comment.strip_suffix(b"#").unwrap_or(comment).to_vec();
+            let documentation = comment.trim_suffix(b"#").to_vec();
             self.add_documentation(&documentation);
         }
         self.move_cursor(comment.len() + len);
@@ -1108,7 +1109,7 @@ impl Run<'_> {
     }
 }
 
-fn hex_value(b: u8) -> u8 {
+const fn hex_value(b: u8) -> u8 {
     match b {
         b'0'..=b'9' => b - b'0',
         b'a'..=b'f' => b - b'a' + 10,

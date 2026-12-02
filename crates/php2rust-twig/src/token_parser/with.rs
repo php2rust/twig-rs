@@ -18,15 +18,16 @@ fn decide_with_end(token: &Token) -> bool {
 
 impl TokenParser for WithTokenParser {
     fn parse(&self, parser: &mut Parser<'_>, token: &Token) -> Result<Node, Error> {
-        let mut variables = None;
-        let mut only = false;
-        if !parser.stream().test(TokenType::BlockEnd) {
-            variables = Some(parser.parse_expression(0)?);
-            only = parser
+        let (variables, only) = if parser.stream().test(TokenType::BlockEnd) {
+            (None, false)
+        } else {
+            let variables = parser.parse_expression(0)?;
+            let only = parser
                 .stream_mut()
                 .next_if_value(TokenType::Name, b"only")?
                 .is_some();
-        }
+            (Some(variables), only)
+        };
         parser.stream_mut().expect(TokenType::BlockEnd)?;
         let body = parser.subparse(Some(EndTest::new("with", decide_with_end)), true)?;
         parser.stream_mut().expect(TokenType::BlockEnd)?;

@@ -10,7 +10,7 @@ pub fn guess(name: &[u8]) -> Option<&'static [u8]> {
     if matches!(name.last(), Some(b'/' | b'\\')) {
         return Some(b"html"); // return html for directories
     }
-    let name = name.strip_suffix(b".twig").unwrap_or(name);
+    let name = name.trim_suffix(b".twig");
     // pathinfo($name, PATHINFO_EXTENSION): after the last "." of the base
     // name (PHP on Linux splits paths on "/" only).
     let base = name.rsplit(|&b| b == b'/').next().unwrap_or(name);

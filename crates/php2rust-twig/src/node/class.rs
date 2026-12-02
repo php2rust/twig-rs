@@ -1,8 +1,9 @@
-//! The node class hierarchy of `twig/twig` `src/Node`: each class with its
-//! parent, whether it is abstract, and the interfaces it implements
-//! (inherited ones included), as `instanceof` sees them. Derived from the
-//! class declarations; the classes' constructors and behaviour are in the
-//! sibling modules.
+//! The node class hierarchy of `twig/twig` `src/Node`.
+//!
+//! Each class with its parent, whether it is abstract, and the interfaces
+//! it implements (inherited ones included), as `instanceof` sees them.
+//! Derived from the class declarations; the classes' constructors and
+//! behaviour are in the sibling modules.
 //!
 //! Upstream: none
 
@@ -156,7 +157,7 @@ pub enum NodeInterface {
 impl NodeClass {
     /// The fully qualified PHP class name.
     #[must_use]
-    pub fn php_class(self) -> &'static str {
+    pub const fn php_class(self) -> &'static str {
         match self {
             Self::AutoEscapeNode => "Twig\\Node\\AutoEscapeNode",
             Self::BlockNode => "Twig\\Node\\BlockNode",
@@ -295,7 +296,7 @@ impl NodeClass {
 
     /// Whether the class is abstract.
     #[must_use]
-    pub fn is_abstract(self) -> bool {
+    pub const fn is_abstract(self) -> bool {
         matches!(
             self,
             Self::AbstractExpression
@@ -307,7 +308,7 @@ impl NodeClass {
 
     /// The parent class.
     #[must_use]
-    pub fn parent(self) -> Option<Self> {
+    pub const fn parent(self) -> Option<Self> {
         match self {
             Self::AutoEscapeNode => Some(Self::Node),
             Self::BlockNode => Some(Self::Node),
@@ -449,7 +450,7 @@ impl NodeClass {
 
     /// `instanceof` an interface.
     #[must_use]
-    pub fn implements(self, interface: NodeInterface) -> bool {
+    pub const fn implements(self, interface: NodeInterface) -> bool {
         match interface {
             NodeInterface::CoercesChildrenToString => matches!(
                 self,

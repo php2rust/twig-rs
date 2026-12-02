@@ -39,7 +39,7 @@ impl TokenStream {
         clippy::disallowed_types,
         reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
     )]
-    pub fn new(tokens: Vec<Token>, source: Arc<Source>) -> Self {
+    pub const fn new(tokens: Vec<Token>, source: Arc<Source>) -> Self {
         Self {
             tokens,
             current: 0,
@@ -211,7 +211,7 @@ impl TokenStream {
         clippy::disallowed_types,
         reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
     )]
-    pub fn source_context(&self) -> &Arc<Source> {
+    pub const fn source_context(&self) -> &Arc<Source> {
         &self.source
     }
 }

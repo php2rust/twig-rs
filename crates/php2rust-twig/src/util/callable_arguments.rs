@@ -80,7 +80,7 @@ impl Parameter {
     /// The same parameter with a type that cannot be coerced to a string
     /// (see [`Self::coercion_safe`]).
     #[must_use]
-    pub fn coercion_safe(mut self) -> Self {
+    pub const fn coercion_safe(mut self) -> Self {
         self.coercion_safe = true;
         self
     }
@@ -94,7 +94,7 @@ impl Parameter {
         }
     }
 
-    fn is_optional(&self) -> bool {
+    const fn is_optional(&self) -> bool {
         self.default.is_some() || self.optional_without_default || self.variadic
     }
 }
@@ -107,10 +107,11 @@ fn required_count(params: &[Parameter]) -> usize {
         .map_or(0, |i| i + 1)
 }
 
-/// `ReflectionCallable::getTwigParameters()`: the parameters without the
-/// ones Twig passes itself (charset, environment, context, sandbox state,
-/// the callable's own `arguments`) and, with `strip_input`, the input
-/// value of a filter or test.
+/// `ReflectionCallable::getTwigParameters()`.
+///
+/// The parameters without the ones Twig passes itself (charset,
+/// environment, context, sandbox state, the callable's own `arguments`)
+/// and, with `strip_input`, the input value of a filter or test.
 pub fn twig_parameters<'a>(
     callable: &TwigCallable,
     params: &'a [Parameter],

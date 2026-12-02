@@ -58,7 +58,7 @@ impl OptimizerNodeVisitor {
     /// `new OptimizerNodeVisitor($optimizers)`, for a mode that
     /// [`OptimizerNodeVisitor::check_mode`] accepted.
     #[must_use]
-    pub fn new(optimizers: i64) -> Self {
+    pub const fn new(optimizers: i64) -> Self {
         Self {
             optimizers,
             loops: Vec::new(),
@@ -66,7 +66,7 @@ impl OptimizerNodeVisitor {
         }
     }
 
-    fn optimizes_for(&self) -> bool {
+    const fn optimizes_for(&self) -> bool {
         OPTIMIZE_FOR == (OPTIMIZE_FOR & self.optimizers)
     }
 
