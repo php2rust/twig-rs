@@ -1,5 +1,24 @@
 # php2rust-twig
 
+<a href="https://www.php2rust.io/"><img src="php2rust.svg" alt="php2rust — PHP to Rust" width="360" height="88"></a>
+
+[Website](https://www.php2rust.io/) · [All projects](https://github.com/php2rust)
+
+## Purpose
+
+The main purpose of php2rust is to support the migration of applications
+built on PHP's Symfony framework to Rust. The long-term goal is to replace
+all non-Rust code in those applications while preserving application behavior.
+
+Dependencies are ported as separate projects to keep the code modular,
+reduce complexity, and make each component easier to develop and maintain.
+
+**These ports are migration components, not drop-in replacements for PHP
+packages.** They provide building blocks for converting applications to Rust;
+they are not intended to be installed in an existing PHP application as
+package substitutes. Supported behavior is limited to each project's
+documented scope.
+
 An unofficial Rust port of [Twig](https://github.com/twigphp/Twig) 3.30.0,
 behaviour for behaviour: the same output, messages, errors and deprecations
 as the PHP library. Templates are compiled to Rust ahead of time, in a
@@ -94,3 +113,4 @@ same vectors.
 
 BSD-3-Clause, see [LICENSE](LICENSE). Twig's source and tests are
 copyright the Twig Team (BSD-3-Clause); the port keeps their notice.
+

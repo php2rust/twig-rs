@@ -57,3 +57,17 @@ limits and validation evidence when implementing each feature.
 Reuse the checkout's existing `target/` and incremental cache; do not
 create a fresh target directory for routine checks. Clean non-reusable
 build output when finished and ask the owner before creating a worktree.
+
+## Binary files
+
+Never add or commit binary files. No exceptions.
+
+This rule covers all tracked files, including executables, libraries, build
+output, archives, databases, raster images, fonts, media, and test fixtures.
+Use text SVG source for icons. Generate binary test data from source during
+tests and keep the generated files ignored. Do not use Git LFS or encode a
+binary file merely to bypass this rule.
+
+The rule applies to repository contents. Local builds and tests may create
+ignored binary output; never stage or commit that output.
+
