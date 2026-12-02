@@ -71,16 +71,12 @@
 
 use std::fmt::Write as _;
 
-use crate::{
-    callable::TwigCallable,
-    environment::Environment,
-    error::Error,
-    node::{
-        Attr, Key, Node, NodeClass,
-        expression::{RESERVED_NAME_PREFIX, constant},
-    },
-    util::callable_arguments::{Parameter, extract_arguments},
-};
+use crate::callable::TwigCallable;
+use crate::environment::Environment;
+use crate::error::Error;
+use crate::node::expression::{RESERVED_NAME_PREFIX, constant};
+use crate::node::{Attr, Key, Node, NodeClass};
+use crate::util::callable_arguments::{Parameter, extract_arguments};
 
 type R<T = String> = Result<T, Error>;
 

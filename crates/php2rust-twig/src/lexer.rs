@@ -22,12 +22,10 @@ use std::sync::Arc;
 use php_value::numeric::{Number, numeric_value};
 use symfony_deprecation_contracts::trigger_deprecation;
 
-use crate::{
-    error::Error,
-    source::{Source, normalize_newlines},
-    token::{Token, TokenType, TokenValue},
-    token_stream::{TokenStream, to_line},
-};
+use crate::error::Error;
+use crate::source::{Source, normalize_newlines};
+use crate::token::{Token, TokenType, TokenValue};
+use crate::token_stream::{TokenStream, to_line};
 
 /// The operator tokens of `CoreExtension::getExpressionParsers()`, in
 /// registration order (names, then aliases).

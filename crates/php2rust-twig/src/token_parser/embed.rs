@@ -2,13 +2,12 @@
 //!
 //! Upstream: twig/twig src/TokenParser/EmbedTokenParser.php
 
-use super::{TokenParser, include::parse_arguments, line_of};
-use crate::{
-    error::Error,
-    node::{Node, NodeClass, statement},
-    parser::{EndTest, Parser},
-    token::{Token, TokenType},
-};
+use super::include::parse_arguments;
+use super::{TokenParser, line_of};
+use crate::error::Error;
+use crate::node::{Node, NodeClass, statement};
+use crate::parser::{EndTest, Parser};
+use crate::token::{Token, TokenType};
 
 /// `EmbedTokenParser`.
 #[derive(Debug, Default)]

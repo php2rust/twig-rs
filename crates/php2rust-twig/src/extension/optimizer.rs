@@ -4,7 +4,8 @@
 //! Upstream: twig/twig src/Extension/OptimizerExtension.php
 
 use super::Extension;
-use crate::node_visitor::{NodeVisitor, optimizer::OptimizerNodeVisitor};
+use crate::node_visitor::NodeVisitor;
+use crate::node_visitor::optimizer::OptimizerNodeVisitor;
 
 /// `OptimizerExtension`.
 #[derive(Debug)]

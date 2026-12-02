@@ -9,13 +9,11 @@ use std::sync::Arc;
 use php_value::Value;
 
 use super::R;
-use crate::{
-    environment::Environment,
-    error::{Error, ErrorKind},
-    extension::sandbox::SandboxExtension,
-    sandbox::SecurityChecker,
-    source::Source,
-};
+use crate::environment::Environment;
+use crate::error::{Error, ErrorKind};
+use crate::extension::sandbox::SandboxExtension;
+use crate::sandbox::SecurityChecker;
+use crate::source::Source;
 
 /// `$env->getExtension(SandboxExtension::class)->getChecker()`.
 pub fn checker(env: &Environment) -> R<&SecurityChecker> {

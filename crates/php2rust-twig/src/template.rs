@@ -15,20 +15,19 @@
 //!
 //! Upstream: twig/twig src/Template.php src/TemplateWrapper.php
 
-use std::{
-    cell::RefCell,
-    collections::HashMap,
-    fmt,
-    rc::{Rc, Weak},
-    sync::Arc,
-};
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::fmt;
+use std::rc::{Rc, Weak};
+use std::sync::Arc;
 
 use php_value::{PhpArray, PhpObject, PhpString, Value};
 
-use crate::{
-    environment::Environment, error::Error, macro_namespace::MacroNamespace, source::Source,
-    twig_macro::TwigMacro,
-};
+use crate::environment::Environment;
+use crate::error::Error;
+use crate::macro_namespace::MacroNamespace;
+use crate::source::Source;
+use crate::twig_macro::TwigMacro;
 
 /// A template context: PHP's `array $context`.
 pub type Context = PhpArray;

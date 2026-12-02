@@ -8,16 +8,16 @@
 //!
 //! Upstream: twig/twig src/Sandbox/SecurityChecker.php
 
-use std::{
-    cell::{Cell, RefCell},
-    rc::Rc,
-    sync::Arc,
-};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 
 use php_value::{PhpArray, PhpObject, Value};
 
 use super::{SecurityPolicyInterface, SourcePolicyInterface, instance_of};
-use crate::{error::Error, runtime::core::iterator_to_array, source::Source};
+use crate::error::Error;
+use crate::runtime::core::iterator_to_array;
+use crate::source::Source;
 
 /// `SecurityChecker`.
 pub struct SecurityChecker {

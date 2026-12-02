@@ -14,10 +14,8 @@
 
 use std::rc::Rc;
 
-use twig::{
-    TwigCallable,
-    node::{Attr, Node, NodeClass},
-};
+use twig::TwigCallable;
+use twig::node::{Attr, Node, NodeClass};
 
 fn node_for_test(attributes: Vec<(&str, Attr)>) -> Node {
     Node::new(NodeClass::Node, Vec::new(), attributes, 0)

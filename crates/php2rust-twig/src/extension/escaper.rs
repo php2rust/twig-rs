@@ -9,11 +9,10 @@
 use std::rc::Rc;
 
 use super::Extension;
-use crate::{
-    callable::TwigCallable,
-    node::{Node, NodeClass},
-    token_parser::{TokenParser, auto_escape::AutoEscapeTokenParser},
-};
+use crate::callable::TwigCallable;
+use crate::node::{Node, NodeClass};
+use crate::token_parser::TokenParser;
+use crate::token_parser::auto_escape::AutoEscapeTokenParser;
 
 /// `EscaperExtension`.
 #[derive(Debug, Default)]

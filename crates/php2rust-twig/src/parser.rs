@@ -7,21 +7,21 @@
 //!
 //! Upstream: twig/twig src/Parser.php
 
-use std::{collections::HashMap, rc::Rc, sync::Arc};
+use std::collections::HashMap;
+use std::rc::Rc;
+use std::sync::Arc;
 
 use symfony_deprecation_contracts::trigger_deprecation;
 
-use crate::{
-    callable::TwigCallable,
-    environment::Environment,
-    error::{Error, ErrorKind},
-    expression_parser::{ExpressionParserType, ParserId, infix, prefix},
-    node::{Key, Node, NodeClass, statement},
-    node_visitor::{self, NodeVisitor},
-    source::Source,
-    token::{Token, TokenType},
-    token_stream::{TokenStream, to_line},
-};
+use crate::callable::TwigCallable;
+use crate::environment::Environment;
+use crate::error::{Error, ErrorKind};
+use crate::expression_parser::{ExpressionParserType, ParserId, infix, prefix};
+use crate::node::{Key, Node, NodeClass, statement};
+use crate::node_visitor::{self, NodeVisitor};
+use crate::source::Source;
+use crate::token::{Token, TokenType};
+use crate::token_stream::{TokenStream, to_line};
 
 /// A tag parser's end test: the tag (for the error message) and the
 /// `decide...End()` method.

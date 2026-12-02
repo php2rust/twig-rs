@@ -26,14 +26,12 @@ pub mod with;
 
 use std::rc::Rc;
 
-use crate::{
-    error::Error,
-    lexer::name_match_len,
-    node::{Node, expression},
-    parser::Parser,
-    token::{Token, TokenType},
-    token_stream::to_line,
-};
+use crate::error::Error;
+use crate::lexer::name_match_len;
+use crate::node::{Node, expression};
+use crate::parser::Parser;
+use crate::token::{Token, TokenType};
+use crate::token_stream::to_line;
 
 /// `TokenParserInterface`: parses one tag. `setParser()` is the `parser`
 /// argument of [`TokenParser::parse`].

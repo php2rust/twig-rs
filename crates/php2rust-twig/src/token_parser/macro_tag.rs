@@ -3,17 +3,12 @@
 //! Upstream: twig/twig src/TokenParser/MacroTokenParser.php
 
 use super::{TokenParser, error_here, line_of};
-use crate::{
-    error::Error,
-    node::{
-        Attr, Node, NodeClass,
-        expression::{self, RESERVED_NAME_PREFIX},
-        statement,
-    },
-    parser::{EndTest, Parser},
-    token::{Token, TokenType},
-    token_stream::to_line,
-};
+use crate::error::Error;
+use crate::node::expression::{self, RESERVED_NAME_PREFIX};
+use crate::node::{Attr, Node, NodeClass, statement};
+use crate::parser::{EndTest, Parser};
+use crate::token::{Token, TokenType};
+use crate::token_stream::to_line;
 
 /// `MacroTokenParser`.
 #[derive(Debug, Default)]

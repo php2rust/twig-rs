@@ -7,11 +7,9 @@
 use symfony_deprecation_contracts::trigger_deprecation;
 
 use super::NodeVisitor;
-use crate::{
-    environment::Environment,
-    error::Error,
-    node::{Attr, Node, NodeClass, statement},
-};
+use crate::environment::Environment;
+use crate::error::Error;
+use crate::node::{Attr, Node, NodeClass, statement};
 
 /// `OptimizerNodeVisitor::OPTIMIZE_ALL`.
 pub const OPTIMIZE_ALL: i64 = -1;

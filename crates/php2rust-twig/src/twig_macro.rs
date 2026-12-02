@@ -8,12 +8,16 @@
 //!
 //! Upstream: twig/twig src/TwigMacro.php
 
-use std::{fmt, rc::Rc};
+use std::fmt;
+use std::rc::Rc;
 
 use php_value::{Key, PhpArray, Value};
 use symfony_deprecation_contracts::trigger_deprecation;
 
-use crate::{environment::Environment, error::Error, source::Source, template::Template};
+use crate::environment::Environment;
+use crate::error::Error;
+use crate::source::Source;
+use crate::template::Template;
 
 /// A compiled macro body: the template, the environment, one slot per
 /// declared argument (`None` when the call does not give it), and the

@@ -7,19 +7,19 @@
 //!
 //! Upstream: twig/twig tests/ParserTest.php
 
-use std::{cell::RefCell, rc::Rc, sync::Arc};
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::sync::Arc;
 
-use twig::{
-    Environment, Source,
-    error::{Error, ErrorKind},
-    extension::Extension,
-    node::{Attr, Key, Node, NodeClass, expression, statement},
-    node_visitor::NodeVisitor,
-    parser::Parser,
-    token::{Token, TokenType},
-    token_parser::TokenParser,
-    token_stream::TokenStream,
-};
+use twig::error::{Error, ErrorKind};
+use twig::extension::Extension;
+use twig::node::{Attr, Key, Node, NodeClass, expression, statement};
+use twig::node_visitor::NodeVisitor;
+use twig::parser::Parser;
+use twig::token::{Token, TokenType};
+use twig::token_parser::TokenParser;
+use twig::token_stream::TokenStream;
+use twig::{Environment, Source};
 
 fn env() -> Environment {
     Environment::new(Vec::new())

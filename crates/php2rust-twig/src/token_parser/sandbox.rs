@@ -6,12 +6,10 @@
 use symfony_deprecation_contracts::trigger_deprecation;
 
 use super::{TokenParser, line_of};
-use crate::{
-    error::Error,
-    node::{Node, NodeClass, statement},
-    parser::{EndTest, Parser},
-    token::{Token, TokenType},
-};
+use crate::error::Error;
+use crate::node::{Node, NodeClass, statement};
+use crate::parser::{EndTest, Parser};
+use crate::token::{Token, TokenType};
 
 /// `SandboxTokenParser`.
 #[derive(Debug, Default)]

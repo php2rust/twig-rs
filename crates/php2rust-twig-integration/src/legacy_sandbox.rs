@@ -8,19 +8,13 @@
 // The callables share one signature (`fn(&Call, Vec<Value>) -> R`).
 #![allow(clippy::needless_pass_by_value)]
 
-use std::{
-    cell::Cell,
-    sync::{Arc, Weak},
-};
+use std::cell::Cell;
+use std::sync::{Arc, Weak};
 
-use php_value::{
-    PhpArray, PhpString,
-    value::{PhpObject, Thrown, Value},
-};
-use twig::{
-    Error,
-    runtime::{Call, R, bytes, s},
-};
+use php_value::value::{PhpObject, Thrown, Value};
+use php_value::{PhpArray, PhpString};
+use twig::Error;
+use twig::runtime::{Call, R, bytes, s};
 
 /// The namespace of the test's classes.
 pub const NS: &str = "Twig\\Tests\\Extension\\";

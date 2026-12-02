@@ -7,16 +7,13 @@
 // The callables share one signature (`fn(&Call, Vec<Value>) -> R`).
 #![allow(clippy::needless_pass_by_value)]
 
-use std::{cell::RefCell, rc::Rc};
+use std::cell::RefCell;
+use std::rc::Rc;
 
-use php_value::{
-    PhpArray, PhpString,
-    value::{PhpObject, Thrown, Value},
-};
-use twig::{
-    Environment,
-    runtime::{Call, R, bytes, s},
-};
+use php_value::value::{PhpObject, Thrown, Value};
+use php_value::{PhpArray, PhpString};
+use twig::Environment;
+use twig::runtime::{Call, R, bytes, s};
 
 /// `strtoupper($string)`.
 pub fn strtoupper(_call: &Call<'_>, arguments: Vec<Value>) -> R {

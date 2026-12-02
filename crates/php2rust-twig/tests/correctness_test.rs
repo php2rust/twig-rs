@@ -7,12 +7,11 @@
 
 use std::sync::Arc;
 
-use twig::{
-    Environment, Source,
-    error::ErrorKind,
-    node::{Node, expression, statement},
-    node_visitor::{self, NodeVisitor, correctness::CorrectnessNodeVisitor},
-};
+use twig::error::ErrorKind;
+use twig::node::{Node, expression, statement};
+use twig::node_visitor::correctness::CorrectnessNodeVisitor;
+use twig::node_visitor::{self, NodeVisitor};
+use twig::{Environment, Source};
 
 /// `traverse()`: the node as the body of a child template, through a
 /// traverser with the correctness visitor only.

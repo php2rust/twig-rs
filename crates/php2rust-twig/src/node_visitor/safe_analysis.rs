@@ -8,12 +8,10 @@ use std::collections::HashMap;
 use symfony_deprecation_contracts::trigger_deprecation;
 
 use super::NodeVisitor;
-use crate::{
-    callable::TwigCallable,
-    environment::Environment,
-    error::Error,
-    node::{Attr, Node, NodeClass, NodeInterface, WeakNode},
-};
+use crate::callable::TwigCallable;
+use crate::environment::Environment;
+use crate::error::Error;
+use crate::node::{Attr, Node, NodeClass, NodeInterface, WeakNode};
 
 /// A list of strategy names (`['html', 'js']`, `['all']`).
 pub type Safe = Vec<Vec<u8>>;

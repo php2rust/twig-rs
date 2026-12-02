@@ -6,13 +6,12 @@
 //!
 //! Upstream: twig/twig src/TokenStream.php
 
-use std::{fmt, sync::Arc};
+use std::fmt;
+use std::sync::Arc;
 
-use crate::{
-    error::Error,
-    source::Source,
-    token::{Token, TokenType},
-};
+use crate::error::Error;
+use crate::source::Source;
+use crate::token::{Token, TokenType};
 
 /// A token stream: the tokens of one template and a cursor.
 #[derive(Debug, Clone)]

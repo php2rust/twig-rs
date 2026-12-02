@@ -15,14 +15,13 @@ pub mod optimizer;
 pub mod sandbox;
 pub mod string_loader;
 
-use std::{collections::HashMap, rc::Rc};
+use std::collections::HashMap;
+use std::rc::Rc;
 
-use crate::{
-    callable::TwigCallable,
-    expression_parser::{ExpressionParser, ExpressionParsers},
-    node_visitor::NodeVisitor,
-    token_parser::TokenParser,
-};
+use crate::callable::TwigCallable;
+use crate::expression_parser::{ExpressionParser, ExpressionParsers};
+use crate::node_visitor::NodeVisitor;
+use crate::token_parser::TokenParser;
 
 /// `ExtensionInterface`: what an extension adds to the template language.
 pub trait Extension {

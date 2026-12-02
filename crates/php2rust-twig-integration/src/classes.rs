@@ -10,11 +10,9 @@
 
 use std::sync::Arc;
 
-use php_value::{
-    Key, PhpArray, PhpString,
-    args::Parameter,
-    value::{PhpObject, Thrown, Value},
-};
+use php_value::args::Parameter;
+use php_value::value::{PhpObject, Thrown, Value};
+use php_value::{Key, PhpArray, PhpString};
 
 fn s(text: &str) -> Value {
     Value::String(PhpString::from(text.as_bytes().to_vec()))

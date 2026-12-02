@@ -11,21 +11,22 @@
 //!
 //! Upstream: none
 
-use std::{collections::HashMap, rc::Rc};
+use std::collections::HashMap;
+use std::rc::Rc;
 
 use php_value::base64::decode;
 use serde_json::Value as Json;
-use twig::{
-    Autoescape, Environment, EnvironmentOptions, Source, TwigCallable,
-    callable::DeprecatedCallableInfo,
-    error::Error,
-    extension::{Extension, sandbox::SandboxExtension},
-    node::{Attr, Key, Node, expression, statement},
-    parser::Parser,
-    sandbox::SecurityPolicy,
-    token::{Token, TokenType},
-    token_parser::{TokenParser, sandbox::SandboxTokenParser},
-};
+use twig::callable::DeprecatedCallableInfo;
+use twig::error::Error;
+use twig::extension::Extension;
+use twig::extension::sandbox::SandboxExtension;
+use twig::node::{Attr, Key, Node, expression, statement};
+use twig::parser::Parser;
+use twig::sandbox::SecurityPolicy;
+use twig::token::{Token, TokenType};
+use twig::token_parser::TokenParser;
+use twig::token_parser::sandbox::SandboxTokenParser;
+use twig::{Autoescape, Environment, EnvironmentOptions, Source, TwigCallable};
 
 /// `TwigTestTokenParser_§`.
 struct FixtureTokenParser;

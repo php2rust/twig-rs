@@ -15,21 +15,21 @@ pub mod sandbox;
 pub mod string;
 pub mod string_loader;
 
+pub use std::rc::Rc;
 use std::sync::Arc;
 
 pub use php_value::{Key, PhpArray, PhpString, Value, ops};
-pub use std::rc::Rc;
 
-pub use crate::{
-    environment::Environment,
-    error::{Error, ErrorKind},
-    loader::{CompiledArrayLoader, TemplateLoader},
-    macro_namespace::MacroNamespace,
-    markup::Markup,
-    source::Source,
-    template::{BlockRef, Blocks, CompiledTemplate, Context, Macros, Template, TemplateWrapper},
-    twig_macro::TwigMacro,
+pub use crate::environment::Environment;
+pub use crate::error::{Error, ErrorKind};
+pub use crate::loader::{CompiledArrayLoader, TemplateLoader};
+pub use crate::macro_namespace::MacroNamespace;
+pub use crate::markup::Markup;
+pub use crate::source::Source;
+pub use crate::template::{
+    BlockRef, Blocks, CompiledTemplate, Context, Macros, Template, TemplateWrapper,
 };
+pub use crate::twig_macro::TwigMacro;
 
 /// A result of the runtime.
 pub type R<T = Value> = Result<T, Error>;

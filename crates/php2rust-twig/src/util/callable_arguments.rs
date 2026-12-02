@@ -10,14 +10,10 @@
 
 use symfony_deprecation_contracts::trigger_deprecation;
 
-use crate::{
-    callable::TwigCallable,
-    error::Error,
-    node::{
-        Attr, Key, Node, NodeClass,
-        expression::{array_of_class, constant},
-    },
-};
+use crate::callable::TwigCallable;
+use crate::error::Error;
+use crate::node::expression::{array_of_class, constant};
+use crate::node::{Attr, Key, Node, NodeClass};
 
 /// A parameter of a PHP callable, as reflection shows it.
 #[derive(Debug, Clone)]

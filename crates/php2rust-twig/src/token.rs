@@ -11,7 +11,10 @@
 
 use std::fmt;
 
-use php_value::{Value, compare::loose_equals, numeric::Number, string::PhpString};
+use php_value::Value;
+use php_value::compare::loose_equals;
+use php_value::numeric::Number;
+use php_value::string::PhpString;
 use symfony_deprecation_contracts::trigger_deprecation;
 
 /// `Token::*_TYPE`.

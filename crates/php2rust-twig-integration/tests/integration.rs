@@ -13,15 +13,16 @@
 //!
 //! Upstream: twig/twig tests/IntegrationTest.php src/Test/IntegrationTestCase.php
 
-use std::{collections::BTreeSet, rc::Rc, sync::Arc};
+use std::collections::BTreeSet;
+use std::rc::Rc;
+use std::sync::Arc;
 
-use php_value::{
-    Key, PhpArray, PhpString,
-    base64::decode,
-    value::{PhpObject, Value},
-};
+use php_value::base64::decode;
+use php_value::value::{PhpObject, Value};
+use php_value::{Key, PhpArray, PhpString};
 use serde_json::Value as Json;
-use twig::{Autoescape, Environment, EnvironmentOptions, loader::CompiledArrayLoader};
+use twig::loader::CompiledArrayLoader;
+use twig::{Autoescape, Environment, EnvironmentOptions};
 use twig_integration::extension::extensions;
 
 mod generated {

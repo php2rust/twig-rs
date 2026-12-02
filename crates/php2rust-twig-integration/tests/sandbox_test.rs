@@ -6,25 +6,21 @@
 //!
 //! Upstream: twig/twig tests/Sandbox/SandboxTest.php
 
-use std::{rc::Rc, sync::Arc};
+use std::rc::Rc;
+use std::sync::Arc;
 
-use php_value::{
-    PhpArray,
-    value::{PhpObject, Value},
-};
-use twig::{
-    Autoescape, Environment, EnvironmentOptions,
-    error::{Error, ErrorKind},
-    extension::{Extension, sandbox::SandboxExtension},
-    loader::{CompiledArrayLoader, CompiledEntry},
-    markup::Markup,
-    sandbox::{Sandbox, SecurityChecker, SecurityPolicy, SecurityPolicyInterface},
-    source::Source,
-};
-use twig_integration::{
-    sandbox::{SandboxTestObject, set_trusted_environment},
-    sandbox_extension::SandboxTestExtension,
-};
+use php_value::PhpArray;
+use php_value::value::{PhpObject, Value};
+use twig::error::{Error, ErrorKind};
+use twig::extension::Extension;
+use twig::extension::sandbox::SandboxExtension;
+use twig::loader::{CompiledArrayLoader, CompiledEntry};
+use twig::markup::Markup;
+use twig::sandbox::{Sandbox, SecurityChecker, SecurityPolicy, SecurityPolicyInterface};
+use twig::source::Source;
+use twig::{Autoescape, Environment, EnvironmentOptions};
+use twig_integration::sandbox::{SandboxTestObject, set_trusted_environment};
+use twig_integration::sandbox_extension::SandboxTestExtension;
 
 mod compiled {
     include!(concat!(env!("OUT_DIR"), "/sandbox_sets.rs"));

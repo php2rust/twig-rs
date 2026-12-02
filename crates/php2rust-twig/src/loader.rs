@@ -4,7 +4,9 @@
 //!
 //! Upstream: twig/twig src/Loader/LoaderInterface.php src/Loader/ArrayLoader.php
 
-use crate::{error::Error, source::Source, template::CompiledTemplate};
+use crate::error::Error;
+use crate::source::Source;
+use crate::template::CompiledTemplate;
 
 /// The compiled templates an environment can load.
 pub trait TemplateLoader {

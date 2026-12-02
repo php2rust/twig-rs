@@ -21,18 +21,18 @@
 // short names follow the PHP code.
 #![allow(clippy::needless_pass_by_value, clippy::many_single_char_names)]
 
-use std::{cmp::Ordering, fmt::Write as _, sync::Arc};
+use std::cmp::Ordering;
+use std::fmt::Write as _;
+use std::sync::Arc;
 
 use php_value::{Key, PhpArray, PhpObject, PhpString, Thrown, Value, ops};
 
 use super::{Call, R, string as mb};
-use crate::{
-    environment::Environment,
-    error::{Error, ErrorKind},
-    markup::Markup,
-    source::Source,
-    template::{ARRAY_CALL, METHOD_CALL},
-};
+use crate::environment::Environment;
+use crate::error::{Error, ErrorKind};
+use crate::markup::Markup;
+use crate::source::Source;
+use crate::template::{ARRAY_CALL, METHOD_CALL};
 
 /// The options of the core extension: `setDateFormat()`,
 /// `setNumberFormat()`, `setTimezone()`.

@@ -12,11 +12,9 @@ use std::fmt;
 
 use symfony_deprecation_contracts::trigger_deprecation;
 
-use crate::{
-    error::Error,
-    node::{Node, NodeClass},
-    parser::Parser,
-};
+use crate::error::Error;
+use crate::node::{Node, NodeClass};
+use crate::parser::Parser;
 
 /// Which of `TwigFilter`, `TwigFunction` and `TwigTest` a callable is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

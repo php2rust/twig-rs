@@ -5,10 +5,8 @@
 //!
 //! Upstream: twig/twig tests/NodeVisitor/SafeAnalysisTest.php
 
-use twig::{
-    Environment, Source,
-    node::{Node, WeakNode},
-};
+use twig::node::{Node, WeakNode};
+use twig::{Environment, Source};
 
 /// The `$collect` closure.
 fn collect(node: &Node, refs: &mut Vec<WeakNode>) {

@@ -12,7 +12,9 @@
 pub mod infix;
 pub mod prefix;
 
-use std::{cell::OnceCell, fmt, rc::Rc};
+use std::cell::OnceCell;
+use std::fmt;
+use std::rc::Rc;
 
 use symfony_deprecation_contracts::trigger_deprecation;
 

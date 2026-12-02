@@ -17,7 +17,8 @@
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-use std::{fmt::Write as _, rc::Rc};
+use std::fmt::Write as _;
+use std::rc::Rc;
 
 use serde_json::Value as Json;
 use twig::{Autoescape, Environment, EnvironmentOptions};
@@ -39,7 +40,7 @@ fn byte_lit(bytes: &[u8]) -> String {
         match b {
             b'"' => out.push_str("\\\""),
             b'\\' => out.push_str("\\\\"),
-            0x20..=0x7E => out.push(char::from(b)),
+            0x20..=0x7e => out.push(char::from(b)),
             _ => {
                 let _ = write!(out, "\\x{b:02x}");
             }

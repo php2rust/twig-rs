@@ -10,18 +10,14 @@
 use std::rc::Rc;
 
 use super::Extension;
-use crate::{
-    callable::{DeprecatedCallableInfo, TwigCallable},
-    error::Error,
-    expression_parser::{Associativity, ExpressionParser, ParserKind, PrecedenceChange},
-    node::{
-        Node, NodeClass,
-        expression::{self, ANY_CALL},
-    },
-    parser::Parser,
-    token_parser::{self, TokenParser},
-    util::callable_arguments::{Parameter, extract_arguments},
-};
+use crate::callable::{DeprecatedCallableInfo, TwigCallable};
+use crate::error::Error;
+use crate::expression_parser::{Associativity, ExpressionParser, ParserKind, PrecedenceChange};
+use crate::node::expression::{self, ANY_CALL};
+use crate::node::{Node, NodeClass};
+use crate::parser::Parser;
+use crate::token_parser::{self, TokenParser};
+use crate::util::callable_arguments::{Parameter, extract_arguments};
 
 /// `CoreExtension`.
 #[derive(Debug, Default)]

@@ -13,15 +13,13 @@
 
 use std::rc::Rc;
 
-use twig::{
-    Error, TwigCallable,
-    extension::Extension,
-    node::{Node, statement},
-    parser::Parser,
-    token::{Token, TokenType},
-    token_parser::{TokenParser, line_of},
-    util::callable_arguments::Parameter as P,
-};
+use twig::extension::Extension;
+use twig::node::{Node, statement};
+use twig::parser::Parser;
+use twig::token::{Token, TokenType};
+use twig::token_parser::{TokenParser, line_of};
+use twig::util::callable_arguments::Parameter as P;
+use twig::{Error, TwigCallable};
 
 const CLOSURE: Option<&str> = Some("{closure}");
 

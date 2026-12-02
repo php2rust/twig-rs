@@ -21,30 +21,26 @@
 )]
 #![allow(clippy::approx_constant, reason = "3.14 is the PHP test's value")]
 
-use std::{rc::Rc, sync::Arc};
+use std::rc::Rc;
+use std::sync::Arc;
 
-use php_value::{
-    PhpArray,
-    object::{ArrayIterator, ArrayObject},
-    value::{PhpObject, Thrown, Value},
-};
+use php_value::PhpArray;
+use php_value::object::{ArrayIterator, ArrayObject};
+use php_value::value::{PhpObject, Thrown, Value};
 use symfony_deprecation_contracts::collect;
-use twig::{
-    Autoescape, Environment, EnvironmentOptions,
-    error::{Error, ErrorKind},
-    extension::{Extension, sandbox::SandboxExtension, string_loader::StringLoaderExtension},
-    loader::{CompiledArrayLoader, CompiledEntry},
-    sandbox::{SecurityPolicy, SecurityPolicyInterface, SourcePolicyInterface},
-    source::Source,
+use twig::error::{Error, ErrorKind};
+use twig::extension::Extension;
+use twig::extension::sandbox::SandboxExtension;
+use twig::extension::string_loader::StringLoaderExtension;
+use twig::loader::{CompiledArrayLoader, CompiledEntry};
+use twig::sandbox::{SecurityPolicy, SecurityPolicyInterface, SourcePolicyInterface};
+use twig::source::Source;
+use twig::{Autoescape, Environment, EnvironmentOptions};
+use twig_integration::legacy_sandbox::{
+    ArrayLikeObject, ChildClass, ColumnObject, CyclicTraversableObject, FooObject, MagicCallObject,
+    MagicObject, StringablePlainObject, StringableTraversableObject, unsafe_test_calls,
 };
-use twig_integration::{
-    legacy_sandbox::{
-        ArrayLikeObject, ChildClass, ColumnObject, CyclicTraversableObject, FooObject,
-        MagicCallObject, MagicObject, StringablePlainObject, StringableTraversableObject,
-        unsafe_test_calls,
-    },
-    legacy_sandbox_extension::LegacySandboxTestExtension,
-};
+use twig_integration::legacy_sandbox_extension::LegacySandboxTestExtension;
 
 mod compiled {
     include!(concat!(env!("OUT_DIR"), "/legacy_sandbox_sets.rs"));

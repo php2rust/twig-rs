@@ -7,11 +7,14 @@
 //!
 //! Upstream: twig/twig src/Runtime/EscaperRuntime.php
 
-use std::{collections::HashMap, fmt, fmt::Write as _};
+use std::collections::HashMap;
+use std::fmt;
+use std::fmt::Write as _;
 
 use php_value::{PhpString, Value};
 
-use crate::{error::Error, markup::Markup};
+use crate::error::Error;
+use crate::markup::Markup;
 
 /// A custom escaper: the string and the charset.
 pub type EscaperFn = fn(&[u8], &[u8]) -> Result<Vec<u8>, Error>;
@@ -207,8 +210,8 @@ fn js(s: &str) -> Vec<u8> {
             let _ = write!(out, "\\u{codepoint:04X}");
         } else {
             let u = codepoint - 0x10000;
-            let high = 0xD800 | (u >> 10);
-            let low = 0xDC00 | (u & 0x3FF);
+            let high = 0xd800 | (u >> 10);
+            let low = 0xdc00 | (u & 0x3ff);
             let _ = write!(out, "\\u{high:04X}\\u{low:04X}");
         }
     }
@@ -245,7 +248,7 @@ fn html_attr(s: &str, relaxed: bool) -> Vec<u8> {
             .first()
             .copied()
             .map_or(0, u32::from);
-        if (first <= 0x1F && !matches!(c, '\t' | '\n' | '\r')) || (0x7F..=0x9F).contains(&first) {
+        if (first <= 0x1f && !matches!(c, '\t' | '\n' | '\r')) || (0x7f..=0x9f).contains(&first) {
             out.push_str("&#xFFFD;");
             continue;
         }

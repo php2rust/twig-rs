@@ -2,10 +2,12 @@
 //!
 //! Upstream: twig/twig src/Extension/DebugExtension.php
 
-use php_value::{PhpArray, PhpString, Value, var_dump::var_dump};
+use php_value::var_dump::var_dump;
+use php_value::{PhpArray, PhpString, Value};
 
 use super::{Call, R};
-use crate::{error::Error, template::TemplateWrapper};
+use crate::error::Error;
+use crate::template::TemplateWrapper;
 
 /// `DebugExtension::dump($env, $context, ...$vars)`: `var_dump()` of the
 /// arguments, or of the context without its templates; null when the

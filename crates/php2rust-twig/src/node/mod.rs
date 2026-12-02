@@ -18,16 +18,17 @@ pub mod class;
 pub mod expression;
 pub mod statement;
 
-use std::{
-    cell::RefCell,
-    fmt,
-    rc::{Rc, Weak},
-    sync::Arc,
-};
+use std::cell::RefCell;
+use std::fmt;
+use std::rc::{Rc, Weak};
+use std::sync::Arc;
 
 pub use class::{NodeClass, NodeInterface};
 
-use crate::{callable::TwigCallable, error::Error, source::Source, token::Token};
+use crate::callable::TwigCallable;
+use crate::error::Error;
+use crate::source::Source;
+use crate::token::Token;
 
 /// A child node's or array element's key: PHP's int or string array key.
 /// A string that is a canonical decimal int is stored as the int, as PHP

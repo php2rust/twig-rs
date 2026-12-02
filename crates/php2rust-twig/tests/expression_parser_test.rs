@@ -22,13 +22,11 @@
 
 use std::rc::Rc;
 
-use twig::{
-    Environment, Source, TwigCallable,
-    error::ErrorKind,
-    expression_parser::{ExpressionParser, ExpressionParserType, ParserKind},
-    extension::Extension,
-    node::{Node, NodeClass, expression},
-};
+use twig::error::ErrorKind;
+use twig::expression_parser::{ExpressionParser, ExpressionParserType, ParserKind};
+use twig::extension::Extension;
+use twig::node::{Node, NodeClass, expression};
+use twig::{Environment, Source, TwigCallable};
 
 /// `new Environment(new ArrayLoader(), ['cache' => false, 'autoescape' => false])`.
 fn env() -> Environment {

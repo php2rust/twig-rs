@@ -2,18 +2,15 @@
 //!
 //! Upstream: twig/twig src/ExpressionParser/Prefix/GroupingExpressionParser.php src/ExpressionParser/Prefix/LiteralExpressionParser.php src/ExpressionParser/Prefix/UnaryOperatorExpressionParser.php
 
-use super::{ExpressionParser, ParserKind, infix::constant_of};
-use crate::{
-    error::Error,
-    lexer::name_match_len,
-    node::{
-        Attr, Node, NodeClass,
-        expression::{self},
-    },
-    parser::Parser,
-    token::{Token, TokenType},
-    token_stream::to_line,
-};
+use super::infix::constant_of;
+use super::{ExpressionParser, ParserKind};
+use crate::error::Error;
+use crate::lexer::name_match_len;
+use crate::node::expression::{self};
+use crate::node::{Attr, Node, NodeClass};
+use crate::parser::Parser;
+use crate::token::{Token, TokenType};
+use crate::token_stream::to_line;
 
 fn line_of(token: &Token) -> i64 {
     to_line(token.line())

@@ -8,30 +8,32 @@
 //!
 //! Upstream: twig/twig src/Environment.php
 
-use std::{cell::RefCell, collections::HashMap, rc::Rc};
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::rc::Rc;
 
 use php_value::{PhpArray, PhpString, Value};
 
-use crate::{
-    callable::TwigCallable,
-    error::Error,
-    expression_parser::ExpressionParsers,
-    extension::{
-        Extension, ExtensionSet, core::CoreExtension, escaper::EscaperExtension,
-        optimizer::OptimizerExtension,
-    },
-    file_extension_escaping_strategy,
-    lexer::{Lexer, LexerOptions},
-    loader::TemplateLoader,
-    node::Node,
-    node_visitor::{self, NodeVisitor, optimizer::OptimizerNodeVisitor},
-    parser::Parser,
-    runtime::{core::CoreOptions, escaper::EscaperRuntime},
-    source::Source,
-    template::{Context, Template, TemplateWrapper},
-    token_parser::TokenParser,
-    token_stream::TokenStream,
-};
+use crate::callable::TwigCallable;
+use crate::error::Error;
+use crate::expression_parser::ExpressionParsers;
+use crate::extension::core::CoreExtension;
+use crate::extension::escaper::EscaperExtension;
+use crate::extension::optimizer::OptimizerExtension;
+use crate::extension::{Extension, ExtensionSet};
+use crate::file_extension_escaping_strategy;
+use crate::lexer::{Lexer, LexerOptions};
+use crate::loader::TemplateLoader;
+use crate::node::Node;
+use crate::node_visitor::optimizer::OptimizerNodeVisitor;
+use crate::node_visitor::{self, NodeVisitor};
+use crate::parser::Parser;
+use crate::runtime::core::CoreOptions;
+use crate::runtime::escaper::EscaperRuntime;
+use crate::source::Source;
+use crate::template::{Context, Template, TemplateWrapper};
+use crate::token_parser::TokenParser;
+use crate::token_stream::TokenStream;
 
 /// `Environment::VERSION`.
 pub const VERSION: &str = "3.30.0";

@@ -6,17 +6,13 @@
 use symfony_deprecation_contracts::trigger_deprecation;
 
 use super::{ExpressionParser, ParserKind};
-use crate::{
-    error::Error,
-    lexer::name_match_len,
-    node::{
-        Attr, Key, Node, NodeClass,
-        expression::{self, ANY_CALL, ARRAY_CALL, METHOD_CALL, MacroName},
-    },
-    parser::Parser,
-    token::{Token, TokenType, TokenValue},
-    token_stream::to_line,
-};
+use crate::error::Error;
+use crate::lexer::name_match_len;
+use crate::node::expression::{self, ANY_CALL, ARRAY_CALL, METHOD_CALL, MacroName};
+use crate::node::{Attr, Key, Node, NodeClass};
+use crate::parser::Parser;
+use crate::token::{Token, TokenType, TokenValue};
+use crate::token_stream::to_line;
 
 fn line_of(token: &Token) -> i64 {
     to_line(token.line())

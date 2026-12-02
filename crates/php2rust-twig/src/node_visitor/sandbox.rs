@@ -12,14 +12,13 @@
 //! Upstream: twig/twig src/NodeVisitor/SandboxNodeVisitor.php src/Node/CoercesChildrenToStringInterface.php
 
 use super::{NodeVisitor, truthy_tag};
-use crate::{
-    callable::TwigCallable,
-    environment::Environment,
-    error::Error,
-    node::{Attr, Key, Node, NodeClass, NodeInterface, statement},
-    template::ARRAY_CALL,
-    util::{callable_arguments::Parameter, callable_parameters},
-};
+use crate::callable::TwigCallable;
+use crate::environment::Environment;
+use crate::error::Error;
+use crate::node::{Attr, Key, Node, NodeClass, NodeInterface, statement};
+use crate::template::ARRAY_CALL;
+use crate::util::callable_arguments::Parameter;
+use crate::util::callable_parameters;
 
 /// Names in first-use order with the line of the first use.
 type Used = Vec<(Vec<u8>, i64)>;

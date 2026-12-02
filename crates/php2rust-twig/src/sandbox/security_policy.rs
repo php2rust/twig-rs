@@ -14,10 +14,8 @@ use php_value::PhpObject;
 use symfony_deprecation_contracts::trigger_deprecation;
 
 use super::{SecurityPolicyInterface, instance_of};
-use crate::{
-    error::{Error, ErrorKind},
-    markup::Markup,
-};
+use crate::error::{Error, ErrorKind};
+use crate::markup::Markup;
 
 /// `SecurityPolicy`.
 #[derive(Debug, Default)]

@@ -7,11 +7,10 @@
 
 use std::sync::Arc;
 
-use super::{
-    Attr, Key, Node, NodeClass,
-    expression::{self, RESERVED_NAME_PREFIX},
-};
-use crate::{error::Error, source::Source};
+use super::expression::{self, RESERVED_NAME_PREFIX};
+use super::{Attr, Key, Node, NodeClass};
+use crate::error::Error;
+use crate::source::Source;
 
 fn key(name: &str) -> Key {
     Key::Str(name.as_bytes().to_vec())

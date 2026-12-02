@@ -3,18 +3,17 @@
 //!
 //! Upstream: twig/twig src/MacroNamespace.php
 
-use std::{fmt, rc::Rc};
+use std::fmt;
+use std::rc::Rc;
 
 use php_value::{PhpArray, Value};
 use symfony_deprecation_contracts::trigger_deprecation;
 
-use crate::{
-    environment::Environment,
-    error::Error,
-    source::Source,
-    template::{Context, Template},
-    twig_macro::TwigMacro,
-};
+use crate::environment::Environment;
+use crate::error::Error;
+use crate::source::Source;
+use crate::template::{Context, Template};
+use crate::twig_macro::TwigMacro;
 
 /// A macro name as given, and as declared.
 type NamePair = (Vec<u8>, Vec<u8>);

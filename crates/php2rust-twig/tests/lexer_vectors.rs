@@ -10,7 +10,8 @@
 
 use php_value::base64::decode;
 use serde_json::Value as Json;
-use twig::{Lexer, LexerOptions, Source, TokenValue, token::TokenType};
+use twig::token::TokenType;
+use twig::{Lexer, LexerOptions, Source, TokenValue};
 
 fn bytes(json: &Json) -> Vec<u8> {
     decode(json.as_str().expect("base64").as_bytes())

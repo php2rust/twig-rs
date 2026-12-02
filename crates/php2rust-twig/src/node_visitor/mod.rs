@@ -19,7 +19,9 @@ pub mod optimizer;
 pub mod safe_analysis;
 pub mod sandbox;
 
-use crate::{environment::Environment, error::Error, node::Node};
+use crate::environment::Environment;
+use crate::error::Error;
+use crate::node::Node;
 
 /// `NodeVisitorInterface`.
 pub trait NodeVisitor {

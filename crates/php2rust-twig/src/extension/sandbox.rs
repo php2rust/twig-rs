@@ -14,12 +14,12 @@ use std::rc::Rc;
 use symfony_deprecation_contracts::trigger_deprecation;
 
 use super::Extension;
-use crate::{
-    node_visitor::{NodeVisitor, sandbox::SandboxNodeVisitor},
-    sandbox::{SecurityChecker, SecurityPolicyInterface, SourcePolicyInterface},
-    source::Source,
-    token_parser::{TokenParser, sandbox::SandboxTokenParser},
-};
+use crate::node_visitor::NodeVisitor;
+use crate::node_visitor::sandbox::SandboxNodeVisitor;
+use crate::sandbox::{SecurityChecker, SecurityPolicyInterface, SourcePolicyInterface};
+use crate::source::Source;
+use crate::token_parser::TokenParser;
+use crate::token_parser::sandbox::SandboxTokenParser;
 
 /// `SandboxExtension`.
 #[derive(Debug)]

@@ -19,7 +19,8 @@
 //!
 //! Upstream: twig/twig src/Error/Error.php src/Error/SyntaxError.php src/Error/LoaderError.php src/Error/RuntimeError.php src/Sandbox/SecurityError.php src/Sandbox/SecurityNotAllowedTagError.php src/Sandbox/SecurityNotAllowedFilterError.php src/Sandbox/SecurityNotAllowedFunctionError.php src/Sandbox/SecurityNotAllowedTestError.php src/Sandbox/SecurityNotAllowedMethodError.php src/Sandbox/SecurityNotAllowedPropertyError.php
 
-use std::{fmt, sync::Arc};
+use std::fmt;
+use std::sync::Arc;
 
 use crate::source::Source;
 
