@@ -1,0 +1,15 @@
+fixture	case	status	reason
+functions/template_from_string_error_php80.test	0	condition_skip	PHP recorder condition false
+regression/simple_xml_element.test	0	condition_skip	PHP recorder condition false
+regression/iterator_to_array.test	0	unsupported_option	use_yield option unsupported by Rust compiler
+expressions/array.test	0	unsupported_data	SplObjectStorage
+expressions/set.test	0	unsupported_data	anonymous IteratorAggregate
+filters/filter.test	0	unsupported_data	SimpleXMLElement
+filters/find.test	0	unsupported_data	SimpleXMLElement
+filters/length.test	0	unsupported_data	SimpleXMLElement
+filters/slice.test	0	unsupported_data	SimpleXMLElement
+tests/empty.test	0	unsupported_data	CallbackFilterIterator
+tests/in.test	0	unsupported_data	SplFileInfo and resource
+tests/in_with_iterator.test	0	unsupported_data	truncated cyclic or shared object state
+tests/in_with_objects.test	0	unsupported_data	truncated cyclic or shared object state
+expressions/matches_error_execution.test	0	pending	php-pcre does not support LIMIT_MATCH according to pending list; harness accepts any failure

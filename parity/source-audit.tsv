@@ -1,0 +1,60 @@
+upstream file	status	notes
+src/Cache/CacheInterface.php	reviewed_with_findings	No matching cache contract; see AUDIT.md
+src/Cache/RemovableCacheInterface.php	reviewed_with_findings	No matching removable cache contract; see AUDIT.md
+src/Cache/ChainCache.php	reviewed_with_findings	Ordered lookup and write/remove fanout unported; see AUDIT.md
+src/Cache/FilesystemCache.php	reviewed_with_findings	Filesystem cache and bytecode invalidation have no documented runtime equivalent; see AUDIT.md
+src/Cache/ReadOnlyFilesystemCache.php	reviewed_with_findings	Read-only filesystem cache contract unported; see AUDIT.md
+src/Cache/NullCache.php	reviewed_with_findings	Null cache public contract unported; see AUDIT.md
+src/Loader/ChainLoader.php	reviewed_with_findings	Ordered loader composition and cache/error behavior unported; see AUDIT.md
+src/Loader/FilesystemLoader.php	reviewed_with_findings	Filesystem loader and path behavior need build-time or runtime equivalent; see AUDIT.md
+src/BlockChain.php	reviewed_with_findings	No equivalent found; dynamic lineage ownership and sandbox behavior require tests
+src/ExpressionParser.php	reviewed_with_findings	Legacy parser facade and deprecations distinct from modern parser machinery
+src/OperatorPrecedenceChange.php	reviewed_with_findings	Legacy constructor deprecation missing despite related precedence data
+src/Node/NameDeprecation.php	reviewed_with_findings	Node module explicitly does not track deprecated names
+src/Extension/GlobalsInterface.php	reviewed_with_findings	Related extension globals exist; compare merge and mutation semantics
+src/Extension/LastModifiedExtensionInterface.php	reviewed_with_findings	Extension timestamp cache invalidation has no documented cache equivalent
+src/Extension/RuntimeExtensionInterface.php	reviewed_with_findings	PHP marker; assess runtime-loader and type-discovery boundary
+src/Attribute/AsTwigFilter.php	reviewed_with_findings	Repeatable attribute and callable options need metadata equivalent
+src/Attribute/AsTwigFunction.php	reviewed_with_findings	Repeatable attribute and callable options need metadata equivalent
+src/Attribute/AsTwigTest.php	reviewed_with_findings	Repeatable attribute and callable options need metadata equivalent
+src/Attribute/FirstClassTwigCallableReady.php	reviewed_with_findings	PHP custom-node constructor compatibility marker; assess conversion boundary
+src/Attribute/YieldReady.php	reviewed_with_findings	PHP yield-readiness marker; assess custom-node conversion boundary
+src/Extension/AttributeExtension.php	reviewed_with_findings	Reflection-based callable discovery and option validation need equivalent
+src/Extension/StagingExtension.php	reviewed_with_findings	Compare mutable registration ordering and duplicate errors with Rust registry
+src/RuntimeLoader/RuntimeLoaderInterface.php	reviewed_with_findings	Class-keyed lazy runtime object loader contract not found
+src/RuntimeLoader/ContainerRuntimeLoader.php	reviewed_with_findings	PSR-container class lookup and lazy runtime loading not found
+src/RuntimeLoader/FactoryRuntimeLoader.php	reviewed_with_findings	Class-keyed factory runtime loader not found
+src/Extension/SandboxBridgeExtension.php	reviewed_with_findings	render_sandboxed registration and safety callback not found
+src/Runtime/SandboxBridgeRuntime.php	reviewed_with_findings	Dedicated sandbox forwarding function not found
+src/Node/Expression/FunctionNode/RenderSandboxedFunction.php	reviewed_with_findings	Validate literal safety strategy and runtime argument removal; no equivalent found
+src/Node/Expression/Binary/BinaryInterface.php	reviewed_with_findings	Compare binary constructor contract and custom-node extensibility
+src/Node/Expression/Unary/UnaryInterface.php	reviewed_with_findings	Compare unary constructor contract and custom-node extensibility
+src/Node/Expression/OperatorEscapeInterface.php	reviewed_with_findings	Rust enum and visitor analogue exist; compare implementers and custom nodes
+src/Node/Expression/ReturnArrayInterface.php	reviewed_with_findings	Rust interface enum exists; compare implementer membership
+src/Node/Expression/ReturnBoolInterface.php	reviewed_with_findings	Rust interface enum exists; compare implementer membership
+src/Node/Expression/ReturnNumberInterface.php	reviewed_with_findings	Rust interface enum exists; compare implementer membership
+src/Node/Expression/ReturnPrimitiveTypeInterface.php	reviewed_with_findings	Rust interface enum exists; compare implementer membership
+src/Node/Expression/ReturnStringInterface.php	reviewed_with_findings	Rust interface enum exists; compare implementer membership
+src/Node/Expression/SupportDefinedTestDeprecationTrait.php	reviewed_with_findings	Defined-test state exists but legacy attribute warnings need validation
+src/Node/Expression/SupportDefinedTestInterface.php	reviewed_with_findings	Rust interface and defined-test state exist; compare all implementers
+src/Node/NodeCaptureInterface.php	reviewed_with_findings	Rust interface enum consumed by correctness visitor; compare implementers
+src/Node/NodeOutputInterface.php	reviewed_with_findings	Rust interface enum consumed by correctness visitor; compare implementers
+src/Node/Expression/Variable/AssignTemplateVariable.php	reviewed_with_findings	Class metadata exists; compare deprecated constructor behavior
+src/Node/Expression/Variable/TemplateVariable.php	reviewed_with_findings	Class metadata exists; compare subclass-specific constructor deprecation
+src/Util/DeprecationCollector.php	reviewed_with_findings	Public directory and iterable parsing deprecation collector not found
+src/Util/TemplateDirIterator.php	reviewed_with_findings	Public template-directory iterator not found
+src/Test/NodeTestCase.php	reviewed_with_findings	Upstream PHP compile assertion helper has no direct Rust counterpart
+src/TwigCallableInterface.php	reviewed_with_findings	Compare custom implementations and callable metadata to concrete Rust type
+src/Extension/ProfilerExtension.php	reviewed_with_findings	Profile stack and enter/leave instrumentation not found
+src/Profiler/Node/EnterProfileNode.php	reviewed_with_findings	Generated profile-entry instrumentation not found
+src/Profiler/Node/LeaveProfileNode.php	reviewed_with_findings	Generated profile-exit instrumentation not found
+src/Profiler/NodeVisitor/ProfilerNodeVisitor.php	reviewed_with_findings	Template block and macro profiling instrumentation not found
+src/Profiler/Profile.php	reviewed_with_findings	Profile tree timing memory reset and serialization not found
+src/Profiler/Dumper/BaseDumper.php	reviewed_with_findings	Recursive profile tree and duration rendering not found
+src/Profiler/Dumper/BlackfireDumper.php	reviewed_with_findings	Blackfire edge aggregation output not found
+src/Profiler/Dumper/HtmlDumper.php	reviewed_with_findings	Escaped HTML profile rendering not found
+src/Profiler/Dumper/TextDumper.php	reviewed_with_findings	Text profile rendering not found
+src/Resources/core.php	reviewed_with_findings	Legacy function warnings and caller-source sandbox resolution have no mapped wrappers; underlying runtime coverage varies
+src/Resources/debug.php	reviewed_with_findings	Legacy twig_var_dump warning and delegation not represented by modern runtime entry point
+src/Resources/escaper.php	reviewed_with_findings	Raw escape and safety wrappers each emit legacy deprecation
+src/Resources/string_loader.php	reviewed_with_findings	Legacy wrapper emits warning and delegates to runtime string loader

@@ -38,3 +38,20 @@ Templates are compiled to Rust ahead of time; the runtime runs them.
 - Small commits named after the PHP file or the area.
 - Keep the BSD-3-Clause licence and the Twig Team's copyright line. No
   wording that suggests the Twig Team or Symfony endorses this work.
+
+## Audit and remaining work
+
+Before continuing the port, consult `PLAN.md` and `AUDIT.md`. The core
+upstream test ledger is `parity/twig/twig.tsv`; assertion comparisons are
+in `parity/ported-test-audit.tsv`, excluded-test reasons in
+`parity/na-test-audit.tsv`, pending-test inventory in
+`parity/pending-test-audit.tsv`, and unmapped core source review in
+`parity/source-audit.tsv`. Fixture exclusions are in
+`parity/fixture-audit.tsv`. Extra packages have separate parity ledgers.
+The audit is unfinished: an inventoried or reviewed row is not proof of
+behavioral parity. Preserve upstream assertions and record unresolved
+limits and validation evidence when implementing each feature.
+
+Reuse the checkout's existing `target/` and incremental cache; do not
+create a fresh target directory for routine checks. Clean non-reusable
+build output when finished and ask the owner before creating a worktree.
