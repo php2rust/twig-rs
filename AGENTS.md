@@ -33,8 +33,10 @@ Templates are compiled to Rust ahead of time; the runtime runs them.
   main thread 1 MB. Check with `ulimit -s 1024`.
 - Avoid file names that Windows reserves (`nul`, `con`, `aux`, ...).
 - Keep `publish = false` until the owner decides to publish.
-- Run `python scripts/dev_check.py full` before a push. There is no hosted
-  CI; do not add GitHub workflows.
+- Run `python scripts/port_check.py` before a push: `cargo +nightly fmt
+  --check`, clippy `-D warnings`, `cargo test --workspace --all-features`,
+  the script tests and the sources, parity and classes checks (it reuses
+  `dev_check.py full`). There is no hosted CI; do not add GitHub workflows.
 - Small commits named after the PHP file or the area.
 - Keep the BSD-3-Clause licence and the Twig Team's copyright line. No
   wording that suggests the Twig Team or Symfony endorses this work.
