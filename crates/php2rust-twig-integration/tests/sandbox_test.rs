@@ -6,8 +6,6 @@
 //!
 //! Upstream: twig/twig tests/Sandbox/SandboxTest.php
 
-#![allow(non_snake_case, clippy::unwrap_used, clippy::expect_used)]
-
 use std::{rc::Rc, sync::Arc};
 
 use php_value::{

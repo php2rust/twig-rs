@@ -12,7 +12,6 @@
 //! `data/integration_pending.txt` must still fail: the list stays exact.
 //!
 //! Upstream: twig/twig tests/IntegrationTest.php src/Test/IntegrationTestCase.php
-#![allow(non_snake_case, clippy::unwrap_used, clippy::expect_used)]
 
 use std::{collections::BTreeSet, rc::Rc, sync::Arc};
 
