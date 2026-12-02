@@ -81,6 +81,8 @@ branches_sharing_code = "warn"
 or_fun_call = "warn"
 # `let x = if .. { a } else { b };` instead of a `let mut` set in an `if`.
 useless_let_if_seq = "warn"
+# `Self` instead of repeating the type name inside its own impl.
+use_self = "warn"
 
 # Not enabled: exhaustive_enums and exhaustive_structs
 # (#apply-non_exhaustive-to-publicly-exposed-enums). They protect published APIs from

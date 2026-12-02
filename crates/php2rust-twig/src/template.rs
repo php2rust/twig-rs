@@ -202,12 +202,12 @@ pub struct Template {
     /// [`Environment::id`] of the environment that loaded it.
     env_id: usize,
     source: Arc<Source>,
-    this: Weak<Template>,
+    this: Weak<Self>,
     /// `$this->parent`: `None` is null (not resolved yet), `Some(None)`
     /// is `false`.
     #[allow(clippy::option_option)]
-    parent: RefCell<Option<Option<Rc<Template>>>>,
-    parents: RefCell<Vec<(Vec<u8>, Rc<Template>)>>,
+    parent: RefCell<Option<Option<Rc<Self>>>>,
+    parents: RefCell<Vec<(Vec<u8>, Rc<Self>)>>,
     blocks: RefCell<Blocks>,
     traits: RefCell<Blocks>,
     trait_aliases: RefCell<HashMap<Vec<u8>, Vec<u8>>>,

@@ -237,7 +237,7 @@ fn array_index_of(value: &Attr) -> Option<i64> {
 impl Node {
     /// `ArrayExpression::getKeyValuePairs()`.
     #[must_use]
-    pub fn key_value_pairs(&self) -> Vec<(Node, Node)> {
+    pub fn key_value_pairs(&self) -> Vec<(Self, Self)> {
         let nodes = self.child_nodes();
         nodes
             .chunks(2)
@@ -250,7 +250,7 @@ impl Node {
 
     /// `ArrayExpression::hasElement()`.
     #[must_use]
-    pub fn has_element(&self, key: &Node) -> bool {
+    pub fn has_element(&self, key: &Self) -> bool {
         let wanted = key.repr();
         self.key_value_pairs()
             .iter()
@@ -276,7 +276,7 @@ impl Node {
     }
 
     /// `ArrayExpression::addElement()`.
-    pub fn add_element(&self, value: Node, key: Option<Node>) {
+    pub fn add_element(&self, value: Self, key: Option<Self>) {
         let key = key.unwrap_or_else(|| {
             let index = self.index().saturating_add(1);
             self.set_index(index);

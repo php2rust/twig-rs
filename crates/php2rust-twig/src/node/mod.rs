@@ -114,7 +114,7 @@ pub enum Attr {
     Float(f64),
     Str(Vec<u8>),
     /// A PHP array.
-    Array(Vec<(Key, Attr)>),
+    Array(Vec<(Key, Self)>),
     /// A `TwigFilter`, `TwigFunction` or `TwigTest`.
     Callable(Rc<TwigCallable>),
     /// A node used as a value (`embedded_templates`, a dynamic macro name).
@@ -320,7 +320,7 @@ impl Node {
     #[must_use]
     pub fn new(
         class: NodeClass,
-        nodes: Vec<(Key, Node)>,
+        nodes: Vec<(Key, Self)>,
         attributes: Vec<(&str, Attr)>,
         lineno: i64,
     ) -> Self {
@@ -344,13 +344,13 @@ impl Node {
 
     /// `new Nodes($nodes, $lineno)`.
     #[must_use]
-    pub fn nodes(nodes: Vec<(Key, Node)>, lineno: i64) -> Self {
+    pub fn nodes(nodes: Vec<(Key, Self)>, lineno: i64) -> Self {
         Self::new(NodeClass::Nodes, nodes, Vec::new(), lineno)
     }
 
     /// `new Nodes([$a, $b, ...], $lineno)`: a list keyed 0, 1, ...
     #[must_use]
-    pub fn list(nodes: Vec<Node>, lineno: i64) -> Self {
+    pub fn list(nodes: Vec<Self>, lineno: i64) -> Self {
         Self::nodes(
             nodes
                 .into_iter()
@@ -511,7 +511,7 @@ impl Node {
     }
 
     /// `getNode()`, `None` where upstream throws.
-    pub fn node(&self, name: impl Into<Key>) -> Option<Node> {
+    pub fn node(&self, name: impl Into<Key>) -> Option<Self> {
         let name = name.into();
         self.0
             .borrow()
@@ -522,7 +522,7 @@ impl Node {
     }
 
     /// `getNode()` or upstream's `LogicException`.
-    pub fn get_node(&self, name: impl Into<Key>) -> Result<Node, Error> {
+    pub fn get_node(&self, name: impl Into<Key>) -> Result<Self, Error> {
         let name = name.into();
         self.node(name.clone()).ok_or_else(|| {
             Error::logic(format!(
@@ -534,7 +534,7 @@ impl Node {
 
     /// `setNode()`: replaces in place or appends, and gives the node this
     /// node's source.
-    pub fn set_node(&self, name: impl Into<Key>, node: Node) -> Result<(), Error> {
+    pub fn set_node(&self, name: impl Into<Key>, node: Self) -> Result<(), Error> {
         let name = name.into();
         match self.class() {
             NodeClass::EmptyNode => return Err(Error::logic("EmptyNode cannot have children.")),
@@ -560,7 +560,7 @@ impl Node {
 
     /// Appends a child without the checks of `setNode()` (an
     /// `array_push()` on `$this->nodes`).
-    pub(crate) fn push_node(&self, name: Key, node: Node) {
+    pub(crate) fn push_node(&self, name: Key, node: Self) {
         self.0.borrow_mut().nodes.push((name, node));
     }
 
@@ -578,13 +578,13 @@ impl Node {
 
     /// `getIterator()`: the children with their keys.
     #[must_use]
-    pub fn children(&self) -> Vec<(Key, Node)> {
+    pub fn children(&self) -> Vec<(Key, Self)> {
         self.0.borrow().nodes.clone()
     }
 
     /// The child nodes without their keys.
     #[must_use]
-    pub fn child_nodes(&self) -> Vec<Node> {
+    pub fn child_nodes(&self) -> Vec<Self> {
         self.0
             .borrow()
             .nodes
@@ -708,7 +708,7 @@ impl Node {
     }
 
     /// `NodeDocumentation::move($source, $target)`.
-    pub fn move_documentation(&self, target: &Node) {
+    pub fn move_documentation(&self, target: &Self) {
         if let Some(mut documentation) = self.documentation() {
             if let Some(current) = target.documentation() {
                 documentation.push(b'\n');
