@@ -5,9 +5,9 @@ This is an audit and implementation worklist for the pinned Twig 3.30.0 port, no
 ## Audit to finish
 
 1. Complete review of mapped-but-partial source classes and their public APIs. The initial comparisons of the 59 unmapped core source rows are tracked in `parity/source-audit.tsv`; listed follow-up checks remain open.
-2. Review the 482 pending core test methods and their providers using `parity/pending-test-audit.tsv`; classify real capability gaps, PHP-only syntax/runtime boundaries, and cases already covered elsewhere with evidence. Forty-seven inherited `NodeTestCase::testCompile` methods require review of the individual provider and translation of its assertion intent.
+2. The 482 pending core test methods and their providers have received initial coverage review in `parity/pending-test-audit.tsv`. Follow up by classifying actual capability gaps, PHP-only boundaries, and cases already covered elsewhere with direct evidence; translate the 47 inherited `NodeTestCase::testCompile` assertions to Rust behavior.
 3. Review every integration fixture exclusion and confirm the PHP recorder and Rust harness preserve upstream expected output, errors and deprecations. Separate platform skips, unsupported data and known failures, and independently verify the upstream fixture inventory.
-4. Complete source, tests and fixture audits for Twig extra packages, including all seven packages in the pinned upstream Twig repository and the separately pinned installed package checkouts. The four separate package test ledgers contain 44 pending methods; they do not include all extra-package fixtures.
+4. Complete source, tests and fixture audits for Twig extra packages, including all eight extra directories in the pinned upstream Twig repository and the separately pinned installed package checkouts. The four separate package test ledgers contain 44 pending methods; they do not include all extra-package fixtures.
 5. Reconcile the test ledger, source maps, package inventory, crate contract and known differences with findings. Record open questions and prioritized dependencies without treating reviewed rows as passed tests.
 
 ## Implementation order after the audit

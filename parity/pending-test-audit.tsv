@@ -68,30 +68,30 @@ tests/Cache/ReadOnlyFilesystemTest.php	ReadOnlyFilesystemTest::testGetTimestampM
 tests/Cache/ReadOnlyFilesystemTest.php	ReadOnlyFilesystemTest::testLoad	cache	tests/Cache/ReadOnlyFilesystemTest.php:49	source_reviewed_coverage_gap
 tests/Cache/ReadOnlyFilesystemTest.php	ReadOnlyFilesystemTest::testLoadMissing	cache	tests/Cache/ReadOnlyFilesystemTest.php:66	source_reviewed_coverage_gap
 tests/Cache/ReadOnlyFilesystemTest.php	ReadOnlyFilesystemTest::testWrite	cache	tests/Cache/ReadOnlyFilesystemTest.php:77	source_reviewed_coverage_gap
-tests/CallMacroTest.php	CallMacroTest::testCallMacroLooksCaseMismatchedMacrosUpInParentTemplates	template_and_macros	tests/CallMacroTest.php:103	inventoried
-tests/CallMacroTest.php	CallMacroTest::testCallMacroLooksMacrosUpInParentTemplates	template_and_macros	tests/CallMacroTest.php:63	inventoried
-tests/CallMacroTest.php	CallMacroTest::testCallMacroPrefersAMacroActuallyNamedWithThePrefix	template_and_macros	tests/CallMacroTest.php:152	inventoried
-tests/CallMacroTest.php	CallMacroTest::testCallMacroResolvesALegacyPrefixedNameWithADeprecation	template_and_macros	tests/CallMacroTest.php:137	inventoried
-tests/CallMacroTest.php	CallMacroTest::testCallMacroResolvesPositionalAndNamedArguments	template_and_macros	tests/CallMacroTest.php:31	inventoried
-tests/CallMacroTest.php	CallMacroTest::testCallMacroThrowsForAnUnknownMacro	template_and_macros	tests/CallMacroTest.php:190	inventoried
-tests/CallMacroTest.php	CallMacroTest::testCallMacroThrowsWithThePrefixedNameWhenNeitherNameExists	template_and_macros	tests/CallMacroTest.php:165	inventoried
-tests/CallMacroTest.php	CallMacroTest::testCallingAMacroOnItsOwnReportsMacrosImportedInTheTemplateBody	template_and_macros	tests/CallMacroTest.php:223	inventoried
-tests/CallMacroTest.php	CallMacroTest::testCallingAMacroWithACaseMismatchedNameTriggersADeprecation	template_and_macros	tests/CallMacroTest.php:86	inventoried
-tests/CallMacroTest.php	CallMacroTest::testDeprecatedCoreExtensionCallMacroAcceptsMacroNamespace	template_and_macros	tests/CallMacroTest.php:236	inventoried
-tests/CallMacroTest.php	CallMacroTest::testHasMacroDeprecatesACaseMismatchedMatchOnly	template_and_macros	tests/CallMacroTest.php:121	inventoried
-tests/CallMacroTest.php	CallMacroTest::testHasMacroResolvesALegacyPrefixedNameWithADeprecation	template_and_macros	tests/CallMacroTest.php:179	inventoried
-tests/CallMacroTest.php	CallMacroTest::testLenientMacroCallReportsADeprecationAtTheCallSite	template_and_macros	tests/CallMacroTest.php:73	inventoried
-tests/CallMacroTest.php	CallMacroTest::testMacroNamespaceDoesNotBenefitFromTheTemplateSandboxExemption	template_and_macros	tests/CallMacroTest.php:53	inventoried
-tests/CallMacroTest.php	CallMacroTest::testMacroNamespaceOnlyExposesMacroOperations	template_and_macros	tests/CallMacroTest.php:41	inventoried
-tests/CallMacroTest.php	CallMacroTest::testRenderingABlockOnItsOwnReportsMacrosImportedInTheTemplateBody	template_and_macros	tests/CallMacroTest.php:200	inventoried
-tests/CallMacroTest.php	CallMacroTest::testRenderingABlockOnItsOwnUsesMacrosImportedInTheBlock	template_and_macros	tests/CallMacroTest.php:213	inventoried
-tests/CompilerTest.php	CompilerTest::testReprNumericValueWithLocale	other	tests/CompilerTest.php:48	inventoried
-tests/CompilerTest.php	CompilerTest::testStringEncodesSingleQuotesAsHexEscape	other	tests/CompilerTest.php:30	inventoried
+tests/CallMacroTest.php	CallMacroTest::testCallMacroLooksCaseMismatchedMacrosUpInParentTemplates	template_and_macros	tests/CallMacroTest.php:103	source_reviewed_coverage_gap
+tests/CallMacroTest.php	CallMacroTest::testCallMacroLooksMacrosUpInParentTemplates	template_and_macros	tests/CallMacroTest.php:63	source_reviewed_coverage_gap
+tests/CallMacroTest.php	CallMacroTest::testCallMacroPrefersAMacroActuallyNamedWithThePrefix	template_and_macros	tests/CallMacroTest.php:152	source_reviewed_coverage_gap
+tests/CallMacroTest.php	CallMacroTest::testCallMacroResolvesALegacyPrefixedNameWithADeprecation	template_and_macros	tests/CallMacroTest.php:137	source_reviewed_coverage_gap
+tests/CallMacroTest.php	CallMacroTest::testCallMacroResolvesPositionalAndNamedArguments	template_and_macros	tests/CallMacroTest.php:31	source_reviewed_coverage_gap
+tests/CallMacroTest.php	CallMacroTest::testCallMacroThrowsForAnUnknownMacro	template_and_macros	tests/CallMacroTest.php:190	source_reviewed_coverage_gap
+tests/CallMacroTest.php	CallMacroTest::testCallMacroThrowsWithThePrefixedNameWhenNeitherNameExists	template_and_macros	tests/CallMacroTest.php:165	source_reviewed_coverage_gap
+tests/CallMacroTest.php	CallMacroTest::testCallingAMacroOnItsOwnReportsMacrosImportedInTheTemplateBody	template_and_macros	tests/CallMacroTest.php:223	source_reviewed_coverage_gap
+tests/CallMacroTest.php	CallMacroTest::testCallingAMacroWithACaseMismatchedNameTriggersADeprecation	template_and_macros	tests/CallMacroTest.php:86	source_reviewed_coverage_gap
+tests/CallMacroTest.php	CallMacroTest::testDeprecatedCoreExtensionCallMacroAcceptsMacroNamespace	template_and_macros	tests/CallMacroTest.php:236	source_reviewed_coverage_gap
+tests/CallMacroTest.php	CallMacroTest::testHasMacroDeprecatesACaseMismatchedMatchOnly	template_and_macros	tests/CallMacroTest.php:121	source_reviewed_coverage_gap
+tests/CallMacroTest.php	CallMacroTest::testHasMacroResolvesALegacyPrefixedNameWithADeprecation	template_and_macros	tests/CallMacroTest.php:179	source_reviewed_coverage_gap
+tests/CallMacroTest.php	CallMacroTest::testLenientMacroCallReportsADeprecationAtTheCallSite	template_and_macros	tests/CallMacroTest.php:73	source_reviewed_coverage_gap
+tests/CallMacroTest.php	CallMacroTest::testMacroNamespaceDoesNotBenefitFromTheTemplateSandboxExemption	template_and_macros	tests/CallMacroTest.php:53	source_reviewed_coverage_gap
+tests/CallMacroTest.php	CallMacroTest::testMacroNamespaceOnlyExposesMacroOperations	template_and_macros	tests/CallMacroTest.php:41	source_reviewed_coverage_gap
+tests/CallMacroTest.php	CallMacroTest::testRenderingABlockOnItsOwnReportsMacrosImportedInTheTemplateBody	template_and_macros	tests/CallMacroTest.php:200	source_reviewed_coverage_gap
+tests/CallMacroTest.php	CallMacroTest::testRenderingABlockOnItsOwnUsesMacrosImportedInTheBlock	template_and_macros	tests/CallMacroTest.php:213	source_reviewed_coverage_gap
+tests/CompilerTest.php	CompilerTest::testReprNumericValueWithLocale	other	tests/CompilerTest.php:48	source_reviewed_coverage_gap
+tests/CompilerTest.php	CompilerTest::testStringEncodesSingleQuotesAsHexEscape	other	tests/CompilerTest.php:30	source_reviewed_coverage_gap
 tests/ContainerRuntimeLoaderTest.php	ContainerRuntimeLoaderTest::testLoad	other	tests/ContainerRuntimeLoaderTest.php:29	source_reviewed_coverage_gap
 tests/ContainerRuntimeLoaderTest.php	ContainerRuntimeLoaderTest::testLoadUnknownRuntimeReturnsNull	other	tests/ContainerRuntimeLoaderTest.php:40	source_reviewed_coverage_gap
-tests/CustomExtensionTest.php	CustomExtensionTest::testGetInvalidOperators	other	tests/CustomExtensionTest.php:38	inventoried
-tests/DeprecatedCallableInfoTest.php	DeprecatedCallableInfoTest::testTriggerDeprecation	other	tests/DeprecatedCallableInfoTest.php:33	inventoried
-tests/DeprecatedCallableInfoTest.php	DeprecatedCallableInfoTest::testTriggerDeprecationWithoutFileOrLine	other	tests/DeprecatedCallableInfoTest.php:64	inventoried
+tests/CustomExtensionTest.php	CustomExtensionTest::testGetInvalidOperators	other	tests/CustomExtensionTest.php:38	source_reviewed_coverage_gap
+tests/DeprecatedCallableInfoTest.php	DeprecatedCallableInfoTest::testTriggerDeprecation	other	tests/DeprecatedCallableInfoTest.php:33	source_reviewed_coverage_gap
+tests/DeprecatedCallableInfoTest.php	DeprecatedCallableInfoTest::testTriggerDeprecationWithoutFileOrLine	other	tests/DeprecatedCallableInfoTest.php:64	source_reviewed_coverage_gap
 tests/EnvironmentTest.php	EnvironmentTest::testAddExtension	environment	tests/EnvironmentTest.php:339	source_reviewed_coverage_gap
 tests/EnvironmentTest.php	EnvironmentTest::testAddMockExtension	environment	tests/EnvironmentTest.php:361	source_reviewed_coverage_gap
 tests/EnvironmentTest.php	EnvironmentTest::testAddRuntimeLoader	environment	tests/EnvironmentTest.php:384	source_reviewed_coverage_gap
@@ -119,66 +119,66 @@ tests/EnvironmentTest.php	EnvironmentTest::testUndefinedFunctionCallback	environ
 tests/EnvironmentTest.php	EnvironmentTest::testUndefinedTestCallback	environment	tests/EnvironmentTest.php:453	source_reviewed_coverage_gap
 tests/EnvironmentTest.php	EnvironmentTest::testUndefinedTokenParserCallback	environment	tests/EnvironmentTest.php:469	source_reviewed_coverage_gap
 tests/EnvironmentTest.php	EnvironmentTest::testVersionConstants	environment	tests/EnvironmentTest.php:56	source_reviewed_coverage_gap
-tests/ErrorTest.php	ErrorTest::testErrorFromArrayLoader	other	tests/ErrorTest.php:477	inventoried
-tests/ErrorTest.php	ErrorTest::testErrorFromFilesystemLoader	other	tests/ErrorTest.php:500	inventoried
-tests/ErrorTest.php	ErrorTest::testErrorWithObjectFilename	other	tests/ErrorTest.php:43	inventoried
-tests/ErrorTest.php	ErrorTest::testErrorWithoutLineAndContext	other	tests/ErrorTest.php:297	inventoried
-tests/ErrorTest.php	ErrorTest::testTwigArrayFilterThrowsRuntimeExceptions	other	tests/ErrorTest.php:196	inventoried
-tests/ErrorTest.php	ErrorTest::testTwigArrayMapThrowsRuntimeExceptions	other	tests/ErrorTest.php:223	inventoried
-tests/ErrorTest.php	ErrorTest::testTwigArrayReduceThrowsRuntimeExceptions	other	tests/ErrorTest.php:250	inventoried
-tests/ErrorTest.php	ErrorTest::testTwigErrorIsEnrichedWithoutBeingWrapped	other	tests/ErrorTest.php:51	inventoried
-tests/ErrorTest.php	ErrorTest::testTwigExceptionAddsFileAndLine	other	tests/ErrorTest.php:168	inventoried
-tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithExceptionAndArrayLoader	other	tests/ErrorTest.php:98	inventoried
-tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithExceptionAndFilesystemLoader	other	tests/ErrorTest.php:145	inventoried
-tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithMissingVarAndArrayLoader	other	tests/ErrorTest.php:69	inventoried
-tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithMissingVarAndFilesystemLoader	other	tests/ErrorTest.php:126	inventoried
-tests/ErrorTest.php	ErrorTest::testTwigExceptionUpdateFileAndLineTogether	other	tests/ErrorTest.php:275	inventoried
-tests/ExpressionParserTest.php	ExpressionParserTest::testBindingPower	compiler_and_nodes	tests/ExpressionParserTest.php:817	inventoried
-tests/ExpressionParserTest.php	ExpressionParserTest::testCompiledCodeForDynamicFilter	compiler_and_nodes	tests/ExpressionParserTest.php:655	inventoried
-tests/ExpressionParserTest.php	ExpressionParserTest::testCompiledCodeForDynamicFunction	compiler_and_nodes	tests/ExpressionParserTest.php:640	inventoried
-tests/ExpressionParserTest.php	ExpressionParserTest::testCompiledCodeForDynamicTest	compiler_and_nodes	tests/ExpressionParserTest.php:625	inventoried
-tests/ExpressionParserTest.php	ExpressionParserTest::testInvalidNullSafeOperatorShortCircuiting	compiler_and_nodes	tests/ExpressionParserTest.php:471	inventoried
-tests/ExpressionParserTest.php	ExpressionParserTest::testNullSafeOperator	compiler_and_nodes	tests/ExpressionParserTest.php:382	inventoried
-tests/ExpressionParserTest.php	ExpressionParserTest::testObjectDestructuringEvaluatesRightHandExpressionOnce	compiler_and_nodes	tests/ExpressionParserTest.php:306	inventoried
-tests/ExpressionParserTest.php	ExpressionParserTest::testSequenceCompilationError	compiler_and_nodes	tests/ExpressionParserTest.php:247	inventoried
-tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testFilter	extensions_and_runtime	tests/Extension/AttributeExtensionTest.php:33	inventoried
-tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testFilterRequireOneArgument	extensions_and_runtime	tests/Extension/AttributeExtensionTest.php:124	inventoried
-tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testFunction	extensions_and_runtime	tests/Extension/AttributeExtensionTest.php:65	inventoried
-tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testLastModifiedWithClass	extensions_and_runtime	tests/Extension/AttributeExtensionTest.php:151	inventoried
-tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testLastModifiedWithObject	extensions_and_runtime	tests/Extension/AttributeExtensionTest.php:144	inventoried
-tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testMultipleRegistrations	extensions_and_runtime	tests/Extension/AttributeExtensionTest.php:166	inventoried
-tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testTest	extensions_and_runtime	tests/Extension/AttributeExtensionTest.php:97	inventoried
-tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testTestRequireOneArgument	extensions_and_runtime	tests/Extension/AttributeExtensionTest.php:134	inventoried
-tests/Extension/CoreTest.php	CoreTest::testArrayKeysFilter	extensions_and_runtime	tests/Extension/CoreTest.php:232	inventoried
-tests/Extension/CoreTest.php	CoreTest::testCompare	extensions_and_runtime	tests/Extension/CoreTest.php:315	inventoried
-tests/Extension/CoreTest.php	CoreTest::testCompareNAN	extensions_and_runtime	tests/Extension/CoreTest.php:321	inventoried
-tests/Extension/CoreTest.php	CoreTest::testCycleFunction	extensions_and_runtime	tests/Extension/CoreTest.php:44	inventoried
-tests/Extension/CoreTest.php	CoreTest::testCycleFunctionThrowRuntimeError	extensions_and_runtime	tests/Extension/CoreTest.php:68	inventoried
-tests/Extension/CoreTest.php	CoreTest::testCycleWithArrayAccessAndTraversableButNotCountable	extensions_and_runtime	tests/Extension/CoreTest.php:477	inventoried
-tests/Extension/CoreTest.php	CoreTest::testInFilter	extensions_and_runtime	tests/Extension/CoreTest.php:256	inventoried
-tests/Extension/CoreTest.php	CoreTest::testIncludeReturnsAnEmptyStringForEmptyContent	extensions_and_runtime	tests/Extension/CoreTest.php:454	inventoried
-tests/Extension/CoreTest.php	CoreTest::testIncludeReturnsAnEmptyStringForIgnoredMissingTemplate	extensions_and_runtime	tests/Extension/CoreTest.php:461	inventoried
-tests/Extension/CoreTest.php	CoreTest::testIncludeReturnsMarkupForRenderedContent	extensions_and_runtime	tests/Extension/CoreTest.php:444	inventoried
-tests/Extension/CoreTest.php	CoreTest::testLastModified	extensions_and_runtime	tests/Extension/CoreTest.php:468	inventoried
-tests/Extension/CoreTest.php	CoreTest::testRandomFunction	extensions_and_runtime	tests/Extension/CoreTest.php:87	inventoried
-tests/Extension/CoreTest.php	CoreTest::testRandomFunctionOfEmptyArrayThrowsException	extensions_and_runtime	tests/Extension/CoreTest.php:161	inventoried
-tests/Extension/CoreTest.php	CoreTest::testRandomFunctionOnNonUTF8String	extensions_and_runtime	tests/Extension/CoreTest.php:167	inventoried
-tests/Extension/CoreTest.php	CoreTest::testRandomFunctionReturnsAsIs	extensions_and_runtime	tests/Extension/CoreTest.php:153	inventoried
-tests/Extension/CoreTest.php	CoreTest::testRandomFunctionWithoutParameter	extensions_and_runtime	tests/Extension/CoreTest.php:143	inventoried
-tests/Extension/CoreTest.php	CoreTest::testReverseFilterOnNonUTF8String	extensions_and_runtime	tests/Extension/CoreTest.php:176	inventoried
-tests/Extension/CoreTest.php	CoreTest::testSandboxedInclude	extensions_and_runtime	tests/Extension/CoreTest.php:391	inventoried
-tests/Extension/CoreTest.php	CoreTest::testSandboxedIncludeResultStaysEscapedWhenAssigned	extensions_and_runtime	tests/Extension/CoreTest.php:433	inventoried
-tests/Extension/CoreTest.php	CoreTest::testSandboxedIncludeWithPreloadedTemplate	extensions_and_runtime	tests/Extension/CoreTest.php:410	inventoried
-tests/Extension/CoreTest.php	CoreTest::testSliceFilter	extensions_and_runtime	tests/Extension/CoreTest.php:285	inventoried
-tests/Extension/CoreTest.php	CoreTest::testTwigFirst	extensions_and_runtime	tests/Extension/CoreTest.php:188	inventoried
-tests/Extension/CoreTest.php	CoreTest::testTwigLast	extensions_and_runtime	tests/Extension/CoreTest.php:210	inventoried
-tests/Extension/EscaperTest.php	EscaperTest::testCustomEscaper	extensions_and_runtime	tests/Extension/EscaperTest.php:40	inventoried
-tests/Extension/EscaperTest.php	EscaperTest::testCustomEscaperWithoutCallingSetEscaperRuntime	extensions_and_runtime	tests/Extension/EscaperTest.php:63	inventoried
-tests/Extension/EscaperTest.php	EscaperTest::testCustomEscapersOnMultipleEnvs	extensions_and_runtime	tests/Extension/EscaperTest.php:75	inventoried
-tests/Extension/EscaperTest.php	EscaperTest::testLastModified	extensions_and_runtime	tests/Extension/EscaperTest.php:108	inventoried
-tests/Extension/EscaperTest.php	EscaperTest::testSafeClassesUseCustomRuntimeLoader	extensions_and_runtime	tests/Extension/EscaperTest.php:93	inventoried
-tests/Extension/LegacyDebugFunctionsTest.php	LegacyDebugFunctionsTest::testDump	extensions_and_runtime	tests/Extension/LegacyDebugFunctionsTest.php:26	inventoried
-tests/Extension/LegacyStringLoaderFunctionsTest.php	LegacyStringLoaderFunctionsTest::testTemplateFromString	extensions_and_runtime	tests/Extension/LegacyStringLoaderFunctionsTest.php:26	inventoried
+tests/ErrorTest.php	ErrorTest::testErrorFromArrayLoader	other	tests/ErrorTest.php:477	source_reviewed_coverage_gap
+tests/ErrorTest.php	ErrorTest::testErrorFromFilesystemLoader	other	tests/ErrorTest.php:500	source_reviewed_coverage_gap
+tests/ErrorTest.php	ErrorTest::testErrorWithObjectFilename	other	tests/ErrorTest.php:43	source_reviewed_coverage_gap
+tests/ErrorTest.php	ErrorTest::testErrorWithoutLineAndContext	other	tests/ErrorTest.php:297	source_reviewed_coverage_gap
+tests/ErrorTest.php	ErrorTest::testTwigArrayFilterThrowsRuntimeExceptions	other	tests/ErrorTest.php:196	source_reviewed_coverage_gap
+tests/ErrorTest.php	ErrorTest::testTwigArrayMapThrowsRuntimeExceptions	other	tests/ErrorTest.php:223	source_reviewed_coverage_gap
+tests/ErrorTest.php	ErrorTest::testTwigArrayReduceThrowsRuntimeExceptions	other	tests/ErrorTest.php:250	source_reviewed_coverage_gap
+tests/ErrorTest.php	ErrorTest::testTwigErrorIsEnrichedWithoutBeingWrapped	other	tests/ErrorTest.php:51	source_reviewed_coverage_gap
+tests/ErrorTest.php	ErrorTest::testTwigExceptionAddsFileAndLine	other	tests/ErrorTest.php:168	source_reviewed_coverage_gap
+tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithExceptionAndArrayLoader	other	tests/ErrorTest.php:98	source_reviewed_coverage_gap
+tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithExceptionAndFilesystemLoader	other	tests/ErrorTest.php:145	source_reviewed_coverage_gap
+tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithMissingVarAndArrayLoader	other	tests/ErrorTest.php:69	source_reviewed_coverage_gap
+tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithMissingVarAndFilesystemLoader	other	tests/ErrorTest.php:126	source_reviewed_coverage_gap
+tests/ErrorTest.php	ErrorTest::testTwigExceptionUpdateFileAndLineTogether	other	tests/ErrorTest.php:275	source_reviewed_coverage_gap
+tests/ExpressionParserTest.php	ExpressionParserTest::testBindingPower	compiler_and_nodes	tests/ExpressionParserTest.php:817	source_reviewed_coverage_gap
+tests/ExpressionParserTest.php	ExpressionParserTest::testCompiledCodeForDynamicFilter	compiler_and_nodes	tests/ExpressionParserTest.php:655	source_reviewed_coverage_gap
+tests/ExpressionParserTest.php	ExpressionParserTest::testCompiledCodeForDynamicFunction	compiler_and_nodes	tests/ExpressionParserTest.php:640	source_reviewed_coverage_gap
+tests/ExpressionParserTest.php	ExpressionParserTest::testCompiledCodeForDynamicTest	compiler_and_nodes	tests/ExpressionParserTest.php:625	source_reviewed_coverage_gap
+tests/ExpressionParserTest.php	ExpressionParserTest::testInvalidNullSafeOperatorShortCircuiting	compiler_and_nodes	tests/ExpressionParserTest.php:471	source_reviewed_coverage_gap
+tests/ExpressionParserTest.php	ExpressionParserTest::testNullSafeOperator	compiler_and_nodes	tests/ExpressionParserTest.php:382	source_reviewed_coverage_gap
+tests/ExpressionParserTest.php	ExpressionParserTest::testObjectDestructuringEvaluatesRightHandExpressionOnce	compiler_and_nodes	tests/ExpressionParserTest.php:306	source_reviewed_coverage_gap
+tests/ExpressionParserTest.php	ExpressionParserTest::testSequenceCompilationError	compiler_and_nodes	tests/ExpressionParserTest.php:247	source_reviewed_coverage_gap
+tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testFilter	extensions_and_runtime	tests/Extension/AttributeExtensionTest.php:33	source_reviewed_coverage_gap
+tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testFilterRequireOneArgument	extensions_and_runtime	tests/Extension/AttributeExtensionTest.php:124	source_reviewed_coverage_gap
+tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testFunction	extensions_and_runtime	tests/Extension/AttributeExtensionTest.php:65	source_reviewed_coverage_gap
+tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testLastModifiedWithClass	extensions_and_runtime	tests/Extension/AttributeExtensionTest.php:151	source_reviewed_coverage_gap
+tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testLastModifiedWithObject	extensions_and_runtime	tests/Extension/AttributeExtensionTest.php:144	source_reviewed_coverage_gap
+tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testMultipleRegistrations	extensions_and_runtime	tests/Extension/AttributeExtensionTest.php:166	source_reviewed_coverage_gap
+tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testTest	extensions_and_runtime	tests/Extension/AttributeExtensionTest.php:97	source_reviewed_coverage_gap
+tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testTestRequireOneArgument	extensions_and_runtime	tests/Extension/AttributeExtensionTest.php:134	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testArrayKeysFilter	extensions_and_runtime	tests/Extension/CoreTest.php:232	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testCompare	extensions_and_runtime	tests/Extension/CoreTest.php:315	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testCompareNAN	extensions_and_runtime	tests/Extension/CoreTest.php:321	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testCycleFunction	extensions_and_runtime	tests/Extension/CoreTest.php:44	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testCycleFunctionThrowRuntimeError	extensions_and_runtime	tests/Extension/CoreTest.php:68	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testCycleWithArrayAccessAndTraversableButNotCountable	extensions_and_runtime	tests/Extension/CoreTest.php:477	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testInFilter	extensions_and_runtime	tests/Extension/CoreTest.php:256	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testIncludeReturnsAnEmptyStringForEmptyContent	extensions_and_runtime	tests/Extension/CoreTest.php:454	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testIncludeReturnsAnEmptyStringForIgnoredMissingTemplate	extensions_and_runtime	tests/Extension/CoreTest.php:461	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testIncludeReturnsMarkupForRenderedContent	extensions_and_runtime	tests/Extension/CoreTest.php:444	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testLastModified	extensions_and_runtime	tests/Extension/CoreTest.php:468	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testRandomFunction	extensions_and_runtime	tests/Extension/CoreTest.php:87	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testRandomFunctionOfEmptyArrayThrowsException	extensions_and_runtime	tests/Extension/CoreTest.php:161	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testRandomFunctionOnNonUTF8String	extensions_and_runtime	tests/Extension/CoreTest.php:167	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testRandomFunctionReturnsAsIs	extensions_and_runtime	tests/Extension/CoreTest.php:153	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testRandomFunctionWithoutParameter	extensions_and_runtime	tests/Extension/CoreTest.php:143	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testReverseFilterOnNonUTF8String	extensions_and_runtime	tests/Extension/CoreTest.php:176	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testSandboxedInclude	extensions_and_runtime	tests/Extension/CoreTest.php:391	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testSandboxedIncludeResultStaysEscapedWhenAssigned	extensions_and_runtime	tests/Extension/CoreTest.php:433	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testSandboxedIncludeWithPreloadedTemplate	extensions_and_runtime	tests/Extension/CoreTest.php:410	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testSliceFilter	extensions_and_runtime	tests/Extension/CoreTest.php:285	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testTwigFirst	extensions_and_runtime	tests/Extension/CoreTest.php:188	source_reviewed_coverage_gap
+tests/Extension/CoreTest.php	CoreTest::testTwigLast	extensions_and_runtime	tests/Extension/CoreTest.php:210	source_reviewed_coverage_gap
+tests/Extension/EscaperTest.php	EscaperTest::testCustomEscaper	extensions_and_runtime	tests/Extension/EscaperTest.php:40	source_reviewed_coverage_gap
+tests/Extension/EscaperTest.php	EscaperTest::testCustomEscaperWithoutCallingSetEscaperRuntime	extensions_and_runtime	tests/Extension/EscaperTest.php:63	source_reviewed_coverage_gap
+tests/Extension/EscaperTest.php	EscaperTest::testCustomEscapersOnMultipleEnvs	extensions_and_runtime	tests/Extension/EscaperTest.php:75	source_reviewed_coverage_gap
+tests/Extension/EscaperTest.php	EscaperTest::testLastModified	extensions_and_runtime	tests/Extension/EscaperTest.php:108	source_reviewed_coverage_gap
+tests/Extension/EscaperTest.php	EscaperTest::testSafeClassesUseCustomRuntimeLoader	extensions_and_runtime	tests/Extension/EscaperTest.php:93	source_reviewed_coverage_gap
+tests/Extension/LegacyDebugFunctionsTest.php	LegacyDebugFunctionsTest::testDump	extensions_and_runtime	tests/Extension/LegacyDebugFunctionsTest.php:26	source_reviewed_coverage_gap
+tests/Extension/LegacyStringLoaderFunctionsTest.php	LegacyStringLoaderFunctionsTest::testTemplateFromString	extensions_and_runtime	tests/Extension/LegacyStringLoaderFunctionsTest.php:26	source_reviewed_coverage_gap
 tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testEscapesOutputForAnotherStrategy	sandbox	tests/Extension/SandboxBridgeExtensionTest.php:57	source_reviewed_coverage_gap
 tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testLastModifiedIncludesTheRuntime	sandbox	tests/Extension/SandboxBridgeExtensionTest.php:50	source_reviewed_coverage_gap
 tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testLoadsTheSandboxLazily	sandbox	tests/Extension/SandboxBridgeExtensionTest.php:33	source_reviewed_coverage_gap
@@ -213,7 +213,7 @@ tests/Extension/SandboxStateChangeTest.php	SandboxStateChangeTest::testTagBypass
 tests/Extension/SandboxTest.php	SandboxTest::testAlwaysAllowedInSandboxFilterFromUndefinedCallbackUsesParsedCallable	sandbox	tests/Extension/SandboxTest.php:2344	source_reviewed_coverage_gap
 tests/Extension/SandboxTest.php	SandboxTest::testAlwaysAllowedInSandboxFunctionFromUndefinedCallbackUsesParsedCallable	sandbox	tests/Extension/SandboxTest.php:2360	source_reviewed_coverage_gap
 tests/Extension/SandboxTest.php	SandboxTest::testAlwaysAllowedInSandboxParserCallableFunctionFromUndefinedCallbackUsesParsedCallable	sandbox	tests/Extension/SandboxTest.php:2376	source_reviewed_coverage_gap
-tests/Extension/StringLoaderExtensionTest.php	StringLoaderExtensionTest::testIncludeWithTemplateStringAndNoSandbox	extensions_and_runtime	tests/Extension/StringLoaderExtensionTest.php:22	inventoried
+tests/Extension/StringLoaderExtensionTest.php	StringLoaderExtensionTest::testIncludeWithTemplateStringAndNoSandbox	extensions_and_runtime	tests/Extension/StringLoaderExtensionTest.php:22	source_reviewed_coverage_gap
 tests/FactoryRuntimeLoaderTest.php	FactoryRuntimeLoaderTest::testLoad	other	tests/FactoryRuntimeLoaderTest.php:28	source_reviewed_coverage_gap
 tests/FactoryRuntimeLoaderTest.php	FactoryRuntimeLoaderTest::testLoadReturnsNullForUnmappedRuntime	other	tests/FactoryRuntimeLoaderTest.php:35	source_reviewed_coverage_gap
 tests/Loader/ArrayTest.php	ArrayTest::testGetCacheKey	loader	tests/Loader/ArrayTest.php:37	source_reviewed_coverage_gap
@@ -241,119 +241,119 @@ tests/Loader/FilesystemTest.php	FilesystemTest::testLoadTemplateFromPhar	loader	
 tests/Loader/FilesystemTest.php	FilesystemTest::testPaths	loader	tests/Loader/FilesystemTest.php:89	source_reviewed_coverage_gap
 tests/Loader/FilesystemTest.php	FilesystemTest::testSecurity	loader	tests/Loader/FilesystemTest.php:43	source_reviewed_coverage_gap
 tests/Loader/FilesystemTest.php	FilesystemTest::testTemplateExistsAlwaysReturnsBool	loader	tests/Loader/FilesystemTest.php:246	source_reviewed_coverage_gap
-tests/Node/AutoEscapeTest.php	AutoEscapeTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/AutoEscapeTest.php)	inventoried
-tests/Node/AutoEscapeTest.php	AutoEscapeTest::testConstructor	compiler_and_nodes	tests/Node/AutoEscapeTest.php:30	inventoried
-tests/Node/BlockReferenceTest.php	BlockReferenceTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/BlockReferenceTest.php)	inventoried
-tests/Node/BlockReferenceTest.php	BlockReferenceTest::testConstructor	compiler_and_nodes	tests/Node/BlockReferenceTest.php:28	inventoried
-tests/Node/BlockTest.php	BlockTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/BlockTest.php)	inventoried
-tests/Node/BlockTest.php	BlockTest::testConstructor	compiler_and_nodes	tests/Node/BlockTest.php:31	inventoried
-tests/Node/DeprecatedTest.php	DeprecatedTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/DeprecatedTest.php)	inventoried
-tests/Node/DeprecatedTest.php	DeprecatedTest::testConstructor	compiler_and_nodes	tests/Node/DeprecatedTest.php:38	inventoried
-tests/Node/DoTest.php	DoTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/DoTest.php)	inventoried
-tests/Node/DoTest.php	DoTest::testConstructor	compiler_and_nodes	tests/Node/DoTest.php:29	inventoried
-tests/Node/EmbedTest.php	EmbedTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/EmbedTest.php)	inventoried
-tests/Node/EmbedTest.php	EmbedTest::testConstructor	compiler_and_nodes	tests/Node/EmbedTest.php:21	inventoried
-tests/Node/Expression/ArrayTest.php	ArrayTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/ArrayTest.php)	inventoried
-tests/Node/Expression/ArrayTest.php	ArrayTest::testConstructor	compiler_and_nodes	tests/Node/Expression/ArrayTest.php:29	inventoried
-tests/Node/Expression/Binary/AddTest.php	AddTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/AddTest.php)	inventoried
-tests/Node/Expression/Binary/AddTest.php	AddTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Binary/AddTest.php:29	inventoried
-tests/Node/Expression/Binary/AndTest.php	AndTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/AndTest.php)	inventoried
-tests/Node/Expression/Binary/AndTest.php	AndTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Binary/AndTest.php:29	inventoried
-tests/Node/Expression/Binary/ConcatTest.php	ConcatTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/ConcatTest.php)	inventoried
-tests/Node/Expression/Binary/ConcatTest.php	ConcatTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Binary/ConcatTest.php:29	inventoried
-tests/Node/Expression/Binary/DivTest.php	DivTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/DivTest.php)	inventoried
-tests/Node/Expression/Binary/DivTest.php	DivTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Binary/DivTest.php:29	inventoried
-tests/Node/Expression/Binary/FloorDivTest.php	FloorDivTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/FloorDivTest.php)	inventoried
-tests/Node/Expression/Binary/FloorDivTest.php	FloorDivTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Binary/FloorDivTest.php:29	inventoried
-tests/Node/Expression/Binary/ModTest.php	ModTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/ModTest.php)	inventoried
-tests/Node/Expression/Binary/ModTest.php	ModTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Binary/ModTest.php:29	inventoried
-tests/Node/Expression/Binary/MulTest.php	MulTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/MulTest.php)	inventoried
-tests/Node/Expression/Binary/MulTest.php	MulTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Binary/MulTest.php:29	inventoried
-tests/Node/Expression/Binary/NullCoalesceTest.php	NullCoalesceTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/NullCoalesceTest.php)	inventoried
-tests/Node/Expression/Binary/ObjectDestructuringSetTest.php	ObjectDestructuringSetTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/ObjectDestructuringSetTest.php)	inventoried
-tests/Node/Expression/Binary/OrTest.php	OrTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/OrTest.php)	inventoried
-tests/Node/Expression/Binary/OrTest.php	OrTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Binary/OrTest.php:29	inventoried
-tests/Node/Expression/Binary/SequenceDestructuringSetTest.php	SequenceDestructuringSetTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/SequenceDestructuringSetTest.php)	inventoried
-tests/Node/Expression/Binary/SubTest.php	SubTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/SubTest.php)	inventoried
-tests/Node/Expression/Binary/SubTest.php	SubTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Binary/SubTest.php:29	inventoried
-tests/Node/Expression/CallTest.php	CallTest::testGetArguments	compiler_and_nodes	tests/Node/Expression/CallTest.php:36	inventoried
-tests/Node/Expression/CallTest.php	CallTest::testGetArgumentsForStaticMethod	compiler_and_nodes	tests/Node/Expression/CallTest.php:102	inventoried
-tests/Node/Expression/CallTest.php	CallTest::testGetArgumentsWhenArgumentIsDefinedTwice	compiler_and_nodes	tests/Node/Expression/CallTest.php:52	inventoried
-tests/Node/Expression/CallTest.php	CallTest::testGetArgumentsWhenPositionalArgumentsAfterNamedArguments	compiler_and_nodes	tests/Node/Expression/CallTest.php:42	inventoried
-tests/Node/Expression/CallTest.php	CallTest::testGetArgumentsWithInvalidCallable	compiler_and_nodes	tests/Node/Expression/CallTest.php:118	inventoried
-tests/Node/Expression/CallTest.php	CallTest::testGetArgumentsWithWrongNamedArgumentName	compiler_and_nodes	tests/Node/Expression/CallTest.php:62	inventoried
-tests/Node/Expression/CallTest.php	CallTest::testGetArgumentsWithWrongNamedArgumentNames	compiler_and_nodes	tests/Node/Expression/CallTest.php:72	inventoried
-tests/Node/Expression/CallTest.php	CallTest::testResolveArgumentsOnlyNecessaryArgumentsForCustomFunction	compiler_and_nodes	tests/Node/Expression/CallTest.php:96	inventoried
-tests/Node/Expression/CallTest.php	CallTest::testResolveArgumentsWithMissingParameterForArbitraryArguments	compiler_and_nodes	tests/Node/Expression/CallTest.php:108	inventoried
-tests/Node/Expression/CallTest.php	CallTest::testResolveArgumentsWithMissingParameterForArbitraryArgumentsOnFunction	compiler_and_nodes	tests/Node/Expression/CallTest.php:128	inventoried
-tests/Node/Expression/CallTest.php	CallTest::testResolveArgumentsWithMissingParameterForArbitraryArgumentsOnObject	compiler_and_nodes	tests/Node/Expression/CallTest.php:138	inventoried
-tests/Node/Expression/CallTest.php	CallTest::testResolveArgumentsWithMissingValueForOptionalArgument	compiler_and_nodes	tests/Node/Expression/CallTest.php:82	inventoried
-tests/Node/Expression/ConditionalTest.php	ConditionalTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/ConditionalTest.php)	inventoried
-tests/Node/Expression/ConditionalTest.php	ConditionalTest::testConstructor	compiler_and_nodes	tests/Node/Expression/ConditionalTest.php:34	inventoried
-tests/Node/Expression/ConstantTest.php	ConstantTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/ConstantTest.php)	inventoried
-tests/Node/Expression/ConstantTest.php	ConstantTest::testConstructor	compiler_and_nodes	tests/Node/Expression/ConstantTest.php:28	inventoried
-tests/Node/Expression/Filter/EscapeTest.php	EscapeTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Filter/EscapeTest.php)	inventoried
-tests/Node/Expression/Filter/RawTest.php	RawTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Filter/RawTest.php)	inventoried
-tests/Node/Expression/Filter/RawTest.php	RawTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Filter/RawTest.php:29	inventoried
-tests/Node/Expression/FilterTest.php	FilterTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/FilterTest.php)	inventoried
-tests/Node/Expression/FilterTest.php	FilterTest::testCompileWithMissingNamedArgument	compiler_and_nodes	tests/Node/Expression/FilterTest.php:162	inventoried
-tests/Node/Expression/FilterTest.php	FilterTest::testCompileWithWrongNamedArgumentName	compiler_and_nodes	tests/Node/Expression/FilterTest.php:147	inventoried
-tests/Node/Expression/FilterTest.php	FilterTest::testConstructor	compiler_and_nodes	tests/Node/Expression/FilterTest.php:36	inventoried
-tests/Node/Expression/FunctionTest.php	FunctionTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/FunctionTest.php)	inventoried
-tests/Node/Expression/FunctionTest.php	FunctionTest::testConstructor	compiler_and_nodes	tests/Node/Expression/FunctionTest.php:34	inventoried
-tests/Node/Expression/GetAttrTest.php	GetAttrTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/GetAttrTest.php)	inventoried
-tests/Node/Expression/GetAttrTest.php	GetAttrTest::testConstructor	compiler_and_nodes	tests/Node/Expression/GetAttrTest.php:32	inventoried
-tests/Node/Expression/MacroReferenceTest.php	MacroReferenceTest::testConstructorAcceptsAnExpressionAsName	compiler_and_nodes	tests/Node/Expression/MacroReferenceTest.php:26	inventoried
-tests/Node/Expression/MacroReferenceTest.php	MacroReferenceTest::testConstructorAcceptsDeprecatedTemplateVariable	compiler_and_nodes	tests/Node/Expression/MacroReferenceTest.php:35	inventoried
-tests/Node/Expression/MacroReferenceTest.php	MacroReferenceTest::testDynamicNameResolvesMacroAtRuntime	compiler_and_nodes	tests/Node/Expression/MacroReferenceTest.php:57	inventoried
-tests/Node/Expression/NullCoalesceTest.php	NullCoalesceTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/NullCoalesceTest.php)	inventoried
-tests/Node/Expression/ParentTest.php	ParentTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/ParentTest.php)	inventoried
-tests/Node/Expression/ParentTest.php	ParentTest::testConstructor	compiler_and_nodes	tests/Node/Expression/ParentTest.php:28	inventoried
-tests/Node/Expression/Ternary/ConditionalTernaryTest.php	ConditionalTernaryTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Ternary/ConditionalTernaryTest.php)	inventoried
-tests/Node/Expression/Ternary/ConditionalTernaryTest.php	ConditionalTernaryTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Ternary/ConditionalTernaryTest.php:29	inventoried
-tests/Node/Expression/TestTest.php	TestTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/TestTest.php)	inventoried
-tests/Node/Expression/TestTest.php	TestTest::testConstructor	compiler_and_nodes	tests/Node/Expression/TestTest.php:35	inventoried
-tests/Node/Expression/Unary/NegTest.php	NegTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Unary/NegTest.php)	inventoried
-tests/Node/Expression/Unary/NegTest.php	NegTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Unary/NegTest.php:29	inventoried
-tests/Node/Expression/Unary/NotTest.php	NotTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Unary/NotTest.php)	inventoried
-tests/Node/Expression/Unary/NotTest.php	NotTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Unary/NotTest.php:29	inventoried
-tests/Node/Expression/Unary/PosTest.php	PosTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Unary/PosTest.php)	inventoried
-tests/Node/Expression/Unary/PosTest.php	PosTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Unary/PosTest.php:29	inventoried
-tests/Node/Expression/Variable/AssignContextVariableTest.php	AssignContextVariableTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Variable/AssignContextVariableTest.php)	inventoried
-tests/Node/Expression/Variable/AssignContextVariableTest.php	AssignContextVariableTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Variable/AssignContextVariableTest.php:28	inventoried
-tests/Node/Expression/Variable/ContextVariableTest.php	ContextVariableTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Variable/ContextVariableTest.php)	inventoried
-tests/Node/Expression/Variable/ContextVariableTest.php	ContextVariableTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Variable/ContextVariableTest.php:30	inventoried
-tests/Node/ForTest.php	ForTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/ForTest.php)	inventoried
-tests/Node/ForTest.php	ForTest::testConstructor	compiler_and_nodes	tests/Node/ForTest.php:33	inventoried
-tests/Node/IfTest.php	IfTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/IfTest.php)	inventoried
-tests/Node/IfTest.php	IfTest::testConstructor	compiler_and_nodes	tests/Node/IfTest.php:32	inventoried
-tests/Node/ImportTest.php	ImportTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/ImportTest.php)	inventoried
-tests/Node/ImportTest.php	ImportTest::testConstructor	compiler_and_nodes	tests/Node/ImportTest.php:34	inventoried
-tests/Node/ImportTest.php	ImportTest::testConstructorAcceptsDeprecatedAssignTemplateVariable	compiler_and_nodes	tests/Node/ImportTest.php:44	inventoried
-tests/Node/IncludeTest.php	IncludeTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/IncludeTest.php)	inventoried
-tests/Node/IncludeTest.php	IncludeTest::testConstructor	compiler_and_nodes	tests/Node/IncludeTest.php:31	inventoried
-tests/Node/MacroTest.php	MacroTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/MacroTest.php)	inventoried
-tests/Node/MacroTest.php	MacroTest::testConstructor	compiler_and_nodes	tests/Node/MacroTest.php:36	inventoried
-tests/Node/MacrosTest.php	MacrosTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/MacrosTest.php)	inventoried
-tests/Node/MacrosTest.php	MacrosTest::testItRejectsNonMacroNodesAtConstruction	compiler_and_nodes	tests/Node/MacrosTest.php:27	inventoried
-tests/Node/MacrosTest.php	MacrosTest::testItRejectsReplacingAMacroWithANonMacroNode	compiler_and_nodes	tests/Node/MacrosTest.php:35	inventoried
-tests/Node/ModuleTest.php	ModuleTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/ModuleTest.php)	inventoried
-tests/Node/ModuleTest.php	ModuleTest::testConstructor	compiler_and_nodes	tests/Node/ModuleTest.php:48	inventoried
-tests/Node/ModuleTest.php	ModuleTest::testConstructorAcceptsDeprecatedMacrosNode	compiler_and_nodes	tests/Node/ModuleTest.php:69	inventoried
-tests/Node/ModuleTest.php	ModuleTest::testUseTagTemplateNameDoesNotInjectPhpInCompiledOutput	compiler_and_nodes	tests/Node/ModuleTest.php:80	inventoried
-tests/Node/PrintTest.php	PrintTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/PrintTest.php)	inventoried
-tests/Node/PrintTest.php	PrintTest::testConstructor	compiler_and_nodes	tests/Node/PrintTest.php:33	inventoried
+tests/Node/AutoEscapeTest.php	AutoEscapeTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/AutoEscapeTest.php)	source_reviewed_coverage_gap
+tests/Node/AutoEscapeTest.php	AutoEscapeTest::testConstructor	compiler_and_nodes	tests/Node/AutoEscapeTest.php:30	source_reviewed_coverage_gap
+tests/Node/BlockReferenceTest.php	BlockReferenceTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/BlockReferenceTest.php)	source_reviewed_coverage_gap
+tests/Node/BlockReferenceTest.php	BlockReferenceTest::testConstructor	compiler_and_nodes	tests/Node/BlockReferenceTest.php:28	source_reviewed_coverage_gap
+tests/Node/BlockTest.php	BlockTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/BlockTest.php)	source_reviewed_coverage_gap
+tests/Node/BlockTest.php	BlockTest::testConstructor	compiler_and_nodes	tests/Node/BlockTest.php:31	source_reviewed_coverage_gap
+tests/Node/DeprecatedTest.php	DeprecatedTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/DeprecatedTest.php)	source_reviewed_coverage_gap
+tests/Node/DeprecatedTest.php	DeprecatedTest::testConstructor	compiler_and_nodes	tests/Node/DeprecatedTest.php:38	source_reviewed_coverage_gap
+tests/Node/DoTest.php	DoTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/DoTest.php)	source_reviewed_coverage_gap
+tests/Node/DoTest.php	DoTest::testConstructor	compiler_and_nodes	tests/Node/DoTest.php:29	source_reviewed_coverage_gap
+tests/Node/EmbedTest.php	EmbedTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/EmbedTest.php)	source_reviewed_coverage_gap
+tests/Node/EmbedTest.php	EmbedTest::testConstructor	compiler_and_nodes	tests/Node/EmbedTest.php:21	source_reviewed_coverage_gap
+tests/Node/Expression/ArrayTest.php	ArrayTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/ArrayTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/ArrayTest.php	ArrayTest::testConstructor	compiler_and_nodes	tests/Node/Expression/ArrayTest.php:29	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/AddTest.php	AddTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/AddTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/AddTest.php	AddTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Binary/AddTest.php:29	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/AndTest.php	AndTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/AndTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/AndTest.php	AndTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Binary/AndTest.php:29	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/ConcatTest.php	ConcatTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/ConcatTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/ConcatTest.php	ConcatTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Binary/ConcatTest.php:29	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/DivTest.php	DivTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/DivTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/DivTest.php	DivTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Binary/DivTest.php:29	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/FloorDivTest.php	FloorDivTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/FloorDivTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/FloorDivTest.php	FloorDivTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Binary/FloorDivTest.php:29	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/ModTest.php	ModTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/ModTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/ModTest.php	ModTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Binary/ModTest.php:29	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/MulTest.php	MulTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/MulTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/MulTest.php	MulTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Binary/MulTest.php:29	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/NullCoalesceTest.php	NullCoalesceTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/NullCoalesceTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/ObjectDestructuringSetTest.php	ObjectDestructuringSetTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/ObjectDestructuringSetTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/OrTest.php	OrTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/OrTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/OrTest.php	OrTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Binary/OrTest.php:29	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/SequenceDestructuringSetTest.php	SequenceDestructuringSetTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/SequenceDestructuringSetTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/SubTest.php	SubTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Binary/SubTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Binary/SubTest.php	SubTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Binary/SubTest.php:29	source_reviewed_coverage_gap
+tests/Node/Expression/CallTest.php	CallTest::testGetArguments	compiler_and_nodes	tests/Node/Expression/CallTest.php:36	source_reviewed_coverage_gap
+tests/Node/Expression/CallTest.php	CallTest::testGetArgumentsForStaticMethod	compiler_and_nodes	tests/Node/Expression/CallTest.php:102	source_reviewed_coverage_gap
+tests/Node/Expression/CallTest.php	CallTest::testGetArgumentsWhenArgumentIsDefinedTwice	compiler_and_nodes	tests/Node/Expression/CallTest.php:52	source_reviewed_coverage_gap
+tests/Node/Expression/CallTest.php	CallTest::testGetArgumentsWhenPositionalArgumentsAfterNamedArguments	compiler_and_nodes	tests/Node/Expression/CallTest.php:42	source_reviewed_coverage_gap
+tests/Node/Expression/CallTest.php	CallTest::testGetArgumentsWithInvalidCallable	compiler_and_nodes	tests/Node/Expression/CallTest.php:118	source_reviewed_coverage_gap
+tests/Node/Expression/CallTest.php	CallTest::testGetArgumentsWithWrongNamedArgumentName	compiler_and_nodes	tests/Node/Expression/CallTest.php:62	source_reviewed_coverage_gap
+tests/Node/Expression/CallTest.php	CallTest::testGetArgumentsWithWrongNamedArgumentNames	compiler_and_nodes	tests/Node/Expression/CallTest.php:72	source_reviewed_coverage_gap
+tests/Node/Expression/CallTest.php	CallTest::testResolveArgumentsOnlyNecessaryArgumentsForCustomFunction	compiler_and_nodes	tests/Node/Expression/CallTest.php:96	source_reviewed_coverage_gap
+tests/Node/Expression/CallTest.php	CallTest::testResolveArgumentsWithMissingParameterForArbitraryArguments	compiler_and_nodes	tests/Node/Expression/CallTest.php:108	source_reviewed_coverage_gap
+tests/Node/Expression/CallTest.php	CallTest::testResolveArgumentsWithMissingParameterForArbitraryArgumentsOnFunction	compiler_and_nodes	tests/Node/Expression/CallTest.php:128	source_reviewed_coverage_gap
+tests/Node/Expression/CallTest.php	CallTest::testResolveArgumentsWithMissingParameterForArbitraryArgumentsOnObject	compiler_and_nodes	tests/Node/Expression/CallTest.php:138	source_reviewed_coverage_gap
+tests/Node/Expression/CallTest.php	CallTest::testResolveArgumentsWithMissingValueForOptionalArgument	compiler_and_nodes	tests/Node/Expression/CallTest.php:82	source_reviewed_coverage_gap
+tests/Node/Expression/ConditionalTest.php	ConditionalTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/ConditionalTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/ConditionalTest.php	ConditionalTest::testConstructor	compiler_and_nodes	tests/Node/Expression/ConditionalTest.php:34	source_reviewed_coverage_gap
+tests/Node/Expression/ConstantTest.php	ConstantTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/ConstantTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/ConstantTest.php	ConstantTest::testConstructor	compiler_and_nodes	tests/Node/Expression/ConstantTest.php:28	source_reviewed_coverage_gap
+tests/Node/Expression/Filter/EscapeTest.php	EscapeTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Filter/EscapeTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Filter/RawTest.php	RawTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Filter/RawTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Filter/RawTest.php	RawTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Filter/RawTest.php:29	source_reviewed_coverage_gap
+tests/Node/Expression/FilterTest.php	FilterTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/FilterTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/FilterTest.php	FilterTest::testCompileWithMissingNamedArgument	compiler_and_nodes	tests/Node/Expression/FilterTest.php:162	source_reviewed_coverage_gap
+tests/Node/Expression/FilterTest.php	FilterTest::testCompileWithWrongNamedArgumentName	compiler_and_nodes	tests/Node/Expression/FilterTest.php:147	source_reviewed_coverage_gap
+tests/Node/Expression/FilterTest.php	FilterTest::testConstructor	compiler_and_nodes	tests/Node/Expression/FilterTest.php:36	source_reviewed_coverage_gap
+tests/Node/Expression/FunctionTest.php	FunctionTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/FunctionTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/FunctionTest.php	FunctionTest::testConstructor	compiler_and_nodes	tests/Node/Expression/FunctionTest.php:34	source_reviewed_coverage_gap
+tests/Node/Expression/GetAttrTest.php	GetAttrTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/GetAttrTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/GetAttrTest.php	GetAttrTest::testConstructor	compiler_and_nodes	tests/Node/Expression/GetAttrTest.php:32	source_reviewed_coverage_gap
+tests/Node/Expression/MacroReferenceTest.php	MacroReferenceTest::testConstructorAcceptsAnExpressionAsName	compiler_and_nodes	tests/Node/Expression/MacroReferenceTest.php:26	source_reviewed_coverage_gap
+tests/Node/Expression/MacroReferenceTest.php	MacroReferenceTest::testConstructorAcceptsDeprecatedTemplateVariable	compiler_and_nodes	tests/Node/Expression/MacroReferenceTest.php:35	source_reviewed_coverage_gap
+tests/Node/Expression/MacroReferenceTest.php	MacroReferenceTest::testDynamicNameResolvesMacroAtRuntime	compiler_and_nodes	tests/Node/Expression/MacroReferenceTest.php:57	source_reviewed_coverage_gap
+tests/Node/Expression/NullCoalesceTest.php	NullCoalesceTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/NullCoalesceTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/ParentTest.php	ParentTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/ParentTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/ParentTest.php	ParentTest::testConstructor	compiler_and_nodes	tests/Node/Expression/ParentTest.php:28	source_reviewed_coverage_gap
+tests/Node/Expression/Ternary/ConditionalTernaryTest.php	ConditionalTernaryTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Ternary/ConditionalTernaryTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Ternary/ConditionalTernaryTest.php	ConditionalTernaryTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Ternary/ConditionalTernaryTest.php:29	source_reviewed_coverage_gap
+tests/Node/Expression/TestTest.php	TestTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/TestTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/TestTest.php	TestTest::testConstructor	compiler_and_nodes	tests/Node/Expression/TestTest.php:35	source_reviewed_coverage_gap
+tests/Node/Expression/Unary/NegTest.php	NegTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Unary/NegTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Unary/NegTest.php	NegTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Unary/NegTest.php:29	source_reviewed_coverage_gap
+tests/Node/Expression/Unary/NotTest.php	NotTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Unary/NotTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Unary/NotTest.php	NotTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Unary/NotTest.php:29	source_reviewed_coverage_gap
+tests/Node/Expression/Unary/PosTest.php	PosTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Unary/PosTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Unary/PosTest.php	PosTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Unary/PosTest.php:29	source_reviewed_coverage_gap
+tests/Node/Expression/Variable/AssignContextVariableTest.php	AssignContextVariableTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Variable/AssignContextVariableTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Variable/AssignContextVariableTest.php	AssignContextVariableTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Variable/AssignContextVariableTest.php:28	source_reviewed_coverage_gap
+tests/Node/Expression/Variable/ContextVariableTest.php	ContextVariableTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/Expression/Variable/ContextVariableTest.php)	source_reviewed_coverage_gap
+tests/Node/Expression/Variable/ContextVariableTest.php	ContextVariableTest::testConstructor	compiler_and_nodes	tests/Node/Expression/Variable/ContextVariableTest.php:30	source_reviewed_coverage_gap
+tests/Node/ForTest.php	ForTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/ForTest.php)	source_reviewed_coverage_gap
+tests/Node/ForTest.php	ForTest::testConstructor	compiler_and_nodes	tests/Node/ForTest.php:33	source_reviewed_coverage_gap
+tests/Node/IfTest.php	IfTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/IfTest.php)	source_reviewed_coverage_gap
+tests/Node/IfTest.php	IfTest::testConstructor	compiler_and_nodes	tests/Node/IfTest.php:32	source_reviewed_coverage_gap
+tests/Node/ImportTest.php	ImportTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/ImportTest.php)	source_reviewed_coverage_gap
+tests/Node/ImportTest.php	ImportTest::testConstructor	compiler_and_nodes	tests/Node/ImportTest.php:34	source_reviewed_coverage_gap
+tests/Node/ImportTest.php	ImportTest::testConstructorAcceptsDeprecatedAssignTemplateVariable	compiler_and_nodes	tests/Node/ImportTest.php:44	source_reviewed_coverage_gap
+tests/Node/IncludeTest.php	IncludeTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/IncludeTest.php)	source_reviewed_coverage_gap
+tests/Node/IncludeTest.php	IncludeTest::testConstructor	compiler_and_nodes	tests/Node/IncludeTest.php:31	source_reviewed_coverage_gap
+tests/Node/MacroTest.php	MacroTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/MacroTest.php)	source_reviewed_coverage_gap
+tests/Node/MacroTest.php	MacroTest::testConstructor	compiler_and_nodes	tests/Node/MacroTest.php:36	source_reviewed_coverage_gap
+tests/Node/MacrosTest.php	MacrosTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/MacrosTest.php)	source_reviewed_coverage_gap
+tests/Node/MacrosTest.php	MacrosTest::testItRejectsNonMacroNodesAtConstruction	compiler_and_nodes	tests/Node/MacrosTest.php:27	source_reviewed_coverage_gap
+tests/Node/MacrosTest.php	MacrosTest::testItRejectsReplacingAMacroWithANonMacroNode	compiler_and_nodes	tests/Node/MacrosTest.php:35	source_reviewed_coverage_gap
+tests/Node/ModuleTest.php	ModuleTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/ModuleTest.php)	source_reviewed_coverage_gap
+tests/Node/ModuleTest.php	ModuleTest::testConstructor	compiler_and_nodes	tests/Node/ModuleTest.php:48	source_reviewed_coverage_gap
+tests/Node/ModuleTest.php	ModuleTest::testConstructorAcceptsDeprecatedMacrosNode	compiler_and_nodes	tests/Node/ModuleTest.php:69	source_reviewed_coverage_gap
+tests/Node/ModuleTest.php	ModuleTest::testUseTagTemplateNameDoesNotInjectPhpInCompiledOutput	compiler_and_nodes	tests/Node/ModuleTest.php:80	source_reviewed_coverage_gap
+tests/Node/PrintTest.php	PrintTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/PrintTest.php)	source_reviewed_coverage_gap
+tests/Node/PrintTest.php	PrintTest::testConstructor	compiler_and_nodes	tests/Node/PrintTest.php:33	source_reviewed_coverage_gap
 tests/Node/SandboxTest.php	SandboxTest::testCompile	sandbox	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/SandboxTest.php)	source_reviewed_coverage_gap
 tests/Node/SandboxTest.php	SandboxTest::testConstructor	sandbox	tests/Node/SandboxTest.php:29	source_reviewed_coverage_gap
-tests/Node/SetTest.php	SetTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/SetTest.php)	inventoried
-tests/Node/SetTest.php	SetTest::testConstructor	compiler_and_nodes	tests/Node/SetTest.php:36	inventoried
-tests/Node/TextTest.php	TextTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/TextTest.php)	inventoried
-tests/Node/TextTest.php	TextTest::testConstructor	compiler_and_nodes	tests/Node/TextTest.php:29	inventoried
-tests/Node/TextTest.php	TextTest::testIsBlank	compiler_and_nodes	tests/Node/TextTest.php:48	inventoried
-tests/Node/TypesTest.php	TypesTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/TypesTest.php)	inventoried
-tests/Node/TypesTest.php	TypesTest::testConstructor	compiler_and_nodes	tests/Node/TypesTest.php:34	inventoried
-tests/NodeVisitor/EscaperTest.php	EscaperTest::testEscapeFilterAddedByALaterVisitorStillEscapes	other	tests/NodeVisitor/EscaperTest.php:49	inventoried
-tests/NodeVisitor/EscaperTest.php	EscaperTest::testTemplatesFetchTheEscaperOnlyWhenTheyEscape	other	tests/NodeVisitor/EscaperTest.php:31	inventoried
+tests/Node/SetTest.php	SetTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/SetTest.php)	source_reviewed_coverage_gap
+tests/Node/SetTest.php	SetTest::testConstructor	compiler_and_nodes	tests/Node/SetTest.php:36	source_reviewed_coverage_gap
+tests/Node/TextTest.php	TextTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/TextTest.php)	source_reviewed_coverage_gap
+tests/Node/TextTest.php	TextTest::testConstructor	compiler_and_nodes	tests/Node/TextTest.php:29	source_reviewed_coverage_gap
+tests/Node/TextTest.php	TextTest::testIsBlank	compiler_and_nodes	tests/Node/TextTest.php:48	source_reviewed_coverage_gap
+tests/Node/TypesTest.php	TypesTest::testCompile	compiler_and_nodes	src/Test/NodeTestCase.php:56 (inherited; provider in tests/Node/TypesTest.php)	source_reviewed_coverage_gap
+tests/Node/TypesTest.php	TypesTest::testConstructor	compiler_and_nodes	tests/Node/TypesTest.php:34	source_reviewed_coverage_gap
+tests/NodeVisitor/EscaperTest.php	EscaperTest::testEscapeFilterAddedByALaterVisitorStillEscapes	other	tests/NodeVisitor/EscaperTest.php:49	source_reviewed_coverage_gap
+tests/NodeVisitor/EscaperTest.php	EscaperTest::testTemplatesFetchTheEscaperOnlyWhenTheyEscape	other	tests/NodeVisitor/EscaperTest.php:31	source_reviewed_coverage_gap
 tests/NodeVisitor/SandboxTest.php	SandboxTest::testCustomNodeImplementingCoercesChildrenToStringInterfaceIsWrapped	sandbox	tests/NodeVisitor/SandboxTest.php:55	source_reviewed_coverage_gap
 tests/NodeVisitor/SandboxTest.php	SandboxTest::testCustomNonExpressionNodeImplementingCoercesChildrenToStringInterfaceIsWrapped	sandbox	tests/NodeVisitor/SandboxTest.php:70	source_reviewed_coverage_gap
 tests/NodeVisitor/SandboxTest.php	SandboxTest::testGeneratorExpression	sandbox	tests/NodeVisitor/SandboxTest.php:42	source_reviewed_coverage_gap
@@ -374,110 +374,110 @@ tests/Profiler/ProfileTest.php	ProfileTest::testReset	profiler	tests/Profiler/Pr
 tests/Profiler/ProfileTest.php	ProfileTest::testSerialize	profiler	tests/Profiler/ProfileTest.php:101	source_reviewed_coverage_gap
 tests/Profiler/ProfileTest.php	ProfileTest::testTimeAccessors	profiler	tests/Profiler/ProfileTest.php:92	source_reviewed_coverage_gap
 tests/Profiler/ProfileTest.php	ProfileTest::testUnserializeDoesNotInstantiateArbitraryClasses	profiler	tests/Profiler/ProfileTest.php:124	source_reviewed_coverage_gap
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayColumnEnforcesSandbox	legacy_functions	tests/Resources/LegacyCoreTest.php:102	inventoried
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayEveryEnforcesGlobalSandbox	legacy_functions	tests/Resources/LegacyCoreTest.php:153	inventoried
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayEveryRecoversSourceForSourcePolicy	legacy_functions	tests/Resources/LegacyCoreTest.php:163	inventoried
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayFilterRecoversSourceForSourcePolicy	legacy_functions	tests/Resources/LegacyCoreTest.php:70	inventoried
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayMapRecoversSourceForSourcePolicy	legacy_functions	tests/Resources/LegacyCoreTest.php:86	inventoried
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayReduceRecoversSourceForSourcePolicy	legacy_functions	tests/Resources/LegacyCoreTest.php:111	inventoried
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArraySomeEnforcesGlobalSandbox	legacy_functions	tests/Resources/LegacyCoreTest.php:127	inventoried
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArraySomeRecoversSourceForSourcePolicy	legacy_functions	tests/Resources/LegacyCoreTest.php:137	inventoried
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigCheckArrowInSandboxEnforcesGlobalSandbox	legacy_functions	tests/Resources/LegacyCoreTest.php:179	inventoried
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigCheckArrowInSandboxIsNoopWhenNotSandboxed	legacy_functions	tests/Resources/LegacyCoreTest.php:205	inventoried
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigCheckArrowInSandboxRecoversSourceForSourcePolicy	legacy_functions	tests/Resources/LegacyCoreTest.php:189	inventoried
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigSortFilterEnforcesGlobalSandbox	legacy_functions	tests/Resources/LegacyCoreTest.php:38	inventoried
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigSortFilterRecoversSourceForSourcePolicy	legacy_functions	tests/Resources/LegacyCoreTest.php:49	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCssEscapingConvertsSpecialChars	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:222	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCssEscapingEscapesOwaspRecommendedRanges	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:361	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCssEscapingReturnsStringIfContainsOnlyDigits	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:234	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCssEscapingReturnsStringIfZeroLength	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:229	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCustomEscaper	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:391	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testHtmlAttributeEscapingConvertsSpecialChars	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:176	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testHtmlAttributeEscapingEscapesOwaspRecommendedRanges	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:318	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testHtmlAttributeRelaxedEscapingConvertsSpecialChars	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:183	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testHtmlAttributeRelaxedEscapingEscapesOwaspRecommendedRanges	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:341	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testHtmlEscapingConvertsSpecialChars	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:169	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testJavascriptEscapingConvertsSpecialChars	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:190	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testJavascriptEscapingConvertsSpecialCharsWithInternalEncoding	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:197	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testJavascriptEscapingEscapesOwaspRecommendedRanges	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:295	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testJavascriptEscapingReturnsStringIfContainsOnlyDigits	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:217	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testJavascriptEscapingReturnsStringIfZeroLength	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:212	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testObjectEscaping	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:411	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testUnicodeCodepointConversionToUtf8	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:254	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testUnknownCustomEscaper	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:380	inventoried
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testUrlEscapingConvertsSpecialChars	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:239	inventoried
-tests/SourceTest.php	SourceTest::testGetColumn	other	tests/SourceTest.php:19	inventoried
-tests/TemplateEscapeStrategyTest.php	TemplateEscapeStrategyTest::testAnAutoescapeTagDoesNotChangeTheStrategyOfTheTemplate	template_and_macros	tests/TemplateEscapeStrategyTest.php:52	inventoried
-tests/TemplateEscapeStrategyTest.php	TemplateEscapeStrategyTest::testCompiledTemplatesExposeTheirStrategy	template_and_macros	tests/TemplateEscapeStrategyTest.php:27	inventoried
-tests/TemplateEscapeStrategyTest.php	TemplateEscapeStrategyTest::testEmbeddedTemplatesExposeTheStrategyOfTheirTemplate	template_and_macros	tests/TemplateEscapeStrategyTest.php:82	inventoried
-tests/TemplateEscapeStrategyTest.php	TemplateEscapeStrategyTest::testTemplatesCompiledBeforeTheStrategyWasExposedReportNoStrategy	template_and_macros	tests/TemplateEscapeStrategyTest.php:95	inventoried
-tests/TemplateEscapeStrategyTest.php	TemplateEscapeStrategyTest::testTheStrategyDescribesTheBodyAndNotWhatTheTemplateRenders	template_and_macros	tests/TemplateEscapeStrategyTest.php:69	inventoried
-tests/TemplateTest.php	TemplateTest::testArrayAccessDefinedTestDoesNotReadTheOffset	template_and_macros	tests/TemplateTest.php:424	inventoried
-tests/TemplateTest.php	TemplateTest::testArrayAccessLookupDoesNotRepeatOffsetChecks	template_and_macros	tests/TemplateTest.php:408	inventoried
-tests/TemplateTest.php	TemplateTest::testArrayAccessWithObjectKeyKeepsTheObjectKey	template_and_macros	tests/TemplateTest.php:389	inventoried
-tests/TemplateTest.php	TemplateTest::testArrayWithStringableKeyIsCheckedBySandbox	template_and_macros	tests/TemplateTest.php:488	inventoried
-tests/TemplateTest.php	TemplateTest::testArrayWithStringableKeyIsConsistentAcrossStrictModes	template_and_macros	tests/TemplateTest.php:313	inventoried
-tests/TemplateTest.php	TemplateTest::testDisplayBlockWithUndefinedBlock	template_and_macros	tests/TemplateTest.php:207	inventoried
-tests/TemplateTest.php	TemplateTest::testDisplayBlockWithUndefinedParentBlock	template_and_macros	tests/TemplateTest.php:218	inventoried
-tests/TemplateTest.php	TemplateTest::testDisplayBlocksAcceptTemplateOnlyAsBlocks	template_and_macros	tests/TemplateTest.php:39	inventoried
-tests/TemplateTest.php	TemplateTest::testGetAttribute	template_and_macros	tests/TemplateTest.php:559	inventoried
-tests/TemplateTest.php	TemplateTest::testGetAttributeCallExceptions	template_and_macros	tests/TemplateTest.php:611	inventoried
-tests/TemplateTest.php	TemplateTest::testGetAttributeDefined	template_and_macros	tests/TemplateTest.php:591	inventoried
-tests/TemplateTest.php	TemplateTest::testGetAttributeDefinedStrict	template_and_macros	tests/TemplateTest.php:603	inventoried
-tests/TemplateTest.php	TemplateTest::testGetAttributeExceptions	template_and_macros	tests/TemplateTest.php:52	inventoried
-tests/TemplateTest.php	TemplateTest::testGetAttributeOnArrayWithConfusableKey	template_and_macros	tests/TemplateTest.php:277	inventoried
-tests/TemplateTest.php	TemplateTest::testGetAttributeStrict	template_and_macros	tests/TemplateTest.php:571	inventoried
-tests/TemplateTest.php	TemplateTest::testGetAttributeWithSandbox	template_and_macros	tests/TemplateTest.php:103	inventoried
-tests/TemplateTest.php	TemplateTest::testGetIsMethods	template_and_macros	tests/TemplateTest.php:790	inventoried
-tests/TemplateTest.php	TemplateTest::testHasFixedParentOnlyReportsLineagesThatCanNoLongerMove	template_and_macros	tests/TemplateTest.php:256	inventoried
-tests/TemplateTest.php	TemplateTest::testInternalArrayAccessWithStringableKeyIsCheckedBySandbox	template_and_macros	tests/TemplateTest.php:515	inventoried
-tests/TemplateTest.php	TemplateTest::testNullCoalesceWithImportedMacro	template_and_macros	tests/TemplateTest.php:162	inventoried
-tests/TemplateTest.php	TemplateTest::testPrintingANonStringReportsTheErrorAtThePrintLocation	template_and_macros	tests/TemplateTest.php:624	inventoried
-tests/TemplateTest.php	TemplateTest::testRejectedStringableArrayAccessKeyRethrowsOriginalTypeError	template_and_macros	tests/TemplateTest.php:439	inventoried
-tests/TemplateTest.php	TemplateTest::testRenderBlockWithUndefinedBlock	template_and_macros	tests/TemplateTest.php:196	inventoried
-tests/TemplateTest.php	TemplateTest::testRenderParentBlockRestoresOutputBuffersOnError	template_and_macros	tests/TemplateTest.php:233	inventoried
-tests/TemplateTest.php	TemplateTest::testRenderTemplateWithoutOutput	template_and_macros	tests/TemplateTest.php:143	inventoried
-tests/TemplateTest.php	TemplateTest::testSandboxDoesNotAuthorizeStringPropertyForArrayAccessObjectKey	template_and_macros	tests/TemplateTest.php:464	inventoried
-tests/TemplateTest.php	TemplateTest::testSandboxedArrayAccessWithObjectKeyKeepsTheObjectKey	template_and_macros	tests/TemplateTest.php:530	inventoried
-tests/TemplateTest.php	TemplateTest::testStringableKeyIsCoercedForInternalArrayAccess	template_and_macros	tests/TemplateTest.php:329	inventoried
-tests/TemplateTest.php	TemplateTest::testStringableKeyIsCoercedForSubclassesOfInternalArrayAccess	template_and_macros	tests/TemplateTest.php:359	inventoried
-tests/TemplateWrapperTest.php	TemplateWrapperTest::testBlockIntrospectionIncludesGlobals	template_and_macros	tests/TemplateWrapperTest.php:97	inventoried
-tests/TemplateWrapperTest.php	TemplateWrapperTest::testBlockIntrospectionReportsTheExtendsLineForAMissingParent	template_and_macros	tests/TemplateWrapperTest.php:180	inventoried
-tests/TemplateWrapperTest.php	TemplateWrapperTest::testDisplayBlock	template_and_macros	tests/TemplateWrapperTest.php:204	inventoried
-tests/TemplateWrapperTest.php	TemplateWrapperTest::testDynamicParentFailuresAreWrapped	template_and_macros	tests/TemplateWrapperTest.php:138	inventoried
-tests/TemplateWrapperTest.php	TemplateWrapperTest::testDynamicParentTwigErrorsAreNotWrapped	template_and_macros	tests/TemplateWrapperTest.php:160	inventoried
-tests/TemplateWrapperTest.php	TemplateWrapperTest::testGetDefaultEscapeStrategy	template_and_macros	tests/TemplateWrapperTest.php:64	inventoried
-tests/TemplateWrapperTest.php	TemplateWrapperTest::testHasGetBlocks	template_and_macros	tests/TemplateWrapperTest.php:71	inventoried
-tests/TemplateWrapperTest.php	TemplateWrapperTest::testRenderBlock	template_and_macros	tests/TemplateWrapperTest.php:193	inventoried
-tests/TemplateWrapperTest.php	TemplateWrapperTest::testStreamBlockIncludesGlobals	template_and_macros	tests/TemplateWrapperTest.php:117	inventoried
-tests/TemplateWrapperTest.php	TemplateWrapperTest::testUnwrapCanBeCalledWithoutArguments	template_and_macros	tests/TemplateWrapperTest.php:54	inventoried
-tests/TemplateWrapperTest.php	TemplateWrapperTest::testUnwrapChecksTheEnvironment	template_and_macros	tests/TemplateWrapperTest.php:38	inventoried
-tests/Test/DataProviderCompatibilityTest.php	DataProviderCompatibilityTest::testDataProviderAttributesReferenceStaticMethods	other	tests/Test/DataProviderCompatibilityTest.php:40	inventoried
-tests/TokenParser/BlockTokenParserTest.php	BlockTokenParserTest::testDocumentationWhitespaceControl	compiler_and_nodes	tests/TokenParser/BlockTokenParserTest.php:36	inventoried
-tests/TokenParser/BlockTokenParserTest.php	BlockTokenParserTest::testShortcutAssignmentNamedDocsRemainsValid	compiler_and_nodes	tests/TokenParser/BlockTokenParserTest.php:137	inventoried
-tests/TokenParser/GuardTokenParserTest.php	GuardTokenParserTest::testUndefinedHandlers	compiler_and_nodes	tests/TokenParser/GuardTokenParserTest.php:23	inventoried
-tests/TokenStreamTest.php	TokenStreamTest::testEndOfTemplateLook	other	tests/TokenStreamTest.php:73	inventoried
-tests/TokenStreamTest.php	TokenStreamTest::testEndOfTemplateNext	other	tests/TokenStreamTest.php:59	inventoried
-tests/TokenStreamTest.php	TokenStreamTest::testNext	other	tests/TokenStreamTest.php:47	inventoried
-tests/TwigMacroTest.php	TwigMacroTest::testLegacyCallDoesNotReportDeprecationsForACallThatThrows	other	tests/TwigMacroTest.php:35	inventoried
-tests/TwigMacroTest.php	TwigMacroTest::testLegacyCallEnrichesErrorsWithTheCallSiteSourceAndLine	other	tests/TwigMacroTest.php:22	inventoried
-tests/TwigMacroTest.php	TwigMacroTest::testLegacyCallIsLenientButReportsFutureErrors	other	tests/TwigMacroTest.php:73	inventoried
-tests/TwigMacroTest.php	TwigMacroTest::testLegacyCallRejectsAnArgumentDefinedTwice	other	tests/TwigMacroTest.php:52	inventoried
-tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArguments	utilities	tests/Util/CallableArgumentsExtractorTest.php:41	inventoried
-tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArgumentsConversion	utilities	tests/Util/CallableArgumentsExtractorTest.php:104	inventoried
-tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArgumentsConversionForVariadics	utilities	tests/Util/CallableArgumentsExtractorTest.php:128	inventoried
-tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArgumentsError	utilities	tests/Util/CallableArgumentsExtractorTest.php:142	inventoried
-tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArgumentsForStaticMethod	utilities	tests/Util/CallableArgumentsExtractorTest.php:95	inventoried
-tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArgumentsWhenArgumentIsDefinedTwice	utilities	tests/Util/CallableArgumentsExtractorTest.php:54	inventoried
-tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArgumentsWhenPositionalArgumentsAfterNamedArguments	utilities	tests/Util/CallableArgumentsExtractorTest.php:46	inventoried
-tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArgumentsWithInvalidCallable	utilities	tests/Util/CallableArgumentsExtractorTest.php:158	inventoried
-tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArgumentsWithWrongNamedArgumentName	utilities	tests/Util/CallableArgumentsExtractorTest.php:62	inventoried
-tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArgumentsWithWrongNamedArgumentNames	utilities	tests/Util/CallableArgumentsExtractorTest.php:70	inventoried
-tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testResolveArgumentsOnlyNecessaryArgumentsForCustomFunction	utilities	tests/Util/CallableArgumentsExtractorTest.php:90	inventoried
-tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testResolveArgumentsWithMissingParameterForArbitraryArguments	utilities	tests/Util/CallableArgumentsExtractorTest.php:150	inventoried
-tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testResolveArgumentsWithMissingParameterForArbitraryArgumentsOnFunction	utilities	tests/Util/CallableArgumentsExtractorTest.php:165	inventoried
-tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testResolveArgumentsWithMissingParameterForArbitraryArgumentsOnObject	utilities	tests/Util/CallableArgumentsExtractorTest.php:173	inventoried
-tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testResolveArgumentsWithMissingValueForOptionalArgument	utilities	tests/Util/CallableArgumentsExtractorTest.php:78	inventoried
-tests/Util/CallableParametersTest.php	CallableParametersTest::testIsStringCoercionSafe	utilities	tests/Util/CallableParametersTest.php:24	inventoried
-tests/Util/CallableParametersTest.php	CallableParametersTest::testIsStringCoercionSafeDoesNotAutoloadUnknownClasses	utilities	tests/Util/CallableParametersTest.php:29	inventoried
-tests/Util/DeprecationCollectorTest.php	DeprecationCollectorTest::testCollect	utilities	tests/Util/DeprecationCollectorTest.php:32	inventoried
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayColumnEnforcesSandbox	legacy_functions	tests/Resources/LegacyCoreTest.php:102	source_reviewed_coverage_gap
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayEveryEnforcesGlobalSandbox	legacy_functions	tests/Resources/LegacyCoreTest.php:153	source_reviewed_coverage_gap
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayEveryRecoversSourceForSourcePolicy	legacy_functions	tests/Resources/LegacyCoreTest.php:163	source_reviewed_coverage_gap
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayFilterRecoversSourceForSourcePolicy	legacy_functions	tests/Resources/LegacyCoreTest.php:70	source_reviewed_coverage_gap
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayMapRecoversSourceForSourcePolicy	legacy_functions	tests/Resources/LegacyCoreTest.php:86	source_reviewed_coverage_gap
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayReduceRecoversSourceForSourcePolicy	legacy_functions	tests/Resources/LegacyCoreTest.php:111	source_reviewed_coverage_gap
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArraySomeEnforcesGlobalSandbox	legacy_functions	tests/Resources/LegacyCoreTest.php:127	source_reviewed_coverage_gap
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArraySomeRecoversSourceForSourcePolicy	legacy_functions	tests/Resources/LegacyCoreTest.php:137	source_reviewed_coverage_gap
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigCheckArrowInSandboxEnforcesGlobalSandbox	legacy_functions	tests/Resources/LegacyCoreTest.php:179	source_reviewed_coverage_gap
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigCheckArrowInSandboxIsNoopWhenNotSandboxed	legacy_functions	tests/Resources/LegacyCoreTest.php:205	source_reviewed_coverage_gap
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigCheckArrowInSandboxRecoversSourceForSourcePolicy	legacy_functions	tests/Resources/LegacyCoreTest.php:189	source_reviewed_coverage_gap
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigSortFilterEnforcesGlobalSandbox	legacy_functions	tests/Resources/LegacyCoreTest.php:38	source_reviewed_coverage_gap
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigSortFilterRecoversSourceForSourcePolicy	legacy_functions	tests/Resources/LegacyCoreTest.php:49	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCssEscapingConvertsSpecialChars	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:222	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCssEscapingEscapesOwaspRecommendedRanges	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:361	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCssEscapingReturnsStringIfContainsOnlyDigits	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:234	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCssEscapingReturnsStringIfZeroLength	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:229	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCustomEscaper	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:391	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testHtmlAttributeEscapingConvertsSpecialChars	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:176	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testHtmlAttributeEscapingEscapesOwaspRecommendedRanges	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:318	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testHtmlAttributeRelaxedEscapingConvertsSpecialChars	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:183	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testHtmlAttributeRelaxedEscapingEscapesOwaspRecommendedRanges	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:341	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testHtmlEscapingConvertsSpecialChars	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:169	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testJavascriptEscapingConvertsSpecialChars	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:190	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testJavascriptEscapingConvertsSpecialCharsWithInternalEncoding	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:197	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testJavascriptEscapingEscapesOwaspRecommendedRanges	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:295	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testJavascriptEscapingReturnsStringIfContainsOnlyDigits	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:217	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testJavascriptEscapingReturnsStringIfZeroLength	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:212	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testObjectEscaping	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:411	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testUnicodeCodepointConversionToUtf8	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:254	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testUnknownCustomEscaper	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:380	source_reviewed_coverage_gap
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testUrlEscapingConvertsSpecialChars	extensions_and_runtime	tests/Runtime/EscaperRuntimeTest.php:239	source_reviewed_coverage_gap
+tests/SourceTest.php	SourceTest::testGetColumn	other	tests/SourceTest.php:19	source_reviewed_coverage_gap
+tests/TemplateEscapeStrategyTest.php	TemplateEscapeStrategyTest::testAnAutoescapeTagDoesNotChangeTheStrategyOfTheTemplate	template_and_macros	tests/TemplateEscapeStrategyTest.php:52	source_reviewed_coverage_gap
+tests/TemplateEscapeStrategyTest.php	TemplateEscapeStrategyTest::testCompiledTemplatesExposeTheirStrategy	template_and_macros	tests/TemplateEscapeStrategyTest.php:27	source_reviewed_coverage_gap
+tests/TemplateEscapeStrategyTest.php	TemplateEscapeStrategyTest::testEmbeddedTemplatesExposeTheStrategyOfTheirTemplate	template_and_macros	tests/TemplateEscapeStrategyTest.php:82	source_reviewed_coverage_gap
+tests/TemplateEscapeStrategyTest.php	TemplateEscapeStrategyTest::testTemplatesCompiledBeforeTheStrategyWasExposedReportNoStrategy	template_and_macros	tests/TemplateEscapeStrategyTest.php:95	source_reviewed_coverage_gap
+tests/TemplateEscapeStrategyTest.php	TemplateEscapeStrategyTest::testTheStrategyDescribesTheBodyAndNotWhatTheTemplateRenders	template_and_macros	tests/TemplateEscapeStrategyTest.php:69	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testArrayAccessDefinedTestDoesNotReadTheOffset	template_and_macros	tests/TemplateTest.php:424	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testArrayAccessLookupDoesNotRepeatOffsetChecks	template_and_macros	tests/TemplateTest.php:408	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testArrayAccessWithObjectKeyKeepsTheObjectKey	template_and_macros	tests/TemplateTest.php:389	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testArrayWithStringableKeyIsCheckedBySandbox	template_and_macros	tests/TemplateTest.php:488	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testArrayWithStringableKeyIsConsistentAcrossStrictModes	template_and_macros	tests/TemplateTest.php:313	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testDisplayBlockWithUndefinedBlock	template_and_macros	tests/TemplateTest.php:207	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testDisplayBlockWithUndefinedParentBlock	template_and_macros	tests/TemplateTest.php:218	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testDisplayBlocksAcceptTemplateOnlyAsBlocks	template_and_macros	tests/TemplateTest.php:39	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testGetAttribute	template_and_macros	tests/TemplateTest.php:559	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testGetAttributeCallExceptions	template_and_macros	tests/TemplateTest.php:611	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testGetAttributeDefined	template_and_macros	tests/TemplateTest.php:591	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testGetAttributeDefinedStrict	template_and_macros	tests/TemplateTest.php:603	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testGetAttributeExceptions	template_and_macros	tests/TemplateTest.php:52	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testGetAttributeOnArrayWithConfusableKey	template_and_macros	tests/TemplateTest.php:277	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testGetAttributeStrict	template_and_macros	tests/TemplateTest.php:571	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testGetAttributeWithSandbox	template_and_macros	tests/TemplateTest.php:103	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testGetIsMethods	template_and_macros	tests/TemplateTest.php:790	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testHasFixedParentOnlyReportsLineagesThatCanNoLongerMove	template_and_macros	tests/TemplateTest.php:256	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testInternalArrayAccessWithStringableKeyIsCheckedBySandbox	template_and_macros	tests/TemplateTest.php:515	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testNullCoalesceWithImportedMacro	template_and_macros	tests/TemplateTest.php:162	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testPrintingANonStringReportsTheErrorAtThePrintLocation	template_and_macros	tests/TemplateTest.php:624	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testRejectedStringableArrayAccessKeyRethrowsOriginalTypeError	template_and_macros	tests/TemplateTest.php:439	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testRenderBlockWithUndefinedBlock	template_and_macros	tests/TemplateTest.php:196	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testRenderParentBlockRestoresOutputBuffersOnError	template_and_macros	tests/TemplateTest.php:233	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testRenderTemplateWithoutOutput	template_and_macros	tests/TemplateTest.php:143	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testSandboxDoesNotAuthorizeStringPropertyForArrayAccessObjectKey	template_and_macros	tests/TemplateTest.php:464	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testSandboxedArrayAccessWithObjectKeyKeepsTheObjectKey	template_and_macros	tests/TemplateTest.php:530	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testStringableKeyIsCoercedForInternalArrayAccess	template_and_macros	tests/TemplateTest.php:329	source_reviewed_coverage_gap
+tests/TemplateTest.php	TemplateTest::testStringableKeyIsCoercedForSubclassesOfInternalArrayAccess	template_and_macros	tests/TemplateTest.php:359	source_reviewed_coverage_gap
+tests/TemplateWrapperTest.php	TemplateWrapperTest::testBlockIntrospectionIncludesGlobals	template_and_macros	tests/TemplateWrapperTest.php:97	source_reviewed_coverage_gap
+tests/TemplateWrapperTest.php	TemplateWrapperTest::testBlockIntrospectionReportsTheExtendsLineForAMissingParent	template_and_macros	tests/TemplateWrapperTest.php:180	source_reviewed_coverage_gap
+tests/TemplateWrapperTest.php	TemplateWrapperTest::testDisplayBlock	template_and_macros	tests/TemplateWrapperTest.php:204	source_reviewed_coverage_gap
+tests/TemplateWrapperTest.php	TemplateWrapperTest::testDynamicParentFailuresAreWrapped	template_and_macros	tests/TemplateWrapperTest.php:138	source_reviewed_coverage_gap
+tests/TemplateWrapperTest.php	TemplateWrapperTest::testDynamicParentTwigErrorsAreNotWrapped	template_and_macros	tests/TemplateWrapperTest.php:160	source_reviewed_coverage_gap
+tests/TemplateWrapperTest.php	TemplateWrapperTest::testGetDefaultEscapeStrategy	template_and_macros	tests/TemplateWrapperTest.php:64	source_reviewed_coverage_gap
+tests/TemplateWrapperTest.php	TemplateWrapperTest::testHasGetBlocks	template_and_macros	tests/TemplateWrapperTest.php:71	source_reviewed_coverage_gap
+tests/TemplateWrapperTest.php	TemplateWrapperTest::testRenderBlock	template_and_macros	tests/TemplateWrapperTest.php:193	source_reviewed_coverage_gap
+tests/TemplateWrapperTest.php	TemplateWrapperTest::testStreamBlockIncludesGlobals	template_and_macros	tests/TemplateWrapperTest.php:117	source_reviewed_coverage_gap
+tests/TemplateWrapperTest.php	TemplateWrapperTest::testUnwrapCanBeCalledWithoutArguments	template_and_macros	tests/TemplateWrapperTest.php:54	source_reviewed_coverage_gap
+tests/TemplateWrapperTest.php	TemplateWrapperTest::testUnwrapChecksTheEnvironment	template_and_macros	tests/TemplateWrapperTest.php:38	source_reviewed_coverage_gap
+tests/Test/DataProviderCompatibilityTest.php	DataProviderCompatibilityTest::testDataProviderAttributesReferenceStaticMethods	other	tests/Test/DataProviderCompatibilityTest.php:40	source_reviewed_coverage_gap
+tests/TokenParser/BlockTokenParserTest.php	BlockTokenParserTest::testDocumentationWhitespaceControl	compiler_and_nodes	tests/TokenParser/BlockTokenParserTest.php:36	source_reviewed_coverage_gap
+tests/TokenParser/BlockTokenParserTest.php	BlockTokenParserTest::testShortcutAssignmentNamedDocsRemainsValid	compiler_and_nodes	tests/TokenParser/BlockTokenParserTest.php:137	source_reviewed_coverage_gap
+tests/TokenParser/GuardTokenParserTest.php	GuardTokenParserTest::testUndefinedHandlers	compiler_and_nodes	tests/TokenParser/GuardTokenParserTest.php:23	source_reviewed_coverage_gap
+tests/TokenStreamTest.php	TokenStreamTest::testEndOfTemplateLook	other	tests/TokenStreamTest.php:73	source_reviewed_coverage_gap
+tests/TokenStreamTest.php	TokenStreamTest::testEndOfTemplateNext	other	tests/TokenStreamTest.php:59	source_reviewed_coverage_gap
+tests/TokenStreamTest.php	TokenStreamTest::testNext	other	tests/TokenStreamTest.php:47	source_reviewed_coverage_gap
+tests/TwigMacroTest.php	TwigMacroTest::testLegacyCallDoesNotReportDeprecationsForACallThatThrows	other	tests/TwigMacroTest.php:35	source_reviewed_coverage_gap
+tests/TwigMacroTest.php	TwigMacroTest::testLegacyCallEnrichesErrorsWithTheCallSiteSourceAndLine	other	tests/TwigMacroTest.php:22	source_reviewed_coverage_gap
+tests/TwigMacroTest.php	TwigMacroTest::testLegacyCallIsLenientButReportsFutureErrors	other	tests/TwigMacroTest.php:73	source_reviewed_coverage_gap
+tests/TwigMacroTest.php	TwigMacroTest::testLegacyCallRejectsAnArgumentDefinedTwice	other	tests/TwigMacroTest.php:52	source_reviewed_coverage_gap
+tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArguments	utilities	tests/Util/CallableArgumentsExtractorTest.php:41	source_reviewed_coverage_gap
+tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArgumentsConversion	utilities	tests/Util/CallableArgumentsExtractorTest.php:104	source_reviewed_coverage_gap
+tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArgumentsConversionForVariadics	utilities	tests/Util/CallableArgumentsExtractorTest.php:128	source_reviewed_coverage_gap
+tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArgumentsError	utilities	tests/Util/CallableArgumentsExtractorTest.php:142	source_reviewed_coverage_gap
+tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArgumentsForStaticMethod	utilities	tests/Util/CallableArgumentsExtractorTest.php:95	source_reviewed_coverage_gap
+tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArgumentsWhenArgumentIsDefinedTwice	utilities	tests/Util/CallableArgumentsExtractorTest.php:54	source_reviewed_coverage_gap
+tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArgumentsWhenPositionalArgumentsAfterNamedArguments	utilities	tests/Util/CallableArgumentsExtractorTest.php:46	source_reviewed_coverage_gap
+tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArgumentsWithInvalidCallable	utilities	tests/Util/CallableArgumentsExtractorTest.php:158	source_reviewed_coverage_gap
+tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArgumentsWithWrongNamedArgumentName	utilities	tests/Util/CallableArgumentsExtractorTest.php:62	source_reviewed_coverage_gap
+tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testGetArgumentsWithWrongNamedArgumentNames	utilities	tests/Util/CallableArgumentsExtractorTest.php:70	source_reviewed_coverage_gap
+tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testResolveArgumentsOnlyNecessaryArgumentsForCustomFunction	utilities	tests/Util/CallableArgumentsExtractorTest.php:90	source_reviewed_coverage_gap
+tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testResolveArgumentsWithMissingParameterForArbitraryArguments	utilities	tests/Util/CallableArgumentsExtractorTest.php:150	source_reviewed_coverage_gap
+tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testResolveArgumentsWithMissingParameterForArbitraryArgumentsOnFunction	utilities	tests/Util/CallableArgumentsExtractorTest.php:165	source_reviewed_coverage_gap
+tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testResolveArgumentsWithMissingParameterForArbitraryArgumentsOnObject	utilities	tests/Util/CallableArgumentsExtractorTest.php:173	source_reviewed_coverage_gap
+tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testResolveArgumentsWithMissingValueForOptionalArgument	utilities	tests/Util/CallableArgumentsExtractorTest.php:78	source_reviewed_coverage_gap
+tests/Util/CallableParametersTest.php	CallableParametersTest::testIsStringCoercionSafe	utilities	tests/Util/CallableParametersTest.php:24	source_reviewed_coverage_gap
+tests/Util/CallableParametersTest.php	CallableParametersTest::testIsStringCoercionSafeDoesNotAutoloadUnknownClasses	utilities	tests/Util/CallableParametersTest.php:29	source_reviewed_coverage_gap
+tests/Util/DeprecationCollectorTest.php	DeprecationCollectorTest::testCollect	utilities	tests/Util/DeprecationCollectorTest.php:32	source_reviewed_coverage_gap
