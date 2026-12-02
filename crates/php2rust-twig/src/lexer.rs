@@ -177,7 +177,7 @@ impl Lexer {
     }
 
     #[must_use]
-    pub fn options(&self) -> &LexerOptions {
+    pub const fn options(&self) -> &LexerOptions {
         &self.options
     }
 
@@ -247,17 +247,17 @@ struct Run<'a> {
 }
 
 /// PCRE2 `\s` without `/u`.
-fn is_space(b: u8) -> bool {
+const fn is_space(b: u8) -> bool {
     matches!(b, b' ' | b'\t' | b'\n' | 0x0b | 0x0c | b'\r')
 }
 
 /// The bytes `trim()`, `ltrim()` and `rtrim()` strip by default.
-fn is_trim_char(b: u8) -> bool {
+const fn is_trim_char(b: u8) -> bool {
     matches!(b, b' ' | b'\t' | b'\n' | b'\r' | b'\0' | 0x0b)
 }
 
 /// The bytes `rtrim($text, " \t\0\x0B")` strips.
-fn is_line_trim_char(b: u8) -> bool {
+const fn is_line_trim_char(b: u8) -> bool {
     matches!(b, b' ' | b'\t' | b'\0' | 0x0b)
 }
 
@@ -274,11 +274,11 @@ fn trim(text: &[u8]) -> &[u8] {
     rtrim_by(&text[start..], is_trim_char)
 }
 
-fn is_name_start(b: u8) -> bool {
+const fn is_name_start(b: u8) -> bool {
     b.is_ascii_alphabetic() || b == b'_' || b >= 0x7f
 }
 
-fn is_name_char(b: u8) -> bool {
+const fn is_name_char(b: u8) -> bool {
     is_name_start(b) || b.is_ascii_digit()
 }
 
@@ -1109,7 +1109,7 @@ impl Run<'_> {
     }
 }
 
-fn hex_value(b: u8) -> u8 {
+const fn hex_value(b: u8) -> u8 {
     match b {
         b'0'..=b'9' => b - b'0',
         b'a'..=b'f' => b - b'a' + 10,

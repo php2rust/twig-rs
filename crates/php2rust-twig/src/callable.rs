@@ -29,7 +29,7 @@ pub enum CallableType {
 impl CallableType {
     /// `getType()`.
     #[must_use]
-    pub fn as_str(self) -> &'static str {
+    pub const fn as_str(self) -> &'static str {
         match self {
             Self::Filter => "filter",
             Self::Function => "function",
@@ -39,7 +39,7 @@ impl CallableType {
 
     /// The PHP class of the callable object.
     #[must_use]
-    pub fn php_class(self) -> &'static str {
+    pub const fn php_class(self) -> &'static str {
         match self {
             Self::Filter => "Twig\\TwigFilter",
             Self::Function => "Twig\\TwigFunction",
@@ -237,37 +237,37 @@ impl TwigCallable {
     // options, as builder methods
 
     #[must_use]
-    pub fn needs_environment(mut self) -> Self {
+    pub const fn needs_environment(mut self) -> Self {
         self.needs_environment = true;
         self
     }
 
     #[must_use]
-    pub fn needs_context(mut self) -> Self {
+    pub const fn needs_context(mut self) -> Self {
         self.needs_context = true;
         self
     }
 
     #[must_use]
-    pub fn needs_charset(mut self) -> Self {
+    pub const fn needs_charset(mut self) -> Self {
         self.needs_charset = true;
         self
     }
 
     #[must_use]
-    pub fn needs_is_sandboxed(mut self) -> Self {
+    pub const fn needs_is_sandboxed(mut self) -> Self {
         self.needs_is_sandboxed = true;
         self
     }
 
     #[must_use]
-    pub fn variadic(mut self) -> Self {
+    pub const fn variadic(mut self) -> Self {
         self.is_variadic = true;
         self
     }
 
     #[must_use]
-    pub fn always_allowed_in_sandbox(mut self) -> Self {
+    pub const fn always_allowed_in_sandbox(mut self) -> Self {
         self.always_allowed_in_sandbox = true;
         self
     }
@@ -281,7 +281,7 @@ impl TwigCallable {
     }
 
     #[must_use]
-    pub fn node_class(mut self, class: NodeClass) -> Self {
+    pub const fn node_class(mut self, class: NodeClass) -> Self {
         self.node_class = class;
         self
     }
@@ -317,7 +317,7 @@ impl TwigCallable {
     }
 
     #[must_use]
-    pub fn one_mandatory_argument(mut self) -> Self {
+    pub const fn one_mandatory_argument(mut self) -> Self {
         self.one_mandatory_argument = true;
         self
     }
@@ -326,7 +326,7 @@ impl TwigCallable {
 
     /// `getType()`.
     #[must_use]
-    pub fn callable_type(&self) -> CallableType {
+    pub const fn callable_type(&self) -> CallableType {
         self.callable_type
     }
 
@@ -356,7 +356,7 @@ impl TwigCallable {
 
     /// `getNodeClass()`.
     #[must_use]
-    pub fn get_node_class(&self) -> NodeClass {
+    pub const fn get_node_class(&self) -> NodeClass {
         self.node_class
     }
 
@@ -380,25 +380,25 @@ impl TwigCallable {
 
     /// `needsIsSandboxed()`.
     #[must_use]
-    pub fn get_needs_is_sandboxed(&self) -> bool {
+    pub const fn get_needs_is_sandboxed(&self) -> bool {
         self.needs_is_sandboxed
     }
 
     /// `isVariadic()`.
     #[must_use]
-    pub fn is_variadic(&self) -> bool {
+    pub const fn is_variadic(&self) -> bool {
         self.is_variadic
     }
 
     /// `isAlwaysAllowedInSandbox()`.
     #[must_use]
-    pub fn is_always_allowed_in_sandbox(&self) -> bool {
+    pub const fn is_always_allowed_in_sandbox(&self) -> bool {
         self.always_allowed_in_sandbox
     }
 
     /// `isDeprecated()`.
     #[must_use]
-    pub fn is_deprecated(&self) -> bool {
+    pub const fn is_deprecated(&self) -> bool {
         self.deprecation_info.is_some()
     }
 
@@ -417,7 +417,7 @@ impl TwigCallable {
 
     /// `hasOneMandatoryArgument()` (tests only).
     #[must_use]
-    pub fn has_one_mandatory_argument(&self) -> bool {
+    pub const fn has_one_mandatory_argument(&self) -> bool {
         self.one_mandatory_argument
     }
 

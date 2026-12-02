@@ -18,7 +18,7 @@ fn bytes(json: &Json) -> Vec<u8> {
     decode(json.as_str().expect("base64").as_bytes())
 }
 
-fn type_code(ty: TokenType) -> i64 {
+const fn type_code(ty: TokenType) -> i64 {
     ty.code()
 }
 

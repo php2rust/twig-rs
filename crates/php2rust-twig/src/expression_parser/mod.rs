@@ -36,7 +36,7 @@ pub enum ExpressionParserType {
 
 impl ExpressionParserType {
     #[must_use]
-    pub fn as_str(self) -> &'static str {
+    pub const fn as_str(self) -> &'static str {
         match self {
             Self::Prefix => "prefix",
             Self::Infix => "infix",
@@ -73,7 +73,7 @@ impl PrecedenceChange {
     }
 
     #[must_use]
-    pub fn new_precedence(&self) -> i64 {
+    pub const fn new_precedence(&self) -> i64 {
         self.new_precedence
     }
 }
@@ -115,7 +115,7 @@ pub enum ParserKind {
 impl ParserKind {
     /// The PHP class (short name), as `getByClass()` keys it.
     #[must_use]
-    pub fn php_class(self) -> &'static str {
+    pub const fn php_class(self) -> &'static str {
         match self {
             Self::Unary { .. } => "UnaryOperatorExpressionParser",
             Self::Binary { .. } => "BinaryOperatorExpressionParser",
@@ -135,7 +135,7 @@ impl ParserKind {
 
     /// `ExpressionParserType::getType()`.
     #[must_use]
-    pub fn parser_type(self) -> ExpressionParserType {
+    pub const fn parser_type(self) -> ExpressionParserType {
         match self {
             Self::Unary { .. } | Self::Grouping | Self::Literal => ExpressionParserType::Prefix,
             _ => ExpressionParserType::Infix,
@@ -305,7 +305,7 @@ impl ExpressionParser {
 
     /// The `operandPrecedence` of a unary operator parser.
     #[must_use]
-    pub fn with_operand_precedence(mut self, precedence: i64) -> Self {
+    pub const fn with_operand_precedence(mut self, precedence: i64) -> Self {
         if let ParserKind::Unary { class, .. } = self.kind {
             self.kind = ParserKind::Unary {
                 class,
@@ -316,7 +316,7 @@ impl ExpressionParser {
     }
 
     #[must_use]
-    pub fn kind(&self) -> ParserKind {
+    pub const fn kind(&self) -> ParserKind {
         self.kind
     }
 
@@ -328,19 +328,19 @@ impl ExpressionParser {
 
     /// `getPrecedence()`.
     #[must_use]
-    pub fn precedence(&self) -> i64 {
+    pub const fn precedence(&self) -> i64 {
         self.precedence
     }
 
     /// `getPrecedenceChange()`.
     #[must_use]
-    pub fn precedence_change(&self) -> Option<&PrecedenceChange> {
+    pub const fn precedence_change(&self) -> Option<&PrecedenceChange> {
         self.precedence_change.as_ref()
     }
 
     /// `getAssociativity()`.
     #[must_use]
-    pub fn associativity(&self) -> Associativity {
+    pub const fn associativity(&self) -> Associativity {
         self.associativity
     }
 

@@ -85,6 +85,8 @@ useless_let_if_seq = "warn"
 use_self = "warn"
 # A short first doc paragraph: the summary rustdoc shows in item lists.
 too_long_first_doc_paragraph = "warn"
+# `const fn` where the body allows it, as std does.
+missing_const_for_fn = "warn"
 
 # Not enabled: exhaustive_enums and exhaustive_structs
 # (#apply-non_exhaustive-to-publicly-exposed-enums). They protect published APIs from

@@ -42,13 +42,13 @@ impl Markup {
 
     /// `__toString()`.
     #[must_use]
-    pub fn content(&self) -> &PhpString {
+    pub const fn content(&self) -> &PhpString {
         &self.content
     }
 
     /// `getCharset()`.
     #[must_use]
-    pub fn charset(&self) -> &PhpString {
+    pub const fn charset(&self) -> &PhpString {
         &self.charset
     }
 

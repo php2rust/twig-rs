@@ -105,7 +105,7 @@ pub struct Arrow(usize);
 
 impl Arrow {
     #[must_use]
-    pub fn id(self) -> usize {
+    pub const fn id(self) -> usize {
         self.0
     }
 

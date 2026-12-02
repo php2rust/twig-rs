@@ -559,7 +559,7 @@ pub struct Compiler<'a> {
 const LINE_MARK: char = '\u{1}';
 
 impl<'a> Compiler<'a> {
-    pub fn new(env: &'a Environment) -> Self {
+    pub const fn new(env: &'a Environment) -> Self {
         Self {
             env,
             source: String::new(),
@@ -574,7 +574,7 @@ impl<'a> Compiler<'a> {
     }
 
     #[must_use]
-    pub fn environment(&self) -> &Environment {
+    pub const fn environment(&self) -> &Environment {
         self.env
     }
 
@@ -599,11 +599,11 @@ impl<'a> Compiler<'a> {
         self
     }
 
-    fn indent(&mut self) {
+    const fn indent(&mut self) {
         self.indentation += 1;
     }
 
-    fn outdent(&mut self) {
+    const fn outdent(&mut self) {
         self.indentation = self.indentation.saturating_sub(1);
     }
 

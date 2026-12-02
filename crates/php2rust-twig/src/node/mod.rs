@@ -128,7 +128,7 @@ impl Attr {
     }
 
     #[must_use]
-    pub fn as_bool(&self) -> Option<bool> {
+    pub const fn as_bool(&self) -> Option<bool> {
         match self {
             Self::Bool(b) => Some(*b),
             _ => None,
@@ -144,7 +144,7 @@ impl Attr {
     }
 
     #[must_use]
-    pub fn as_int(&self) -> Option<i64> {
+    pub const fn as_int(&self) -> Option<i64> {
         match self {
             Self::Int(i) => Some(*i),
             _ => None,
@@ -152,7 +152,7 @@ impl Attr {
     }
 
     #[must_use]
-    pub fn as_callable(&self) -> Option<&Rc<TwigCallable>> {
+    pub const fn as_callable(&self) -> Option<&Rc<TwigCallable>> {
         match self {
             Self::Callable(c) => Some(c),
             _ => None,
@@ -160,7 +160,7 @@ impl Attr {
     }
 
     #[must_use]
-    pub fn is_null(&self) -> bool {
+    pub const fn is_null(&self) -> bool {
         matches!(self, Self::Null)
     }
 

@@ -119,7 +119,7 @@ fn is_case_ignorable(c: char) -> bool {
     ) || ('\u{0300}'..='\u{036F}').contains(&c)
 }
 
-fn is_cased(c: char) -> bool {
+const fn is_cased(c: char) -> bool {
     c.is_lowercase() || c.is_uppercase()
 }
 

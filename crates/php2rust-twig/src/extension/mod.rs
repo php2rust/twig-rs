@@ -233,7 +233,7 @@ impl ExtensionSet {
     }
 
     /// `getExpressionParsers()`.
-    pub fn expression_parsers(&self) -> &ExpressionParsers {
+    pub const fn expression_parsers(&self) -> &ExpressionParsers {
         &self.expression_parsers
     }
 

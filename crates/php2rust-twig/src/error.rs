@@ -68,7 +68,7 @@ pub enum ErrorKind {
 impl ErrorKind {
     /// The fully qualified PHP class name.
     #[must_use]
-    pub fn class(self) -> &'static str {
+    pub const fn class(self) -> &'static str {
         match self {
             Self::Error => "Twig\\Error\\Error",
             Self::Syntax => "Twig\\Error\\SyntaxError",
@@ -89,7 +89,7 @@ impl ErrorKind {
 
     /// Whether the class is `Twig\Error\Error` or a subclass.
     #[must_use]
-    pub fn is_twig_error(self) -> bool {
+    pub const fn is_twig_error(self) -> bool {
         matches!(
             self,
             Self::Error | Self::Syntax | Self::Loader | Self::Runtime
@@ -98,7 +98,7 @@ impl ErrorKind {
 
     /// Whether the class is `Twig\Sandbox\SecurityError` or a subclass.
     #[must_use]
-    pub fn is_security_error(self) -> bool {
+    pub const fn is_security_error(self) -> bool {
         matches!(
             self,
             Self::Security
@@ -297,7 +297,7 @@ impl Error {
     }
 
     #[must_use]
-    pub fn kind(&self) -> ErrorKind {
+    pub const fn kind(&self) -> ErrorKind {
         self.kind
     }
 
@@ -315,7 +315,7 @@ impl Error {
 
     /// `getTemplateLine()`.
     #[must_use]
-    pub fn template_line(&self) -> i64 {
+    pub const fn template_line(&self) -> i64 {
         self.lineno
     }
 
@@ -327,7 +327,7 @@ impl Error {
 
     /// `getTemplateColumn()`.
     #[must_use]
-    pub fn template_column(&self) -> Option<usize> {
+    pub const fn template_column(&self) -> Option<usize> {
         self.columnno
     }
 
@@ -343,7 +343,7 @@ impl Error {
         clippy::disallowed_types,
         reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
     )]
-    pub fn source_context(&self) -> Option<&Arc<Source>> {
+    pub const fn source_context(&self) -> Option<&Arc<Source>> {
         self.source.as_ref()
     }
 

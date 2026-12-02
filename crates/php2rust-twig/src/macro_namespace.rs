@@ -42,7 +42,7 @@ fn text(bytes: &[u8]) -> String {
 }
 
 impl MacroNamespace {
-    pub fn new(template: Rc<Template>, macros: Vec<TwigMacro>) -> Self {
+    pub const fn new(template: Rc<Template>, macros: Vec<TwigMacro>) -> Self {
         Self { template, macros }
     }
 

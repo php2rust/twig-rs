@@ -80,7 +80,7 @@ impl Parameter {
     /// The same parameter with a type that cannot be coerced to a string
     /// (see [`Self::coercion_safe`]).
     #[must_use]
-    pub fn coercion_safe(mut self) -> Self {
+    pub const fn coercion_safe(mut self) -> Self {
         self.coercion_safe = true;
         self
     }
@@ -94,7 +94,7 @@ impl Parameter {
         }
     }
 
-    fn is_optional(&self) -> bool {
+    const fn is_optional(&self) -> bool {
         self.default.is_some() || self.optional_without_default || self.variadic
     }
 }

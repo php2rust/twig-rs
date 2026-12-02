@@ -51,7 +51,7 @@ impl SandboxExtension {
 
     /// `getChecker()`.
     #[must_use]
-    pub fn checker(&self) -> &SecurityChecker {
+    pub const fn checker(&self) -> &SecurityChecker {
         &self.checker
     }
 

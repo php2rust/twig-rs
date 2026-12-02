@@ -108,7 +108,7 @@ impl Blocks {
     }
 
     #[must_use]
-    pub fn is_empty(&self) -> bool {
+    pub const fn is_empty(&self) -> bool {
         self.0.is_empty()
     }
 }
@@ -267,7 +267,7 @@ impl Template {
         clippy::disallowed_types,
         reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
     )]
-    pub fn source(&self) -> &Arc<Source> {
+    pub const fn source(&self) -> &Arc<Source> {
         &self.source
     }
 
@@ -684,7 +684,7 @@ impl TemplateWrapper {
 
     /// `isOwnedBy($env)`.
     #[must_use]
-    pub fn is_owned_by(&self, env: &Environment) -> bool {
+    pub const fn is_owned_by(&self, env: &Environment) -> bool {
         self.env_id == env.id()
     }
 

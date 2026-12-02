@@ -53,7 +53,7 @@ pub struct Call<'a> {
 }
 
 impl<'a> Call<'a> {
-    pub fn new(
+    pub const fn new(
         env: &'a Environment,
         template: &'a Rc<Template>,
         context: &'a Context,

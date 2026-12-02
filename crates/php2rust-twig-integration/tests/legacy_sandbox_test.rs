@@ -347,11 +347,11 @@ fn source_policy(enable: fn(&str) -> bool) -> Option<Rc<dyn SourcePolicyInterfac
     Some(Rc::new(SourcePolicy(enable)))
 }
 
-fn always(_: &str) -> bool {
+const fn always(_: &str) -> bool {
     true
 }
 
-fn never(_: &str) -> bool {
+const fn never(_: &str) -> bool {
     false
 }
 

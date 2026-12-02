@@ -80,7 +80,7 @@ impl SecurityChecker {
 
     /// `isSandboxedGlobally()`.
     #[must_use]
-    pub fn is_sandboxed_globally(&self) -> bool {
+    pub const fn is_sandboxed_globally(&self) -> bool {
         self.sandboxed_globally
     }
 
