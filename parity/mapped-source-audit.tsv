@@ -32,10 +32,10 @@ src/ExpressionParser/Prefix/UnaryOperatorExpressionParser.php	UnaryOperatorExpre
 src/ExpressionParser/PrefixExpressionParserInterface.php	PrefixExpressionParserInterface	9	crates/php2rust-twig/src/expression_parser/mod.rs	inventoried	Not reviewed
 src/Extension/AbstractExtension.php	AbstractExtension	44	crates/php2rust-twig/src/extension/mod.rs	inventoried	Not reviewed
 src/Extension/CoreExtension.php	CoreExtension	1352	crates/php2rust-twig/src/extension/core.rs crates/php2rust-twig/src/runtime/core.rs	inventoried	Not reviewed
-src/Extension/DebugExtension.php	DebugExtension	38	crates/php2rust-twig/src/extension/debug.rs crates/php2rust-twig/src/runtime/debug.rs	inventoried	Not reviewed
+src/Extension/DebugExtension.php	DebugExtension	38	crates/php2rust-twig/src/extension/debug.rs crates/php2rust-twig/src/runtime/debug.rs	reviewed_with_findings	Rust dump cannot print object handles and HTML safety is explicit configuration instead of PHP SAPI/Xdebug detection.
 src/Extension/EscaperExtension.php	EscaperExtension	118	crates/php2rust-twig/src/extension/escaper.rs	inventoried	Not reviewed
 src/Extension/ExtensionInterface.php	ExtensionInterface	20	crates/php2rust-twig/src/extension/mod.rs	inventoried	Not reviewed
-src/Extension/OptimizerExtension.php	OptimizerExtension	13	crates/php2rust-twig/src/extension/optimizer.rs	inventoried	Not reviewed
+src/Extension/OptimizerExtension.php	OptimizerExtension	13	crates/php2rust-twig/src/extension/optimizer.rs	reviewed_with_findings	Visitor creation does not call check_mode; PHP creates a validating visitor.
 src/Extension/SandboxExtension.php	SandboxExtension	84	crates/php2rust-twig/src/extension/sandbox.rs	inventoried	Not reviewed
 src/Extension/StringLoaderExtension.php	StringLoaderExtension	17	crates/php2rust-twig/src/extension/string_loader.rs crates/php2rust-twig/src/runtime/string_loader.rs	reviewed_with_findings	Arbitrary runtime strings require dynamic PHP compilation; Rust supports only ahead-of-time known strings.
 src/ExtensionSet.php	ExtensionSet	400	crates/php2rust-twig/src/extension/mod.rs	inventoried	Not reviewed
@@ -58,7 +58,7 @@ src/Node/ConfigNode.php	ConfigNode	10	crates/php2rust-twig/src/node/statement.rs
 src/Node/DeprecatedNode.php	DeprecatedNode	60	crates/php2rust-twig/src/node/statement.rs	inventoried	Not reviewed
 src/Node/DoNode.php	DoNode	21	crates/php2rust-twig/src/node/statement.rs	inventoried	Not reviewed
 src/Node/EmbedNode.php	EmbedNode	33	crates/php2rust-twig/src/compiler.rs crates/php2rust-twig/src/node/statement.rs	inventoried	Not reviewed
-src/Node/EmptyNode.php	EmptyNode	14	crates/php2rust-twig/src/node/mod.rs	inventoried	Not reviewed
+src/Node/EmptyNode.php	EmptyNode	14	crates/php2rust-twig/src/node/mod.rs	reviewed_with_followup	Constructor, empty-child rejection or documentation add/move have direct Rust counterparts; parent Node semantics and downstream consumers remain follow-up.
 src/Node/Expression/AbstractExpression.php	AbstractExpression	18	crates/php2rust-twig/src/node/expression.rs	inventoried	Not reviewed
 src/Node/Expression/ArrayExpression.php	ArrayExpression	116	crates/php2rust-twig/src/node/expression.rs	inventoried	Not reviewed
 src/Node/Expression/ArrowFunctionExpression.php	ArrowFunctionExpression	42	crates/php2rust-twig/src/node/expression.rs	inventoried	Not reviewed
@@ -156,8 +156,8 @@ src/Node/MacroNode.php	MacroNode	114	crates/php2rust-twig/src/compiler.rs crates
 src/Node/MacrosNode.php	MacrosNode	50	crates/php2rust-twig/src/node/statement.rs	inventoried	Not reviewed
 src/Node/ModuleNode.php	ModuleNode	422	crates/php2rust-twig/src/compiler.rs crates/php2rust-twig/src/node/statement.rs	inventoried	Not reviewed
 src/Node/Node.php	Node	213	crates/php2rust-twig/src/node/mod.rs	inventoried	Not reviewed
-src/Node/NodeDocumentation.php	NodeDocumentation	34	crates/php2rust-twig/src/node/mod.rs	inventoried	Not reviewed
-src/Node/Nodes.php	Nodes	10	crates/php2rust-twig/src/node/mod.rs	inventoried	Not reviewed
+src/Node/NodeDocumentation.php	NodeDocumentation	34	crates/php2rust-twig/src/node/mod.rs	reviewed_with_followup	Constructor, empty-child rejection or documentation add/move have direct Rust counterparts; parent Node semantics and downstream consumers remain follow-up.
+src/Node/Nodes.php	Nodes	10	crates/php2rust-twig/src/node/mod.rs	reviewed_with_followup	Constructor, empty-child rejection or documentation add/move have direct Rust counterparts; parent Node semantics and downstream consumers remain follow-up.
 src/Node/PrintNode.php	PrintNode	42	crates/php2rust-twig/src/compiler.rs crates/php2rust-twig/src/node/statement.rs	inventoried	Not reviewed
 src/Node/SandboxNode.php	SandboxNode	35	crates/php2rust-twig/src/node/statement.rs	inventoried	Not reviewed
 src/Node/SetNode.php	SetNode	83	crates/php2rust-twig/src/compiler.rs crates/php2rust-twig/src/node/statement.rs	inventoried	Not reviewed
@@ -165,10 +165,10 @@ src/Node/TextNode.php	TextNode	33	crates/php2rust-twig/src/compiler.rs crates/ph
 src/Node/TypeNode.php	TypeNode	10	crates/php2rust-twig/src/node/statement.rs	inventoried	Not reviewed
 src/Node/TypesNode.php	TypesNode	18	crates/php2rust-twig/src/node/statement.rs	inventoried	Not reviewed
 src/Node/WithNode.php	WithNode	46	crates/php2rust-twig/src/compiler.rs crates/php2rust-twig/src/node/statement.rs	inventoried	Not reviewed
-src/NodeTraverser.php	NodeTraverser	43	crates/php2rust-twig/src/node_visitor/mod.rs	inventoried	Not reviewed
+src/NodeTraverser.php	NodeTraverser	43	crates/php2rust-twig/src/node_visitor/mod.rs	reviewed_with_findings	Rust retains root when visitor removes it; PHP Node return/type contracts fail instead. Visitor ordering and child replacement have analogues.
 src/NodeVisitor/CorrectnessNodeVisitor.php	CorrectnessNodeVisitor	177	crates/php2rust-twig/src/node_visitor/correctness.rs	inventoried	Not reviewed
 src/NodeVisitor/EscaperNodeVisitor.php	EscaperNodeVisitor	152	crates/php2rust-twig/src/node_visitor/escaper.rs	inventoried	Not reviewed
-src/NodeVisitor/NodeVisitorInterface.php	NodeVisitorInterface	9	crates/php2rust-twig/src/node_visitor/mod.rs	inventoried	Not reviewed
+src/NodeVisitor/NodeVisitorInterface.php	NodeVisitorInterface	9	crates/php2rust-twig/src/node_visitor/mod.rs	reviewed_with_findings	Rust trait mirrors enter/leave/priority but uses Result and a closed Rust Node representation; custom-node compatibility requires further review.
 src/NodeVisitor/OptimizerNodeVisitor.php	OptimizerNodeVisitor	136	crates/php2rust-twig/src/node_visitor/optimizer.rs	reviewed_with_findings	Public Rust new() does not call check_mode; PHP constructor validates and emits option deprecations. Compare loop state and custom node behavior in execution.
 src/NodeVisitor/SafeAnalysisNodeVisitor.php	SafeAnalysisNodeVisitor	120	crates/php2rust-twig/src/node_visitor/safe_analysis.rs	inventoried	Not reviewed
 src/NodeVisitor/SandboxNodeVisitor.php	SandboxNodeVisitor	208	crates/php2rust-twig/src/node_visitor/sandbox.rs	inventoried	Not reviewed
@@ -189,31 +189,31 @@ src/Sandbox/SecurityPolicyInterface.php	SecurityPolicyInterface	7	crates/php2rus
 src/Sandbox/SourcePolicyInterface.php	SourcePolicyInterface	6	crates/php2rust-twig/src/sandbox/mod.rs	inventoried	Not reviewed
 src/Source.php	Source	31	crates/php2rust-twig/src/source.rs	reviewed_with_findings	Negative offsets return null upstream; Rust column accepts usize. Rust logical names require UTF-8.
 src/Template.php	Template	332	crates/php2rust-twig/src/template.rs	inventoried	Not reviewed
-src/TemplateWrapper.php	TemplateWrapper	70	crates/php2rust-twig/src/template.rs	inventoried	Not reviewed
+src/TemplateWrapper.php	TemplateWrapper	70	crates/php2rust-twig/src/template.rs	reviewed_with_findings	Native Rust wrapper supports render and block lookup but lacks PHP streaming/display APIs and no-argument unwrap deprecation; PhpObject call_method exposes only getTemplateName despite listing more methods.
 src/Test/IntegrationTestCase.php	IntegrationTestCase	255	crates/php2rust-twig-integration/tests/integration.rs	inventoried	Not reviewed
 src/Token.php	Token	195	crates/php2rust-twig/src/token.rs	inventoried	Not reviewed
-src/TokenParser/AbstractTokenParser.php	AbstractTokenParser	39	crates/php2rust-twig/src/token_parser/mod.rs	inventoried	Not reviewed
-src/TokenParser/ApplyTokenParser.php	ApplyTokenParser	40	crates/php2rust-twig/src/token_parser/apply.rs	inventoried	Not reviewed
-src/TokenParser/AutoEscapeTokenParser.php	AutoEscapeTokenParser	35	crates/php2rust-twig/src/token_parser/auto_escape.rs	inventoried	Not reviewed
-src/TokenParser/BlockTokenParser.php	BlockTokenParser	48	crates/php2rust-twig/src/token_parser/block.rs	inventoried	Not reviewed
-src/TokenParser/DeprecatedTokenParser.php	DeprecatedTokenParser	35	crates/php2rust-twig/src/token_parser/deprecated.rs	inventoried	Not reviewed
-src/TokenParser/DoTokenParser.php	DoTokenParser	17	crates/php2rust-twig/src/token_parser/do_tag.rs	inventoried	Not reviewed
-src/TokenParser/EmbedTokenParser.php	EmbedTokenParser	42	crates/php2rust-twig/src/token_parser/embed.rs	inventoried	Not reviewed
-src/TokenParser/ExtendsTokenParser.php	ExtendsTokenParser	18	crates/php2rust-twig/src/token_parser/extends.rs	inventoried	Not reviewed
-src/TokenParser/FlushTokenParser.php	FlushTokenParser	16	crates/php2rust-twig/src/token_parser/flush.rs	inventoried	Not reviewed
-src/TokenParser/ForTokenParser.php	ForTokenParser	47	crates/php2rust-twig/src/token_parser/for_tag.rs	inventoried	Not reviewed
-src/TokenParser/FromTokenParser.php	FromTokenParser	40	crates/php2rust-twig/src/token_parser/from.rs	inventoried	Not reviewed
-src/TokenParser/GuardTokenParser.php	GuardTokenParser	55	crates/php2rust-twig/src/token_parser/guard.rs	inventoried	Not reviewed
-src/TokenParser/IfTokenParser.php	IfTokenParser	54	crates/php2rust-twig/src/token_parser/if_tag.rs	inventoried	Not reviewed
-src/TokenParser/ImportTokenParser.php	ImportTokenParser	23	crates/php2rust-twig/src/token_parser/import.rs	inventoried	Not reviewed
-src/TokenParser/IncludeTokenParser.php	IncludeTokenParser	37	crates/php2rust-twig/src/token_parser/include.rs	inventoried	Not reviewed
-src/TokenParser/MacroTokenParser.php	MacroTokenParser	104	crates/php2rust-twig/src/token_parser/macro_tag.rs	inventoried	Not reviewed
-src/TokenParser/SandboxTokenParser.php	SandboxTokenParser	40	crates/php2rust-twig/src/token_parser/sandbox.rs	inventoried	Not reviewed
-src/TokenParser/SetTokenParser.php	SetTokenParser	51	crates/php2rust-twig/src/token_parser/set.rs	inventoried	Not reviewed
-src/TokenParser/TokenParserInterface.php	TokenParserInterface	11	crates/php2rust-twig/src/token_parser/mod.rs	inventoried	Not reviewed
-src/TokenParser/TypesTokenParser.php	TypesTokenParser	61	crates/php2rust-twig/src/token_parser/types.rs	inventoried	Not reviewed
-src/TokenParser/UseTokenParser.php	UseTokenParser	39	crates/php2rust-twig/src/token_parser/use_tag.rs	inventoried	Not reviewed
-src/TokenParser/WithTokenParser.php	WithTokenParser	29	crates/php2rust-twig/src/token_parser/with.rs	inventoried	Not reviewed
+src/TokenParser/AbstractTokenParser.php	AbstractTokenParser	39	crates/php2rust-twig/src/token_parser/mod.rs	reviewed_with_followup	Compared parser interface, assignment target handling or block parse flow; custom parser subclassing and deprecation behavior remain follow-up.
+src/TokenParser/ApplyTokenParser.php	ApplyTokenParser	40	crates/php2rust-twig/src/token_parser/apply.rs	reviewed_with_followup	Compared token flow and resulting nodes; custom parser replacement and downstream node semantics need tests.
+src/TokenParser/AutoEscapeTokenParser.php	AutoEscapeTokenParser	35	crates/php2rust-twig/src/token_parser/auto_escape.rs	reviewed_with_followup	Compared token flow and resulting nodes; custom parser replacement and downstream node semantics need tests.
+src/TokenParser/BlockTokenParser.php	BlockTokenParser	48	crates/php2rust-twig/src/token_parser/block.rs	reviewed_with_followup	Compared parser interface, assignment target handling or block parse flow; custom parser subclassing and deprecation behavior remain follow-up.
+src/TokenParser/DeprecatedTokenParser.php	DeprecatedTokenParser	35	crates/php2rust-twig/src/token_parser/deprecated.rs	reviewed_with_followup	Compared PHP/Rust parsing and state flow; embedded runtime, trait validation, errors and custom subclasses remain separate follow-up.
+src/TokenParser/DoTokenParser.php	DoTokenParser	17	crates/php2rust-twig/src/token_parser/do_tag.rs	reviewed_with_followup	Parser operations, expected tokens and resulting node correspond; node execution and parser state are separate follow-up comparisons.
+src/TokenParser/EmbedTokenParser.php	EmbedTokenParser	42	crates/php2rust-twig/src/token_parser/embed.rs	reviewed_with_followup	Compared PHP/Rust parsing and state flow; embedded runtime, trait validation, errors and custom subclasses remain separate follow-up.
+src/TokenParser/ExtendsTokenParser.php	ExtendsTokenParser	18	crates/php2rust-twig/src/token_parser/extends.rs	reviewed_with_followup	Parser operations, expected tokens and resulting node correspond; node execution and parser state are separate follow-up comparisons.
+src/TokenParser/FlushTokenParser.php	FlushTokenParser	16	crates/php2rust-twig/src/token_parser/flush.rs	reviewed_with_followup	Parser operations, expected tokens and resulting node correspond; node execution and parser state are separate follow-up comparisons.
+src/TokenParser/ForTokenParser.php	ForTokenParser	47	crates/php2rust-twig/src/token_parser/for_tag.rs	reviewed_with_followup	Compared parsing branches, subparse boundaries, target counting and errors; dependent AST/runtime semantics need verification.
+src/TokenParser/FromTokenParser.php	FromTokenParser	40	crates/php2rust-twig/src/token_parser/from.rs	reviewed_with_followup	Compared token flow and resulting nodes; custom parser replacement and downstream node semantics need tests.
+src/TokenParser/GuardTokenParser.php	GuardTokenParser	55	crates/php2rust-twig/src/token_parser/guard.rs	reviewed_with_followup	Compared PHP/Rust tag parsing; guard undefined callback behavior and sandbox execution remain unverified.
+src/TokenParser/IfTokenParser.php	IfTokenParser	54	crates/php2rust-twig/src/token_parser/if_tag.rs	reviewed_with_followup	Compared parsing branches, subparse boundaries, target counting and errors; dependent AST/runtime semantics need verification.
+src/TokenParser/ImportTokenParser.php	ImportTokenParser	23	crates/php2rust-twig/src/token_parser/import.rs	reviewed_with_followup	Parser operations, expected tokens and resulting node correspond; node execution and parser state are separate follow-up comparisons.
+src/TokenParser/IncludeTokenParser.php	IncludeTokenParser	37	crates/php2rust-twig/src/token_parser/include.rs	reviewed_with_followup	Compared PHP/Rust parsing and state flow; embedded runtime, trait validation, errors and custom subclasses remain separate follow-up.
+src/TokenParser/MacroTokenParser.php	MacroTokenParser	104	crates/php2rust-twig/src/token_parser/macro_tag.rs	reviewed_with_followup	Compared macro definitions, variadic validation, reserved names, constant defaults, scope and documentation; callable and runtime binding follow-up remains.
+src/TokenParser/SandboxTokenParser.php	SandboxTokenParser	40	crates/php2rust-twig/src/token_parser/sandbox.rs	reviewed_with_followup	Compared PHP/Rust tag parsing; guard undefined callback behavior and sandbox execution remain unverified.
+src/TokenParser/SetTokenParser.php	SetTokenParser	51	crates/php2rust-twig/src/token_parser/set.rs	reviewed_with_followup	Compared parsing branches, subparse boundaries, target counting and errors; dependent AST/runtime semantics need verification.
+src/TokenParser/TokenParserInterface.php	TokenParserInterface	11	crates/php2rust-twig/src/token_parser/mod.rs	reviewed_with_followup	Compared parser interface, assignment target handling or block parse flow; custom parser subclassing and deprecation behavior remain follow-up.
+src/TokenParser/TypesTokenParser.php	TypesTokenParser	61	crates/php2rust-twig/src/token_parser/types.rs	reviewed_with_followup	Compared PHP/Rust tag parsing; guard undefined callback behavior and sandbox execution remain unverified.
+src/TokenParser/UseTokenParser.php	UseTokenParser	39	crates/php2rust-twig/src/token_parser/use_tag.rs	reviewed_with_followup	Compared PHP/Rust parsing and state flow; embedded runtime, trait validation, errors and custom subclasses remain separate follow-up.
+src/TokenParser/WithTokenParser.php	WithTokenParser	29	crates/php2rust-twig/src/token_parser/with.rs	reviewed_with_followup	Compared token flow and resulting nodes; custom parser replacement and downstream node semantics need tests.
 src/TokenStream.php	TokenStream	75	crates/php2rust-twig/src/token_stream.rs	reviewed_with_findings	Requires source; null-source deprecation absent. Tokens returned by value; empty streams panic in current(); signed look offsets are unavailable.
 src/TwigFilter.php	TwigFilter	43	crates/php2rust-twig/src/callable.rs	inventoried	Not reviewed
 src/TwigFunction.php	TwigFunction	34	crates/php2rust-twig/src/callable.rs	inventoried	Not reviewed
