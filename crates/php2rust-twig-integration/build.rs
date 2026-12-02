@@ -18,10 +18,18 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use std::fmt::Write as _;
+use std::path::Path;
 use std::rc::Rc;
+use std::thread::Builder;
+use std::{env, fs};
 
+use php_value::base64;
 use serde_json::Value as Json;
-use twig::{Autoescape, Environment, EnvironmentOptions};
+use twig::extension::Extension;
+use twig::extension::sandbox::SandboxExtension;
+use twig::extension::string_loader::StringLoaderExtension;
+use twig::sandbox::SecurityPolicy;
+use twig::{Autoescape, Environment, EnvironmentOptions, compiler};
 
 #[path = "src/extension.rs"]
 mod extension;
@@ -31,7 +39,7 @@ mod legacy_sandbox_extension;
 mod sandbox_extension;
 
 fn decode(json: &Json) -> Vec<u8> {
-    php_value::base64::decode(json.as_str().expect("base64").as_bytes())
+    base64::decode(json.as_str().expect("base64").as_bytes())
 }
 
 fn byte_lit(bytes: &[u8]) -> String {
@@ -52,6 +60,11 @@ fn byte_lit(bytes: &[u8]) -> String {
 
 /// The environment options of a case's `--CONFIG--`, or the name of an
 /// option this port does not read.
+///
+/// # Panics
+///
+/// If the recorder wrote a boolean option (tag `b`) whose value is not a
+/// boolean.
 pub fn options(config: &serde_json::Map<String, Json>) -> Result<EnvironmentOptions, String> {
     let mut options = EnvironmentOptions::default();
     for (key, value) in config {
@@ -84,7 +97,7 @@ pub fn options(config: &serde_json::Map<String, Json>) -> Result<EnvironmentOpti
 const STACK_SIZE: usize = 64 * 1024 * 1024;
 
 fn main() {
-    std::thread::Builder::new()
+    Builder::new()
         .name("twig-integration-build".to_owned())
         .stack_size(STACK_SIZE)
         .spawn(build)
@@ -98,7 +111,7 @@ fn build() {
     println!("cargo:rerun-if-changed={data}");
     println!("cargo:rerun-if-changed=src/extension.rs");
     println!("cargo:rerun-if-changed=build.rs");
-    let records: Vec<Json> = serde_json::from_str(&std::fs::read_to_string(data).unwrap()).unwrap();
+    let records: Vec<Json> = serde_json::from_str(&fs::read_to_string(data).unwrap()).unwrap();
     let mut code = String::from(
         "/// A case's templates and the deprecations their compilation triggered, or why it did not compile.\npub type Compiled = Result<(&'static [::twig::loader::CompiledEntry], &'static [&'static [u8]]), &'static [u8]>;\n",
     );
@@ -132,9 +145,8 @@ fn build() {
             .iter()
             .map(|t| (decode(&t[0]), decode(&t[1])))
             .collect();
-        let (result, deprecations) = symfony_deprecation_contracts::collect(|| {
-            twig::compiler::compile_set(&env, &templates)
-        });
+        let (result, deprecations) =
+            symfony_deprecation_contracts::collect(|| compiler::compile_set(&env, &templates));
         match result {
             Ok(module) => {
                 let _ = writeln!(
@@ -156,8 +168,8 @@ fn build() {
         "pub static COMPILED: &[Compiled] = &[\n    {}\n];",
         entries.join(",\n    ")
     );
-    let out = std::path::Path::new(&std::env::var("OUT_DIR").unwrap()).join("cases.rs");
-    std::fs::write(out, code).unwrap();
+    let out = Path::new(&env::var("OUT_DIR").unwrap()).join("cases.rs");
+    fs::write(out, code).unwrap();
     sandbox_sets();
     legacy_sandbox_sets();
 }
@@ -188,26 +200,26 @@ fn template_sets(data: &str, out: &str, name: &str, legacy: bool) {
     let data = format!("{}/tests/data/{data}.json", env!("CARGO_MANIFEST_DIR"));
     println!("cargo:rerun-if-changed={data}");
     println!("cargo:rerun-if-changed=src/sandbox_extension.rs");
-    let sets: Vec<Json> = serde_json::from_str(&std::fs::read_to_string(data).unwrap()).unwrap();
+    let sets: Vec<Json> = serde_json::from_str(&fs::read_to_string(data).unwrap()).unwrap();
     let mut code = format!(
         "/// A set's compiled templates, or why the set did not compile.\npub type Set = Result<&'static [::twig::loader::CompiledEntry], &'static [u8]>;\n\n/// The compiled template sets, by name.\npub static {name}: &[(&str, Set)] = &[\n",
     );
     let mut modules = String::new();
     for (i, set) in sets.iter().enumerate() {
         let name = set["name"].as_str().unwrap();
-        let mut extensions: Vec<Rc<dyn twig::extension::Extension>> = if legacy {
+        let mut extensions: Vec<Rc<dyn Extension>> = if legacy {
             vec![
                 Rc::new(legacy_sandbox_extension::LegacySandboxTestExtension {
                     variant: set["variant"].as_str().unwrap_or_default().to_owned(),
                 }),
-                Rc::new(twig::extension::string_loader::StringLoaderExtension),
+                Rc::new(StringLoaderExtension),
             ]
         } else {
             vec![Rc::new(sandbox_extension::SandboxTestExtension)]
         };
         if set["sandbox"].as_bool().unwrap_or(true) {
-            extensions.push(Rc::new(twig::extension::sandbox::SandboxExtension::new(
-                Rc::new(twig::sandbox::SecurityPolicy::default()),
+            extensions.push(Rc::new(SandboxExtension::new(
+                Rc::new(SecurityPolicy::default()),
                 false,
                 None,
             )));
@@ -242,7 +254,7 @@ fn template_sets(data: &str, out: &str, name: &str, legacy: bool) {
                     })
                     .collect()
             });
-        match twig::compiler::compile_set_with(&env, &templates, &strings, legacy) {
+        match compiler::compile_set_with(&env, &templates, &strings, legacy) {
             Ok(module) => {
                 let _ = writeln!(
                     modules,
@@ -257,8 +269,8 @@ fn template_sets(data: &str, out: &str, name: &str, legacy: bool) {
     }
     code.push_str("];\n");
     code.push_str(&modules);
-    let out = std::path::Path::new(&std::env::var("OUT_DIR").unwrap()).join(format!("{out}.rs"));
-    std::fs::write(out, code).unwrap();
+    let out = Path::new(&env::var("OUT_DIR").unwrap()).join(format!("{out}.rs"));
+    fs::write(out, code).unwrap();
 }
 
 /// `sprintf('%s: %s', $e::class, $e->getMessage())`.

@@ -22,6 +22,10 @@ pub fn strtoupper(_call: &Call<'_>, arguments: Vec<Value>) -> R {
 }
 
 /// `static fn ($value) => true`.
+#[expect(
+    clippy::unnecessary_wraps,
+    reason = "a template callable: the runtime calls it through a fixed signature"
+)]
 pub fn funky(_call: &Call<'_>, _arguments: Vec<Value>) -> R {
     Ok(Value::Bool(true))
 }

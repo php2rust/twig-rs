@@ -8,9 +8,14 @@
 //!
 //! Upstream: twig/twig tests/IntegrationTest.php
 
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared PHP object handles and template sources (see the items that use it)"
+)]
 use std::sync::Arc;
 
 use php_value::args::Parameter;
+use php_value::object::ArrayIterator;
 use php_value::value::{PhpObject, Thrown, Value};
 use php_value::{Key, PhpArray, PhpString};
 
@@ -98,6 +103,10 @@ impl PhpObject for TwigTestFoo {
         .collect()
     }
 
+    #[expect(
+        clippy::disallowed_types,
+        reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
+    )]
     fn call_method(&self, name: &str, arguments: &[Value]) -> Option<Result<Value, Thrown>> {
         let result = match name.to_ascii_lowercase().as_str() {
             "bar" => {
@@ -262,11 +271,15 @@ impl PhpObject for IteratorAggregateStub {
         vec!["__construct".to_owned(), "getIterator".to_owned()]
     }
 
+    #[expect(
+        clippy::disallowed_types,
+        reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
+    )]
     fn call_method(&self, name: &str, _arguments: &[Value]) -> Option<Result<Value, Thrown>> {
         (name.eq_ignore_ascii_case("getIterator")).then(|| {
-            Ok(Value::Object(Arc::new(
-                php_value::object::ArrayIterator::new(self.data.clone()),
-            )))
+            Ok(Value::Object(Arc::new(ArrayIterator::new(
+                self.data.clone(),
+            ))))
         })
     }
 
@@ -534,6 +547,10 @@ impl PhpObject for TwigTestHolder {
         "TwigTestHolder"
     }
 
+    #[expect(
+        clippy::disallowed_types,
+        reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
+    )]
     fn properties(&self) -> PhpArray {
         let mut out = PhpArray::new();
         out.insert(Key::from_bytes(b"name"), s("attr"));
@@ -550,6 +567,10 @@ impl PhpObject for TwigTestHolder {
         vec!["__construct".to_owned(), "getStringable".to_owned()]
     }
 
+    #[expect(
+        clippy::disallowed_types,
+        reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
+    )]
     fn call_method(&self, name: &str, _arguments: &[Value]) -> Option<Result<Value, Thrown>> {
         name.eq_ignore_ascii_case("getStringable").then(|| {
             Ok(Value::Object(Arc::new(TwigTestStringy {
