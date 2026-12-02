@@ -74,6 +74,10 @@ struct_excessive_bools = "warn"
 # #when-and-how-to-write-documentation: document panics.
 missing_panics_doc = "warn"
 
+# Nursery lints (clippy::nursery), enabled one at a time.
+# Moves code shared by every branch out of the `if`.
+branches_sharing_code = "warn"
+
 # Not enabled: exhaustive_enums and exhaustive_structs
 # (#apply-non_exhaustive-to-publicly-exposed-enums). They protect published APIs from
 # breaking changes; these crates are internal (publish = false).

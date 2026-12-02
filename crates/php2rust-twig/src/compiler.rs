@@ -1387,20 +1387,16 @@ impl<'a> Compiler<'a> {
                 format!("rt::load_optional(this, env, &{template}, {line}, {index})?")
             };
             self.line(&format!("if let Some(__t) = {load} {{"));
-            self.line(&format!(
-                "    __t.display(env, {variables}, &rt::Blocks::new(), out)?;"
-            ));
-            self.line("}");
         } else {
             self.line("{");
             self.line(&format!(
                 "    let __t = this.load(env, &{template}, {line}, {index})?;"
             ));
-            self.line(&format!(
-                "    __t.display(env, {variables}, &rt::Blocks::new(), out)?;"
-            ));
-            self.line("}");
         }
+        self.line(&format!(
+            "    __t.display(env, {variables}, &rt::Blocks::new(), out)?;"
+        ));
+        self.line("}");
         Ok(())
     }
 
@@ -2216,13 +2212,11 @@ fn indent_code(code: &str, levels: usize) -> String {
     let pad = "    ".repeat(levels);
     let mut out = String::with_capacity(code.len());
     for line in code.lines() {
-        if line.is_empty() {
-            out.push('\n');
-        } else {
+        if !line.is_empty() {
             out.push_str(&pad);
             out.push_str(line);
-            out.push('\n');
         }
+        out.push('\n');
     }
     out
 }

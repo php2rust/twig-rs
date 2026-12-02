@@ -2090,8 +2090,8 @@ pub fn range_values(start: &Value, end: &Value, step: &Value) -> R {
         }
         let step = u8::try_from(step).unwrap_or(u8::MAX);
         let mut out = Vec::new();
+        let mut c = a;
         if a <= b {
-            let mut c = a;
             loop {
                 out.push(Value::String(PhpString::from(vec![c])));
                 match c.checked_add(step) {
@@ -2100,7 +2100,6 @@ pub fn range_values(start: &Value, end: &Value, step: &Value) -> R {
                 }
             }
         } else {
-            let mut c = a;
             loop {
                 out.push(Value::String(PhpString::from(vec![c])));
                 match c.checked_sub(step) {
