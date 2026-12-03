@@ -203,6 +203,46 @@
         "environment_autoescape": {
             "html": " ",
             "js": " "
+        },
+        "sandbox_state_upper": {
+            "t": "FOO",
+            "x": "X"
+        },
+        "sandbox_state_extends": {
+            "parent.twig": "defaultHI",
+            "child.twig": "childHI"
+        },
+        "sandbox_state_include": {
+            "top": "Twig\\Sandbox\\SecurityNotAllowedTagError: Tag \"block\" is not allowed in \"shared\" at line 1.",
+            "user": "userOK",
+            "shared": "OK"
+        },
+        "sandbox_state_macro": {
+            "macros.twig": "",
+            "caller.twig": "WORLD"
+        },
+        "sandbox_state_tag": {
+            "wrapper": "Twig\\Sandbox\\SecurityNotAllowedTagError: Tag \"block\" is not allowed in \"shared\" at line 1.",
+            "user": "userOK",
+            "shared": "OK"
+        },
+        "sandbox_state_for": {
+            "parent.twig": "12",
+            "child.twig": "12"
+        },
+        "sandbox_state_range": {
+            "parent.twig": "1",
+            "child.twig": "1"
+        },
+        "sandbox_state_dynamic_filter": {
+            "grandparent.twig": "",
+            "middle.twig": "Twig\\Error\\RuntimeError: An exception has been thrown during the rendering of a template (\"Twig\\Template::load(): Argument #1 ($template) must be of type Twig\\TemplateWrapper|array|string, null given, called in /work/upstream/twig/twig/src/Environment.php(434) : eval()'d code on line 42\") in \"middle.twig\" at line 1.",
+            "caller.twig": "Twig\\Error\\RuntimeError: An exception has been thrown during the rendering of a template (\"Twig\\Template::load(): Argument #1 ($template) must be of type Twig\\TemplateWrapper|array|string, null given, called in /work/upstream/twig/twig/src/Environment.php(434) : eval()'d code on line 42\") in \"middle.twig\" at line 1."
+        },
+        "sandbox_state_dynamic_function": {
+            "grandparent.twig": "",
+            "middle.twig": "Twig\\Error\\RuntimeError: An exception has been thrown during the rendering of a template (\"Twig\\Template::load(): Argument #1 ($template) must be of type Twig\\TemplateWrapper|array|string, null given, called in /work/upstream/twig/twig/src/Environment.php(434) : eval()'d code on line 42\") in \"middle.twig\" at line 1.",
+            "caller.twig": "Twig\\Error\\RuntimeError: An exception has been thrown during the rendering of a template (\"Twig\\Template::load(): Argument #1 ($template) must be of type Twig\\TemplateWrapper|array|string, null given, called in /work/upstream/twig/twig/src/Environment.php(434) : eval()'d code on line 42\") in \"middle.twig\" at line 1."
         }
     }
 }
