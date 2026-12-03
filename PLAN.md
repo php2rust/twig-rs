@@ -10,7 +10,7 @@ pinned upstream test) as the reference.
 
 | Area | State |
 | --- | --- |
-| Core test methods (`parity/twig/twig.tsv`) | 778: 351 ported, 355 pending, 72 n/a (40 by the Phase 3 decisions) |
+| Core test methods (`parity/twig/twig.tsv`) | 778: 360 ported, 346 pending, 72 n/a (40 by the Phase 3 decisions) |
 | Core source files | 282: 224 mapped, 47 pending, 11 n/a by the Phase 3 decisions (`parity/source-audit.tsv`) |
 | Integration fixtures | 490 recorded: 476 pass, 13 skipped, 1 pending |
 | Extra packages | No crate yet; 44 pending test methods, 76 fixture files inventoried |
@@ -78,6 +78,8 @@ weaker than it looks, **A** API or compatibility boundary.
 | T058 | E | Stale runtime comments say sandbox support and `convert_encoding` are unported though the code has them | Core getAttribute comparison | fixed in PR #20 |
 | T059 | B | `get_attribute` has no explicit rejection of `Twig\Template` objects and no DateTime `date`/`timezone`/`timezone_type` properties; reachability depends on `PhpObject` adapters | Core getAttribute comparison | open |
 | T060 | A | PHP warnings (`E_WARNING`) have no Rust channel: printing an array writes `Array` silently, so an error handler that turns "Array to string conversion" into an exception (`TemplateTest::testPrintingANonStringReportsTheErrorAtThePrintLocation`, `array` data set) never fires | Core template execution | open |
+| T061 | A | A `php_value` property read (`PhpObject::property`) cannot throw, so an exception from a magic `__isset()`/`__get()` cannot reach `getAttribute()` (`TemplateTest::testGetAttributeExceptions`, `magic_exception` data set) | Core template execution | open |
+| T062 | B | `getAttribute()` listed `__invoke` for a `Closure` but called nothing and gave null; PHP calls the closure (`TemplateTest::getGetAttributeTests`) | Core template execution | fixed in PR #28 |
 
 ## Phases
 

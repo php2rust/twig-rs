@@ -2864,6 +2864,10 @@ pub fn get_attribute(
         }
         _ => arguments.values().cloned().collect(),
     };
+    // `$closure->__invoke(...)` calls the closure (see `class_methods()`)
+    if o.class() == "Closure" && method.eq_ignore_ascii_case("__invoke") {
+        return super::call_arrow(env, object, &arguments);
+    }
     match o.call_method(&method, &arguments) {
         Some(Ok(value)) => Ok(value),
         Some(Err(thrown)) => {
