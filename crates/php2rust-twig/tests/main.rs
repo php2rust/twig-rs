@@ -19,6 +19,7 @@ mod expression_parser_test;
 mod file_extension_escaping_strategy_test;
 mod lexer_test;
 mod lexer_vectors;
+mod macros_test;
 mod node_test;
 mod optimizer_test;
 mod parser_test;

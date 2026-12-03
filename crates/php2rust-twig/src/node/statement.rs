@@ -369,9 +369,8 @@ pub fn macro_node(
 }
 
 /// `new MacrosNode($macros)`.
-#[must_use]
-pub fn macros(macros: Vec<(Key, Node)>) -> Node {
-    Node::new(NodeClass::MacrosNode, macros, Vec::new(), 0)
+pub fn macros(macros: Vec<(Key, Node)>) -> Result<Node, Error> {
+    Ok(Node::new(NodeClass::MacrosNode, macros, Vec::new(), 0))
 }
 
 /// `new ModuleNode($body, $parent, $blocks, $macros, $traits, $embeddedTemplates, $source)`.

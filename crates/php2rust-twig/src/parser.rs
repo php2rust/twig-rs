@@ -186,7 +186,7 @@ impl<'env> Parser<'env> {
                 .iter()
                 .map(|(k, n)| (Key::from_bytes(k), n.clone()))
                 .collect(),
-        );
+        )?;
         let traits = if state.traits.is_empty() {
             Node::empty(0)
         } else {
