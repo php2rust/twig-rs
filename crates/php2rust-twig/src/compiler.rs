@@ -15,8 +15,9 @@
 //! Rust implementation: [`TwigCallable::rust`] or, for the core and
 //! escaper extensions, [`core_callable`].
 //!
-//! Not ported: the sandbox nodes (`SandboxNode`, `CheckSecurityNode`,
-//! `CheckToStringNode`).
+//! The sandbox nodes (`SandboxNode`, `CheckSecurityNode`,
+//! `CheckSecurityCallNode`, `CheckToStringNode`) compile to the sandbox
+//! checks of [`crate::runtime::sandbox`].
 //!
 //! Upstream: twig/twig src/Compiler.php src/Node/ModuleNode.php src/Node/BlockNode.php src/Node/MacroNode.php src/Node/ForNode.php src/Node/IfNode.php src/Node/SetNode.php src/Node/IncludeNode.php src/Node/EmbedNode.php src/Node/WithNode.php src/Node/ImportNode.php src/Node/PrintNode.php src/Node/TextNode.php src/Node/CaptureNode.php src/Node/Expression/CallExpression.php src/Node/Expression/GetAttrExpression.php src/Node/Expression/NameExpression.php
 //! Upstream: twig/twig src/Node/Expression/FunctionNode/EnumFunction.php src/Node/Expression/FunctionNode/EnumCasesFunction.php
