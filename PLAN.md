@@ -41,7 +41,7 @@ weaker than it looks, **A** API or compatibility boundary.
 | T015 | B | `Environment::add_global` has no freeze after load and no `resetGlobals` | Environment test review | fixed in PR #30 |
 | T016 | B | Optimizer visitor and `OptimizerExtension` can be built without `check_mode` | Mapped source comparison | fixed in PR #44: `OptimizerNodeVisitor::new()` checks the mode and triggers its deprecations, as the PHP constructor does (no `check_mode()` bypass). The environment checks it at the first parse, as PHP does at initialization. Recorded from PHP (`T016`) |
 | T017 | B | Root-node removal by a visitor keeps the old root (PHP cannot) | Mapped source comparison | fixed in PR #45: the parse fails with PHP's `TypeError` (null passed to the next visitor's traversal, or returned by `traverse()`). Recorded from PHP (`T017`) |
-| T018 | B | File-extension escaping uses Linux basename rules on every platform | Mapped source comparison | open |
+| T018 | B | File-extension escaping uses Linux basename rules on every platform | Mapped source comparison | closed: known difference (DECISIONS.md) |
 | T019 | B | `flush` emits nothing; display/stream APIs absent; output is one byte buffer | Mapped source comparison | decided (DECISIONS.md): buffered until HTTP needs streaming |
 | T020 | E | Integration harness: a pending ID passes on any failure (including a panic), missing pending IDs pass, compile-error path does not compare recorded deprecations (4 fixtures affected) | Integration harness observations | fixed in PR #18 |
 | T021 | E | Recorder stores PHP's observed result and does not check it against fixture `--EXPECT--`/`--EXCEPTION--`; invalid fixtures are skipped silently | Integration harness observations | fixed in PR #19 |
