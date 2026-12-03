@@ -578,6 +578,84 @@
             "UTF8 "
         ]
     ],
+    "binding_power": {
+        "* vs +": 75,
+        "+ vs *": 30,
+        "* vs -": 69,
+        "- vs *": -6,
+        "/ vs +": 5,
+        "+ vs /": 14,
+        "/ vs -": -1,
+        "- vs /": 10,
+        "// vs +": 5,
+        "+ vs //": 14,
+        "// vs -": -1,
+        "- vs //": 10,
+        "% vs +": 3,
+        "+ vs %": 12,
+        "% vs -": -3,
+        "- vs %": 12,
+        "+ vs ==": false,
+        "+ vs !=": true,
+        "+ vs <=>": 1,
+        "+ vs <": false,
+        "+ vs >": true,
+        "+ vs >=": true,
+        "+ vs <=": false,
+        "- vs ==": false,
+        "- vs !=": true,
+        "- vs <=>": 1,
+        "- vs <": false,
+        "- vs >": true,
+        "- vs >=": true,
+        "- vs <=": false,
+        "* vs ==": false,
+        "* vs !=": true,
+        "* vs <=>": 1,
+        "* vs <": false,
+        "* vs >": true,
+        "* vs >=": true,
+        "* vs <=": false,
+        "/ vs ==": false,
+        "/ vs !=": true,
+        "/ vs <=>": -1,
+        "/ vs <": true,
+        "/ vs >": false,
+        "/ vs >=": false,
+        "/ vs <=": true,
+        "// vs ==": false,
+        "// vs !=": true,
+        "// vs <=>": -1,
+        "// vs <": true,
+        "// vs >": false,
+        "// vs >=": false,
+        "// vs <=": true,
+        "% vs ==": false,
+        "% vs !=": true,
+        "% vs <=>": -1,
+        "% vs <": true,
+        "% vs >": false,
+        "% vs >=": false,
+        "% vs <=": true,
+        "+ vs not in": false,
+        "+ vs in": true,
+        "+ vs matches": 1,
+        "~ vs starts with": true,
+        "~ vs ends with": true,
+        "[] vs unary -": 2,
+        "[] vs unary - (multiple levels)": -2,
+        ". vs unary -": -1,
+        ". vs unary - (multiple levels)": -2,
+        ". [] vs unary -": -2,
+        "[] . vs unary -": -2,
+        "() vs unary -": 2,
+        "+ vs |": 11,
+        "= same as literal": "a",
+        "= stronger than .": 1,
+        "= stronger than math": 4,
+        "= stronger than logical": true,
+        "= stronger than ternary": 0
+    },
     "renders": {
         "evaluation_order": {
             "starts_with_non_string": "n",
@@ -1260,6 +1338,361 @@
         "escape_strategy_embedded": {
             "index.js.twig": "",
             "layout.html.twig": ""
+        },
+        "binding_power_1": {
+            "expression": "75",
+            "expected": "75"
+        },
+        "binding_power_2": {
+            "expression": "30",
+            "expected": "30"
+        },
+        "binding_power_3": {
+            "expression": "69",
+            "expected": "69"
+        },
+        "binding_power_4": {
+            "expression": "-6",
+            "expected": "-6"
+        },
+        "binding_power_5": {
+            "expression": "5",
+            "expected": "5"
+        },
+        "binding_power_6": {
+            "expression": "14",
+            "expected": "14"
+        },
+        "binding_power_7": {
+            "expression": "-1",
+            "expected": "-1"
+        },
+        "binding_power_8": {
+            "expression": "10",
+            "expected": "10"
+        },
+        "binding_power_9": {
+            "expression": "5",
+            "expected": "5"
+        },
+        "binding_power_10": {
+            "expression": "14",
+            "expected": "14"
+        },
+        "binding_power_11": {
+            "expression": "-1",
+            "expected": "-1"
+        },
+        "binding_power_12": {
+            "expression": "10",
+            "expected": "10"
+        },
+        "binding_power_13": {
+            "expression": "3",
+            "expected": "3"
+        },
+        "binding_power_14": {
+            "expression": "12",
+            "expected": "12"
+        },
+        "binding_power_15": {
+            "expression": "-3",
+            "expected": "-3"
+        },
+        "binding_power_16": {
+            "expression": "12",
+            "expected": "12"
+        },
+        "binding_power_17": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_18": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_19": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_20": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_21": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_22": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_23": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_24": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_25": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_26": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_27": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_28": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_29": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_30": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_31": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_32": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_33": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_34": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_35": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_36": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_37": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_38": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_39": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_40": {
+            "expression": "-1",
+            "expected": "-1"
+        },
+        "binding_power_41": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_42": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_43": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_44": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_45": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_46": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_47": {
+            "expression": "-1",
+            "expected": "-1"
+        },
+        "binding_power_48": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_49": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_50": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_51": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_52": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_53": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_54": {
+            "expression": "-1",
+            "expected": "-1"
+        },
+        "binding_power_55": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_56": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_57": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_58": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_59": {
+            "expression": "",
+            "expected": ""
+        },
+        "binding_power_60": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_61": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_62": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_63": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_64": {
+            "expression": "2",
+            "expected": "2"
+        },
+        "binding_power_65": {
+            "expression": "-2",
+            "expected": "-2"
+        },
+        "binding_power_66": {
+            "expression": "-1",
+            "expected": "-1"
+        },
+        "binding_power_67": {
+            "expression": "-2",
+            "expected": "-2"
+        },
+        "binding_power_68": {
+            "expression": "-2",
+            "expected": "-2"
+        },
+        "binding_power_69": {
+            "expression": "-2",
+            "expected": "-2"
+        },
+        "binding_power_70": {
+            "expression": "2",
+            "expected": "2"
+        },
+        "binding_power_71": {
+            "expression": "11",
+            "expected": "11"
+        },
+        "binding_power_72": {
+            "expression": "a",
+            "expected": "a"
+        },
+        "binding_power_73": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_74": {
+            "expression": "4",
+            "expected": "4"
+        },
+        "binding_power_75": {
+            "expression": "1",
+            "expected": "1"
+        },
+        "binding_power_76": {
+            "expression": "0",
+            "expected": "0"
+        },
+        "null_safe_1": {
+            "template": "baz"
+        },
+        "null_safe_2": {
+            "template": ""
+        },
+        "null_safe_3": {
+            "template": "qux"
+        },
+        "null_safe_4": {
+            "template": ""
+        },
+        "null_safe_5": {
+            "template": ""
+        },
+        "null_safe_6": {
+            "template": "qux"
+        },
+        "null_safe_7": {
+            "template": "0"
+        },
+        "null_safe_8": {
+            "template": ""
+        },
+        "null_safe_9": {
+            "template": ""
+        },
+        "null_safe_10": {
+            "template": ""
+        },
+        "null_safe_11": {
+            "template": ""
+        },
+        "null_safe_12": {
+            "template": ""
+        },
+        "null_safe_13": {
+            "template": ""
+        },
+        "null_safe_14": {
+            "template": "[corge][qux]"
+        },
+        "null_safe_invalid_1": {
+            "template": "Twig\\Error\\RuntimeError: Impossible to access an attribute (\"baz\") on a null variable in \"template\" at line 1."
+        },
+        "null_safe_invalid_2": {
+            "template": "Twig\\Error\\RuntimeError: Impossible to access an attribute (\"corge\") on a null variable in \"template\" at line 1."
+        },
+        "object_destructuring_once": {
+            "template": "1 1 1 1"
         }
     }
 }

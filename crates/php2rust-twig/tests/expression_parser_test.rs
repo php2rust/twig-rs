@@ -8,10 +8,9 @@
 //! The `testCompiledCodeForDynamic*` tests check the compiled Rust call in
 //! place of PHP's `getCallable()(...)` call.
 //!
-//! Not here (pending, they need the runtime):
-//! testObjectDestructuringEvaluatesRightHandExpressionOnce,
+//! The four tests that render (testObjectDestructuringEvaluatesRightHandExpressionOnce,
 //! testNullSafeOperator, testInvalidNullSafeOperatorShortCircuiting,
-//! testBindingPower.
+//! testBindingPower) are in the integration crate.
 //!
 //! Not ported: testNotReadyFunctionWithNoConstructor, testNotReadyFilterWithNoConstructor,
 //! testNotReadyTestWithNoConstructor, testNotReadyFunction, testNotReadyFilter,

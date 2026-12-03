@@ -15,6 +15,7 @@ use std::sync::Arc;
 
 use php_value::PhpArray;
 use php_value::numeric::Number;
+use php_value::object::StdClass;
 use php_value::value::Value;
 use serde_json::Value as Json;
 use symfony_deprecation_contracts::{Deprecation, collect};
@@ -158,11 +159,52 @@ fn outcome(result: Result<Vec<u8>, Error>) -> String {
     }
 }
 
-fn context() -> PhpArray {
+/// The render context of `set`: its `context`, else `name` and
+/// `nothing`.
+pub fn context(set: &Json) -> PhpArray {
+    if let Some(Value::Array(context)) = set.get("context").map(json_value) {
+        return context;
+    }
     let mut context = PhpArray::new();
     context.insert("name", Value::from("x"));
     context.insert("nothing", Value::Null);
     context
+}
+
+/// A JSON context value as PHP's `json_decode($json, true)` gives it; an
+/// object `{"(object)": {...}}` is a `stdClass` (the recorder's
+/// `findings_value()`).
+pub fn json_value(json: &Json) -> Value {
+    match json {
+        Json::Null => Value::Null,
+        Json::Bool(b) => Value::Bool(*b),
+        Json::Number(n) => n
+            .as_i64()
+            .map_or_else(|| Value::Float(n.as_f64().unwrap_or_default()), Value::Int),
+        Json::String(s) => Value::from(s.as_str()),
+        Json::Array(items) => {
+            let mut array = PhpArray::new();
+            for item in items {
+                array.push(json_value(item)).expect("room for the item");
+            }
+            Value::Array(array)
+        }
+        Json::Object(map) => {
+            if map.len() == 1
+                && let Some(properties) = map.get("(object)")
+            {
+                let Value::Array(properties) = json_value(properties) else {
+                    unreachable!("an object's properties are a JSON object")
+                };
+                return StdClass::object(properties);
+            }
+            let mut array = PhpArray::new();
+            for (key, value) in map {
+                array.insert(key.as_str(), json_value(value));
+            }
+            Value::Array(array)
+        }
+    }
 }
 
 /// PHP's `TypeError` text names the PHP file and line of the call
@@ -239,7 +281,7 @@ pub fn render_difference(
     reset_calls();
     let (result, deprecations) = collect(|| {
         env.load(name.as_bytes())
-            .and_then(|t| t.render(env, context()))
+            .and_then(|t| t.render(env, context(set)))
     });
     let mut actual = outcome(result);
     if set["deprecations"].as_bool().unwrap_or(false) {

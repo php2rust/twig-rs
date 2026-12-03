@@ -571,6 +571,11 @@ pub struct Compiler<'a> {
     scope: Scope,
     /// The functions of the module (blocks, macros), after the impl.
     functions: Vec<String>,
+    /// How deep [`Self::expr`] is: 0 outside an expression.
+    expr_depth: usize,
+    /// The null-safe variables (`GetAttrExpression::getVarName()`) the
+    /// outermost expression being compiled uses, declared around it.
+    null_safe_vars: Vec<String>,
 }
 
 const LINE_MARK: char = '\u{1}';
@@ -587,6 +592,8 @@ impl<'a> Compiler<'a> {
             last_debug_line: -1,
             scope: Scope::Method,
             functions: Vec::new(),
+            expr_depth: 0,
+            null_safe_vars: Vec::new(),
         }
     }
 
@@ -1565,8 +1572,37 @@ impl<'a> Compiler<'a> {
     }
 
     /// An expression as a Rust expression of type `rt::Value`.
-    #[allow(clippy::too_many_lines)]
+    ///
+    /// A null-safe access stores its object in a variable that a second
+    /// compilation of the same node reads (PHP's `$__internal_...`, a
+    /// function variable; `??` and `default` compile their operand twice).
+    /// The outermost expression declares those variables around itself,
+    /// as both compilations are inside it.
     pub fn expr(&mut self, node: &Node) -> R {
+        if self.expr_depth > 0 {
+            self.expr_depth += 1;
+            let code = self.expr_code(node);
+            self.expr_depth -= 1;
+            return code;
+        }
+        let saved = mem::take(&mut self.null_safe_vars);
+        self.expr_depth = 1;
+        let code = self.expr_code(node);
+        self.expr_depth = 0;
+        let vars = mem::replace(&mut self.null_safe_vars, saved);
+        let code = code?;
+        if vars.is_empty() {
+            return Ok(code);
+        }
+        let mut declared = String::from("{ ");
+        for var in vars {
+            let _ = write!(declared, "let mut {var} = rt::Value::Null; ");
+        }
+        Ok(format!("{declared}{code} }}"))
+    }
+
+    #[allow(clippy::too_many_lines)]
+    fn expr_code(&mut self, node: &Node) -> R {
         use NodeClass as C;
         let class = node.class();
         Ok(match class {
@@ -2028,9 +2064,8 @@ impl<'a> Compiler<'a> {
         {
             let var = self.null_safe_var(ns);
             let target = self.expr(&ns.get_node("node")?)?;
-            prefix = format!(
-                "{{ let {var} = {target}; if {var}.is_null() {{ rt::Value::Null }} else {{ "
-            );
+            prefix =
+                format!("{{ {var} = {target}; if {var}.is_null() {{ rt::Value::Null }} else {{ ");
             " } }".clone_into(&mut suffix);
             ns.set_attr("is_short_circuited", true);
         }
@@ -2058,13 +2093,19 @@ impl<'a> Compiler<'a> {
         ))
     }
 
-    /// `GetAttrExpression::getVarName()`.
+    /// `GetAttrExpression::getVarName()`, declared around the outermost
+    /// expression (see [`Self::expr`]).
     fn null_safe_var(&mut self, node: &Node) -> String {
-        if let Some(name) = node.attr_bytes("var_name") {
-            return String::from_utf8_lossy_owned(name);
+        let name = if let Some(name) = node.attr_bytes("var_name") {
+            String::from_utf8_lossy_owned(name)
+        } else {
+            let name = self.var_name();
+            node.set_attr("var_name", Attr::Str(name.clone().into_bytes()));
+            name
+        };
+        if !self.null_safe_vars.contains(&name) {
+            self.null_safe_vars.push(name.clone());
         }
-        let name = self.var_name();
-        node.set_attr("var_name", Attr::Str(name.clone().into_bytes()));
         name
     }
 
@@ -2186,10 +2227,15 @@ impl<'a> Compiler<'a> {
                 byte_lit(&name_of(&name))
             );
         }
+        // the body is the outermost expression of the closure
         let saved = self.scope;
+        let saved_depth = mem::replace(&mut self.expr_depth, 0);
+        let saved_vars = mem::take(&mut self.null_safe_vars);
         self.scope = Scope::Arrow;
         let body = self.expr(&node.get_node("expr")?);
         self.scope = saved;
+        self.expr_depth = saved_depth;
+        self.null_safe_vars = saved_vars;
         let body = body?;
         Ok(format!(
             "{{ let __ctx = context.clone(); let __macros = macros.clone(); let __this = rt::Rc::clone(this); let __blocks = blocks.clone(); \

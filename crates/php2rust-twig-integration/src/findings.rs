@@ -12,6 +12,7 @@ use std::sync::{Mutex, MutexGuard, PoisonError};
 
 use php_value::PhpArray;
 use php_value::iteration::PhpIterator;
+use php_value::object::StdClass;
 use php_value::value::{PhpObject, Thrown, Value};
 use twig::Error;
 use twig::runtime::{Call, R, to_php_string};
@@ -85,6 +86,29 @@ pub fn calls(_call: &Call<'_>, _arguments: Vec<Value>) -> R {
         c.set(c.get() + 1);
         c.get()
     })))
+}
+
+/// How many times `calls()` and `next_value()` ran since [`reset_calls`].
+pub fn calls_count() -> i64 {
+    CALLS.with(Cell::get)
+}
+
+/// `static function () use (&$calls): object { ++$calls; return (object)
+/// ['first' => $calls, 'second' => $calls]; }`
+/// (`ExpressionParserTest::testObjectDestructuringEvaluatesRightHandExpressionOnce`).
+#[expect(
+    clippy::unnecessary_wraps,
+    reason = "a template callable: the runtime calls it through a fixed signature"
+)]
+pub fn next_value(_call: &Call<'_>, _arguments: Vec<Value>) -> R {
+    let calls = CALLS.with(|c| {
+        c.set(c.get() + 1);
+        c.get()
+    });
+    let mut properties = PhpArray::new();
+    properties.insert("first", Value::Int(calls));
+    properties.insert("second", Value::Int(calls));
+    Ok(StdClass::object(properties))
 }
 
 /// `static function (): never { throw new \DomainException('kaboom'); }`.

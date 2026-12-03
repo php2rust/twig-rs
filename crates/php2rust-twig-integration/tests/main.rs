@@ -18,6 +18,7 @@ mod core_test;
 mod environment_test;
 mod error_test;
 mod escaper_node_visitor_test;
+mod expression_parser_test;
 mod findings_test;
 mod integration;
 mod legacy_sandbox_test;
