@@ -1237,6 +1237,29 @@
         },
         "late_escape": {
             "late_escape_index": "&lt;br&gt;"
+        },
+        "escape_strategy_name": {
+            "guessed_html.html.twig": "",
+            "guessed_js.js.twig": "",
+            "guessed_none.txt.twig": ""
+        },
+        "escape_strategy_html": {
+            "forced_html.js.twig": ""
+        },
+        "escape_strategy_off": {
+            "disabled.html.twig": ""
+        },
+        "escape_strategy_tags": {
+            "another_strategy.html.twig": "",
+            "no_escaping.html.twig": ""
+        },
+        "escape_strategy_inherits": {
+            "inherits.html.twig": "",
+            "inherited.txt.twig": ""
+        },
+        "escape_strategy_embedded": {
+            "index.js.twig": "",
+            "layout.html.twig": ""
         }
     }
 }

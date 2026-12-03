@@ -1039,5 +1039,51 @@
   "templates": {
    "late_escape_index": "{{ \"<br>\" }}"
   }
+ },
+ {
+  "name": "escape_strategy_name",
+  "autoescape": "name",
+  "templates": {
+   "guessed_html.html.twig": "{{ value }}",
+   "guessed_js.js.twig": "{{ value }}",
+   "guessed_none.txt.twig": "{{ value }}"
+  }
+ },
+ {
+  "name": "escape_strategy_html",
+  "autoescape": "html",
+  "templates": {
+   "forced_html.js.twig": "{{ value }}"
+  }
+ },
+ {
+  "name": "escape_strategy_off",
+  "templates": {
+   "disabled.html.twig": "{{ value }}"
+  }
+ },
+ {
+  "name": "escape_strategy_tags",
+  "autoescape": "name",
+  "templates": {
+   "another_strategy.html.twig": "{% autoescape 'js' %}{{ value }}{% endautoescape %}",
+   "no_escaping.html.twig": "{% autoescape false %}{{ value }}{% endautoescape %}"
+  }
+ },
+ {
+  "name": "escape_strategy_inherits",
+  "autoescape": "name",
+  "templates": {
+   "inherits.html.twig": "{% extends 'inherited.txt.twig' %}",
+   "inherited.txt.twig": "{{ value }}"
+  }
+ },
+ {
+  "name": "escape_strategy_embedded",
+  "autoescape": "name",
+  "templates": {
+   "index.js.twig": "{% embed 'layout.html.twig' %}{% block content %}{{ value }}{% endblock %}{% endembed %}",
+   "layout.html.twig": "{% block content %}{% endblock %}"
+  }
  }
 ]
