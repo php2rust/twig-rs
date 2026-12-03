@@ -39,7 +39,7 @@ weaker than it looks, **A** API or compatibility boundary.
 | T013 | B | Errors have no `previous`; `guess_line` drops the wrapped exception | Mapped source comparison | fixed in PR #14 |
 | T014 | B | `macros` node constructor accepts arbitrary children (PHP rejects them) | Mapped source comparison | fixed in PR #15 |
 | T015 | B | `Environment::add_global` has no freeze after load and no `resetGlobals` | Environment test review | fixed in PR #30 |
-| T016 | B | Optimizer visitor and `OptimizerExtension` can be built without `check_mode` | Mapped source comparison | open |
+| T016 | B | Optimizer visitor and `OptimizerExtension` can be built without `check_mode` | Mapped source comparison | fixed in PR #44: `OptimizerNodeVisitor::new()` checks the mode and triggers its deprecations, as the PHP constructor does (no `check_mode()` bypass). The environment checks it at the first parse, as PHP does at initialization. Recorded from PHP (`T016`) |
 | T017 | B | Root-node removal by a visitor keeps the old root (PHP cannot) | Mapped source comparison | open |
 | T018 | B | File-extension escaping uses Linux basename rules on every platform | Mapped source comparison | open |
 | T019 | B | `flush` emits nothing; display/stream APIs absent; output is one byte buffer | Mapped source comparison | decided (DECISIONS.md): buffered until HTTP needs streaming |

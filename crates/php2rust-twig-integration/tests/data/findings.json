@@ -26,6 +26,175 @@
             5
         ]
     },
+    "T016": [
+        [
+            -1,
+            [
+                [
+                    "construct",
+                    "ok",
+                    []
+                ],
+                [
+                    "parse",
+                    "with_loop: false",
+                    []
+                ],
+                [
+                    "parse again",
+                    "with_loop: false",
+                    []
+                ]
+            ]
+        ],
+        [
+            0,
+            [
+                [
+                    "construct",
+                    "ok",
+                    []
+                ],
+                [
+                    "parse",
+                    "with_loop: true",
+                    []
+                ],
+                [
+                    "parse again",
+                    "with_loop: true",
+                    []
+                ]
+            ]
+        ],
+        [
+            2,
+            [
+                [
+                    "construct",
+                    "ok",
+                    []
+                ],
+                [
+                    "parse",
+                    "with_loop: false",
+                    []
+                ],
+                [
+                    "parse again",
+                    "with_loop: false",
+                    []
+                ]
+            ]
+        ],
+        [
+            4,
+            [
+                [
+                    "construct",
+                    "ok",
+                    []
+                ],
+                [
+                    "parse",
+                    "with_loop: true",
+                    [
+                        "Since twig/twig 3.11: The \"Twig\\NodeVisitor\\OptimizerNodeVisitor::OPTIMIZE_RAW_FILTER\" option is deprecated and does nothing."
+                    ]
+                ],
+                [
+                    "parse again",
+                    "with_loop: true",
+                    []
+                ]
+            ]
+        ],
+        [
+            8,
+            [
+                [
+                    "construct",
+                    "ok",
+                    []
+                ],
+                [
+                    "parse",
+                    "with_loop: true",
+                    [
+                        "Since twig/twig 3.12: The \"Twig\\NodeVisitor\\OptimizerNodeVisitor::OPTIMIZE_TEXT_NODES\" option is deprecated and does nothing."
+                    ]
+                ],
+                [
+                    "parse again",
+                    "with_loop: true",
+                    []
+                ]
+            ]
+        ],
+        [
+            14,
+            [
+                [
+                    "construct",
+                    "ok",
+                    []
+                ],
+                [
+                    "parse",
+                    "with_loop: false",
+                    [
+                        "Since twig/twig 3.11: The \"Twig\\NodeVisitor\\OptimizerNodeVisitor::OPTIMIZE_RAW_FILTER\" option is deprecated and does nothing.",
+                        "Since twig/twig 3.12: The \"Twig\\NodeVisitor\\OptimizerNodeVisitor::OPTIMIZE_TEXT_NODES\" option is deprecated and does nothing."
+                    ]
+                ],
+                [
+                    "parse again",
+                    "with_loop: false",
+                    []
+                ]
+            ]
+        ],
+        [
+            15,
+            [
+                [
+                    "construct",
+                    "ok",
+                    []
+                ],
+                [
+                    "parse",
+                    "InvalidArgumentException: Optimizer mode \"15\" is not valid.",
+                    []
+                ],
+                [
+                    "parse again",
+                    "InvalidArgumentException: Optimizer mode \"15\" is not valid.",
+                    []
+                ]
+            ]
+        ],
+        [
+            16,
+            [
+                [
+                    "construct",
+                    "ok",
+                    []
+                ],
+                [
+                    "parse",
+                    "InvalidArgumentException: Optimizer mode \"16\" is not valid.",
+                    []
+                ],
+                [
+                    "parse again",
+                    "InvalidArgumentException: Optimizer mode \"16\" is not valid.",
+                    []
+                ]
+            ]
+        ]
+    ],
     "T048": [
         "UTC",
         "UTC",

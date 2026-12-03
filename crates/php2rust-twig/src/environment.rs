@@ -33,7 +33,6 @@ use crate::file_extension_escaping_strategy;
 use crate::lexer::{Lexer, LexerOptions};
 use crate::loader::TemplateLoader;
 use crate::node::Node;
-use crate::node_visitor::optimizer::OptimizerNodeVisitor;
 use crate::node_visitor::{self, NodeVisitor};
 use crate::parser::Parser;
 use crate::runtime::core::{Arrow, CoreOptions, string_argument};
@@ -213,14 +212,14 @@ impl Environment {
     }
 
     /// `new Environment($loader, $options)`, then `addExtension()` for
-    /// each extension. An invalid `optimizations` mode is upstream's
-    /// `InvalidArgumentException`; an extension whose name is already
-    /// registered is its `LogicException`.
+    /// each extension. An extension whose name is already registered is
+    /// upstream's `LogicException`. As in PHP, the `optimizations` mode is
+    /// checked when the extensions are initialized: an invalid one fails
+    /// the first parse (T016).
     pub fn with_options(
         extensions: Vec<Rc<dyn Extension>>,
         options: EnvironmentOptions,
     ) -> Result<Self, Error> {
-        OptimizerNodeVisitor::check_mode(options.optimizations)?;
         let mut names = vec![
             "Twig\\Extension\\CoreExtension",
             "Twig\\Extension\\EscaperExtension",
