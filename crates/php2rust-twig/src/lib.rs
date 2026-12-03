@@ -9,6 +9,7 @@
 
 #![forbid(unsafe_code)]
 
+pub mod block_chain;
 pub mod callable;
 pub mod compiler;
 pub mod environment;
