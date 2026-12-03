@@ -8,13 +8,16 @@
 //!
 //! Upstream: twig/twig tests/TemplateTest.php
 
-#[expect(
+#![expect(
     clippy::disallowed_types,
     reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
 )]
-use std::sync::Arc;
 
-use php_value::object::ArrayIterator;
+use std::ptr;
+use std::sync::atomic::{AtomicI64, Ordering};
+use std::sync::{Arc, Mutex};
+
+use php_value::object::{ArrayIterator, ArrayObject};
 use php_value::value::{PhpObject, Thrown, Value};
 use php_value::{Key, PhpArray, PhpString};
 
@@ -213,10 +216,6 @@ impl PhpObject for TemplatePropertyObjectAndIterator {
         methods(&["getIterator"])
     }
 
-    #[expect(
-        clippy::disallowed_types,
-        reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
-    )]
     fn call_method(&self, name: &str, _arguments: &[Value]) -> Option<Result<Value, Thrown>> {
         name.eq_ignore_ascii_case("getIterator").then(|| {
             Ok(Value::Object(Arc::new(ArrayIterator::new(array(&[
@@ -482,5 +481,327 @@ impl PhpObject for TemplateMagicMethodExceptionObject {
             PhpString::from(format!("Unknown method \"{name}\".").into_bytes()),
             0,
         )))
+    }
+}
+
+/// Whether `a` and `b` are the same PHP object (`===`).
+fn same_object(a: &Value, b: &Value) -> bool {
+    match (a, b) {
+        (Value::Object(a), Value::Object(b)) => ptr::addr_eq(Arc::as_ptr(a), Arc::as_ptr(b)),
+        _ => false,
+    }
+}
+
+/// `Twig\Tests\TemplateStringableKey`: `__toString()` gives `'string'` and
+/// counts its calls.
+#[derive(Debug, Default)]
+pub struct TemplateStringableKey {
+    to_string_calls: AtomicI64,
+}
+
+impl TemplateStringableKey {
+    /// `$key->toStringCalls`.
+    pub fn to_string_calls(&self) -> i64 {
+        self.to_string_calls.load(Ordering::SeqCst)
+    }
+
+    fn to_string(&self) -> PhpString {
+        self.to_string_calls.fetch_add(1, Ordering::SeqCst);
+        PhpString::from(b"string".to_vec())
+    }
+}
+
+impl PhpObject for TemplateStringableKey {
+    fn class(&self) -> &'static str {
+        "Twig\\Tests\\TemplateStringableKey"
+    }
+
+    fn properties(&self) -> PhpArray {
+        array(&[("toStringCalls", Value::Int(self.to_string_calls()))])
+    }
+
+    fn instance_of(&self, class: &str) -> bool {
+        is(class, &["Stringable"])
+    }
+
+    fn is_stringable(&self) -> bool {
+        true
+    }
+
+    fn methods(&self) -> Vec<String> {
+        methods(&["__toString"])
+    }
+
+    fn call_method(&self, name: &str, _arguments: &[Value]) -> Option<Result<Value, Thrown>> {
+        name.eq_ignore_ascii_case("__toString")
+            .then(|| Ok(Value::String(self.to_string())))
+    }
+
+    fn to_php_string(&self) -> Option<PhpString> {
+        Some(self.to_string())
+    }
+}
+
+/// `Twig\Tests\TemplateTrackingArrayAccess`: records the offsets given to
+/// `offsetExists()` and `offsetGet()`; the key it holds exists, and an
+/// object offset throws a `TypeError` when it rejects them.
+#[derive(Debug)]
+pub struct TemplateTrackingArrayAccess {
+    key: Value,
+    reject_object_offset: bool,
+    offset_exists_calls: Mutex<Vec<Value>>,
+    offset_get_calls: Mutex<Vec<Value>>,
+    offset_exists_error: Mutex<Option<Thrown>>,
+}
+
+impl TemplateTrackingArrayAccess {
+    pub fn new(key: Value, reject_object_offset: bool) -> Self {
+        Self {
+            key,
+            reject_object_offset,
+            offset_exists_calls: Mutex::default(),
+            offset_get_calls: Mutex::default(),
+            offset_exists_error: Mutex::default(),
+        }
+    }
+
+    /// `$data->offsetExistsCalls`.
+    pub fn offset_exists_calls(&self) -> Vec<Value> {
+        self.offset_exists_calls
+            .lock()
+            .map_or_else(|_| Vec::new(), |c| c.clone())
+    }
+
+    /// `$data->offsetGetCalls`.
+    pub fn offset_get_calls(&self) -> Vec<Value> {
+        self.offset_get_calls
+            .lock()
+            .map_or_else(|_| Vec::new(), |c| c.clone())
+    }
+
+    /// `$data->offsetExistsError`.
+    pub fn offset_exists_error(&self) -> Option<Thrown> {
+        self.offset_exists_error.lock().ok().and_then(|e| e.clone())
+    }
+
+    /// Whether `offset` is the key this object holds (`$this->key ===
+    /// $offset`).
+    pub fn is_key(&self, offset: &Value) -> bool {
+        same_object(&self.key, offset)
+    }
+}
+
+impl PhpObject for TemplateTrackingArrayAccess {
+    fn class(&self) -> &'static str {
+        "Twig\\Tests\\TemplateTrackingArrayAccess"
+    }
+
+    fn properties(&self) -> PhpArray {
+        PhpArray::new()
+    }
+
+    fn instance_of(&self, class: &str) -> bool {
+        is(class, &["ArrayAccess"])
+    }
+
+    fn methods(&self) -> Vec<String> {
+        methods(&[
+            "__construct",
+            "offsetExists",
+            "offsetGet",
+            "offsetSet",
+            "offsetUnset",
+        ])
+    }
+
+    fn offset_exists(&self, offset: &Value) -> Option<Result<bool, Thrown>> {
+        if let Ok(mut calls) = self.offset_exists_calls.lock() {
+            calls.push(offset.clone());
+        }
+        if self.reject_object_offset && matches!(offset, Value::Object(_)) {
+            let error = Thrown::new(
+                "TypeError",
+                PhpString::from(b"Object offsets are not supported.".to_vec()),
+                0,
+            );
+            if let Ok(mut slot) = self.offset_exists_error.lock() {
+                *slot = Some(error.clone());
+            }
+            return Some(Err(error));
+        }
+        Some(Ok(self.is_key(offset)))
+    }
+
+    fn offset_get(&self, offset: &Value) -> Option<Result<Value, Thrown>> {
+        if let Ok(mut calls) = self.offset_get_calls.lock() {
+            calls.push(offset.clone());
+        }
+        Some(Ok(s("value")))
+    }
+}
+
+/// `\SplObjectStorage`, as an `ArrayAccess` keyed by object identity.
+#[derive(Debug, Default)]
+pub struct SplObjectStorage {
+    entries: Vec<(Value, Value)>,
+}
+
+impl SplObjectStorage {
+    /// `$storage[$object] = $value`.
+    pub fn set(&mut self, object: Value, value: Value) {
+        if let Some(entry) = self
+            .entries
+            .iter_mut()
+            .find(|(o, _)| same_object(o, &object))
+        {
+            entry.1 = value;
+        } else {
+            self.entries.push((object, value));
+        }
+    }
+}
+
+impl PhpObject for SplObjectStorage {
+    fn class(&self) -> &'static str {
+        "SplObjectStorage"
+    }
+
+    fn properties(&self) -> PhpArray {
+        PhpArray::new()
+    }
+
+    fn instance_of(&self, class: &str) -> bool {
+        is(
+            class,
+            &[
+                "ArrayAccess",
+                "Countable",
+                "Iterator",
+                "Traversable",
+                "Serializable",
+            ],
+        )
+    }
+
+    fn offset_exists(&self, offset: &Value) -> Option<Result<bool, Thrown>> {
+        Some(Ok(self.entries.iter().any(|(o, _)| same_object(o, offset))))
+    }
+
+    fn offset_get(&self, offset: &Value) -> Option<Result<Value, Thrown>> {
+        Some(
+            self.entries
+                .iter()
+                .find(|(o, _)| same_object(o, offset))
+                .map(|(_, v)| v.clone())
+                .ok_or_else(|| {
+                    Thrown::new(
+                        "UnexpectedValueException",
+                        PhpString::from(b"Object not found".to_vec()),
+                        0,
+                    )
+                }),
+        )
+    }
+
+    fn php_count(&self) -> Option<Result<i64, Thrown>> {
+        Some(Ok(i64::try_from(self.entries.len()).unwrap_or(i64::MAX)))
+    }
+}
+
+/// A class that extends `\ArrayObject` or `\ArrayIterator` without
+/// changing it: `\RecursiveArrayIterator`,
+/// `Twig\Tests\TemplateArrayObjectSubclass` and
+/// `Twig\Tests\TemplateArrayIteratorSubclass`.
+#[derive(Debug)]
+pub struct ArraySubclass {
+    class: &'static str,
+    parents: &'static [&'static str],
+    inner: Arc<dyn PhpObject>,
+}
+
+impl ArraySubclass {
+    fn new(
+        class: &'static str,
+        parents: &'static [&'static str],
+        inner: Arc<dyn PhpObject>,
+    ) -> Self {
+        Self {
+            class,
+            parents,
+            inner,
+        }
+    }
+
+    /// `new \RecursiveArrayIterator($storage)`.
+    pub fn recursive_array_iterator(storage: PhpArray) -> Self {
+        Self::new(
+            "RecursiveArrayIterator",
+            &["ArrayIterator", "RecursiveIterator"],
+            Arc::new(ArrayIterator::new(storage)),
+        )
+    }
+
+    /// `new TemplateArrayObjectSubclass($storage)`.
+    pub fn array_object_subclass(storage: PhpArray) -> Self {
+        Self::new(
+            "Twig\\Tests\\TemplateArrayObjectSubclass",
+            &["ArrayObject"],
+            Arc::new(ArrayObject::new(storage)),
+        )
+    }
+
+    /// `new TemplateArrayIteratorSubclass($storage)`.
+    pub fn array_iterator_subclass(storage: PhpArray) -> Self {
+        Self::new(
+            "Twig\\Tests\\TemplateArrayIteratorSubclass",
+            &["ArrayIterator"],
+            Arc::new(ArrayIterator::new(storage)),
+        )
+    }
+
+    fn inner(&self) -> &dyn PhpObject {
+        &*self.inner
+    }
+}
+
+impl PhpObject for ArraySubclass {
+    fn class(&self) -> &str {
+        self.class
+    }
+
+    fn properties(&self) -> PhpArray {
+        self.inner().properties()
+    }
+
+    fn instance_of(&self, class: &str) -> bool {
+        is(class, self.parents) || self.inner().instance_of(class)
+    }
+
+    fn methods(&self) -> Vec<String> {
+        self.inner().methods()
+    }
+
+    fn call_method(&self, name: &str, arguments: &[Value]) -> Option<Result<Value, Thrown>> {
+        self.inner().call_method(name, arguments)
+    }
+
+    fn property(&self, name: &[u8]) -> Option<Value> {
+        self.inner().property(name)
+    }
+
+    fn offset_get(&self, offset: &Value) -> Option<Result<Value, Thrown>> {
+        self.inner().offset_get(offset)
+    }
+
+    fn offset_exists(&self, offset: &Value) -> Option<Result<bool, Thrown>> {
+        self.inner().offset_exists(offset)
+    }
+
+    fn php_count(&self) -> Option<Result<i64, Thrown>> {
+        self.inner().php_count()
+    }
+
+    fn traverse(&self) -> Option<Result<Vec<(Value, Value)>, Thrown>> {
+        self.inner().traverse()
     }
 }

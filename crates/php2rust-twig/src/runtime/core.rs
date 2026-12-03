@@ -2651,7 +2651,7 @@ pub fn get_attribute(
             && sandbox::instance_of(&**o, "ArrayAccess")
             && !ARRAY_LIKE_CLASSES.contains(&o.class())
             && let Err(e) =
-                checker.check_property_allowed(&**o, &string_of(&array_item)?, lineno, Some(source))
+                checker.check_property_value_allowed(&**o, &array_item, lineno, Some(source))
         {
             if e.kind() != ErrorKind::SecurityNotAllowedProperty {
                 return Err(e);

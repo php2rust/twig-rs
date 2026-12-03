@@ -172,6 +172,30 @@
             "macro_missing_method": "Twig\\Error\\RuntimeError: Variable \"array_access\" does not exist in \"macro_missing_method\" at line 1.",
             "magic_exception_attribute": "Twig\\Error\\RuntimeError: Variable \"magic_exception\" does not exist in \"magic_exception_attribute\" at line 1.",
             "object_key": "Twig\\Error\\RuntimeError: Variable \"object\" does not exist in \"object_key\" at line 1."
+        },
+        "template_keys": {
+            "array_object": "",
+            "data_key": "",
+            "array_key": "",
+            "defined": "no"
+        },
+        "template_keys_strict": {
+            "array_object": "Twig\\Error\\RuntimeError: Variable \"array\" does not exist in \"array_object\" at line 1.",
+            "data_key": "Twig\\Error\\RuntimeError: Variable \"data\" does not exist in \"data_key\" at line 1.",
+            "array_key": "Twig\\Error\\RuntimeError: Variable \"array\" does not exist in \"array_key\" at line 1.",
+            "defined": "Twig\\Error\\RuntimeError: Variable \"key\" does not exist in \"defined\" at line 1."
+        },
+        "template_keys_sandbox": {
+            "array_object": "",
+            "data_key": "",
+            "array_key": "",
+            "defined": "no"
+        },
+        "template_keys_strict_sandbox": {
+            "array_object": "Twig\\Error\\RuntimeError: Variable \"array\" does not exist in \"array_object\" at line 1.",
+            "data_key": "Twig\\Error\\RuntimeError: Variable \"data\" does not exist in \"data_key\" at line 1.",
+            "array_key": "Twig\\Error\\RuntimeError: Variable \"array\" does not exist in \"array_key\" at line 1.",
+            "defined": "Twig\\Error\\RuntimeError: Variable \"key\" does not exist in \"defined\" at line 1."
         }
     }
 }

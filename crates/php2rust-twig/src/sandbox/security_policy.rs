@@ -10,7 +10,7 @@
 
 use std::cell::{Cell, RefCell};
 
-use php_value::PhpObject;
+use php_value::{PhpObject, Value, ops};
 use symfony_deprecation_contracts::trigger_deprecation;
 
 use super::{SecurityPolicyInterface, instance_of};
@@ -242,6 +242,29 @@ impl SecurityPolicyInterface for SecurityPolicy {
             ),
             class,
             property,
+        ))
+    }
+
+    /// `in_array($property, $properties, true)`: an offset that is not a
+    /// string is never allowed; the message prints it with `%s`.
+    fn check_property_value_allowed(
+        &self,
+        object: &dyn PhpObject,
+        property: &Value,
+    ) -> Result<(), Error> {
+        if let Value::String(property) = property {
+            return self.check_property_allowed(object, property.as_bytes());
+        }
+        let property = ops::to_string(property)?;
+        let class = object.class();
+        Err(Error::security_not_allowed_member(
+            ErrorKind::SecurityNotAllowedProperty,
+            format!(
+                "Calling \"{}\" property on a \"{class}\" object is not allowed.",
+                text(property.as_bytes())
+            ),
+            class,
+            property.as_bytes(),
         ))
     }
 

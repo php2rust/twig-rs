@@ -168,6 +168,28 @@ impl SecurityChecker {
             .map_err(|e| located(e, ErrorKind::SecurityNotAllowedProperty, lineno, source))
     }
 
+    /// `checkPropertyAllowed($obj, $property, $lineno, $source)` for an
+    /// `ArrayAccess` offset, passed as it is (see
+    /// [`SecurityPolicyInterface::check_property_value_allowed`]).
+    #[expect(
+        clippy::disallowed_types,
+        reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+    )]
+    pub fn check_property_value_allowed(
+        &self,
+        object: &dyn PhpObject,
+        property: &Value,
+        lineno: i64,
+        source: Option<&Arc<Source>>,
+    ) -> Result<(), Error> {
+        if !self.is_sandboxed(source.map(AsRef::as_ref)) {
+            return Ok(());
+        }
+        self.security_policy()
+            .check_property_value_allowed(object, property)
+            .map_err(|e| located(e, ErrorKind::SecurityNotAllowedProperty, lineno, source))
+    }
+
     /// `ensureToStringAllowed($obj, $lineno, $source)`: checks
     /// `__toString()` on a `Stringable` object and on what an array or a
     /// `Traversable` holds; an `Iterator` is read into an array, which is

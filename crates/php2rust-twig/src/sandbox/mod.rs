@@ -14,7 +14,7 @@ pub mod sandbox;
 pub mod security_checker;
 pub mod security_policy;
 
-use php_value::PhpObject;
+use php_value::{PhpObject, Value, ops};
 pub use sandbox::Sandbox;
 pub use security_checker::SecurityChecker;
 pub use security_policy::SecurityPolicy;
@@ -38,6 +38,20 @@ pub trait SecurityPolicyInterface {
 
     /// `checkPropertyAllowed($obj, $property)`.
     fn check_property_allowed(&self, object: &dyn PhpObject, property: &[u8]) -> Result<(), Error>;
+
+    /// `checkPropertyAllowed($obj, $property)` for an `ArrayAccess`
+    /// offset, which PHP passes as it is (an object, an integer, ...).
+    /// By default the offset is checked as a string;
+    /// [`SecurityPolicy`] compares it as PHP's does (`in_array(...,
+    /// true)`), so only a string offset can be allowed.
+    fn check_property_value_allowed(
+        &self,
+        object: &dyn PhpObject,
+        property: &Value,
+    ) -> Result<(), Error> {
+        let property = ops::to_string(property)?;
+        self.check_property_allowed(object, property.as_bytes())
+    }
 
     /// The policy as a [`SecurityPolicy`] (`$policy instanceof
     /// SecurityPolicy`).
