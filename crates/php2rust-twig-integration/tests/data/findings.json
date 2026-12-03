@@ -3,5 +3,9 @@
         "VALUE",
         "VALUE",
         "Twig\\Sandbox\\SecurityNotAllowedFilterError: Filter \"upper\" is not allowed in \"macros\" at line 1."
+    ],
+    "T002": [
+        "custom(<br>)",
+        "&lt;br&gt;"
     ]
 }
