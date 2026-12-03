@@ -4,9 +4,46 @@
 //!
 //! Upstream: none
 
+use twig::{Attr, Key, Node};
+
 use crate::findings_test::{
     compile_error_difference, environment, recorded, render_difference, sets,
 };
+
+/// `assertEquals($expected, $node->getNode($name))`: the child is the
+/// very node passed to the constructor.
+fn assert_child(node: &Node, name: impl Into<Key>, expected: &Node) {
+    let name = name.into();
+    let child = node.get_node(name.clone()).expect("the child node");
+    assert!(
+        child.ptr_eq(expected),
+        "the \"{name}\" node: {:?}",
+        String::from_utf8_lossy(&child.repr())
+    );
+}
+
+/// The string value of an attribute.
+fn str_attr(node: &Node, name: &str) -> Vec<u8> {
+    node.attr(name)
+        .and_then(|a| a.to_php_string())
+        .unwrap_or_else(|| panic!("the \"{name}\" attribute"))
+}
+
+/// The bool value of an attribute.
+fn bool_attr(node: &Node, name: &str) -> bool {
+    match node.attr(name) {
+        Some(Attr::Bool(b)) => b,
+        other => panic!("the \"{name}\" attribute is not a bool: {other:?}"),
+    }
+}
+
+/// The messages of the deprecations.
+fn messages(deprecations: &[symfony_deprecation_contracts::Deprecation]) -> Vec<String> {
+    deprecations
+        .iter()
+        .map(|d| String::from_utf8_lossy(&d.message).into_owned())
+        .collect()
+}
 
 mod add_test;
 mod and_test;
@@ -33,6 +70,7 @@ mod get_attr_test;
 mod if_test;
 mod import_test;
 mod include_test;
+mod macro_reference_test;
 mod macro_test;
 mod macros_test;
 mod mod_test;
