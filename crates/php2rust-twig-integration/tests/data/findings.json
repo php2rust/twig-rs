@@ -559,7 +559,8 @@
             "ContextVariableTest/ignore_strict_check_non_strict": "n",
             "ContextVariableTest/always_defined_non_strict": "dF",
             "ContextVariableTest/is_defined_test_non_strict": "ny",
-            "ContextVariableTest/is_defined_test_always_defined_non_strict": "y"
+            "ContextVariableTest/is_defined_test_always_defined_non_strict": "y",
+            "PrintTest/4": "ab"
         },
         "node_compile_strict": {
             "ContextVariableTest/strict": "[]",
@@ -594,6 +595,67 @@
             "SandboxTest/0": "foo",
             "SandboxTest/denied": "Twig\\Sandbox\\SecurityNotAllowedFilterError: Filter \"upper\" is not allowed in \"SandboxTest/filter\" at line 1.",
             "SandboxTest/restored": "fooX"
+        },
+        "node_compile_callables": {
+            "FilterTest/0": "0.00|1,234.50",
+            "FilterTest/1": "31/12/1969 18:00:00 -06:00",
+            "FilterTest/2": "December 31, 1969 18:00",
+            "FilterTest/3": "cba",
+            "FilterTest/4": "cba",
+            "FilterTest/5": "anonymous|[0:\"foo\"]",
+            "FilterTest/6": "sandboxed:no|[0:\"abc\"]",
+            "FilterTest/7": "UTF-8|env|ctx:name,nothing|sandboxed:no|[0:\"abc\"]",
+            "FilterTest/8": "env|[0:\"abc\",1:\"none\"]",
+            "FilterTest/9": "env|[0:\"abc\",1:\"none\"]",
+            "FilterTest/10": "env|[0:\"abc\",1:\"bar\"]",
+            "FilterTest/11": "ctx:name,nothing|[0:\"abc\",1:null,2:null,3:[]]",
+            "FilterTest/12": "ctx:name,nothing|[0:\"abc\",1:null,2:null,3:[foo:\"bar\"]]",
+            "FilterTest/13": "ctx:name,nothing|[0:\"abc\",1:null,2:\"bar\",3:[]]",
+            "FilterTest/14": "static|[0:\"abc\"]",
+            "FilterTest/15": "object|[0:\"abc\"]",
+            "FilterTest/16": "ctx:name,nothing|[0:\"abc\",1:\"1\",2:\"2\",3:[0:\"3\",foo:\"bar\"]]",
+            "FilterTest/17": "object|[0:\"abc\"]",
+            "FilterTest/18": "foobar|[0:\"abc\"]",
+            "FilterTest/19": "magic:magicStaticCall|[0:\"abc\"]",
+            "FunctionTest/0": "dummy|[]",
+            "FunctionTest/1": "dummy|[]",
+            "FunctionTest/2": "dummy|[0:\"bar\",1:\"foobar\"]",
+            "FunctionTest/3": "env|[]",
+            "FunctionTest/4": "env|[0:\"bar\"]",
+            "FunctionTest/5": "ctx:name,nothing|[]",
+            "FunctionTest/6": "ctx:name,nothing,local|[0:\"bar\"]",
+            "FunctionTest/7": "env|ctx:name,nothing|[]",
+            "FunctionTest/8": "env|ctx:name,nothing|[0:\"bar\"]",
+            "FunctionTest/9": "1970-01-01 00:00:00 UTC|1970-01-01 00:00:00 UTC",
+            "FunctionTest/10": "barbar|[0:null,1:null,2:[]]",
+            "FunctionTest/11": "barbar|[0:null,1:null,2:[foo:\"bar\"]]",
+            "FunctionTest/12": "barbar|[0:null,1:\"bar\",2:[]]",
+            "FunctionTest/13": "barbar|[0:\"1\",1:\"2\",2:[0:\"3\",foo:\"bar\"]]",
+            "FunctionTest/14": "anonymous|[0:\"foo\"]",
+            "TestTest/0": "ny",
+            "TestTest/1": "y|anonymous|[0:\"foo\",1:\"foo\"]",
+            "TestTest/2": "y|barbar|[0:\"abc\",1:null,2:null,3:[]]",
+            "TestTest/3": "y|barbar|[0:\"abc\",1:null,2:null,3:[foo:\"bar\"]]",
+            "TestTest/4": "y|barbar|[0:\"abc\",1:null,2:\"bar\",3:[]]",
+            "TestTest/5": "y|barbar|[0:\"abc\",1:\"1\",2:\"2\",3:[0:\"3\",foo:\"bar\"]]",
+            "GetAttrTest/0": "B|P|bar|[]|[]",
+            "GetAttrTest/1": "null|B",
+            "GetAttrTest/1_once": "null2",
+            "GetAttrTest/2": "null|bar|[0:\"x\"]",
+            "GetAttrTest/3": "null|null|corge",
+            "GetAttrTest/4": "[][][B][b]",
+            "GetAttrTest/5": "bar|[0:Twig\\Tests\\NodeCompileObject,1:\"bar\"]|bar|[]"
+        },
+        "node_compile_callables_strict": {
+            "GetAttrTest/2_strict": "null",
+            "GetAttrTest/4_strict": "Twig\\Error\\RuntimeError: Impossible to access a key (\"bar\") on a string variable (\"str\") in \"GetAttrTest/4_strict\" at line 1.",
+            "GetAttrTest/0_strict": "Twig\\Error\\RuntimeError: Key \"baz\" for sequence/mapping with keys \"bar\" does not exist in \"GetAttrTest/0_strict\" at line 1."
+        },
+        "node_compile_wrong_named": {
+            "FilterTest/wrong_named": "Twig\\Error\\SyntaxError: Unknown argument \"foobar\" for filter \"date(format, timezone)\" in \"FilterTest/wrong_named\" at line 1."
+        },
+        "node_compile_missing_named": {
+            "FilterTest/missing_named": "Twig\\Error\\SyntaxError: Value for argument \"from\" is required for filter \"replace\" in \"FilterTest/missing_named\" at line 1."
         }
     }
 }

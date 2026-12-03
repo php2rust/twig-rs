@@ -130,6 +130,72 @@ eval('namespace Twig\Tests; class FindingsArrayAccess implements \ArrayAccess { 
 // Finite: a=>x, b=>y, c=>z, d=>w; infinite: n=>n from 0. log_body()
 // adds "body TEXT" to the log of an iterator, iterator_log() gives it.
 eval('namespace Twig\Tests; final class FindingsLogIterator implements \Iterator { public array $log = []; private int $position = 0; private const ITEMS = [["a", "x"], ["b", "y"], ["c", "z"], ["d", "w"]]; public function __construct(private bool $infinite = false) {} public function rewind(): void { $this->log[] = "rewind " . $this->position; $this->position = 0; } public function valid(): bool { $this->log[] = "valid " . $this->position; return $this->infinite || $this->position < 4; } public function current(): mixed { $this->log[] = "current " . $this->position; return $this->infinite ? $this->position : (self::ITEMS[$this->position][1] ?? null); } public function key(): mixed { $this->log[] = "key " . $this->position; return $this->infinite ? $this->position : (self::ITEMS[$this->position][0] ?? null); } public function next(): void { $this->log[] = "next " . $this->position; ++$this->position; } }');
+// The callables of the node compile tests (FilterTest, FunctionTest,
+// TestTest, GetAttrTest): each describes what it received with nc_fmt()
+// (null, true/false, integers bare, strings quoted, arrays as
+// [key:value,...], objects by class). Tests add their description to
+// NodeCompileLog::$log, which nc_test_log() gives and clears.
+eval(<<<'PHP'
+namespace Twig\Tests;
+use Twig\Environment;
+function nc_fmt($v): string { return match (true) { null === $v => 'null', \is_bool($v) => $v ? 'true' : 'false', \is_int($v) => (string) $v, \is_array($v) => '['.implode(',', array_map(static fn ($k) => $k.':'.nc_fmt($v[$k]), array_keys($v))).']', \is_object($v) => $v::class, default => '"'.$v.'"' }; }
+function nc_ctx(array $context): string { return 'ctx:'.implode(',', array_keys($context)); }
+function nc_dummy(...$a): string { return 'dummy|'.nc_fmt($a); }
+function nc_dummy_env(Environment $env, ...$a): string { return 'env|'.nc_fmt($a); }
+function nc_dummy_ctx(array $context, ...$a): string { return nc_ctx($context).'|'.nc_fmt($a); }
+function nc_dummy_env_ctx(Environment $env, array $context, ...$a): string { return 'env|'.nc_ctx($context).'|'.nc_fmt($a); }
+function nc_function_barbar($arg1 = null, $arg2 = null, array $args = []): string { return 'barbar|'.nc_fmt([$arg1, $arg2, $args]); }
+function nc_filter_env(Environment $env, $string, $arg = 'none'): string { return 'env|'.nc_fmt([$string, $arg]); }
+function nc_filter_barbar(array $context, $string, $arg1 = null, $arg2 = null, array $args = []): string { return nc_ctx($context).'|'.nc_fmt([$string, $arg1, $arg2, $args]); }
+function nc_filter_sandbox(bool $isSandboxed, $string): string { return 'sandboxed:'.($isSandboxed ? 'yes' : 'no').'|'.nc_fmt([$string]); }
+function nc_filter_all(string $charset, Environment $env, array $context, bool $isSandboxed, $string): string { return $charset.'|env|'.nc_ctx($context).'|sandboxed:'.($isSandboxed ? 'yes' : 'no').'|'.nc_fmt([$string]); }
+function nc_test_barbar($string, $arg1 = null, $arg2 = null, array $args = []): bool { NodeCompileLog::$log[] = 'barbar|'.nc_fmt([$string, $arg1, $arg2, $args]); return true; }
+final class NodeCompileLog { public static array $log = []; }
+class NodeCompileParentMagic { public static function __callStatic($method, $arguments) { return 'magic:'.$method.'|'.nc_fmt($arguments); } }
+class NodeCompileMagic extends NodeCompileParentMagic {}
+final class NodeCompileObject { public $prop = 'P'; public function bar(...$a): string { return 'bar|'.nc_fmt($a); } public function baz(): ?NodeCompileObject { return $this; } public function qux(): NodeCompileObject { return $this; } public function getCorge(): string { return 'corge'; } public function items(): \Generator { yield 'a'; yield 'b'; } }
+final class NodeCompileExtension extends \Twig\Extension\AbstractExtension
+{
+    public static function staticMethod($string): string { return 'static|'.nc_fmt([$string]); }
+    public function objectMethod($string): string { return 'object|'.nc_fmt([$string]); }
+    public function getFilters(): array
+    {
+        return [
+            new \Twig\TwigFilter('nc_anonymous', static fn ($s) => 'anonymous|'.nc_fmt([$s])),
+            new \Twig\TwigFilter('nc_env', 'Twig\Tests\nc_filter_env', ['needs_environment' => true]),
+            new \Twig\TwigFilter('nc_env_closure', \Closure::fromCallable('Twig\Tests\nc_filter_env'), ['needs_environment' => true]),
+            new \Twig\TwigFilter('nc_barbar', 'Twig\Tests\nc_filter_barbar', ['needs_context' => true, 'is_variadic' => true]),
+            new \Twig\TwigFilter('nc_sandbox', 'Twig\Tests\nc_filter_sandbox', ['needs_is_sandboxed' => true]),
+            new \Twig\TwigFilter('nc_all', 'Twig\Tests\nc_filter_all', ['needs_charset' => true, 'needs_environment' => true, 'needs_context' => true, 'needs_is_sandboxed' => true]),
+            new \Twig\TwigFilter('nc_static', self::staticMethod(...)),
+            new \Twig\TwigFilter('nc_object', $this->objectMethod(...)),
+            new \Twig\TwigFilter('nc_foobar', static fn ($s) => 'foobar|'.nc_fmt([$s])),
+            new \Twig\TwigFilter('nc_magic', 'Twig\Tests\NodeCompileMagic::magicStaticCall'),
+        ];
+    }
+    public function getFunctions(): array
+    {
+        return [
+            new \Twig\TwigFunction('nc_anonymous', static fn ($s) => 'anonymous|'.nc_fmt([$s])),
+            new \Twig\TwigFunction('nc_dummy', 'Twig\Tests\nc_dummy'),
+            new \Twig\TwigFunction('nc_dummy_closure', \Closure::fromCallable('Twig\Tests\nc_dummy')),
+            new \Twig\TwigFunction('nc_dummy_env', 'Twig\Tests\nc_dummy_env', ['needs_environment' => true]),
+            new \Twig\TwigFunction('nc_dummy_ctx', 'Twig\Tests\nc_dummy_ctx', ['needs_context' => true]),
+            new \Twig\TwigFunction('nc_dummy_env_ctx', 'Twig\Tests\nc_dummy_env_ctx', ['needs_environment' => true, 'needs_context' => true]),
+            new \Twig\TwigFunction('nc_barbar', 'Twig\Tests\nc_function_barbar', ['is_variadic' => true]),
+            new \Twig\TwigFunction('nc_object', static fn () => new NodeCompileObject()),
+            new \Twig\TwigFunction('nc_test_log', static function (): string { $log = implode(';', NodeCompileLog::$log); NodeCompileLog::$log = []; return $log; }),
+        ];
+    }
+    public function getTests(): array
+    {
+        return [
+            new \Twig\TwigTest('nc_anonymous', static function ($s, $arg) { NodeCompileLog::$log[] = 'anonymous|'.nc_fmt([$s, $arg]); return $s === $arg; }),
+            new \Twig\TwigTest('nc_barbar', 'Twig\Tests\nc_test_barbar', ['is_variadic' => true]),
+        ];
+    }
+}
+PHP);
 eval('namespace Twig\Tests; class EnvironmentTest_Runtime { public function fromRuntime($name = "bar") { return $name; } }');
 
 set_error_handler(static fn (int $type) => \E_USER_DEPRECATED === $type);
@@ -158,7 +224,8 @@ try {
 // src/findings_extension.rs: calls() counts its calls; a visitor (priority
 // 10) wraps each print of a legacy_conditional* template in
 // ConditionalExpression(X, X, 'no') and of a legacy_null_coalesce*
-// template in NullCoalesceExpression(X, 'fallback').
+// template in NullCoalesceExpression(X, 'fallback'), and marks the
+// printed expression of PrintTest/4 as a generator (is_generator).
 final class FindingsExtension extends AbstractExtension
 {
     public static int $calls = 0;
@@ -203,6 +270,12 @@ final class FindingsExtension extends AbstractExtension
                 $name = $node->getTemplateName();
                 $expr = $node->getNode('expr');
                 $line = $node->getTemplateLine();
+                if ('PrintTest/4' === $name) {
+                    // PrintTest's case 4: a method call that yields
+                    $expr->setAttribute('is_generator', true);
+
+                    return $node;
+                }
                 if (str_starts_with($name, 'legacy_conditional')) {
                     $expr = new ConditionalExpression($expr, $expr, new ConstantExpression('no', $line), $line);
                 } elseif (str_starts_with($name, 'legacy_null_coalesce')) {
@@ -279,6 +352,7 @@ foreach ($sets as $set) {
         'use_yield' => $set['use_yield'] ?? true,
     ]);
     $twig->addExtension(new FindingsExtension());
+    $twig->addExtension(new \Twig\Tests\NodeCompileExtension());
     if ($set['sandbox'] ?? false) {
         $twig->addExtension(new SandboxExtension(new SecurityPolicy(), false));
     }

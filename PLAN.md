@@ -141,7 +141,7 @@ behavior checks; do not copy PHP expected source (the 136 provider cases
 and their proposed checks are in `parity/node-compile-cases.tsv`). Fix
 T016, T017, T018, T038, T039, T041 and T054 here.
 
-Progress: PR #42 translates 42 of the 47 `testCompile` methods, as renders checked against PHP (`tests/node_compile/`, the `node_compile*` findings sets). The filter, function, test and `GetAttr` cases are next.
+Progress: PR #42 translates 42 of the 47 `testCompile` methods, as renders checked against PHP (`tests/node_compile/`, the `node_compile*` findings sets). PR #43 translates the filter, function, test and `GetAttr` cases, so all 47 are translated.
 
 ### Phase 6: loaders, runtime loader, profiler
 

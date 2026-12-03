@@ -182,6 +182,10 @@ fn findings_templates_render_as_in_php() {
     let recorded = recorded();
     let mut differences = Vec::new();
     for set in sets() {
+        if set["compile_error"].as_bool().unwrap_or(false) {
+            differences.extend(compile_error_difference(&recorded, &set));
+            continue;
+        }
         let env = environment(&set);
         let templates = set["templates"].as_object().expect("templates");
         for name in templates.keys() {
@@ -191,6 +195,27 @@ fn findings_templates_render_as_in_php() {
         }
     }
     assert!(differences.is_empty(), "{}", differences.join("\n"));
+}
+
+/// A set marked `compile_error` holds one template that does not
+/// compile: the build script's error (`Class: message`) against PHP's
+/// outcome of rendering it. `None` when they agree.
+pub fn compile_error_difference(recorded: &Json, set: &Json) -> Option<String> {
+    let set_name = set["name"].as_str().expect("a set name");
+    let (_, compiled) = compiled::FINDINGS_SETS
+        .iter()
+        .find(|(n, _)| *n == set_name)
+        .unwrap_or_else(|| panic!("no template set \"{set_name}\""));
+    let actual = match compiled {
+        Ok(_) => "compiled".to_owned(),
+        Err(e) => String::from_utf8_lossy(e).into_owned(),
+    };
+    let templates = set["templates"].as_object().expect("templates");
+    let name = templates.keys().next().expect("a template");
+    let expected = recorded["renders"][set_name][name]
+        .as_str()
+        .unwrap_or_else(|| panic!("no recorded outcome for {set_name}/{name}"));
+    (actual != expected).then(|| format!("{set_name}/{name}: PHP {expected:?}, Rust {actual:?}"))
 }
 
 /// Renders `name` of `set` and compares it with PHP's outcome: `None`

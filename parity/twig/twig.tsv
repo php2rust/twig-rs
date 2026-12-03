@@ -502,13 +502,13 @@ tests/Node/Expression/ConstantTest.php	ConstantTest::testConstructor	pending
 tests/Node/Expression/Filter/EscapeTest.php	EscapeTest::testCompile	ported	crates/php2rust-twig/tests/escape_test.rs::testCompile
 tests/Node/Expression/Filter/RawTest.php	RawTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/raw_test.rs::testCompile
 tests/Node/Expression/Filter/RawTest.php	RawTest::testConstructor	pending	
-tests/Node/Expression/FilterTest.php	FilterTest::testCompile	pending	
-tests/Node/Expression/FilterTest.php	FilterTest::testCompileWithMissingNamedArgument	pending	
-tests/Node/Expression/FilterTest.php	FilterTest::testCompileWithWrongNamedArgumentName	pending	
+tests/Node/Expression/FilterTest.php	FilterTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/filter_test.rs::testCompile
+tests/Node/Expression/FilterTest.php	FilterTest::testCompileWithMissingNamedArgument	ported	crates/php2rust-twig-integration/tests/node_compile/filter_test.rs::testCompileWithMissingNamedArgument
+tests/Node/Expression/FilterTest.php	FilterTest::testCompileWithWrongNamedArgumentName	ported	crates/php2rust-twig-integration/tests/node_compile/filter_test.rs::testCompileWithWrongNamedArgumentName
 tests/Node/Expression/FilterTest.php	FilterTest::testConstructor	pending	
-tests/Node/Expression/FunctionTest.php	FunctionTest::testCompile	pending	
+tests/Node/Expression/FunctionTest.php	FunctionTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/function_test.rs::testCompile
 tests/Node/Expression/FunctionTest.php	FunctionTest::testConstructor	pending	
-tests/Node/Expression/GetAttrTest.php	GetAttrTest::testCompile	pending	
+tests/Node/Expression/GetAttrTest.php	GetAttrTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/get_attr_test.rs::testCompile
 tests/Node/Expression/GetAttrTest.php	GetAttrTest::testConstructor	pending	
 tests/Node/Expression/MacroReferenceTest.php	MacroReferenceTest::testConstructorAcceptsAnExpressionAsName	pending	
 tests/Node/Expression/MacroReferenceTest.php	MacroReferenceTest::testConstructorAcceptsDeprecatedTemplateVariable	pending	
@@ -518,7 +518,7 @@ tests/Node/Expression/ParentTest.php	ParentTest::testCompile	ported	crates/php2r
 tests/Node/Expression/ParentTest.php	ParentTest::testConstructor	pending	
 tests/Node/Expression/Ternary/ConditionalTernaryTest.php	ConditionalTernaryTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/conditional_ternary_test.rs::testCompile
 tests/Node/Expression/Ternary/ConditionalTernaryTest.php	ConditionalTernaryTest::testConstructor	pending	
-tests/Node/Expression/TestTest.php	TestTest::testCompile	pending	
+tests/Node/Expression/TestTest.php	TestTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/test_test.rs::testCompile
 tests/Node/Expression/TestTest.php	TestTest::testConstructor	pending	
 tests/Node/Expression/Unary/NegTest.php	NegTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/neg_test.rs::testCompile
 tests/Node/Expression/Unary/NegTest.php	NegTest::testConstructor	pending	

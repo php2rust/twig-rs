@@ -4,7 +4,9 @@
 //!
 //! Upstream: none
 
-use crate::findings_test::{environment, recorded, render_difference, sets};
+use crate::findings_test::{
+    compile_error_difference, environment, recorded, render_difference, sets,
+};
 
 mod add_test;
 mod and_test;
@@ -23,8 +25,11 @@ mod div_test;
 mod do_test;
 mod embed_test;
 mod expression_null_coalesce_test;
+mod filter_test;
 mod floor_div_test;
 mod for_test;
+mod function_test;
+mod get_attr_test;
 mod if_test;
 mod import_test;
 mod include_test;
@@ -46,11 +51,13 @@ mod sandbox_test;
 mod sequence_destructuring_set_test;
 mod set_test;
 mod sub_test;
+mod test_test;
 mod text_test;
 mod types_test;
 
 /// Renders every template whose name starts with `prefix` in the
-/// `node_compile*` sets and compares it with PHP's outcome.
+/// `node_compile*` sets and compares it with PHP's outcome (for a set
+/// marked `compile_error`, the compilation error).
 fn assert_renders_as_in_php(prefix: &str) {
     let recorded = recorded();
     let mut differences = Vec::new();
@@ -60,8 +67,15 @@ fn assert_renders_as_in_php(prefix: &str) {
             .as_str()
             .is_some_and(|n| n.starts_with("node_compile"))
     }) {
-        let env = environment(&set);
         let templates = set["templates"].as_object().expect("templates");
+        if set["compile_error"].as_bool().unwrap_or(false) {
+            if templates.keys().any(|n| n.starts_with(prefix)) {
+                rendered += 1;
+                differences.extend(compile_error_difference(&recorded, &set));
+            }
+            continue;
+        }
+        let env = environment(&set);
         for name in templates.keys().filter(|n| n.starts_with(prefix)) {
             rendered += 1;
             if let Some(difference) = render_difference(&recorded, &set, &env, name) {
