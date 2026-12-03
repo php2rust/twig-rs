@@ -808,6 +808,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "php2rust-twig-inky-extra"
+version = "0.1.0"
+dependencies = [
+ "php2rust-symfony-deprecation-contracts",
+ "php2rust-twig",
+ "php2rust-value",
+ "serde_json",
+]
+
+[[package]]
 name = "php2rust-twig-integration"
 version = "0.1.0"
 dependencies = [

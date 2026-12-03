@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/php2rust-twig", "crates/php2rust-twig-integration", "crates/php2rust-twig-markdown-extra", "crates/php2rust-twig-html-extra", "crates/php2rust-twig-string-extra"]
+members = ["crates/php2rust-twig", "crates/php2rust-twig-integration", "crates/php2rust-twig-markdown-extra", "crates/php2rust-twig-html-extra", "crates/php2rust-twig-string-extra", "crates/php2rust-twig-inky-extra"]
 resolver = "3"
 
 # PHP behaviour crates from php2rust/compatibility-tools, pinned to a

@@ -178,6 +178,13 @@ case mappings. Follow-up: an `AsciiSlugger` (and those methods) on ICU4X
 (`icu_casemap`, and the transliterators of `icu_experimental` once they
 cover `Any-Latin; Latin-ASCII`), in symfony-string, then enable `slug`
 here.
+`php2rust-twig-inky-extra` ports inky-extra (3 tests, 1 n/a) and
+lorenzo/pinky (38 tests; 199 edge inputs and 21 edge-case templates
+recorded from PHP), with its own reimplementation of libxml2 2.9.14's
+HTML parser and serializer (`src/html`) and pinky's stylesheets as Rust
+transforms. Follow-up: move `src/html` into a shared crate (php2rust-dom
+or a `php2rust-libxml-html`) so cssinliner-extra and markdown-extra's
+`html_to_markdown` use the same `DOMDocument::loadHTML()`.
 
 ### Phase 8: close out
 

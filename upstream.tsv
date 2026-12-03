@@ -20,3 +20,8 @@ twig/string-extra	https://github.com/twigphp/Twig.git	8c737079b726af72ff8ef3c595
 # the AsciiSlugger StringExtension makes implements.
 symfony/string	https://github.com/symfony/string.git	6c6110979c0150393bbb336170e286d51ab4d76c
 symfony/translation-contracts	https://github.com/symfony/translation-contracts.git	ccb206b98faccc511ebae8e5fad50f2dc0b30621
+# twig/inky-extra: extra/inky-extra of the twig/twig v3.30.0 monorepo, which
+# php2rust-twig-inky-extra ports, and lorenzo/pinky 1.1.0, the Inky to HTML
+# transform (two XSL stylesheets over DOMDocument) it calls.
+twig/inky-extra	https://github.com/twigphp/Twig.git	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+lorenzo/pinky	https://github.com/lorenzo/pinky.git	1.1.0
