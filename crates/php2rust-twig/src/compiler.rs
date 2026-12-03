@@ -21,6 +21,7 @@
 //!
 //! Upstream: twig/twig src/Compiler.php src/Node/ModuleNode.php src/Node/BlockNode.php src/Node/MacroNode.php src/Node/ForNode.php src/Node/IfNode.php src/Node/SetNode.php src/Node/IncludeNode.php src/Node/EmbedNode.php src/Node/WithNode.php src/Node/ImportNode.php src/Node/PrintNode.php src/Node/TextNode.php src/Node/CaptureNode.php src/Node/Expression/CallExpression.php src/Node/Expression/GetAttrExpression.php src/Node/Expression/NameExpression.php
 //! Upstream: twig/twig src/Node/Expression/FunctionNode/EnumFunction.php src/Node/Expression/FunctionNode/EnumCasesFunction.php
+//! Upstream: twig/twig src/Node/Expression/FunctionNode/RenderSandboxedFunction.php
 //! Upstream: twig/twig src/Node/Expression/Binary/AddBinary.php
 //! Upstream: twig/twig src/Node/Expression/Binary/AndBinary.php
 //! Upstream: twig/twig src/Node/Expression/Binary/BitwiseAndBinary.php
@@ -84,6 +85,7 @@ use php_value::object::EnumCase;
 use crate::callable::TwigCallable;
 use crate::environment::Environment;
 use crate::error::Error;
+use crate::extension::sandbox_bridge::{INVALID_STRATEGY, output_strategy, output_strategy_name};
 use crate::node::expression::{RESERVED_NAME_PREFIX, constant};
 use crate::node::{Attr, Key, Node, NodeClass};
 use crate::runtime::string_loader;
@@ -428,6 +430,10 @@ pub fn core_callable(php: &str) -> Option<(&'static str, Vec<Parameter>)> {
         "Twig\\Extension\\DebugExtension::dump" => (
             path("rt::debug::dump"),
             vec![env(), req("context"), P::variadic("vars")],
+        ),
+        "Twig\\Runtime\\SandboxBridgeRuntime::render" => (
+            path("rt::sandbox_bridge::render"),
+            vec![req("name"), req("context")],
         ),
         "Twig\\Extension\\StringLoaderExtension::templateFromString" => (
             path("rt::string_loader::template_from_string"),
@@ -1848,7 +1854,7 @@ impl<'a> Compiler<'a> {
                 self.call_expr(node)?
             }
             C::EnumCasesFunction | C::EnumFunction => self.enum_function(node)?,
-            C::RenderSandboxedFunction => return Err(unsupported(node, "The sandbox")),
+            C::RenderSandboxedFunction => self.render_sandboxed(node)?,
             C::ArrowFunctionExpression => self.arrow(node)?,
             C::MacroReferenceExpression => self.macro_reference(node)?,
             C::MethodCallExpression => {
@@ -2173,6 +2179,39 @@ impl<'a> Compiler<'a> {
     }
 
     /// `CallExpression::compileCallable()` and `compileArguments()`.
+    /// `RenderSandboxedFunction::compile()`: the call without its
+    /// `output_strategy` argument, which must be a literal strategy.
+    fn render_sandboxed(&mut self, node: &Node) -> R {
+        let arguments = node.get_node("arguments")?;
+        let Some(name) = output_strategy_name(&arguments) else {
+            return Err(Error::syntax(
+                "Value for argument \"output_strategy\" is required for function \"render_sandboxed\".",
+                node.line(),
+                node.source_context(),
+            ));
+        };
+        let strategy = arguments.get_node(name.clone())?;
+        if output_strategy(&strategy).is_none() {
+            return Err(Error::syntax(
+                INVALID_STRATEGY,
+                strategy.line(),
+                strategy.source_context(),
+            ));
+        }
+        let runtime_arguments = Node::nodes(
+            arguments
+                .children()
+                .into_iter()
+                .filter(|(key, _)| *key != name)
+                .collect(),
+            arguments.line(),
+        );
+        node.set_node("arguments", runtime_arguments)?;
+        let compiled = self.call_expr(node);
+        node.set_node("arguments", arguments)?;
+        compiled
+    }
+
     fn call_expr(&mut self, node: &Node) -> R {
         let Some(Attr::Callable(callable)) = node.attr("twig_callable") else {
             return Err(Error::logic("A call node has a callable."));

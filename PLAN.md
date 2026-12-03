@@ -10,8 +10,8 @@ pinned upstream test) as the reference.
 
 | Area | State |
 | --- | --- |
-| Core test methods (`parity/twig/twig.tsv`) | 778: 400 ported, 294 pending, 84 n/a (51 by the Phase 3 decisions) |
-| Core source files | 282: 224 mapped, 47 pending, 11 n/a by the Phase 3 decisions (`parity/source-audit.tsv`) |
+| Core test methods (`parity/twig/twig.tsv`) | 778: 410 ported, 283 pending, 85 n/a (52 by the Phase 3 decisions) |
+| Core source files | 282: 229 mapped, 42 pending, 11 n/a by the Phase 3 decisions (`parity/source-audit.tsv`) |
 | Integration fixtures | 490 recorded: 476 pass, 13 skipped, 1 pending |
 | Extra packages | No crate yet; 44 pending test methods, 76 fixture files inventoried |
 
@@ -49,8 +49,8 @@ weaker than it looks, **A** API or compatibility boundary.
 | T023 | E | Vacuous assertions inherited from upstream (`testForVarOptimizer`, `testIfSandBoxIsDisabledAfterSyntaxError`, syntax-error update test) | Initial test comparisons; Escaper runtime test review | fixed in PR #21 |
 | T030 | A | No `BlockChain` | Initial unmapped source review; Block chain test review | fixed in PR #24 |
 | T031 | A | No filesystem/chain loader, cache contracts, freshness or runtime source mutation | Cache, loader and profile test review | decided (DECISIONS.md): cache n/a; loaders Phase 6 |
-| T032 | A | No runtime loader (factory/container), no attribute-based extension discovery, no `StagingExtension` rules | Initial unmapped source review | decided (DECISIONS.md): metadata at conversion time; Phase 6 |
-| T033 | A | No `render_sandboxed` / sandbox bridge / output-strategy safety | Initial unmapped source review | open |
+| T032 | A | No runtime loader (factory/container), no attribute-based extension discovery, no `StagingExtension` rules | Initial unmapped source review | decided (DECISIONS.md): metadata at conversion time; Phase 6. Runtime loaders (factory) done in PR #34; container loader and discovery remain |
+| T033 | A | No `render_sandboxed` / sandbox bridge / output-strategy safety | Initial unmapped source review | fixed in PR #34 |
 | T034 | A | No profiler | Initial unmapped source review | decided (DECISIONS.md): with the web profiler |
 | T035 | A | `template_from_string` / `createTemplate` only for strings known at build time | Mapped source comparison | decided (DECISIONS.md): build-time only |
 | T036 | A | Non-UTF-8 charsets not converted (escaper, `mb_strlen`, random/reverse) | Escaper runtime test review | decided (DECISIONS.md): UTF-8 until needed |

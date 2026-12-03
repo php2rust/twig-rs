@@ -17,6 +17,7 @@ mod environment_test;
 mod findings_test;
 mod integration;
 mod legacy_sandbox_test;
+mod sandbox_bridge_extension_test;
 mod sandbox_state_change_test;
 mod sandbox_test;
 mod template_array_access_test;

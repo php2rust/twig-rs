@@ -8,6 +8,7 @@
 //!
 //! Upstream: twig/twig src/Environment.php
 
+use std::any::type_name;
 use std::cell::{Cell, Ref, RefCell, RefMut};
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -38,6 +39,7 @@ use crate::parser::Parser;
 use crate::runtime::core::{Arrow, CoreOptions, string_argument};
 use crate::runtime::escaper::EscaperRuntime;
 use crate::runtime::string_loader;
+use crate::runtime_loader::{Runtime, RuntimeLoaderInterface};
 use crate::source::Source;
 use crate::template::{Context, Template, TemplateWrapper};
 use crate::token_parser::TokenParser;
@@ -160,6 +162,8 @@ pub struct Environment {
     function_callbacks: RefCell<Vec<Box<UndefinedCallableCallback>>>,
     test_callbacks: RefCell<Vec<Box<UndefinedCallableCallback>>>,
     parser_callbacks: RefCell<Vec<Box<UndefinedTokenParserCallback>>>,
+    runtime_loaders: RefCell<Vec<Rc<dyn RuntimeLoaderInterface>>>,
+    runtimes: RefCell<HashMap<String, Runtime>>,
 }
 
 impl Default for Environment {
@@ -257,6 +261,8 @@ impl Environment {
             function_callbacks: RefCell::new(Vec::new()),
             test_callbacks: RefCell::new(Vec::new()),
             parser_callbacks: RefCell::new(Vec::new()),
+            runtime_loaders: RefCell::new(Vec::new()),
+            runtimes: RefCell::new(HashMap::new()),
         }
     }
 
@@ -604,6 +610,46 @@ impl Environment {
         self.extension_set.extension(name).ok_or_else(|| {
             Error::runtime(
                 format!("The \"{name}\" extension is not enabled."),
+                -1,
+                None,
+            )
+        })
+    }
+
+    /// `addRuntimeLoader($loader)`.
+    pub fn add_runtime_loader(&self, loader: Rc<dyn RuntimeLoaderInterface>) {
+        self.runtime_loaders.borrow_mut().push(loader);
+    }
+
+    /// `getRuntime($class)`: the runtime that the first loader to know the
+    /// class makes, kept for the next calls; upstream's `RuntimeError`
+    /// when no loader knows it.
+    pub fn runtime(&self, class: &str) -> Result<Runtime, Error> {
+        if let Some(runtime) = self.runtimes.borrow().get(class) {
+            return Ok(Rc::clone(runtime));
+        }
+        let loaders = self.runtime_loaders.borrow().clone();
+        for loader in loaders {
+            if let Some(runtime) = loader.load(class)? {
+                self.runtimes
+                    .borrow_mut()
+                    .insert(class.to_owned(), Rc::clone(&runtime));
+                return Ok(runtime);
+            }
+        }
+        Err(Error::runtime(
+            format!("Unable to load the \"{class}\" runtime."),
+            -1,
+            None,
+        ))
+    }
+
+    /// [`Self::runtime`] as its Rust type; a runtime of another type is a
+    /// runtime error (PHP would call a method that does not exist).
+    pub fn runtime_of<T: 'static>(&self, class: &str) -> Result<Rc<T>, Error> {
+        self.runtime(class)?.downcast::<T>().map_err(|_| {
+            Error::runtime(
+                format!("The \"{class}\" runtime is not a \"{}\".", type_name::<T>()),
                 -1,
                 None,
             )

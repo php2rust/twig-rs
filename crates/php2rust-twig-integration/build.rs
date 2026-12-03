@@ -27,6 +27,7 @@ use php_value::base64;
 use serde_json::Value as Json;
 use twig::extension::Extension;
 use twig::extension::sandbox::SandboxExtension;
+use twig::extension::sandbox_bridge::SandboxBridgeExtension;
 use twig::extension::string_loader::StringLoaderExtension;
 use twig::sandbox::SecurityPolicy;
 use twig::{Autoescape, Environment, EnvironmentOptions, compiler};
@@ -245,6 +246,35 @@ enum Kind {
 /// tests/Extension/SandboxTest.php; it keeps its templates that do not
 /// compile (as does a set with `keep_broken`), and compiles its
 /// `strings` as `createTemplate()` would.
+/// The extensions a set's templates compile with.
+fn set_extensions(set: &Json, kind: Kind) -> Vec<Rc<dyn Extension>> {
+    let mut extensions: Vec<Rc<dyn Extension>> = match kind {
+        Kind::LegacySandbox => vec![
+            Rc::new(legacy_sandbox_extension::LegacySandboxTestExtension {
+                variant: set["variant"].as_str().unwrap_or_default().to_owned(),
+            }),
+            Rc::new(StringLoaderExtension),
+        ],
+        Kind::Sandbox => vec![Rc::new(sandbox_extension::SandboxTestExtension)],
+        Kind::Findings => vec![Rc::new(findings_extension::FindingsExtension)],
+        Kind::BlockChain => Vec::new(),
+    };
+    if set["sandbox_bridge"].is_string() {
+        extensions.push(Rc::new(SandboxBridgeExtension));
+    }
+    if set["sandbox"]
+        .as_bool()
+        .unwrap_or(!matches!(kind, Kind::Findings | Kind::BlockChain))
+    {
+        extensions.push(Rc::new(SandboxExtension::new(
+            Rc::new(SecurityPolicy::default()),
+            false,
+            None,
+        )));
+    }
+    extensions
+}
+
 fn template_sets(data: &str, out: &str, name: &str, kind: Kind) {
     let data = format!("{}/tests/data/{data}.json", env!("CARGO_MANIFEST_DIR"));
     println!("cargo:rerun-if-changed={data}");
@@ -259,27 +289,7 @@ fn template_sets(data: &str, out: &str, name: &str, kind: Kind) {
     );
     for (i, set) in sets.iter().enumerate() {
         let name = set["name"].as_str().unwrap();
-        let mut extensions: Vec<Rc<dyn Extension>> = match kind {
-            Kind::LegacySandbox => vec![
-                Rc::new(legacy_sandbox_extension::LegacySandboxTestExtension {
-                    variant: set["variant"].as_str().unwrap_or_default().to_owned(),
-                }),
-                Rc::new(StringLoaderExtension),
-            ],
-            Kind::Sandbox => vec![Rc::new(sandbox_extension::SandboxTestExtension)],
-            Kind::Findings => vec![Rc::new(findings_extension::FindingsExtension)],
-            Kind::BlockChain => Vec::new(),
-        };
-        if set["sandbox"]
-            .as_bool()
-            .unwrap_or(!matches!(kind, Kind::Findings | Kind::BlockChain))
-        {
-            extensions.push(Rc::new(SandboxExtension::new(
-                Rc::new(SecurityPolicy::default()),
-                false,
-                None,
-            )));
-        }
+        let extensions = set_extensions(set, kind);
         let mut options = EnvironmentOptions::default();
         if set["autoescape"] == "name" {
             options.autoescape = Autoescape::Name;
