@@ -647,7 +647,7 @@ tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCssEscapingConverts
 tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCssEscapingEscapesOwaspRecommendedRanges	pending	
 tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCssEscapingReturnsStringIfContainsOnlyDigits	pending	
 tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCssEscapingReturnsStringIfZeroLength	pending	
-tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCustomEscaper	pending	
+tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCustomEscaper	ported	crates/php2rust-twig/tests/escaper_runtime_test.rs::testCustomEscaper
 tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testHtmlAttributeEscapingConvertsSpecialChars	pending	
 tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testHtmlAttributeEscapingEscapesOwaspRecommendedRanges	pending	
 tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testHtmlAttributeRelaxedEscapingConvertsSpecialChars	pending	

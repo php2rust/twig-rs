@@ -124,6 +124,8 @@ $templates = [
     '1_syntax_error' => '{% syntax error }}',
 ];
 // EnvironmentTest_Runtime (tests/EnvironmentTest.php), in its namespace
+// T049: an ArrayAccess that is not Traversable, with and without Countable
+eval('namespace Twig\Tests; class FindingsArrayAccess implements \ArrayAccess { public function offsetExists($o): bool { return isset(["a", "b", "c"][$o]); } public function offsetGet($o): mixed { return ["a", "b", "c"][$o] ?? null; } public function offsetSet($o, $v): void {} public function offsetUnset($o): void {} } class FindingsCountableArrayAccess extends FindingsArrayAccess implements \Countable { public function count(): int { return 3; } }');
 eval('namespace Twig\Tests; class EnvironmentTest_Runtime { public function fromRuntime($name = "bar") { return $name; } }');
 
 set_error_handler(static fn (int $type) => \E_USER_DEPRECATED === $type);
@@ -166,6 +168,8 @@ final class FindingsExtension extends AbstractExtension
             new TwigFunction('from_runtime_array', ['Twig\Tests\EnvironmentTest_Runtime', 'fromRuntime']),
             new TwigFunction('from_runtime_string', 'Twig\Tests\EnvironmentTest_Runtime::fromRuntime'),
             new TwigFunction('evil', static function ($v) { ++self::$evilCalls; return $v; }),
+            new TwigFunction('array_access', static fn () => new \Twig\Tests\FindingsArrayAccess()),
+            new TwigFunction('countable_array_access', static fn () => new \Twig\Tests\FindingsCountableArrayAccess()),
         ];
     }
 
@@ -212,6 +216,13 @@ final class FindingsExtension extends AbstractExtension
 }
 
 set_error_handler(static fn (int $type) => \E_USER_DEPRECATED === $type);
+// T048: the core extension keeps the default timezone of its first use
+$twig = new Environment(new ArrayLoader(['t' => '{{ "2020-01-01 00:00"|date("e") }}']));
+$first = $twig->render('t');
+date_default_timezone_set('Asia/Tokyo');
+$out['T048'] = [$first, $twig->render('t'), (new Environment(new ArrayLoader(['t' => '{{ "2020-01-01 00:00"|date("e") }}'])))->render('t')];
+date_default_timezone_set('UTC');
+
 // T055: getCharset() after the constructor's setCharset() and after a
 // later setCharset()
 $out['charsets'] = [];

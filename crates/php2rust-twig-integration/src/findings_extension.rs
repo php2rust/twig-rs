@@ -58,6 +58,12 @@ impl Extension for FindingsExtension {
                 "::twig_integration::findings::evil",
                 vec![Parameter::required("v")],
             ),
+            TwigCallable::function("array_access", Some("{closure}"))
+                .rust("::twig_integration::findings::array_access", Vec::new()),
+            TwigCallable::function("countable_array_access", Some("{closure}")).rust(
+                "::twig_integration::findings::countable_array_access",
+                Vec::new(),
+            ),
         ]
     }
 

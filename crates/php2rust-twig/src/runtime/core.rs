@@ -648,12 +648,16 @@ fn date_error(e: &php_date::DateError) -> Error {
 }
 
 /// `getTimezone()`: the zone set with `setTimezone()`, else PHP's
-/// default zone.
+/// default zone, which the extension keeps from its first use on (a later
+/// `date_default_timezone_set()` does not reach it).
 fn extension_timezone(call: &Call<'_>) -> R<php_date::DateTimeZone> {
-    match &call.env.core_options().timezone {
-        Some(name) => php_date::DateTimeZone::new(name).map_err(|e| date_error(&e)),
-        None => Ok(php_date::date_default_timezone_get()),
+    let name = call.env.core_options().timezone.clone();
+    if let Some(name) = name {
+        return php_date::DateTimeZone::new(&name).map_err(|e| date_error(&e));
     }
+    let zone = php_date::date_default_timezone_get();
+    call.env.core_options_mut().timezone = Some(zone.get_name());
+    Ok(zone)
 }
 
 /// The `$timezone` argument of `convertDate()`: `None` for `false` (leave
@@ -994,9 +998,15 @@ pub fn trim(call: &Call<'_>, args: Vec<Value>) -> R {
         }
     };
     let _ = call;
+    // `DEFAULT_TRIM_CHARS === $characterMask`: null or that exact string
+    let default_mask = match &mask_value {
+        Value::Null => true,
+        Value::String(m) => m.as_bytes() == DEFAULT_TRIM_CHARS,
+        _ => false,
+    };
     if let Value::Object(o) = &value
         && let Some(markup) = o.downcast_ref::<Markup>()
-        && mask_value.is_null()
+        && default_mask
     {
         return Ok(Markup::value(trimmed, markup.charset().clone()));
     }
@@ -1126,7 +1136,7 @@ pub fn join(_: &Call<'_>, args: Vec<Value>) -> R {
     match and_bytes {
         Some(and) if and != glue => {
             if parts.len() == 1 {
-                return Ok(values[0].clone());
+                return join_return(&values[0]);
             }
             let mut out = parts[..parts.len() - 1].join(glue.as_slice());
             out.extend_from_slice(&and);
@@ -1134,6 +1144,26 @@ pub fn join(_: &Call<'_>, args: Vec<Value>) -> R {
             Ok(Value::String(PhpString::from(out)))
         }
         _ => Ok(Value::String(PhpString::from(parts.join(glue.as_slice())))),
+    }
+}
+
+/// `join()`'s `return $value[0];` through its `string` return type: a
+/// scalar or a `Stringable` becomes its string; anything else is PHP's
+/// `TypeError`.
+fn join_return(value: &Value) -> R {
+    match value {
+        Value::String(_) => Ok(value.clone()),
+        Value::Int(_) | Value::Float(_) | Value::Bool(_) => {
+            Ok(Value::String(super::to_php_string(value)?))
+        }
+        Value::Object(o) if o.is_stringable() => Ok(Value::String(super::to_php_string(value)?)),
+        other => Err(Error::exception(
+            "TypeError",
+            format!(
+                "Twig\\Extension\\CoreExtension::join(): Return value must be of type string, {} returned",
+                other.debug_type()
+            ),
+        )),
     }
 }
 
@@ -1163,7 +1193,7 @@ fn explode(delimiter: &[u8], s: &[u8], limit: Option<i64>) -> Vec<Vec<u8>> {
             parts
         }
         Some(l) if l < 0 => {
-            let drop = usize::try_from(-l).unwrap_or(usize::MAX);
+            let drop = usize::try_from(l.unsigned_abs()).unwrap_or(usize::MAX);
             if drop >= parts.len() {
                 Vec::new()
             } else {
@@ -1418,6 +1448,13 @@ pub fn keys(_: &Call<'_>, args: Vec<Value>) -> R {
 pub fn invoke(call: &Call<'_>, args: Vec<Value>) -> R {
     let mut args = args.into_iter();
     let arrow = args.next().unwrap_or(Value::Null);
+    // `invoke(\Closure $arrow, ...$arguments)`
+    if !matches!(&arrow, Value::Object(o) if o.class() == "Closure") {
+        return Err(type_error(format!(
+            "Twig\\Extension\\CoreExtension::invoke(): Argument #1 ($arrow) must be of type Closure, {} given",
+            arrow.debug_type()
+        )));
+    }
     let rest: Vec<Value> = args.collect();
     super::call_arrow(call.env, &arrow, &rest)
 }
@@ -2193,17 +2230,39 @@ pub fn range(_: &Call<'_>, args: Vec<Value>) -> R {
 pub fn cycle(_: &Call<'_>, args: Vec<Value>) -> R {
     let values = arg(&args, 0);
     let position = ops::to_int(&arg(&args, 1));
-    let list: Vec<Value> = match &values {
-        Value::Array(a) => a.values().cloned().collect(),
+    let non_empty = || runtime("The \"cycle\" function expects a non-empty sequence.");
+    let list: PhpArray = match &values {
+        Value::Array(a) => a.clone(),
         Value::Object(o) if o.instance_of("ArrayAccess") => {
-            if o.php_count().is_none() {
-                symfony_deprecation_contracts::trigger_deprecation(
-                    b"twig/twig",
-                    b"3.12",
-                    b"Passing a non-countable sequence of values to \"Twig\\Extension\\CoreExtension::cycle()\" is deprecated.",
-                );
+            if let Some(count) = o.php_count() {
+                // `$values[$position % count($values)]`: `offsetGet()`
+                let count = count?;
+                if count == 0 {
+                    return Err(non_empty());
+                }
+                let offset = Value::Int(position.wrapping_rem(count));
+                return Ok(o.offset_get(&offset).transpose()?.unwrap_or(Value::Null));
             }
-            traverse(&values)?.into_iter().map(|(_, v)| v).collect()
+            symfony_deprecation_contracts::trigger_deprecation(
+                b"twig/twig",
+                b"3.12",
+                b"Passing a non-countable sequence of values to \"Twig\\Extension\\CoreExtension::cycle()\" is deprecated.",
+            );
+            if !is_traversable(&values) {
+                // `toArray()` gives the object back, and `count()` refuses it
+                return Err(Error::exception(
+                    "TypeError",
+                    format!(
+                        "count(): Argument #1 ($value) must be of type Countable|array, {} given",
+                        values.debug_type()
+                    ),
+                ));
+            }
+            let mut list = PhpArray::new();
+            for (_, v) in traverse(&values)? {
+                let _ = list.push(v);
+            }
+            list
         }
         _ => {
             return Err(runtime(
@@ -2212,19 +2271,10 @@ pub fn cycle(_: &Call<'_>, args: Vec<Value>) -> R {
         }
     };
     if list.is_empty() {
-        return Err(runtime(
-            "The \"cycle\" function expects a non-empty sequence.",
-        ));
+        return Err(non_empty());
     }
-    let count = count_i64(list.len());
-    let index = position % count;
-    if let Value::Array(a) = &values {
-        return Ok(a.get(&Key::Int(index)).cloned().unwrap_or(Value::Null));
-    }
-    Ok(usize::try_from(index)
-        .ok()
-        .and_then(|i| list.get(i).cloned())
-        .unwrap_or(Value::Null))
+    let index = position.wrapping_rem(count_i64(list.len()));
+    Ok(list.get(&Key::Int(index)).cloned().unwrap_or(Value::Null))
 }
 
 /// The `random` function.

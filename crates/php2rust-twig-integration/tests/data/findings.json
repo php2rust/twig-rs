@@ -26,6 +26,11 @@
             5
         ]
     },
+    "T048": [
+        "UTC",
+        "UTC",
+        "Asia/Tokyo"
+    ],
     "charsets": [
         [
             "utf8",
@@ -336,6 +341,31 @@
             "escape": "&lt;\u00e9&gt;",
             "upper": "\u00c9",
             "length": "1"
+        },
+        "core_helpers": {
+            "join_one_int": "same",
+            "join_one_float": "same",
+            "join_one_true": "same",
+            "join_one_null": "Twig\\Error\\RuntimeError: An exception has been thrown during the rendering of a template (\"Twig\\Extension\\CoreExtension::join(): Return value must be of type string, null returned\") in \"join_one_null\" at line 1.",
+            "join_one_array": "Twig\\Error\\RuntimeError: An exception has been thrown during the rendering of a template (\"Twig\\Extension\\CoreExtension::join(): Return value must be of type string, array returned\") in \"join_one_array\" at line 1.",
+            "split_min": "0",
+            "split_negative": "a|b",
+            "trim_markup_default_mask": "[<b>x</b>]",
+            "trim_markup_no_mask": "[<b>x</b>]",
+            "trim_markup_other_mask": "[&lt;b&gt;x&lt;/b&gt;]",
+            "cycle_countable": "b",
+            "cycle_countable_negative": "null",
+            "cycle_not_countable": "Twig\\Error\\RuntimeError: An exception has been thrown during the rendering of a template (\"count(): Argument #1 ($value) must be of type Countable|array, Twig\\Tests\\FindingsArrayAccess given\") in \"cycle_not_countable\" at line 1.",
+            "invoke_string": "Twig\\Error\\RuntimeError: An exception has been thrown during the rendering of a template (\"Twig\\Extension\\CoreExtension::invoke(): Argument #1 ($arrow) must be of type Closure, string given, called in /work/upstream/twig/twig/src/Environment.php(434) : eval()'d code on line 47\") in \"invoke_string\" at line 1.",
+            "invoke_closure": "a!",
+            "invoke_null": "Twig\\Error\\RuntimeError: An exception has been thrown during the rendering of a template (\"Twig\\Extension\\CoreExtension::invoke(): Argument #1 ($arrow) must be of type Closure, null given, called in /work/upstream/twig/twig/src/Environment.php(434) : eval()'d code on line 47\") in \"invoke_null\" at line 1.",
+            "datetime_date": "2020-01-02 03:04:05.000000",
+            "datetime_timezone": "UTC",
+            "datetime_timezone_type": "3",
+            "datetime_timestamp": "1577934245"
+        },
+        "timezone_cache": {
+            "t": "UTC"
         }
     }
 }

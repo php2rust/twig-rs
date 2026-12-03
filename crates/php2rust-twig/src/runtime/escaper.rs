@@ -101,6 +101,7 @@ impl EscaperRuntime {
         if autoescape && Markup::is(value) {
             return Ok(value.clone());
         }
+        let mut is_string = true;
         let string: PhpString = match value {
             Value::String(s) => s.clone(),
             Value::Object(o) if o.is_stringable() => {
@@ -113,9 +114,14 @@ impl EscaperRuntime {
                 // the input as is (which can be of any type)
                 return Ok(other.clone());
             }
-            other => runtime::to_php_string(other)?,
+            // a custom escaper gets the value itself in PHP (`'' === $string`
+            // is false for null); a Rust escaper takes bytes, so its string
+            other => {
+                is_string = false;
+                runtime::to_php_string(other)?
+            }
         };
-        if string.is_empty() {
+        if is_string && string.is_empty() {
             return Ok(Value::String(PhpString::default()));
         }
         let charset = match charset {
