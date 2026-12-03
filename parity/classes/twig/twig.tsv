@@ -14,7 +14,7 @@ src/Cache/ReadOnlyFilesystemCache.php	ReadOnlyFilesystemCache	7	pending
 src/Cache/RemovableCacheInterface.php	RemovableCacheInterface	5	pending	
 src/Compiler.php	Compiler	160	ported	crates/php2rust-twig/src/compiler.rs
 src/DeprecatedCallableInfo.php	DeprecatedCallableInfo	44	ported	crates/php2rust-twig/src/callable.rs
-src/Environment.php	Environment	489	ported	crates/php2rust-twig/src/environment.rs crates/php2rust-twig/src/runtime/string_loader.rs
+src/Environment.php	Environment	489	ported	crates/php2rust-twig/src/environment.rs crates/php2rust-twig/src/loader/compiled_loader.rs crates/php2rust-twig/src/runtime/string_loader.rs
 src/Error/Error.php	Error	131	ported	crates/php2rust-twig/src/error.rs
 src/Error/LoaderError.php	LoaderError	4	ported	crates/php2rust-twig/src/error.rs
 src/Error/RuntimeError.php	RuntimeError	4	ported	crates/php2rust-twig/src/error.rs

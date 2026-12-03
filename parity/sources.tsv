@@ -16,6 +16,7 @@ crates/php2rust-twig-integration/tests/environment_test.rs	twig/twig	tests/Envir
 crates/php2rust-twig-integration/tests/error_test.rs	twig/twig	tests/ErrorTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/escaper_node_visitor_test.rs	twig/twig	tests/NodeVisitor/EscaperTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/expression_parser_test.rs	twig/twig	tests/ExpressionParserTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig-integration/tests/filesystem_loader_test.rs	twig/twig	tests/Loader/FilesystemTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/integration.rs	twig/twig	tests/IntegrationTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/integration.rs	twig/twig	src/Test/IntegrationTestCase.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/legacy_sandbox_test.rs	twig/twig	tests/Extension/SandboxTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
@@ -203,6 +204,7 @@ crates/php2rust-twig/src/file_extension_escaping_strategy.rs	twig/twig	src/FileE
 crates/php2rust-twig/src/lexer.rs	twig/twig	src/Lexer.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/src/loader/array_loader.rs	twig/twig	src/Loader/ArrayLoader.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/src/loader/chain_loader.rs	twig/twig	src/Loader/ChainLoader.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig/src/loader/compiled_loader.rs	twig/twig	src/Environment.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/src/loader/filesystem_loader.rs	twig/twig	src/Loader/FilesystemLoader.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/src/loader/mod.rs	twig/twig	src/Loader/LoaderInterface.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/src/loader/mod.rs	twig/twig	src/Loader/ArrayLoader.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef

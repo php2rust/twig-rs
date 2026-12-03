@@ -2,6 +2,7 @@
 //!
 //! Upstream: twig/twig src/Loader/ArrayLoader.php
 
+use std::cell::RefCell;
 use std::collections::HashMap;
 
 use super::{Loader, not_defined};
@@ -12,7 +13,7 @@ use crate::source::Source;
 /// `Twig\Loader\ArrayLoader` does.
 #[derive(Debug, Clone, Default)]
 pub struct ArrayLoader {
-    templates: HashMap<Vec<u8>, Vec<u8>>,
+    templates: RefCell<HashMap<Vec<u8>, Vec<u8>>>,
 }
 
 impl ArrayLoader {
@@ -21,22 +22,27 @@ impl ArrayLoader {
         templates: impl IntoIterator<Item = (N, C)>,
     ) -> Self {
         Self {
-            templates: templates
-                .into_iter()
-                .map(|(name, code)| (name.into(), code.into()))
-                .collect(),
+            templates: RefCell::new(
+                templates
+                    .into_iter()
+                    .map(|(name, code)| (name.into(), code.into()))
+                    .collect(),
+            ),
         }
     }
 
     /// `setTemplate($name, $template)`.
-    pub fn set_template(&mut self, name: impl Into<Vec<u8>>, template: impl Into<Vec<u8>>) {
-        self.templates.insert(name.into(), template.into());
+    pub fn set_template(&self, name: impl Into<Vec<u8>>, template: impl Into<Vec<u8>>) {
+        self.templates
+            .borrow_mut()
+            .insert(name.into(), template.into());
     }
 
-    fn template(&self, name: &[u8]) -> Result<&[u8], Error> {
+    fn template(&self, name: &[u8]) -> Result<Vec<u8>, Error> {
         self.templates
+            .borrow()
             .get(name)
-            .map(Vec::as_slice)
+            .cloned()
             .ok_or_else(|| not_defined(name))
     }
 }
@@ -52,13 +58,13 @@ impl Loader for ArrayLoader {
     }
 
     fn exists(&self, name: &[u8]) -> bool {
-        self.templates.contains_key(name)
+        self.templates.borrow().contains_key(name)
     }
 
     /// `$name.':'.$template`.
     fn get_cache_key(&self, name: &[u8]) -> Result<Vec<u8>, Error> {
         let code = self.template(name)?;
-        Ok([name, b":", code].concat())
+        Ok([name, b":", &code].concat())
     }
 
     fn is_fresh(&self, name: &[u8], _time: i64) -> Result<bool, Error> {

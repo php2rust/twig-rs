@@ -67,7 +67,7 @@ fn testGetCacheKeyWhenTemplateDoesNotExist() {
 
 #[test]
 fn testSetTemplate() {
-    let mut loader = no_templates();
+    let loader = no_templates();
     loader.set_template("foo", "bar");
 
     assert_eq!(b"bar", loader.get_source_context(b"foo").unwrap().code());

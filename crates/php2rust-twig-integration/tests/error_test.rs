@@ -9,9 +9,17 @@
 //! checks it is that `RuntimeError` (class and raw message), enriched
 //! with the template line and source and not wrapped.
 //!
+//! The `FilesystemLoader` tests load upstream's fixtures with a
+//! `FilesystemLoader`, compiled by the build script (see
+//! `filesystem_loader_test.rs`). PHP's `getFile()`/`getLine()` are
+//! [`twig::Error::file`] and [`twig::Error::line`]; the expected file is
+//! the fixture's real path, as PHP's `realpath()` gives it.
+//!
 //! Upstream: twig/twig tests/ErrorTest.php
 
+use std::fs;
 use std::path::MAIN_SEPARATOR;
+use std::rc::Rc;
 #[expect(
     clippy::disallowed_types,
     reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
@@ -19,8 +27,10 @@ use std::path::MAIN_SEPARATOR;
 use std::sync::Arc;
 
 use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value};
-use twig::{Environment, ErrorKind, Source};
+use twig::loader::FilesystemLoader;
+use twig::{Environment, EnvironmentOptions, ErrorKind, Source};
 
+use crate::filesystem_loader_test::{self as filesystem, TESTS};
 use crate::findings_test::{environment, sets};
 
 /// The environment of a set.
@@ -244,5 +254,87 @@ fn testErrorFromArrayLoader() {
     assert_eq!(
         code,
         Some(PhpString::from("\n\n\n{% extends 'invalid.twig' %}"))
+    );
+}
+
+/// `new Environment(new FilesystemLoader($path), ['strict_variables' =>
+/// true, 'debug' => true, 'cache' => false])` over `Fixtures/errors`.
+fn errors_environment() -> Environment {
+    let loader = FilesystemLoader::new([format!("{TESTS}/Fixtures/errors")], None).unwrap();
+    filesystem::environment(
+        Rc::new(loader),
+        &["errors"],
+        EnvironmentOptions {
+            strict_variables: true,
+            debug: true,
+            ..EnvironmentOptions::default()
+        },
+    )
+}
+
+/// `strtr(__DIR__.'/Fixtures/errors/index.html', '/', \DIRECTORY_SEPARATOR)`.
+fn errors_index_file() -> Vec<u8> {
+    let path = dunce::canonicalize(format!("{TESTS}/Fixtures/errors/index.html")).unwrap();
+    path.into_os_string().into_string().unwrap().into_bytes()
+}
+
+#[test]
+fn testTwigExceptionGuessWithMissingVarAndFilesystemLoader() {
+    let twig = errors_environment();
+
+    let e = render_error(&twig, "index.html", PhpArray::new());
+    assert_eq!(e.kind(), ErrorKind::Runtime);
+    assert_eq!(
+        message(&e),
+        r#"Variable "foo" does not exist in "index.html" at line 3."#
+    );
+    assert_eq!(e.template_line(), 3);
+    assert_eq!(source_name(&e), "index.html");
+    assert_eq!(e.line(), Some(3));
+    assert_eq!(e.file(), Some(errors_index_file().as_slice()));
+}
+
+#[test]
+fn testTwigExceptionGuessWithExceptionAndFilesystemLoader() {
+    let twig = errors_environment();
+
+    let e = render_error(&twig, "index.html", with_foo());
+    assert_eq!(e.kind(), ErrorKind::Runtime);
+    assert_eq!(
+        message(&e),
+        r#"An exception has been thrown during the rendering of a template ("Runtime error...") in "index.html" at line 3."#
+    );
+    assert_eq!(e.template_line(), 3);
+    assert_eq!(source_name(&e), "index.html");
+    assert_eq!(e.line(), Some(3));
+    assert_eq!(e.file(), Some(errors_index_file().as_slice()));
+}
+
+#[test]
+fn testErrorFromFilesystemLoader() {
+    let dir = format!("{TESTS}/Fixtures/errors/extends");
+    let twig = filesystem::environment(
+        Rc::new(FilesystemLoader::new([dir.clone()], None).unwrap()),
+        &["errors_extends"],
+        EnvironmentOptions {
+            debug: true,
+            ..EnvironmentOptions::default()
+        },
+    );
+    let include = fs::read(format!("{dir}/include.twig")).unwrap();
+
+    let e = twig.render(b"index.twig", PhpArray::new()).unwrap_err();
+    assert_eq!(e.kind(), ErrorKind::Loader, "{}", message(&e));
+    assert!(
+        String::from_utf8_lossy(e.raw_message())
+            .contains(r#"Unable to find template "invalid.twig""#),
+        "{}",
+        message(&e)
+    );
+    assert_eq!(e.template_line(), 4);
+    assert_eq!(source_name(&e), "include.twig");
+    assert_eq!(
+        e.source_context().map(|s| s.code()),
+        Some(include.as_slice())
     );
 }

@@ -80,7 +80,7 @@ fn testAddLoader() {
     let bazLoader = array(&[("baz", "baz:code")]);
     let quxLoader = array(&[("qux", "qux:code")]);
 
-    let mut loader = ChainLoader::new([Rc::clone(&fooLoader), Rc::clone(&barLoader)]);
+    let loader = ChainLoader::new([Rc::clone(&fooLoader), Rc::clone(&barLoader)]);
 
     loader.add_loader(Rc::clone(&bazLoader));
     loader.add_loader(Rc::clone(&quxLoader));
@@ -105,7 +105,7 @@ fn testAddLoader() {
     let expected = [fooLoader, barLoader, bazLoader, quxLoader];
     assert_eq!(expected.len(), loader.loaders().len());
     for (expected, actual) in expected.iter().zip(loader.loaders()) {
-        assert!(Rc::ptr_eq(expected, actual));
+        assert!(Rc::ptr_eq(expected, &actual));
     }
 }
 
@@ -156,7 +156,7 @@ fn testExists() {
     let loader1 = MockLoader::new(false);
     let loader2 = MockLoader::new(true);
 
-    let mut loader = ChainLoader::new([]);
+    let loader = ChainLoader::new([]);
     loader.add_loader(Rc::clone(&loader1) as Rc<dyn Loader>);
     loader.add_loader(Rc::clone(&loader2) as Rc<dyn Loader>);
 

@@ -8,7 +8,9 @@
 //! Upstream: twig/twig tests/EnvironmentTest.php
 
 use std::cell::Cell;
+use std::path::PathBuf;
 use std::rc::Rc;
+use std::{env, fs, process};
 
 use php_value::{Key, PhpArray, Value};
 use twig::environment::{
@@ -16,6 +18,7 @@ use twig::environment::{
 };
 use twig::expression_parser::{Associativity, ExpressionParser, ExpressionParserType};
 use twig::extension::Extension;
+use twig::loader::{FilesystemLoader, Loader};
 use twig::node_visitor::NodeVisitor;
 use twig::token_parser::TokenParser;
 use twig::{
@@ -23,6 +26,7 @@ use twig::{
     TwigCallable,
 };
 
+use crate::filesystem_loader_test as filesystem;
 use crate::findings_test::{environment, environment_with, recorded, sets};
 
 fn twig(extensions: Vec<Rc<dyn Extension>>) -> Environment {
@@ -476,4 +480,51 @@ fn charset_is_normalized_as_in_php() {
         twig.set_charset(given);
         assert_eq!(&*twig.charset(), case[2].as_str().unwrap().as_bytes());
     }
+}
+
+/// `FilesystemHelper::removeDir($dir)` in the test's `finally`.
+struct RemoveDir(PathBuf);
+
+impl Drop for RemoveDir {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
+    }
+}
+
+/// The files the test writes are compiled by the build script (the
+/// `loader_change_*` sets, see `filesystem_loader_test.rs`); the test
+/// writes them and loads them through a `FilesystemLoader`. The
+/// directory name has the process id, so parallel runs do not share it.
+#[test]
+fn testLoadFollowsALoaderThatResolvesANameDifferently() {
+    let dir = env::temp_dir().join(format!("twig-loader-change-test-{}", process::id()));
+    if dir.is_dir() {
+        fs::remove_dir_all(&dir).unwrap();
+    }
+    fs::create_dir_all(dir.join("a")).unwrap();
+    fs::create_dir_all(dir.join("b")).unwrap();
+    fs::write(dir.join("a/index.twig"), "a").unwrap();
+    fs::write(dir.join("b/index.twig"), "b").unwrap();
+    let dir = RemoveDir(dir);
+    let dir_str = dir.0.to_str().unwrap();
+
+    let loader = Rc::new(FilesystemLoader::new([format!("{dir_str}/a")], None).unwrap());
+    let twig = filesystem::environment(
+        Rc::clone(&loader) as Rc<dyn Loader>,
+        &["loader_change_a", "loader_change_b"],
+        EnvironmentOptions::default(),
+    );
+    let render = || {
+        let template = twig.load(b"index.twig").unwrap();
+        template.render(&twig, PhpArray::new()).unwrap()
+    };
+
+    assert_eq!(b"a", render().as_slice());
+
+    // the loader now resolves the same name to another file
+    loader
+        .prepend_path(&format!("{dir_str}/b"), "__main__")
+        .unwrap();
+
+    assert_eq!(b"b", render().as_slice());
 }

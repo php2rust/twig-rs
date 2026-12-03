@@ -460,11 +460,12 @@ impl Environment {
 
     /// `loadTemplate($cls, $name, $index)`: the loaded instance of a
     /// compiled template.
+    ///
+    /// The loader is asked each time, as PHP asks it for the cache key
+    /// (`getTemplateClass()`): a name it now resolves to another compiled
+    /// template loads that one.
     pub fn load_template(&self, name: &[u8], index: Option<i64>) -> Result<Rc<Template>, Error> {
         let key = (name.to_vec(), index);
-        if let Some(template) = self.loaded.borrow().get(&key) {
-            return Ok(Rc::clone(template));
-        }
         let loader = self.loader().ok_or_else(|| {
             Error::loader(
                 format!(
@@ -476,6 +477,11 @@ impl Environment {
             )
         })?;
         let compiled = loader.compiled(name, index)?;
+        if let Some(template) = self.loaded.borrow().get(&key)
+            && template.is_compiled_from(compiled)
+        {
+            return Ok(Rc::clone(template));
+        }
         self.runtime_initialized.set(true);
         let template = Template::new(compiled, self, index)?;
         self.loaded.borrow_mut().insert(key, Rc::clone(&template));

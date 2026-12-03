@@ -17,7 +17,7 @@ use crate::source::Source;
 /// loaders are collected when the chain is made.
 #[derive(Default)]
 pub struct ChainLoader {
-    loaders: Vec<Rc<dyn Loader>>,
+    loaders: RefCell<Vec<Rc<dyn Loader>>>,
     /// `$hasSourceCache`: `exists()` by name.
     has_source_cache: RefCell<HashMap<Vec<u8>, bool>>,
 }
@@ -26,21 +26,21 @@ impl ChainLoader {
     /// `new ChainLoader($loaders)`.
     pub fn new(loaders: impl IntoIterator<Item = Rc<dyn Loader>>) -> Self {
         Self {
-            loaders: loaders.into_iter().collect(),
+            loaders: RefCell::new(loaders.into_iter().collect()),
             has_source_cache: RefCell::default(),
         }
     }
 
     /// `addLoader($loader)`.
-    pub fn add_loader(&mut self, loader: Rc<dyn Loader>) {
-        self.loaders.push(loader);
-        self.has_source_cache.get_mut().clear();
+    pub fn add_loader(&self, loader: Rc<dyn Loader>) {
+        self.loaders.borrow_mut().push(loader);
+        self.has_source_cache.borrow_mut().clear();
     }
 
     /// `getLoaders()`.
     #[must_use]
-    pub fn loaders(&self) -> &[Rc<dyn Loader>] {
-        &self.loaders
+    pub fn loaders(&self) -> Vec<Rc<dyn Loader>> {
+        self.loaders.borrow().clone()
     }
 
     /// The first result of `get` from a loader that has `name`;
@@ -53,7 +53,7 @@ impl ChainLoader {
         label: impl Fn(&dyn Loader, &Error) -> Vec<u8>,
     ) -> Result<T, Error> {
         let mut exceptions = Vec::new();
-        for loader in &self.loaders {
+        for loader in self.loaders() {
             if !loader.exists(name) {
                 continue;
             }
@@ -97,7 +97,7 @@ impl Loader for ChainLoader {
         if let Some(&exists) = self.has_source_cache.borrow().get(name) {
             return exists;
         }
-        let exists = self.loaders.iter().any(|loader| loader.exists(name));
+        let exists = self.loaders().iter().any(|loader| loader.exists(name));
         self.has_source_cache
             .borrow_mut()
             .insert(name.to_vec(), exists);

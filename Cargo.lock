@@ -183,6 +183,7 @@ dependencies = [
 name = "php2rust-twig-integration"
 version = "0.1.0"
 dependencies = [
+ "dunce",
  "php2rust-date",
  "php2rust-symfony-deprecation-contracts",
  "php2rust-twig",
