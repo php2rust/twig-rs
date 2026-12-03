@@ -508,5 +508,37 @@
    "upper": "{{ \"é\"|upper }}",
    "length": "{{ \"é\"|length }}"
   }
+ },
+ {
+  "name": "core_helpers",
+  "autoescape": "html",
+  "templates": {
+   "join_one_int": "{{ [1]|join(\", \", \" and \") is same as(\"1\") ? \"same\" : \"not\" }}",
+   "join_one_float": "{{ [1.5]|join(\", \", \" and \") is same as(\"1.5\") ? \"same\" : \"not\" }}",
+   "join_one_true": "{{ [true]|join(\", \", \" and \") is same as(\"1\") ? \"same\" : \"not\" }}",
+   "join_one_null": "{{ [null]|join(\", \", \" and \") }}",
+   "join_one_array": "{{ [[1]]|join(\", \", \" and \") }}",
+   "split_min": "{{ \"a,b,c\"|split(\",\", -9223372036854775807 - 1)|length }}",
+   "split_negative": "{{ \"a,b,c\"|split(\",\", -1)|join(\"|\") }}",
+   "trim_markup_default_mask": "{% set m %} <b>x</b> {% endset %}[{{ m|trim(\" \\t\\n\\r\\0\\x0B\") }}]",
+   "trim_markup_no_mask": "{% set m %} <b>x</b> {% endset %}[{{ m|trim }}]",
+   "trim_markup_other_mask": "{% set m %} <b>x</b> {% endset %}[{{ m|trim(\" \") }}]",
+   "cycle_countable": "{{ cycle(countable_array_access(), 4) }}",
+   "cycle_countable_negative": "{{ cycle(countable_array_access(), -1) ?? \"null\" }}",
+   "cycle_not_countable": "{{ cycle(array_access(), 1) }}",
+   "invoke_string": "{{ \"strtoupper\"|invoke(\"a\") }}",
+   "invoke_closure": "{% set f = (x) => x ~ \"!\" %}{{ f|invoke(\"a\") }}",
+   "invoke_null": "{{ null|invoke(\"a\") }}",
+   "datetime_date": "{{ date(\"2020-01-02 03:04:05\").date ?? \"unset\" }}",
+   "datetime_timezone": "{{ date(\"2020-01-02 03:04:05\").timezone ?? \"unset\" }}",
+   "datetime_timezone_type": "{{ date(\"2020-01-02 03:04:05\").timezone_type ?? \"unset\" }}",
+   "datetime_timestamp": "{{ date(\"2020-01-02 03:04:05\").timestamp }}"
+  }
+ },
+ {
+  "name": "timezone_cache",
+  "templates": {
+   "t": "{{ \"2020-01-01 00:00\"|date(\"e\") }}"
+  }
  }
 ]

@@ -10,7 +10,7 @@ pinned upstream test) as the reference.
 
 | Area | State |
 | --- | --- |
-| Core test methods (`parity/twig/twig.tsv`) | 778: 423 ported, 255 pending, 100 n/a (67 by the Phase 3 decisions) |
+| Core test methods (`parity/twig/twig.tsv`) | 778: 424 ported, 254 pending, 100 n/a (67 by the Phase 3 decisions) |
 | Core source files | 282: 229 mapped, 41 pending, 12 n/a by the Phase 3 decisions (`parity/source-audit.tsv`) |
 | Integration fixtures | 490 recorded: 476 pass, 13 skipped, 1 pending |
 | Extra packages | No crate yet; 44 pending test methods, 76 fixture files inventoried |
@@ -61,22 +61,22 @@ weaker than it looks, **A** API or compatibility boundary.
 | T041 | B | Lexer treats `whitespace_line_chars` as a byte set, not PHP's PCRE character class | Remaining large components; parser root/subparse | open |
 | T042 | S | Sandbox string coercion relies on hand-declared `coercion_safe` parameter flags instead of PHP's type reflection; a wrong flag skips the sandbox `__toString` wrap | Callable-parameters and attribute-access | not a bug (PR #16) |
 | T043 | B | `filter` on a `Traversable` is eager in Rust (PHP returns a lazy `CallbackFilterIterator`): predicate side effects, errors and infinite iterators differ | Core higher-order filters | open |
-| T044 | B | One-element `join` with a distinct final separator returns the element unconverted; PHP coerces it to string | Merge, slice, join, split helpers | open |
+| T044 | B | One-element `join` with a distinct final separator returns the element unconverted; PHP coerces it to string | Merge, slice, join, split helpers | fixed in PR #39: the one element goes through join()'s string return type (TypeError for null and arrays), recorded from PHP |
 | T045 | B | `slice` of an iterator traverses it fully; PHP uses `LimitIterator` | Merge, slice, join, split helpers | open |
-| T046 | B | `split` negates a negative `i64` limit: `i64::MIN` can overflow | Merge, slice, join, split helpers | open |
-| T047 | B | `trim` with an explicitly passed default mask drops `Markup` (PHP keeps it), so the result is escaped twice | Core string helpers | open |
-| T048 | B | Default timezone is read on every call; PHP caches the process default on first use | Date/number configuration | open |
-| T049 | B | `cycle` traverses a countable `ArrayAccess` first; a non-traversable one is treated as empty (PHP indexes it) | Cycle, random, reverse, shuffle, sort, batch | open |
+| T046 | B | `split` negates a negative `i64` limit: `i64::MIN` can overflow | Merge, slice, join, split helpers | fixed in PR #39: `unsigned_abs()`; `i64::MIN` gives an empty list as in PHP |
+| T047 | B | `trim` with an explicitly passed default mask drops `Markup` (PHP keeps it), so the result is escaped twice | Core string helpers | fixed in PR #39: a mask identical to the default keeps the Markup |
+| T048 | B | Default timezone is read on every call; PHP caches the process default on first use | Date/number configuration | fixed in PR #39: the core extension keeps the default zone of its first use (recorded from PHP) |
+| T049 | B | `cycle` traverses a countable `ArrayAccess` first; a non-traversable one is treated as empty (PHP indexes it) | Cycle, random, reverse, shuffle, sort, batch | fixed in PR #39: a countable `ArrayAccess` is indexed with `offsetGet()`; a non-countable one is traversed if `Traversable`, else `count()`'s TypeError |
 | T050 | B | Sequence destructuring materializes the whole iterable; PHP stops after the requested count | Include, source, enum, constant, traversal helpers | open |
 | T051 | B | `PHP_EOL` is fixed to LF and the PHP version ID is fixed; a Windows PHP host differs | Include, source, enum, constant, traversal helpers | open |
 | T052 | B | `php_sprintf` has no `%g`; `sprintf('%g', 1.25)` errors (PHP 8.4 oracle: `1.25`) | Sprintf, round, URL encoding, invoke | open |
-| T053 | B | `invoke`/`call_arrow` also accepts some string function names; PHP requires a `Closure` | Sprintf, round, URL encoding, invoke | open |
+| T053 | B | `invoke`/`call_arrow` also accepts some string function names; PHP requires a `Closure` | Sprintf, round, URL encoding, invoke | fixed in PR #39: `invoke` refuses anything but a `Closure` with PHP's TypeError (the deprecated callable strings of the arrow filters stay a known difference) |
 | T054 | B | `Node::new` keeps the first of duplicate keys (PHP array keeps the last); `set_node_tag` rejects a second set after tag `0` (PHP truthiness allows it) | Base Node API | open |
 | T055 | B | Charset normalization: PHP upper-cases the name and keeps an empty string; Rust keeps the casing and maps empty to `UTF-8`; charset cannot change after construction | Environment charset | fixed in PR #38: upper-cased, `UTF8` as `UTF-8`, empty kept (recorded from PHP); `set_charset()` reaches the escaper until its first use |
 | T056 | B | `TemplateWrapper::of` drops the embedded-template index, so unwrapping an embedded template loads the main template | TemplateWrapper | fixed in PR #38: a template keeps its embedded index, so its wrapper unwraps to it |
-| T057 | B | Escaper returns an empty string for null before calling a custom escaper; PHP passes null to it (oracle: `**ISO-8859-1`) | Custom-escaper provider | open |
+| T057 | B | Escaper returns an empty string for null before calling a custom escaper; PHP passes null to it (oracle: `**ISO-8859-1`) | Custom-escaper provider | fixed in PR #39: a non-string reaches a custom escaper (as its string); `EscaperRuntimeTest::testCustomEscaper` ported |
 | T058 | E | Stale runtime comments say sandbox support and `convert_encoding` are unported though the code has them | Core getAttribute comparison | fixed in PR #20 |
-| T059 | B | `get_attribute` has no explicit rejection of `Twig\Template` objects and no DateTime `date`/`timezone`/`timezone_type` properties; reachability depends on `PhpObject` adapters | Core getAttribute comparison | open |
+| T059 | B | `get_attribute` has no explicit rejection of `Twig\Template` objects and no DateTime `date`/`timezone`/`timezone_type` properties; reachability depends on `PhpObject` adapters | Core getAttribute comparison | checked in PR #39: `date`, `timezone` and `timezone_type` of a DateTime render as in PHP; no template value is a `Twig\Template` (templates are wrappers or names), so the rejection has nothing to reject |
 | T060 | A | PHP warnings (`E_WARNING`) have no Rust channel: printing an array writes `Array` silently, so an error handler that turns "Array to string conversion" into an exception (`TemplateTest::testPrintingANonStringReportsTheErrorAtThePrintLocation`, `array` data set) never fires | Core template execution | fixed in PR #31 |
 | T061 | A | A `php_value` property read (`PhpObject::property`) cannot throw, so an exception from a magic `__isset()`/`__get()` cannot reach `getAttribute()` (`TemplateTest::testGetAttributeExceptions`, `magic_exception` data set) | Core template execution | fixed in PR #31 |
 | T062 | B | `getAttribute()` listed `__invoke` for a `Closure` but called nothing and gave null; PHP calls the closure (`TemplateTest::getGetAttributeTests`) | Core template execution | fixed in PR #28 |

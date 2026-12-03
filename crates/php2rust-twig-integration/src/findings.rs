@@ -4,7 +4,8 @@
 
 use std::cell::Cell;
 
-use php_value::value::Value;
+use php_value::PhpArray;
+use php_value::value::{PhpObject, Thrown, Value};
 use twig::Error;
 use twig::runtime::{Call, R};
 
@@ -82,4 +83,63 @@ pub fn calls(_call: &Call<'_>, _arguments: Vec<Value>) -> R {
 /// `static function (): never { throw new \DomainException('kaboom'); }`.
 pub fn boom(_call: &Call<'_>, _arguments: Vec<Value>) -> R {
     Err(Error::exception("DomainException", "kaboom"))
+}
+
+/// `Twig\Tests\FindingsArrayAccess`: an `ArrayAccess` over `['a', 'b',
+/// 'c']` that is not `Traversable`; `FindingsCountableArrayAccess` adds
+/// `Countable` (`count()` is 3).
+#[derive(Debug)]
+pub struct FindingsArrayAccess {
+    countable: bool,
+}
+
+impl PhpObject for FindingsArrayAccess {
+    fn class(&self) -> &'static str {
+        if self.countable {
+            "Twig\\Tests\\FindingsCountableArrayAccess"
+        } else {
+            "Twig\\Tests\\FindingsArrayAccess"
+        }
+    }
+
+    fn properties(&self) -> PhpArray {
+        PhpArray::new()
+    }
+
+    fn instance_of(&self, class: &str) -> bool {
+        let is = |name: &str| class.eq_ignore_ascii_case(name);
+        is("ArrayAccess")
+            || (self.countable && (is("Countable") || is("Twig\\Tests\\FindingsArrayAccess")))
+    }
+
+    fn offset_get(&self, offset: &Value) -> Option<Result<Value, Thrown>> {
+        Some(Ok(letter(offset).map_or(Value::Null, Value::from)))
+    }
+
+    fn offset_exists(&self, offset: &Value) -> Option<Result<bool, Thrown>> {
+        Some(Ok(letter(offset).is_some()))
+    }
+
+    fn php_count(&self) -> Option<Result<i64, Thrown>> {
+        self.countable.then_some(Ok(3))
+    }
+}
+
+fn letter(offset: &Value) -> Option<&'static str> {
+    match offset {
+        Value::Int(i) => ["a", "b", "c"].get(usize::try_from(*i).ok()?).copied(),
+        _ => None,
+    }
+}
+
+/// `array_access()`: a new `FindingsArrayAccess`.
+#[expect(clippy::unnecessary_wraps, reason = "a template function returns `R`")]
+pub fn array_access(_call: &Call<'_>, _arguments: Vec<Value>) -> R {
+    Ok(Value::new_object(FindingsArrayAccess { countable: false }))
+}
+
+/// `countable_array_access()`: a new `FindingsCountableArrayAccess`.
+#[expect(clippy::unnecessary_wraps, reason = "a template function returns `R`")]
+pub fn countable_array_access(_call: &Call<'_>, _arguments: Vec<Value>) -> R {
+    Ok(Value::new_object(FindingsArrayAccess { countable: true }))
 }
