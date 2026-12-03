@@ -85,13 +85,13 @@ tests/CallMacroTest.php	CallMacroTest::testMacroNamespaceDoesNotBenefitFromTheTe
 tests/CallMacroTest.php	CallMacroTest::testMacroNamespaceOnlyExposesMacroOperations	ported	crates/php2rust-twig-integration/tests/call_macro_test.rs::testMacroNamespaceOnlyExposesMacroOperations
 tests/CallMacroTest.php	CallMacroTest::testRenderingABlockOnItsOwnReportsMacrosImportedInTheTemplateBody	ported	crates/php2rust-twig-integration/tests/call_macro_test.rs::testRenderingABlockOnItsOwnReportsMacrosImportedInTheTemplateBody
 tests/CallMacroTest.php	CallMacroTest::testRenderingABlockOnItsOwnUsesMacrosImportedInTheBlock	ported	crates/php2rust-twig-integration/tests/call_macro_test.rs::testRenderingABlockOnItsOwnUsesMacrosImportedInTheBlock
-tests/CompilerTest.php	CompilerTest::testReprNumericValueWithLocale	pending	
-tests/CompilerTest.php	CompilerTest::testStringEncodesSingleQuotesAsHexEscape	pending	
+tests/CompilerTest.php	CompilerTest::testReprNumericValueWithLocale	n/a: PHP float formatting under setlocale(); the compiler writes a float as its bits (f64::from_bits), with no locale	
+tests/CompilerTest.php	CompilerTest::testStringEncodesSingleQuotesAsHexEscape	n/a: PHP source escaping; the compiler writes Rust byte string literals (byte_lit), whose escaping RustInjectionTest checks (T006)	
 tests/ContainerRuntimeLoaderTest.php	ContainerRuntimeLoaderTest::testLoad	pending	
 tests/ContainerRuntimeLoaderTest.php	ContainerRuntimeLoaderTest::testLoadUnknownRuntimeReturnsNull	pending	
 tests/CustomExtensionTest.php	CustomExtensionTest::testGetInvalidOperators	n/a: T037 (DECISIONS.md): the deprecated getOperators() table is not ported; operators are registered as typed expression parsers	
-tests/DeprecatedCallableInfoTest.php	DeprecatedCallableInfoTest::testTriggerDeprecation	pending	
-tests/DeprecatedCallableInfoTest.php	DeprecatedCallableInfoTest::testTriggerDeprecationWithoutFileOrLine	pending	
+tests/DeprecatedCallableInfoTest.php	DeprecatedCallableInfoTest::testTriggerDeprecation	ported	crates/php2rust-twig/tests/deprecated_callable_info_test.rs::testTriggerDeprecation
+tests/DeprecatedCallableInfoTest.php	DeprecatedCallableInfoTest::testTriggerDeprecationWithoutFileOrLine	ported	crates/php2rust-twig/tests/deprecated_callable_info_test.rs::testTriggerDeprecationWithoutFileOrLine
 tests/EnvironmentTest.php	EnvironmentTest::testAddExtension	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testAddExtension
 tests/EnvironmentTest.php	EnvironmentTest::testAddMockExtension	n/a: a PHPUnit mock extension and isTemplateFresh() (cache freshness, T031); getExtension() is testHasGetExtensionByClassName	
 tests/EnvironmentTest.php	EnvironmentTest::testAddRuntimeLoader	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testAddRuntimeLoader
@@ -774,6 +774,6 @@ tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::te
 tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testResolveArgumentsWithMissingParameterForArbitraryArgumentsOnFunction	ported	crates/php2rust-twig/tests/callable_arguments_extractor_test.rs::testResolveArgumentsWithMissingParameterForArbitraryArgumentsOnFunction
 tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testResolveArgumentsWithMissingParameterForArbitraryArgumentsOnObject	ported	crates/php2rust-twig/tests/callable_arguments_extractor_test.rs::testResolveArgumentsWithMissingParameterForArbitraryArgumentsOnObject
 tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testResolveArgumentsWithMissingValueForOptionalArgument	ported	crates/php2rust-twig/tests/callable_arguments_extractor_test.rs::testResolveArgumentsWithMissingValueForOptionalArgument
-tests/Util/CallableParametersTest.php	CallableParametersTest::testIsStringCoercionSafe	pending	
-tests/Util/CallableParametersTest.php	CallableParametersTest::testIsStringCoercionSafeDoesNotAutoloadUnknownClasses	pending	
+tests/Util/CallableParametersTest.php	CallableParametersTest::testIsStringCoercionSafe	n/a: judges PHP ReflectionType values; a Rust callable declares each parameter's coercion safety (Parameter::coercion_safe, T042)	
+tests/Util/CallableParametersTest.php	CallableParametersTest::testIsStringCoercionSafeDoesNotAutoloadUnknownClasses	n/a: PHP autoloading during type reflection; Rust has neither	
 tests/Util/DeprecationCollectorTest.php	DeprecationCollectorTest::testCollect	ported	crates/php2rust-twig/tests/deprecation_collector_test.rs::testCollect
