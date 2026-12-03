@@ -269,5 +269,45 @@
    "magic_exception_attribute": "{{ magic_exception.test }}",
    "object_key": "{{ object[\"a\"] }}"
   }
+ },
+ {
+  "name": "template_keys",
+  "templates": {
+   "array_object": "{{ array[object] }}",
+   "data_key": "{{ data[key] }}",
+   "array_key": "{{ array[key] }}",
+   "defined": "{{ data[key] is defined ? \"yes\" : \"no\" }}"
+  }
+ },
+ {
+  "name": "template_keys_strict",
+  "strict_variables": true,
+  "templates": {
+   "array_object": "{{ array[object] }}",
+   "data_key": "{{ data[key] }}",
+   "array_key": "{{ array[key] }}",
+   "defined": "{{ data[key] is defined ? \"yes\" : \"no\" }}"
+  }
+ },
+ {
+  "name": "template_keys_sandbox",
+  "sandbox": true,
+  "templates": {
+   "array_object": "{{ array[object] }}",
+   "data_key": "{{ data[key] }}",
+   "array_key": "{{ array[key] }}",
+   "defined": "{{ data[key] is defined ? \"yes\" : \"no\" }}"
+  }
+ },
+ {
+  "name": "template_keys_strict_sandbox",
+  "strict_variables": true,
+  "sandbox": true,
+  "templates": {
+   "array_object": "{{ array[object] }}",
+   "data_key": "{{ data[key] }}",
+   "array_key": "{{ array[key] }}",
+   "defined": "{{ data[key] is defined ? \"yes\" : \"no\" }}"
+  }
  }
 ]

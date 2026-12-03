@@ -202,6 +202,9 @@ foreach ($sets as $set) {
         'debug' => $set['debug'] ?? false,
     ]);
     $twig->addExtension(new FindingsExtension());
+    if ($set['sandbox'] ?? false) {
+        $twig->addExtension(new SandboxExtension(new SecurityPolicy(), false));
+    }
     foreach (array_keys($set['templates']) as $name) {
         FindingsExtension::$calls = 0;
         $out['renders'][$set['name']][$name] = outcome(fn () => $twig->render($name, ['name' => 'x', 'nothing' => null]));

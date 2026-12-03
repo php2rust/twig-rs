@@ -16,7 +16,10 @@ use std::sync::Arc;
 use php_value::PhpArray;
 use php_value::value::Value;
 use serde_json::Value as Json;
+use twig::extension::Extension;
+use twig::extension::sandbox::SandboxExtension;
 use twig::loader::{CompiledArrayLoader, CompiledEntry};
+use twig::sandbox::SecurityPolicy;
 use twig::template::TemplateWrapper;
 use twig::{Autoescape, Environment, EnvironmentOptions, Error};
 use twig_integration::findings::reset_calls;
@@ -56,6 +59,20 @@ fn compiled_set(name: &str) -> &'static [CompiledEntry] {
 }
 
 pub fn environment(set: &Json) -> Environment {
+    let mut extensions: Vec<Rc<dyn Extension>> = Vec::new();
+    if set["sandbox"].as_bool().unwrap_or(false) {
+        extensions.push(Rc::new(SandboxExtension::new(
+            Rc::new(SecurityPolicy::default()),
+            false,
+            None,
+        )));
+    }
+    environment_with(set, extensions)
+}
+
+/// The environment of `set` with `extensions` (after the findings
+/// extension) in place of the set's sandbox.
+pub fn environment_with(set: &Json, extensions: Vec<Rc<dyn Extension>>) -> Environment {
     let name = set["name"].as_str().expect("a set name");
     let options = EnvironmentOptions {
         autoescape: match set["autoescape"].as_str() {
@@ -67,8 +84,9 @@ pub fn environment(set: &Json) -> Environment {
         debug: set["debug"].as_bool().unwrap_or(false),
         ..EnvironmentOptions::default()
     };
-    let env = Environment::with_options(vec![Rc::new(FindingsExtension)], options)
-        .expect("an environment");
+    let mut all: Vec<Rc<dyn Extension>> = vec![Rc::new(FindingsExtension)];
+    all.extend(extensions);
+    let env = Environment::with_options(all, options).expect("an environment");
     env.set_loader(Rc::new(CompiledArrayLoader {
         templates: compiled_set(name),
     }));
