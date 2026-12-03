@@ -45,7 +45,7 @@ weaker than it looks, **A** API or compatibility boundary.
 | T019 | B | `flush` emits nothing; display/stream APIs absent; output is one byte buffer | Mapped source comparison | decided (DECISIONS.md): buffered until HTTP needs streaming |
 | T020 | E | Integration harness: a pending ID passes on any failure (including a panic), missing pending IDs pass, compile-error path does not compare recorded deprecations (4 fixtures affected) | Integration harness observations | fixed in PR #18 |
 | T021 | E | Recorder stores PHP's observed result and does not check it against fixture `--EXPECT--`/`--EXCEPTION--`; invalid fixtures are skipped silently | Integration harness observations | fixed in PR #19 |
-| T022 | E | Ported tests that substitute assertions (node representations for object equality, parse for render, buffered for streamed render, containment for exact deprecation sequences) | Further test and exclusion review | open |
+| T022 | E | Ported tests that substitute assertions (node representations for object equality, parse for render, buffered for streamed render, containment for exact deprecation sequences) | Further test and exclusion review | fixed in PR #23 |
 | T023 | E | Vacuous assertions inherited from upstream (`testForVarOptimizer`, `testIfSandBoxIsDisabledAfterSyntaxError`, syntax-error update test) | Initial test comparisons; Escaper runtime test review | fixed in PR #21 |
 | T030 | A | No `BlockChain` | Initial unmapped source review; Block chain test review | open |
 | T031 | A | No filesystem/chain loader, cache contracts, freshness or runtime source mutation | Cache, loader and profile test review | decided (DECISIONS.md): cache n/a; loaders Phase 6 |

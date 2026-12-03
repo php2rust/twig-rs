@@ -348,7 +348,13 @@
   "name": "sandbox_tag",
   "templates": {
    "index": "{% sandbox %}{% include \"included\" %}{% endsandbox %}",
-   "ignore_missing": "{% sandbox %}{% include \"included\" ignore missing %}{% endsandbox %}",
+   "included": "{{ \"hello\"|upper }}"
+  }
+ },
+ {
+  "name": "sandbox_tag_ignore_missing",
+  "templates": {
+   "index": "{% sandbox %}{% include \"included\" ignore missing %}{% endsandbox %}",
    "included": "{{ \"hello\"|upper }}"
   }
  },

@@ -240,6 +240,9 @@ fn template_sets(data: &str, out: &str, name: &str, kind: Kind) {
         "/// A set's compiled templates, or why the set did not compile.\npub type Set = Result<&'static [::twig::loader::CompiledEntry], &'static [u8]>;\n\n/// The compiled template sets, by name.\npub static {name}: &[(&str, Set)] = &[\n",
     );
     let mut modules = String::new();
+    let mut deprecation_code = format!(
+        "/// The deprecations each set's compilation triggered, by set name.\n#[allow(dead_code, reason = \"not every test file reads them\")]\npub static {name}_DEPRECATIONS: &[(&str, &[&[u8]])] = &[\n",
+    );
     for (i, set) in sets.iter().enumerate() {
         let name = set["name"].as_str().unwrap();
         let mut extensions: Vec<Rc<dyn Extension>> = match kind {
@@ -292,7 +295,16 @@ fn template_sets(data: &str, out: &str, name: &str, kind: Kind) {
             });
         let keep_failures =
             kind == Kind::LegacySandbox || set["keep_broken"].as_bool().unwrap_or(false);
-        match compiler::compile_set_with(&env, &templates, &strings, keep_failures) {
+        let (result, deprecations) = symfony_deprecation_contracts::collect(|| {
+            compiler::compile_set_with(&env, &templates, &strings, keep_failures)
+        });
+        let deprecations: Vec<String> = deprecations.iter().map(|d| byte_lit(&d.message)).collect();
+        let _ = writeln!(
+            deprecation_code,
+            "    ({name:?}, &[{}]),",
+            deprecations.join(", ")
+        );
+        match result {
             Ok(module) => {
                 let _ = writeln!(
                     modules,
@@ -306,6 +318,8 @@ fn template_sets(data: &str, out: &str, name: &str, kind: Kind) {
         }
     }
     code.push_str("];\n");
+    deprecation_code.push_str("];\n");
+    code.push_str(&deprecation_code);
     code.push_str(&modules);
     let out = Path::new(&env::var("OUT_DIR").unwrap()).join(format!("{out}.rs"));
     fs::write(out, code).unwrap();
