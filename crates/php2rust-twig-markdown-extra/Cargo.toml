@@ -18,13 +18,12 @@ path = "tests/main.rs"
 name = "twig_markdown_extra"
 
 [dependencies]
+# DOMDocument::loadHTML() (libxml2 2.9.14).
+php-dom-html = { workspace = true }
 php-pcre = { workspace = true }
 php-value = { workspace = true }
 # CommonMark, in place of league/commonmark's CommonMarkConverter.
 pulldown-cmark = { version = "0.13.6", default-features = false, features = ["html"] }
-# The HTML parser (html5ever) and its tree, in place of DOMDocument::loadHTML().
-ego-tree = "0.11.1"
-scraper = { version = "0.29.0", default-features = false }
 symfony-deprecation-contracts = { workspace = true }
 twig = { package = "php2rust-twig", path = "../php2rust-twig" }
 

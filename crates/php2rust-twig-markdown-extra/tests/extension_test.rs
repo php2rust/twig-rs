@@ -12,10 +12,10 @@ use twig_markdown_extra::runtime::html_to_markdown;
 
 use crate::{array, bytes, data, error_text};
 
-/// The inputs libxml's HTML parser builds another tree for: a `<p>`
-/// inside an inline element of an open `<p>` nests in libxml and closes
-/// the open `<p>` in an HTML5 parser.
-const KNOWN_DIFFERENCES: &[&str] = &["<p><em>x<p>y"];
+/// The inputs whose result differs: none since the parse is libxml's
+/// (php2rust-dom-html); `<p><em>x<p>y`, where html5ever built another
+/// tree, now matches.
+const KNOWN_DIFFERENCES: &[&str] = &[];
 
 #[test]
 fn html_to_markdown_vectors() {
