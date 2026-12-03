@@ -16,6 +16,7 @@ use std::sync::Arc;
 use php_value::PhpArray;
 use php_value::value::Value;
 use serde_json::Value as Json;
+use symfony_deprecation_contracts::collect;
 use twig::extension::Extension;
 use twig::extension::sandbox::SandboxExtension;
 use twig::extension::sandbox_bridge::{
@@ -181,28 +182,46 @@ fn findings_templates_render_as_in_php() {
     let recorded = recorded();
     let mut differences = Vec::new();
     for set in sets() {
-        let set_name = set["name"].as_str().expect("a set name");
         let env = environment(&set);
         let templates = set["templates"].as_object().expect("templates");
         for name in templates.keys() {
-            reset_calls();
-            let actual = outcome(
-                env.load(name.as_bytes())
-                    .and_then(|t| t.render(&env, context())),
-            );
-            let expected = without_php_call_site(
-                recorded["renders"][set_name][name]
-                    .as_str()
-                    .unwrap_or_else(|| panic!("no recorded outcome for {set_name}/{name}")),
-            );
-            if actual != expected {
-                differences.push(format!(
-                    "{set_name}/{name}: PHP {expected:?}, Rust {actual:?}"
-                ));
+            if let Some(difference) = render_difference(&recorded, &set, &env, name) {
+                differences.push(difference);
             }
         }
     }
     assert!(differences.is_empty(), "{}", differences.join("\n"));
+}
+
+/// Renders `name` of `set` and compares it with PHP's outcome: `None`
+/// when they agree. In a set marked `deprecations`, the outcome is
+/// followed by each deprecation the render triggered, as the recorder
+/// writes it (`"\n[deprecated] message"`).
+pub fn render_difference(
+    recorded: &Json,
+    set: &Json,
+    env: &Environment,
+    name: &str,
+) -> Option<String> {
+    let set_name = set["name"].as_str().expect("a set name");
+    reset_calls();
+    let (result, deprecations) = collect(|| {
+        env.load(name.as_bytes())
+            .and_then(|t| t.render(env, context()))
+    });
+    let mut actual = outcome(result);
+    if set["deprecations"].as_bool().unwrap_or(false) {
+        for deprecation in deprecations {
+            actual.push_str("\n[deprecated] ");
+            actual.push_str(&String::from_utf8_lossy(&deprecation.message));
+        }
+    }
+    let expected = without_php_call_site(
+        recorded["renders"][set_name][name]
+            .as_str()
+            .unwrap_or_else(|| panic!("no recorded outcome for {set_name}/{name}")),
+    );
+    (actual != expected).then(|| format!("{set_name}/{name}: PHP {expected:?}, Rust {actual:?}"))
 }
 
 /// A wrapper as a PHP object value.

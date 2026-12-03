@@ -276,6 +276,7 @@ foreach ($sets as $set) {
         'strict_variables' => $set['strict_variables'] ?? false,
         'debug' => $set['debug'] ?? false,
         'charset' => $set['charset'] ?? 'UTF-8',
+        'use_yield' => $set['use_yield'] ?? true,
     ]);
     $twig->addExtension(new FindingsExtension());
     if ($set['sandbox'] ?? false) {
@@ -301,6 +302,19 @@ foreach ($sets as $set) {
     }
     foreach (array_keys($set['templates']) as $name) {
         FindingsExtension::$calls = 0;
+        if ($set['deprecations'] ?? false) {
+            // the outcome, then each deprecation the render triggered
+            $deprecations = [];
+            set_error_handler(static function (int $type, string $message) use (&$deprecations) {
+                $deprecations[] = $message;
+
+                return true;
+            }, \E_USER_DEPRECATED);
+            $outcome = outcome(fn () => $twig->render($name, ['name' => 'x', 'nothing' => null]));
+            restore_error_handler();
+            $out['renders'][$set['name']][$name] = $outcome.implode('', array_map(static fn ($d) => "\n[deprecated] ".$d, $deprecations));
+            continue;
+        }
         $out['renders'][$set['name']][$name] = outcome(fn () => $twig->render($name, ['name' => 'x', 'nothing' => null]));
     }
 }
