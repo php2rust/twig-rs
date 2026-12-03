@@ -29,7 +29,7 @@ fn traverse(input: Node) -> Result<Node, twig::Error> {
         statement::body(vec![input], 0),
         Some(expression::constant("parent", 1)),
         Node::empty(0),
-        statement::macros(Vec::new()),
+        statement::macros(Vec::new()).unwrap(),
         Node::empty(0),
         Node::empty(0),
         &source,
