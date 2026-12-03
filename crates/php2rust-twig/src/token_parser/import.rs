@@ -24,7 +24,7 @@ impl TokenParser for ImportTokenParser {
         );
         parser.stream_mut().expect(TokenType::BlockEnd)?;
         parser.add_imported_symbol("template", &name, None, None);
-        Ok(statement::import(macro_expr, var, line))
+        statement::import(macro_expr, var, line)
     }
 
     fn tag(&self) -> &'static str {

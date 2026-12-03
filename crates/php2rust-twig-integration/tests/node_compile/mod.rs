@@ -37,6 +37,13 @@ fn bool_attr(node: &Node, name: &str) -> bool {
     }
 }
 
+/// The int value of an attribute.
+fn int_attr(node: &Node, name: &str) -> i64 {
+    node.attr(name)
+        .and_then(|a| a.as_int())
+        .unwrap_or_else(|| panic!("the \"{name}\" attribute is not an int"))
+}
+
 /// The messages of the deprecations.
 fn messages(deprecations: &[symfony_deprecation_contracts::Deprecation]) -> Vec<String> {
     deprecations

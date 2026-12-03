@@ -8,9 +8,22 @@
 //! syntax: the findings visitor marks the printed expression of
 //! `PrintTest/4`, in PHP and in Rust.
 //!
+//! `testConstructor` checks the nodes and attributes the constructor
+//! keeps.
+//!
 //! Upstream: twig/twig tests/Node/PrintTest.php
 
+use twig::node::expression::constant;
+use twig::node::statement::print;
 #[test]
 fn testCompile() {
     super::assert_renders_as_in_php("PrintTest/");
+}
+
+#[test]
+fn testConstructor() {
+    let expr = constant("foo", 1);
+    let node = print(expr.clone(), 1);
+
+    super::assert_child(&node, "expr", &expr);
 }

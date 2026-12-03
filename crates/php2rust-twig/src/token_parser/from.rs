@@ -50,7 +50,7 @@ impl TokenParser for FromTokenParser {
             expression::macro_variable(Attr::Null, line)?,
             parser.is_main_scope(),
         );
-        let node = statement::import(macro_expr, internal_ref.clone(), line);
+        let node = statement::import(macro_expr, internal_ref.clone(), line)?;
         for (name, alias) in targets {
             let alias_name = alias.attr_bytes("name").unwrap_or_default();
             parser.add_imported_symbol(

@@ -11,6 +11,8 @@
 )]
 use std::sync::Arc;
 
+use symfony_deprecation_contracts::trigger_deprecation;
+
 use super::expression::{self, RESERVED_NAME_PREFIX};
 use super::{Attr, Key, Node, NodeClass};
 use crate::error::Error;
@@ -276,15 +278,31 @@ pub fn if_node(tests: Node, else_node: Option<Node>, lineno: i64) -> Result<Node
     ))
 }
 
-/// `new ImportNode($expr, $var, $lineno)`.
-#[must_use]
-pub fn import(expr: Node, var: Node, lineno: i64) -> Node {
-    Node::new(
+/// `new ImportNode($expr, $var, $lineno)`: a `var` that is not an
+/// `AssignMacroVariable` is deprecated since Twig 3.15 and becomes one
+/// for a `MacroVariable` of its name.
+pub fn import(expr: Node, var: Node, lineno: i64) -> Result<Node, Error> {
+    let var = if var.is(NodeClass::AssignMacroVariable) {
+        var
+    } else {
+        trigger_deprecation(
+            b"twig/twig",
+            b"3.15",
+            format!(
+                r#"Passing a "{}" instance as the second argument of "Twig\Node\ImportNode" is deprecated, pass a "Twig\Node\Expression\Variable\AssignMacroVariable" instead."#,
+                var.class().php_class()
+            )
+            .as_bytes(),
+        );
+        let name = var.get_attr("name")?;
+        expression::assign_macro_variable(expression::macro_variable(name, lineno)?, true)
+    };
+    Ok(Node::new(
         NodeClass::ImportNode,
         named(vec![("expr", expr), ("var", var)]),
         Vec::new(),
         lineno,
-    )
+    ))
 }
 
 /// `new MacroDeclarationNode($name, $lineno)`.
@@ -380,7 +398,9 @@ pub fn macros(macros: Vec<(Key, Node)>) -> Result<Node, Error> {
 }
 
 /// `new ModuleNode($body, $parent, $blocks, $macros, $traits, $embeddedTemplates, $source)`.
-#[must_use]
+///
+/// A `body` that is not a `BodyNode` is deprecated since Twig 3.12, and
+/// `macros` that are not a `MacrosNode` since 3.29 (they become one).
 #[expect(
     clippy::disallowed_types,
     reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
@@ -393,7 +413,24 @@ pub fn module(
     traits: Node,
     embedded_templates: Node,
     source: &Arc<Source>,
-) -> Node {
+) -> Result<Node, Error> {
+    if !body.is(NodeClass::BodyNode) {
+        trigger_deprecation(
+            b"twig/twig",
+            b"3.12",
+            br#"Not passing a "Twig\Node\BodyNode" instance as the "body" argument of the "Twig\Node\ModuleNode" constructor is deprecated."#,
+        );
+    }
+    let macros = if macros.is(NodeClass::MacrosNode) {
+        macros
+    } else {
+        trigger_deprecation(
+            b"twig/twig",
+            b"3.29",
+            br#"Not passing a "Twig\Node\MacrosNode" instance as the "macros" argument of the "Twig\Node\ModuleNode" constructor is deprecated."#,
+        );
+        self::macros(macros.children())?
+    };
     let mut nodes = vec![
         ("body", body),
         ("blocks", blocks),
@@ -420,7 +457,7 @@ pub fn module(
         1,
     );
     node.set_source_context(source);
-    node
+    Ok(node)
 }
 
 /// `new PrintNode($expr, $lineno)`.

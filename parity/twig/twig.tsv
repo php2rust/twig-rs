@@ -449,17 +449,17 @@ tests/Loader/FilesystemTest.php	FilesystemTest::testPaths	pending
 tests/Loader/FilesystemTest.php	FilesystemTest::testSecurity	pending	
 tests/Loader/FilesystemTest.php	FilesystemTest::testTemplateExistsAlwaysReturnsBool	pending	
 tests/Node/AutoEscapeTest.php	AutoEscapeTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/auto_escape_test.rs::testCompile
-tests/Node/AutoEscapeTest.php	AutoEscapeTest::testConstructor	pending	
+tests/Node/AutoEscapeTest.php	AutoEscapeTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/auto_escape_test.rs::testConstructor
 tests/Node/BlockReferenceTest.php	BlockReferenceTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/block_reference_test.rs::testCompile
-tests/Node/BlockReferenceTest.php	BlockReferenceTest::testConstructor	pending	
+tests/Node/BlockReferenceTest.php	BlockReferenceTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/block_reference_test.rs::testConstructor
 tests/Node/BlockTest.php	BlockTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/block_test.rs::testCompile
-tests/Node/BlockTest.php	BlockTest::testConstructor	pending	
+tests/Node/BlockTest.php	BlockTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/block_test.rs::testConstructor
 tests/Node/DeprecatedTest.php	DeprecatedTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/deprecated_test.rs::testCompile
-tests/Node/DeprecatedTest.php	DeprecatedTest::testConstructor	pending	
+tests/Node/DeprecatedTest.php	DeprecatedTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/deprecated_test.rs::testConstructor
 tests/Node/DoTest.php	DoTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/do_test.rs::testCompile
-tests/Node/DoTest.php	DoTest::testConstructor	pending	
+tests/Node/DoTest.php	DoTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/do_test.rs::testConstructor
 tests/Node/EmbedTest.php	EmbedTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/embed_test.rs::testCompile
-tests/Node/EmbedTest.php	EmbedTest::testConstructor	pending	
+tests/Node/EmbedTest.php	EmbedTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/embed_test.rs::testConstructor
 tests/Node/Expression/ArrayTest.php	ArrayTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/array_test.rs::testCompile
 tests/Node/Expression/ArrayTest.php	ArrayTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/array_test.rs::testConstructor
 tests/Node/Expression/Binary/AddTest.php	AddTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/add_test.rs::testCompile
@@ -531,23 +531,23 @@ tests/Node/Expression/Variable/AssignContextVariableTest.php	AssignContextVariab
 tests/Node/Expression/Variable/ContextVariableTest.php	ContextVariableTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/context_variable_test.rs::testCompile
 tests/Node/Expression/Variable/ContextVariableTest.php	ContextVariableTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/context_variable_test.rs::testConstructor
 tests/Node/ForTest.php	ForTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/for_test.rs::testCompile
-tests/Node/ForTest.php	ForTest::testConstructor	pending	
+tests/Node/ForTest.php	ForTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/for_test.rs::testConstructor
 tests/Node/IfTest.php	IfTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/if_test.rs::testCompile
-tests/Node/IfTest.php	IfTest::testConstructor	pending	
+tests/Node/IfTest.php	IfTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/if_test.rs::testConstructor
 tests/Node/ImportTest.php	ImportTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/import_test.rs::testCompile
-tests/Node/ImportTest.php	ImportTest::testConstructor	pending	
-tests/Node/ImportTest.php	ImportTest::testConstructorAcceptsDeprecatedAssignTemplateVariable	pending	
+tests/Node/ImportTest.php	ImportTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/import_test.rs::testConstructor
+tests/Node/ImportTest.php	ImportTest::testConstructorAcceptsDeprecatedAssignTemplateVariable	ported	crates/php2rust-twig-integration/tests/node_compile/import_test.rs::testConstructorAcceptsDeprecatedAssignTemplateVariable
 tests/Node/IncludeTest.php	IncludeTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/include_test.rs::testCompile
-tests/Node/IncludeTest.php	IncludeTest::testConstructor	pending	
+tests/Node/IncludeTest.php	IncludeTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/include_test.rs::testConstructor
 tests/Node/MacroTest.php	MacroTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/macro_test.rs::testCompile
-tests/Node/MacroTest.php	MacroTest::testConstructor	pending	
+tests/Node/MacroTest.php	MacroTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/macro_test.rs::testConstructor
 tests/Node/MacrosTest.php	MacrosTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/macros_test.rs::testCompile
 tests/Node/MacrosTest.php	MacrosTest::testItRejectsNonMacroNodesAtConstruction	ported	crates/php2rust-twig/tests/macros_test.rs::testItRejectsNonMacroNodesAtConstruction
 tests/Node/MacrosTest.php	MacrosTest::testItRejectsReplacingAMacroWithANonMacroNode	ported	crates/php2rust-twig/tests/macros_test.rs::testItRejectsReplacingAMacroWithANonMacroNode
 tests/Node/ModuleTest.php	ModuleTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/module_test.rs::testCompile
-tests/Node/ModuleTest.php	ModuleTest::testConstructor	pending	
-tests/Node/ModuleTest.php	ModuleTest::testConstructorAcceptsDeprecatedMacrosNode	pending	
-tests/Node/ModuleTest.php	ModuleTest::testUseTagTemplateNameDoesNotInjectPhpInCompiledOutput	pending	
+tests/Node/ModuleTest.php	ModuleTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/module_test.rs::testConstructor
+tests/Node/ModuleTest.php	ModuleTest::testConstructorAcceptsDeprecatedMacrosNode	ported	crates/php2rust-twig-integration/tests/node_compile/module_test.rs::testConstructorAcceptsDeprecatedMacrosNode
+tests/Node/ModuleTest.php	ModuleTest::testUseTagTemplateNameDoesNotInjectPhpInCompiledOutput	ported	crates/php2rust-twig-integration/tests/node_compile/module_test.rs::testUseTagTemplateNameDoesNotInjectPhpInCompiledOutput
 tests/Node/NodeTest.php	NodeTest::testAttributeDeprecationIgnore	n/a: deprecateAttribute()/deprecateNode() are not ported; no ported code reads a deprecated node or attribute name (crates/php2rust-twig/src/node/mod.rs)	
 tests/Node/NodeTest.php	NodeTest::testAttributeDeprecationWithAlternative	n/a: deprecateAttribute()/deprecateNode() are not ported; no ported code reads a deprecated node or attribute name (crates/php2rust-twig/src/node/mod.rs)	
 tests/Node/NodeTest.php	NodeTest::testAttributeDeprecationWithoutAlternative	n/a: deprecateAttribute()/deprecateNode() are not ported; no ported code reads a deprecated node or attribute name (crates/php2rust-twig/src/node/mod.rs)	
@@ -559,16 +559,16 @@ tests/Node/NodeTest.php	NodeTest::testToStringWithDocumentation	ported	crates/ph
 tests/Node/NodeTest.php	NodeTest::testToStringWithTag	ported	crates/php2rust-twig/tests/node_test.rs::testToStringWithTag
 tests/Node/NodeTest.php	NodeTest::testToStringWithTwigCallables	ported	crates/php2rust-twig/tests/node_test.rs::testToStringWithTwigCallables
 tests/Node/PrintTest.php	PrintTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/print_test.rs::testCompile
-tests/Node/PrintTest.php	PrintTest::testConstructor	pending	
+tests/Node/PrintTest.php	PrintTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/print_test.rs::testConstructor
 tests/Node/SandboxTest.php	SandboxTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/sandbox_test.rs::testCompile
-tests/Node/SandboxTest.php	SandboxTest::testConstructor	pending	
+tests/Node/SandboxTest.php	SandboxTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/sandbox_test.rs::testConstructor
 tests/Node/SetTest.php	SetTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/set_test.rs::testCompile
-tests/Node/SetTest.php	SetTest::testConstructor	pending	
+tests/Node/SetTest.php	SetTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/set_test.rs::testConstructor
 tests/Node/TextTest.php	TextTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/text_test.rs::testCompile
-tests/Node/TextTest.php	TextTest::testConstructor	pending	
-tests/Node/TextTest.php	TextTest::testIsBlank	pending	
+tests/Node/TextTest.php	TextTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/text_test.rs::testConstructor
+tests/Node/TextTest.php	TextTest::testIsBlank	ported	crates/php2rust-twig-integration/tests/node_compile/text_test.rs::testIsBlank
 tests/Node/TypesTest.php	TypesTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/types_test.rs::testCompile
-tests/Node/TypesTest.php	TypesTest::testConstructor	pending	
+tests/Node/TypesTest.php	TypesTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/types_test.rs::testConstructor
 tests/NodeVisitor/CorrectnessTest.php	CorrectnessTest::testFilterBodyNodes	ported	crates/php2rust-twig/tests/correctness_test.rs::testFilterBodyNodes
 tests/NodeVisitor/CorrectnessTest.php	CorrectnessTest::testFilterBodyNodesThrowsException	ported	crates/php2rust-twig/tests/correctness_test.rs::testFilterBodyNodesThrowsException
 tests/NodeVisitor/CorrectnessTest.php	CorrectnessTest::testFilterBodyNodesWithBOM	ported	crates/php2rust-twig/tests/correctness_test.rs::testFilterBodyNodesWithBOM

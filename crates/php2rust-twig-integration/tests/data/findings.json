@@ -1045,7 +1045,9 @@
             "ContextVariableTest/always_defined_non_strict": "dF",
             "ContextVariableTest/is_defined_test_non_strict": "ny",
             "ContextVariableTest/is_defined_test_always_defined_non_strict": "y",
-            "PrintTest/4": "ab"
+            "PrintTest/4": "ab",
+            "ModuleTest/evil' . print('BAD-EOL') . '.twig": "ok",
+            "ModuleTest/use_evil": "Twig\\Error\\RuntimeError: Block \"absent_block\" is not defined in trait \"ModuleTest/evil' . print('BAD-EOL') . '.twig\" in \"ModuleTest/use_evil\" at line 1."
         },
         "node_compile_strict": {
             "ContextVariableTest/strict": "[]",

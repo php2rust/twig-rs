@@ -36,6 +36,7 @@ fn module(node: Node) -> Node {
         Node::empty(0),
         &Arc::new(Source::new("foo", "foo")),
     )
+    .unwrap()
 }
 
 /// `(new NodeTraverser($env, [new SandboxNodeVisitor($env)]))->traverse($node)`.
