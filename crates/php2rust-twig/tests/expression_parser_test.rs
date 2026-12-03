@@ -1,9 +1,9 @@
 //! ExpressionParserTest.php at twig/twig 8c737079b726af72ff8ef3c595be9f6a810ea1ef.
 //! Names and assertions are PHPUnit's; data-provider rows are written out
 //! as cases of one test. `expectExceptionMessage` checks that the message
-//! contains the text. `assertEquals()` on two nodes compares their
-//! `__toString()` dumps. `compileSource()` in testEmptyDestructuringThrows
-//! fails in the parser, so the test parses.
+//! contains the text. `assertEquals()` on two nodes is
+//! [`crate::php_equals::assert_php_equals`], with the expected node given
+//! the parsed source, as upstream's `setSourceContext()` does.
 //!
 //! Not here (pending, they need the compiler or the runtime):
 //! testSequenceCompilationError, testObjectDestructuringEvaluatesRightHandExpressionOnce,
@@ -21,12 +21,19 @@
 //! Upstream: twig/twig tests/ExpressionParserTest.php
 
 use std::rc::Rc;
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
+use std::sync::Arc;
 
 use twig::error::{Error, ErrorKind};
 use twig::expression_parser::{ExpressionParser, ExpressionParserType, ParserKind};
 use twig::extension::Extension;
 use twig::node::{Attr, Node, NodeClass, expression};
 use twig::{Environment, Source, TwigCallable};
+
+use crate::php_equals::assert_php_equals;
 
 /// `new Environment(new ArrayLoader(), ['cache' => false, 'autoescape' => false])`.
 fn env() -> Environment {
@@ -94,12 +101,15 @@ fn print_expr(module: &Node) -> Node {
         .unwrap()
 }
 
+/// `$expected->setSourceContext($source)`, then `assertEquals($expected,
+/// $actual)`; `$source` is `new Source($template, '')`.
+#[expect(
+    clippy::disallowed_types,
+    reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
+)]
 fn assert_node_equals(expected: &Node, actual: &Node, template: &str) {
-    assert_eq!(
-        String::from_utf8_lossy(&expected.repr()),
-        String::from_utf8_lossy(&actual.repr()),
-        "{template}"
-    );
+    expected.set_source_context(&Arc::new(Source::new(template, "")));
+    assert_php_equals(expected, actual, template);
 }
 
 fn c(value: impl Into<Attr>) -> Node {
@@ -249,10 +259,15 @@ fn testEmptyDestructuringThrows() {
         "{% do [,] = values %}",
         "{% do [,,] = values %}",
     ] {
-        assert_syntax_error(
-            &env,
-            template,
-            "Cannot destructure to an empty list of variables in \"index\" at line 1.",
+        let error = env
+            .compile_source(Source::new(template, "index"))
+            .expect_err(template);
+        assert_eq!(error.kind(), ErrorKind::Syntax, "{template}");
+        assert!(
+            String::from_utf8_lossy(error.message()).contains(
+                "Cannot destructure to an empty list of variables in \"index\" at line 1."
+            ),
+            "{template}: {error}"
         );
     }
 }

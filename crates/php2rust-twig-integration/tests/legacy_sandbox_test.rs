@@ -1618,22 +1618,52 @@ fn testSandboxDisabledAfterIncludeFunctionError() {
     );
 }
 
+/// The deprecations the build script's compilation of the set `name`
+/// triggered (PHP triggers them when `load()` compiles the template).
+fn compile_deprecations(name: &str) -> Vec<String> {
+    let (_, deprecations) = compiled::LEGACY_SANDBOX_SETS_DEPRECATIONS
+        .iter()
+        .find(|(n, _)| *n == name)
+        .unwrap_or_else(|| panic!("no template set \"{name}\""));
+    deprecations
+        .iter()
+        .map(|d| String::from_utf8_lossy(d).into_owned())
+        .collect()
+}
+
+const SANDBOX_TAG_DEPRECATION: &str =
+    "Since twig/twig 3.15: The \"sandbox\" tag is deprecated in \"index\" at line 1.";
+
+/// `expectDeprecation()` covers the whole test: the compilation (at build
+/// time here) and the render.
 #[test]
 fn testSandboxTagIncludeWithPreloadedTemplate() {
-    // The deprecation of the `sandbox` tag is triggered when the template
-    // is compiled, by the build script.
     let twig = env("sandbox_tag", Cfg::default());
     twig.load(b"included").unwrap();
-    let (result, _) = collect(|| render(&twig, "index", PhpArray::new()));
+    let (result, runtime) = collect(|| render(&twig, "index", PhpArray::new()));
     assert_kind(result, ErrorKind::SecurityNotAllowedFilter);
+    let mut deprecations = compile_deprecations("sandbox_tag");
+    deprecations.extend(
+        runtime
+            .iter()
+            .map(|d| String::from_utf8_lossy(&d.message).into_owned()),
+    );
+    assert_eq!(deprecations, [SANDBOX_TAG_DEPRECATION]);
 }
 
 #[test]
 fn testSandboxTagIncludeIgnoreMissingWithPreloadedTemplate() {
-    let twig = env("sandbox_tag", Cfg::default());
+    let twig = env("sandbox_tag_ignore_missing", Cfg::default());
     twig.load(b"included").unwrap();
-    let (result, _) = collect(|| render(&twig, "ignore_missing", PhpArray::new()));
+    let (result, runtime) = collect(|| render(&twig, "index", PhpArray::new()));
     assert_kind(result, ErrorKind::SecurityNotAllowedFilter);
+    let mut deprecations = compile_deprecations("sandbox_tag_ignore_missing");
+    deprecations.extend(
+        runtime
+            .iter()
+            .map(|d| String::from_utf8_lossy(&d.message).into_owned()),
+    );
+    assert_eq!(deprecations, [SANDBOX_TAG_DEPRECATION]);
 }
 
 #[test]

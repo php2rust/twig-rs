@@ -1,7 +1,7 @@
 //! NodeVisitor/CorrectnessTest.php at twig/twig 8c737079b726af72ff8ef3c595be9f6a810ea1ef.
 //! Names and assertions are PHPUnit's; data-provider rows are written out
-//! as cases of one test. `assertEquals()` on two nodes compares their
-//! `__toString()` dumps.
+//! as cases of one test. `assertEquals()` on two nodes is
+//! [`crate::php_equals::assert_php_equals`].
 //!
 //! Upstream: twig/twig tests/NodeVisitor/CorrectnessTest.php
 
@@ -16,6 +16,8 @@ use twig::node::{Node, expression, statement};
 use twig::node_visitor::correctness::CorrectnessNodeVisitor;
 use twig::node_visitor::{self, NodeVisitor};
 use twig::{Environment, Source};
+
+use crate::php_equals::assert_php_equals;
 
 /// `traverse()`: the node as the body of a child template, through a
 /// traverser with the correctness visitor only.
@@ -65,12 +67,10 @@ fn testFilterBodyNodes() {
         ),
     ];
     for input in inputs {
-        let expected = input.repr();
+        // upstream's `$expected` is the input object itself
+        let expected = input.clone();
         let result = traverse(input).unwrap_or_else(|e| panic!("{e}"));
-        assert_eq!(
-            String::from_utf8_lossy(&result.repr()),
-            String::from_utf8_lossy(&expected)
-        );
+        assert_php_equals(&expected, &result, &expected.to_string());
     }
 }
 

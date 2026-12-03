@@ -24,5 +24,6 @@ mod node_test;
 mod optimizer_test;
 mod parser_test;
 mod parser_vectors;
+mod php_equals;
 mod safe_analysis_test;
 mod types_token_parser_test;
