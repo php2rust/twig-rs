@@ -196,6 +196,9 @@
             "data_key": "Twig\\Error\\RuntimeError: Variable \"data\" does not exist in \"data_key\" at line 1.",
             "array_key": "Twig\\Error\\RuntimeError: Variable \"array\" does not exist in \"array_key\" at line 1.",
             "defined": "Twig\\Error\\RuntimeError: Variable \"key\" does not exist in \"defined\" at line 1."
+        },
+        "environment_globals": {
+            "index": ""
         }
     }
 }

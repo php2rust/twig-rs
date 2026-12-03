@@ -10,6 +10,7 @@ crates/php2rust-twig-integration/src/sandbox_extension.rs	twig/twig	tests/Sandbo
 crates/php2rust-twig-integration/src/template_classes.rs	twig/twig	tests/TemplateTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/block_chain_test.rs	twig/twig	tests/BlockChainTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/call_macro_test.rs	twig/twig	tests/CallMacroTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig-integration/tests/environment_test.rs	twig/twig	tests/EnvironmentTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/integration.rs	twig/twig	tests/IntegrationTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/integration.rs	twig/twig	src/Test/IntegrationTestCase.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/legacy_sandbox_test.rs	twig/twig	tests/Extension/SandboxTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef

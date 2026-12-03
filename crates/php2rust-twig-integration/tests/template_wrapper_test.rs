@@ -108,7 +108,8 @@ fn testHasGetBlocks() {
 #[test]
 fn testBlockIntrospectionIncludesGlobals() {
     let twig = env("wrapper_globals");
-    twig.add_global("layout", Value::from("global_parent"));
+    twig.add_global("layout", Value::from("global_parent"))
+        .unwrap();
 
     let wrapper = twig.load(b"index").unwrap();
     assert!(
@@ -214,7 +215,7 @@ fn testBlockIntrospectionReportsTheExtendsLineForAMissingParent() {
 #[test]
 fn testRenderBlock() {
     let twig = env("wrapper_render_block");
-    twig.add_global("bar", Value::from("BAR"));
+    twig.add_global("bar", Value::from("BAR")).unwrap();
 
     let wrapper = twig.load(b"index").unwrap();
     assert_eq!(
@@ -228,7 +229,7 @@ fn testRenderBlock() {
 #[test]
 fn testDisplayBlock() {
     let twig = env("wrapper_render_block");
-    twig.add_global("bar", Value::from("BAR"));
+    twig.add_global("bar", Value::from("BAR")).unwrap();
 
     let wrapper = twig.load(b"index").unwrap();
     let mut out = Vec::new();

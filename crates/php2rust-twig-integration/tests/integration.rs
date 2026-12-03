@@ -305,7 +305,8 @@ fn run(record: &Json, compiled: &generated::Compiled) -> Outcome {
         Environment::with_options(extensions(), options(record["config"].as_object().unwrap()))
             .unwrap();
     register_enums(&env);
-    env.add_global("global", Value::String(PhpString::from(b"global".to_vec())));
+    env.add_global("global", Value::String(PhpString::from(b"global".to_vec())))
+        .unwrap();
     // TwigTestFoo::BAR_NAME
     env.core_options_mut().constants.push((
         b"Twig\\Tests\\TwigTestFoo::BAR_NAME".to_vec(),

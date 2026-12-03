@@ -8,7 +8,7 @@
 //!
 //! Upstream: twig/twig src/Environment.php
 
-use std::cell::{Ref, RefCell, RefMut};
+use std::cell::{Cell, Ref, RefCell, RefMut};
 use std::collections::HashMap;
 use std::rc::Rc;
 #[expect(
@@ -18,7 +18,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use php_value::{PhpArray, PhpString, Value};
+use php_value::{Key, PhpArray, PhpString, Value};
 
 use crate::callable::TwigCallable;
 use crate::error::Error;
@@ -123,6 +123,18 @@ pub struct Environment {
     loader: RefCell<Option<Rc<dyn TemplateLoader>>>,
     loaded: RefCell<HashMap<TemplateKey, Rc<Template>>>,
     globals: RefCell<PhpArray>,
+    /// `$resolvedGlobals`: the globals once the extensions or the runtime
+    /// are initialized, until `resetGlobals()`.
+    resolved_globals: RefCell<Option<PhpArray>>,
+    /// `ExtensionSet::$globals`: the extensions' globals, kept once the
+    /// extensions are initialized.
+    extension_globals: RefCell<Option<PhpArray>>,
+    /// `ExtensionSet::$initialized`: set by the first lookup of a filter,
+    /// function, test, tag, operator or visitor (`initExtensions()`).
+    extensions_initialized: Cell<bool>,
+    /// `ExtensionSet::$runtimeInitialized`: set by the first template load
+    /// (`initRuntime()`).
+    runtime_initialized: Cell<bool>,
     arrows: RefCell<Vec<Rc<ArrowFn>>>,
     core: RefCell<CoreOptions>,
     escaper: RefCell<EscaperRuntime>,
@@ -193,6 +205,10 @@ impl Environment {
             loader: RefCell::new(None),
             loaded: RefCell::new(HashMap::new()),
             globals: RefCell::new(PhpArray::new()),
+            resolved_globals: RefCell::new(None),
+            extension_globals: RefCell::new(None),
+            extensions_initialized: Cell::new(false),
+            runtime_initialized: Cell::new(false),
             arrows: RefCell::new(Vec::new()),
             core: RefCell::new(CoreOptions::default()),
         }
@@ -240,18 +256,76 @@ impl Environment {
         self.loader.borrow().clone()
     }
 
-    /// `addGlobal()`.
-    pub fn add_global(&self, name: &str, value: Value) {
-        self.globals.borrow_mut().insert(name, value);
+    /// `addGlobal()`: once the extensions or the runtime are initialized,
+    /// only a known global can change (upstream's `LogicException`).
+    pub fn add_global(&self, name: &str, value: Value) -> Result<(), Error> {
+        if self.is_initialized()
+            && !self
+                .globals()
+                .contains_key(&Key::from_bytes(name.as_bytes()))
+        {
+            return Err(Error::logic(format!(
+                "Unable to add global \"{name}\" as the runtime or the extensions have already been initialized."
+            )));
+        }
+        if let Some(resolved) = self.resolved_globals.borrow_mut().as_mut() {
+            resolved.insert(name, value);
+        } else {
+            self.globals.borrow_mut().insert(name, value);
+        }
+        Ok(())
     }
 
-    /// `getGlobals()`: the extensions' globals, then the ones added.
+    /// `getGlobals()`: the extensions' globals, then the ones added; kept
+    /// once the extensions or the runtime are initialized.
     pub fn globals(&self) -> PhpArray {
-        let mut globals = self.extension_set.globals();
+        if self.is_initialized() {
+            if let Some(resolved) = self.resolved_globals.borrow().as_ref() {
+                return resolved.clone();
+            }
+            let resolved = self.merged_globals();
+            *self.resolved_globals.borrow_mut() = Some(resolved.clone());
+            return resolved;
+        }
+        self.merged_globals()
+    }
+
+    /// `array_merge($this->extensionSet->getGlobals(), $this->globals)`.
+    fn merged_globals(&self) -> PhpArray {
+        let mut globals = self.extension_globals();
         for (key, value) in self.globals.borrow().iter() {
             globals.insert(key.clone(), value.clone());
         }
         globals
+    }
+
+    /// `ExtensionSet::getGlobals()`.
+    fn extension_globals(&self) -> PhpArray {
+        if let Some(globals) = self.extension_globals.borrow().as_ref() {
+            return globals.clone();
+        }
+        let globals = self.extension_set.globals();
+        if self.extensions_initialized.get() {
+            *self.extension_globals.borrow_mut() = Some(globals.clone());
+        }
+        globals
+    }
+
+    /// `resetGlobals()`.
+    pub fn reset_globals(&self) {
+        *self.resolved_globals.borrow_mut() = None;
+        *self.extension_globals.borrow_mut() = None;
+    }
+
+    /// `ExtensionSet::isInitialized()`.
+    pub const fn is_initialized(&self) -> bool {
+        self.extensions_initialized.get() || self.runtime_initialized.get()
+    }
+
+    /// `ExtensionSet::initExtensions()`, as the getters of filters,
+    /// functions, tests, tags, operators and visitors call it.
+    fn init_extensions(&self) {
+        self.extensions_initialized.set(true);
     }
 
     /// `getExtension(CoreExtension::class)`'s date and number settings.
@@ -305,6 +379,7 @@ impl Environment {
             )
         })?;
         let compiled = loader.compiled(name, index)?;
+        self.runtime_initialized.set(true);
         let template = Template::new(compiled, self)?;
         self.loaded.borrow_mut().insert(key, Rc::clone(&template));
         Ok(template)
@@ -416,6 +491,7 @@ impl Environment {
     pub fn traverse(&self, node: Node) -> Result<Node, Error> {
         // A parse started by a visitor would find the set in use: it gets
         // a set of its own.
+        self.init_extensions();
         let mut visitors = self
             .visitors
             .borrow_mut()
@@ -453,46 +529,55 @@ impl Environment {
 
     /// `getTokenParser()`.
     pub fn token_parser(&self, tag: &[u8]) -> Option<Rc<dyn TokenParser>> {
+        self.init_extensions();
         self.extension_set.token_parser(tag)
     }
 
     /// `array_keys(getTokenParsers())`.
     pub fn token_parser_tags(&self) -> Vec<Vec<u8>> {
+        self.init_extensions();
         self.extension_set.token_parser_tags()
     }
 
     /// `getExpressionParsers()`.
-    pub const fn expression_parsers(&self) -> &ExpressionParsers {
+    pub fn expression_parsers(&self) -> &ExpressionParsers {
+        self.init_extensions();
         self.extension_set.expression_parsers()
     }
 
     /// `getFilter()`.
     pub fn filter(&self, name: &[u8]) -> Option<Rc<TwigCallable>> {
+        self.init_extensions();
         self.extension_set.filter(name)
     }
 
     /// `getFunction()`.
     pub fn function(&self, name: &[u8]) -> Option<Rc<TwigCallable>> {
+        self.init_extensions();
         self.extension_set.function(name)
     }
 
     /// `getTest()`.
     pub fn test(&self, name: &[u8]) -> Option<Rc<TwigCallable>> {
+        self.init_extensions();
         self.extension_set.test(name)
     }
 
     /// `array_keys(getFilters())`.
     pub fn filter_names(&self) -> Vec<Vec<u8>> {
+        self.init_extensions();
         self.extension_set.filters.names()
     }
 
     /// `array_keys(getFunctions())`.
     pub fn function_names(&self) -> Vec<Vec<u8>> {
+        self.init_extensions();
         self.extension_set.functions.names()
     }
 
     /// `array_keys(getTests())`.
     pub fn test_names(&self) -> Vec<Vec<u8>> {
+        self.init_extensions();
         self.extension_set.tests.names()
     }
 }
