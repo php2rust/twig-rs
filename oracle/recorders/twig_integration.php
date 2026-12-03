@@ -524,6 +524,72 @@ function parse_templates(string $test): array
     return $templates;
 }
 
+// PHPUnit's assertStringMatchesFormat(): the format as a regular expression
+// (StringMatchesFormatDescription).
+function matches_format(string $format, string $string): bool
+{
+    $regex = strtr(preg_quote($format, '/'), [
+        '%%' => '%',
+        '%e' => preg_quote(\DIRECTORY_SEPARATOR, '/'),
+        '%s' => '[^\r\n]+',
+        '%S' => '[^\r\n]*',
+        '%a' => '.+',
+        '%A' => '.*',
+        '%w' => '\s*',
+        '%i' => '[+-]?\d+',
+        '%d' => '\d+',
+        '%x' => '[0-9a-fA-F]+',
+        '%f' => '[+-]?\.?\d+\.?\d*(?:[Ee][+-]?\d+)?',
+        '%c' => '.',
+    ]);
+
+    return 1 === preg_match('/^'.$regex.'$/s', $string);
+}
+
+// What IntegrationTestCase::doIntegrationTest() asserts for one case, on
+// PHP's observed result: the declared exception (exact and ending with a
+// dot or a question mark for a load error, a format for a render error),
+// else the --EXPECT-- output and the --DEPRECATION-- text (the load
+// deprecations, and the render ones when one is declared). The problems,
+// as text.
+function check_case(string $id, string|false $exception, ?string $expect, string $deprecation, array $result): array
+{
+    $problems = [];
+    if (false !== $exception) {
+        if (isset($result['load_error'])) {
+            if (trim($exception) !== trim($result['load_error'])) {
+                $problems[] = sprintf("%s: load error\n  declared: %s\n  observed: %s", $id, trim($exception), trim($result['load_error']));
+            }
+            $last = substr($result['load_message'], -1);
+            if ('.' !== $last && '?' !== $last) {
+                $problems[] = sprintf('%s: the load error message does not end with a dot or a question mark', $id);
+            }
+        } elseif (isset($result['render_error'])) {
+            if (!matches_format(trim($exception), trim($result['render_error']))) {
+                $problems[] = sprintf("%s: render error\n  declared: %s\n  observed: %s", $id, trim($exception), trim($result['render_error']));
+            }
+        } else {
+            $problems[] = sprintf('%s: declares an exception, PHP rendered without one', $id);
+        }
+
+        return $problems;
+    }
+    if (isset($result['load_error'])) {
+        return [sprintf('%s: unexpected load error %s', $id, $result['load_error'])];
+    }
+    $output = $result['output'] ?? trim(sprintf('%s: %s', \Twig\Error\Error::class, $result['render_error']));
+    $expected = trim($expect ?? '', "\n ");
+    if ($expected !== $output) {
+        $problems[] = sprintf("%s: output\n  declared: %s\n  observed: %s", $id, $expected, $output);
+    }
+    $deprecations = array_merge($result['load_deprecations'], '' !== $deprecation ? $result['render_deprecations'] : []);
+    if ($deprecation !== implode("\n", $deprecations)) {
+        $problems[] = sprintf("%s: deprecations\n  declared: %s\n  observed: %s", $id, $deprecation, implode("\n", $deprecations));
+    }
+
+    return $problems;
+}
+
 $fixtures = '/work/upstream/twig/twig/tests/Fixtures';
 $files = [];
 foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($fixtures, FilesystemIterator::SKIP_DOTS)) as $file) {
@@ -535,6 +601,7 @@ foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($fixtures,
 sort($files);
 
 $out = [];
+$problems = [];
 foreach ($files as $path) {
     $relative = substr($path, strlen($fixtures) + 1);
     $test = file_get_contents($path);
@@ -552,6 +619,8 @@ foreach ($files as $path) {
         $exception = false;
         preg_match_all('/--DATA--(.*?)(?:--CONFIG--(.*?))?--EXPECT--(.*?)(?=\-\-DATA\-\-|$)/s', $test, $outputs, \PREG_SET_ORDER);
     } else {
+        // IntegrationTestCase::getTests()
+        $problems[] = sprintf('Test "%s" is not valid.', $relative);
         continue;
     }
     if ($condition) {
@@ -577,6 +646,7 @@ foreach ($files as $path) {
             'deprecation' => base64_encode($deprecation),
         ];
         $deprecations = [];
+        $result = [];
         set_error_handler(static function ($type, $msg) use (&$deprecations) {
             if (\E_USER_DEPRECATED === $type) {
                 $deprecations[] = $msg;
@@ -593,6 +663,7 @@ foreach ($files as $path) {
                 $loaded[$name] = $twig->load($name);
             }
             $record['load_deprecations'] = array_map('base64_encode', $deprecations);
+            $result['load_deprecations'] = $deprecations;
             $deprecations = [];
             $data = eval($case[1].';');
             $record['data'] = typed($data);
@@ -606,18 +677,37 @@ foreach ($files as $path) {
                 'number_format' => $core->getNumberFormat(),
             ]);
             try {
-                $record['output'] = base64_encode(trim($loaded['index.twig']->render($data), "\n "));
+                $result['output'] = trim($loaded['index.twig']->render($data), "\n ");
+                $record['output'] = base64_encode($result['output']);
             } catch (\Exception $e) {
-                $record['render_error'] = base64_encode(sprintf('%s: %s', $e::class, $e->getMessage()));
+                $result['render_error'] = sprintf('%s: %s', $e::class, $e->getMessage());
+                $record['render_error'] = base64_encode($result['render_error']);
             }
         } catch (\Exception $e) {
-            $record['load_error'] = base64_encode(sprintf('%s: %s', $e::class, $e->getMessage()));
+            $result['load_error'] = sprintf('%s: %s', $e::class, $e->getMessage());
+            $result['load_message'] = $e->getMessage();
+            $record['load_error'] = base64_encode($result['load_error']);
         } finally {
             restore_error_handler();
         }
         $record[isset($record['load_deprecations']) ? 'render_deprecations' : 'load_deprecations'] = array_map('base64_encode', $deprecations);
+        $result[isset($result['load_deprecations']) ? 'render_deprecations' : 'load_deprecations'] = $deprecations;
+        $problems = array_merge($problems, check_case($relative.' #'.$i, $exception, $case[3] ?? null, $deprecation, $result));
         $out[] = $record;
     }
+}
+
+// every fixture file is recorded (a false condition as a skipped record)
+$recorded = array_unique(array_column($out, 'file'));
+foreach ($files as $path) {
+    $relative = substr($path, strlen($fixtures) + 1);
+    if (!in_array($relative, $recorded, true)) {
+        $problems[] = sprintf('%s: not recorded', $relative);
+    }
+}
+if ($problems) {
+    fwrite(\STDERR, "PHP's results differ from the fixture declarations:\n".implode("\n", $problems)."\n");
+    exit(1);
 }
 
 echo "[\n", implode(",\n", array_map(fn ($r) => json_encode($r, \JSON_UNESCAPED_SLASHES | \JSON_THROW_ON_ERROR), $out)), "\n]\n";
