@@ -1,18 +1,48 @@
 //! Loader/ChainTest.php at twig/twig 8c737079b726af72ff8ef3c595be9f6a810ea1ef.
 //! Names and assertions are PHPUnit's. `testExists` counts the calls the
 //! PHPUnit mocks expect with a loader that records them.
-//! `testGetSourceContext` needs `FilesystemLoader` and is not here yet.
+//! `__DIR__` is `tests/data/twig/tests/Loader`, where upstream's fixtures
+//! are.
 //!
 //! Upstream: twig/twig tests/Loader/ChainTest.php
 
 use std::cell::Cell;
 use std::rc::Rc;
 
-use twig::loader::{ArrayLoader, ChainLoader, Loader};
+use twig::loader::{ArrayLoader, ChainLoader, FilesystemLoader, Loader};
 use twig::{Error, ErrorKind, Source};
 
 fn array(templates: &[(&str, &str)]) -> Rc<dyn Loader> {
     Rc::new(ArrayLoader::new(templates.iter().copied()))
+}
+
+#[test]
+fn testGetSourceContext() {
+    let path = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/data/twig/tests/Loader/../Fixtures"
+    );
+    let loader = ChainLoader::new([
+        array(&[("foo", "bar")]),
+        array(&[("errors/index.html", "baz")]),
+        Rc::new(FilesystemLoader::new([path], None).unwrap()),
+    ]);
+
+    assert_eq!("foo", loader.get_source_context(b"foo").unwrap().name());
+    assert_eq!(b"", loader.get_source_context(b"foo").unwrap().path());
+
+    let source = loader.get_source_context(b"errors/index.html").unwrap();
+    assert_eq!("errors/index.html", source.name());
+    assert_eq!(b"", source.path());
+    assert_eq!(b"baz", source.code());
+
+    let source = loader.get_source_context(b"errors/base.html").unwrap();
+    assert_eq!("errors/base.html", source.name());
+    assert_eq!(
+        dunce::canonicalize(format!("{path}/errors/base.html")).unwrap(),
+        dunce::canonicalize(String::from_utf8_lossy(source.path()).as_ref()).unwrap()
+    );
+    assert_ne!(b"baz", source.code());
 }
 
 #[test]

@@ -14,9 +14,11 @@ use crate::template::CompiledTemplate;
 
 mod array_loader;
 mod chain_loader;
+mod filesystem_loader;
 
 pub use array_loader::ArrayLoader;
 pub use chain_loader::ChainLoader;
+pub use filesystem_loader::{FileSystem, FilesystemLoader, MAIN_NAMESPACE, NativeFileSystem};
 
 /// `LoaderInterface`: the sources of templates by name.
 pub trait Loader {
