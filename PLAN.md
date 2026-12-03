@@ -167,6 +167,9 @@ with `CommonMark` from pulldown-cmark, and league/html-to-markdown 5.1.1
 itself for `html_to_markdown` (HtmlConverterTest 33 of 34 with all 199
 recorded calls equal, CoerceTest 2; 90 of 91 filter vectors, the other a
 libxml/html5ever tree difference in its README).
+`php2rust-twig-html-extra` ports html-extra (13 tests, 1 n/a; 113 edge-case
+templates recorded from PHP, 1 known MIME-type difference) with
+symfony-rs's symfony-mime for `data_uri`.
 
 ### Phase 8: close out
 

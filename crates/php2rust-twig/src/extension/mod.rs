@@ -18,6 +18,7 @@ pub mod sandbox;
 pub mod sandbox_bridge;
 pub mod string_loader;
 
+use std::any::Any;
 use std::collections::HashMap;
 use std::rc::Rc;
 
@@ -72,6 +73,14 @@ pub trait Extension {
     /// The extension as a [`sandbox::SandboxExtension`]
     /// (`getExtension(SandboxExtension::class)`).
     fn sandbox(&self) -> Option<&sandbox::SandboxExtension> {
+        None
+    }
+
+    /// The extension as its Rust type, for a callable on the extension
+    /// object (`[$this, 'method']`) that reads the object's state: the
+    /// callable finds it with [`crate::Environment::extension`], then
+    /// `as_any()?.downcast_ref()`.
+    fn as_any(&self) -> Option<&dyn Any> {
         None
     }
 }

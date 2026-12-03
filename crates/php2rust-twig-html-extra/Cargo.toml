@@ -1,0 +1,37 @@
+[package]
+name = "php2rust-twig-html-extra"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Port of twig/html-extra: data_uri, html_classes, html_cva, html_attr, html_attr_merge and html_attr_type"
+# The tests build as one binary (tests/main.rs) instead of one per file:
+# one link and one set of build artifacts.
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"
+
+[lib]
+# Compiled templates name the callables' functions `::twig_html_extra::`.
+name = "twig_html_extra"
+
+[dependencies]
+php-value = { workspace = true }
+symfony-deprecation-contracts = { workspace = true }
+# MimeTypes, which data_uri guesses with (libmagic rules in safe Rust).
+symfony-mime = { workspace = true }
+twig = { package = "php2rust-twig", path = "../php2rust-twig" }
+
+[build-dependencies]
+php-value = { workspace = true }
+serde_json = "1.0.154"
+twig = { package = "php2rust-twig", path = "../php2rust-twig" }
+
+[dev-dependencies]
+serde_json = "1.0.154"
+symfony-deprecation-contracts = { workspace = true }
+
+[lints]
+workspace = true

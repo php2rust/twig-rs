@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/php2rust-twig", "crates/php2rust-twig-integration", "crates/php2rust-twig-markdown-extra"]
+members = ["crates/php2rust-twig", "crates/php2rust-twig-integration", "crates/php2rust-twig-markdown-extra", "crates/php2rust-twig-html-extra"]
 resolver = "3"
 
 # PHP behaviour crates from php2rust/compatibility-tools, pinned to a
@@ -14,6 +14,8 @@ php-iconv = { package = "php2rust-iconv", git = "https://github.com/php2rust/com
 # symfony/deprecation-contracts (`trigger_deprecation()`). One git source
 # for every port, so that one deprecation handler sees all of them.
 symfony-deprecation-contracts = { package = "php2rust-symfony-deprecation-contracts", git = "https://github.com/php2rust/symfony--symfony-rs", rev = "cf26f77ece03492a39487e31118eb1b267bddb56" }
+# symfony/mime (`MimeTypes`), for html-extra's `data_uri` filter.
+symfony-mime = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "cf26f77ece03492a39487e31118eb1b267bddb56" }
 # psr/container (PSR-11), for `ContainerRuntimeLoader`.
 psr-container = { git = "https://github.com/php2rust/php-fig--container-rs", rev = "8e7039d31a0a8ce9295390665121f313a2b88201" }
 
