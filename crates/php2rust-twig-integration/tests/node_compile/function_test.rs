@@ -8,9 +8,30 @@
 //! (`src/node_compile.rs`, the recorder's `NodeCompileExtension`). Injected
 //! values come from the `Call` in Rust.
 //!
+//! `testConstructor` checks the nodes and attributes the constructor
+//! keeps.
+//!
 //! Upstream: twig/twig tests/Node/Expression/FunctionTest.php
 
+use std::rc::Rc;
+
+use twig::node::expression::function;
+use twig::{Node, NodeClass, TwigCallable};
 #[test]
 fn testCompile() {
     super::assert_renders_as_in_php("FunctionTest/");
+}
+
+#[test]
+fn testConstructor() {
+    let args = Node::empty(0);
+    let node = function(
+        NodeClass::FunctionExpression,
+        Rc::new(TwigCallable::function("function", None)),
+        args.clone(),
+        1,
+    );
+
+    assert_eq!(super::str_attr(&node, "name"), b"function");
+    super::assert_child(&node, "arguments", &args);
 }

@@ -40,6 +40,7 @@ crates/php2rust-twig-integration/tests/node_compile/get_attr_test.rs	twig/twig	t
 crates/php2rust-twig-integration/tests/node_compile/if_test.rs	twig/twig	tests/Node/IfTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/node_compile/import_test.rs	twig/twig	tests/Node/ImportTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/node_compile/include_test.rs	twig/twig	tests/Node/IncludeTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig-integration/tests/node_compile/macro_reference_test.rs	twig/twig	tests/Node/Expression/MacroReferenceTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/node_compile/macro_test.rs	twig/twig	tests/Node/MacroTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/node_compile/macros_test.rs	twig/twig	tests/Node/MacrosTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/node_compile/mod_test.rs	twig/twig	tests/Node/Expression/Binary/ModTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
