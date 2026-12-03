@@ -1,15 +1,15 @@
 upstream file	status	notes
-src/Cache/CacheInterface.php	reviewed_with_findings	No matching cache contract; see AUDIT.md
-src/Cache/RemovableCacheInterface.php	reviewed_with_findings	No matching removable cache contract; see AUDIT.md
-src/Cache/ChainCache.php	reviewed_with_findings	Ordered lookup and write/remove fanout unported; see AUDIT.md
-src/Cache/FilesystemCache.php	reviewed_with_findings	Filesystem cache and bytecode invalidation have no documented runtime equivalent; see AUDIT.md
-src/Cache/ReadOnlyFilesystemCache.php	reviewed_with_findings	Read-only filesystem cache contract unported; see AUDIT.md
-src/Cache/NullCache.php	reviewed_with_findings	Null cache public contract unported; see AUDIT.md
+src/Cache/CacheInterface.php	n/a	T031 (DECISIONS.md): excluded. No matching cache contract; see AUDIT.md
+src/Cache/RemovableCacheInterface.php	n/a	T031 (DECISIONS.md): excluded. No matching removable cache contract; see AUDIT.md
+src/Cache/ChainCache.php	n/a	T031 (DECISIONS.md): excluded. Ordered lookup and write/remove fanout unported; see AUDIT.md
+src/Cache/FilesystemCache.php	n/a	T031 (DECISIONS.md): excluded. Filesystem cache and bytecode invalidation have no documented runtime equivalent; see AUDIT.md
+src/Cache/ReadOnlyFilesystemCache.php	n/a	T031 (DECISIONS.md): excluded. Read-only filesystem cache contract unported; see AUDIT.md
+src/Cache/NullCache.php	n/a	T031 (DECISIONS.md): excluded. Null cache public contract unported; see AUDIT.md
 src/Loader/ChainLoader.php	reviewed_with_findings	Ordered loader composition and cache/error behavior unported; see AUDIT.md
 src/Loader/FilesystemLoader.php	reviewed_with_findings	Filesystem loader and path behavior need build-time or runtime equivalent; see AUDIT.md
 src/BlockChain.php	reviewed_with_findings	No equivalent found; dynamic lineage ownership and sandbox behavior require tests
-src/ExpressionParser.php	reviewed_with_findings	Legacy parser facade and deprecations distinct from modern parser machinery
-src/OperatorPrecedenceChange.php	reviewed_with_findings	Legacy constructor deprecation missing despite related precedence data
+src/ExpressionParser.php	n/a	T037 (DECISIONS.md): excluded. Legacy parser facade and deprecations distinct from modern parser machinery
+src/OperatorPrecedenceChange.php	n/a	T037 (DECISIONS.md): excluded. Legacy constructor deprecation missing despite related precedence data
 src/Node/NameDeprecation.php	reviewed_with_findings	Node module explicitly does not track deprecated names
 src/Extension/GlobalsInterface.php	reviewed_with_findings	Related extension globals exist; compare merge and mutation semantics
 src/Extension/LastModifiedExtensionInterface.php	reviewed_with_findings	Extension timestamp cache invalidation has no documented cache equivalent
@@ -55,6 +55,6 @@ src/Profiler/Dumper/BlackfireDumper.php	reviewed_with_findings	Blackfire edge ag
 src/Profiler/Dumper/HtmlDumper.php	reviewed_with_findings	Escaped HTML profile rendering not found
 src/Profiler/Dumper/TextDumper.php	reviewed_with_findings	Text profile rendering not found
 src/Resources/core.php	reviewed_with_findings	Legacy function warnings and caller-source sandbox resolution have no mapped wrappers; underlying runtime coverage varies
-src/Resources/debug.php	reviewed_with_findings	Legacy twig_var_dump warning and delegation not represented by modern runtime entry point
-src/Resources/escaper.php	reviewed_with_findings	Raw escape and safety wrappers each emit legacy deprecation
-src/Resources/string_loader.php	reviewed_with_findings	Legacy wrapper emits warning and delegates to runtime string loader
+src/Resources/debug.php	n/a	T037 (DECISIONS.md): excluded. Legacy twig_var_dump warning and delegation not represented by modern runtime entry point
+src/Resources/escaper.php	n/a	T037 (DECISIONS.md): excluded. Raw escape and safety wrappers each emit legacy deprecation
+src/Resources/string_loader.php	n/a	T037 (DECISIONS.md): excluded. Legacy wrapper emits warning and delegates to runtime string loader

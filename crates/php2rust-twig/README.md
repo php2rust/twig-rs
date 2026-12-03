@@ -74,12 +74,17 @@ a gap in the PHP behaviour crates.
 
 | Area | PHP | This port | Why |
 |---|---|---|---|
-| `template_from_string()` (StringLoaderExtension) | Compiles any string at run time | A string literal passed to it, or set to a variable with `{% set %}` in the same template and then passed, is compiled at build time (`compile_set()`); any other string gives a runtime error (owner's choice, 26 Nov) | Templates are compiled to Rust ahead of time; a second engine (an interpreter) would duplicate the compiler |
+| `template_from_string()` (StringLoaderExtension) | Compiles any string at run time | A string literal passed to it, or set to a variable with `{% set %}` in the same template and then passed, is compiled at build time (`compile_set()`); any other string gives a runtime error | Decision T035 (`DECISIONS.md`): templates are compiled to Rust ahead of time; a second engine (an interpreter) would duplicate the compiler |
 | `dump()` (DebugExtension) | `var_dump()` of any value | Objects are refused (a logic error) | php2rust-value's `var_dump()` has no object handles (`#3`) or property visibility |
-| `convert_encoding` | glibc's `iconv()`, any charset | UTF-8, UTF-16/32, UCS-2, ASCII, Latin-1, Latin-9, Windows-1252, ISO-2022-JP (php2rust-iconv); other charsets are a logic error | Only these charsets are checked against glibc's answers |
-| `createTemplate()` | Compiles any string at run time | Loads a string compiled at build time (`compile_set_with()`); any other string gives a runtime error | As `template_from_string()` |
+| `convert_encoding` | glibc's `iconv()`, any charset | UTF-8, UTF-16/32, UCS-2, ASCII, Latin-1, Latin-9, Windows-1252, ISO-2022-JP (php2rust-iconv); other charsets are a logic error | Only these charsets are checked against glibc's answers; decision T036 |
+| `createTemplate()` | Compiles any string at run time | Loads a string compiled at build time (`compile_set_with()`); any other string gives a runtime error | As `template_from_string()` (T035) |
 | Callable strings (`sort("strnatcasecmp")` and the other arrow filters, deprecated since Twig 3.15) | Any PHP function | `strnatcmp`, `strnatcasecmp`, `strtoupper`, `strtolower`, `trim`, `intval`, `is_string`, `is_int`; others are not callable | There is no PHP function table; php2rust-value could hold one later |
 | Sandbox string coercion of custom callables | `CallableParameters::isStringCoercionSafe()` reflects each parameter's type | A custom callable's parameter is unsafe (its `__toString()` is checked) unless declared `Parameter::coercion_safe()`; the core, debug and string loader callables match PHP (`tests/callable_parameters.rs`) | No PHP reflection; the conservative default can refuse a `__toString()` PHP would skip, never the reverse |
+| Charset | Any charset `mbstring`/`iconv` handle (escaper, `length`, `random`, `reverse`) | UTF-8 | Decision T036: an encoding crate is added when an application needs another charset |
+| Loaders and cache | `FilesystemLoader`, `ChainLoader`, a cache of compiled PHP classes | Templates compiled into the binary; no runtime cache | Decision T031: the build-time resolver keeps PHP's name and path rules (Phase 6); the PHP class cache does not apply |
+| Output | `display()`, `stream()`, `flush` and yield-based streaming | Render collects the output into one buffer; `flush` emits nothing | Decision T019: a streaming API is added if the HTTP layer needs one |
+| Extensibility | PHP subclasses of nodes and parsers, reflection helpers, `#[AsTwig*]` discovery, `twig_*` legacy functions | Typed Rust registrations; closed node and parser types | Decisions T037 and T032: discovery metadata is generated at conversion time |
+| Profiler | `ProfilerExtension` and its dumpers | None | Decision T034: ported with the Symfony web profiler |
 | Traversables | A generator is read only as far as needed (destructuring stops early) | `PhpObject::traverse()` reads all items | php2rust-value's objects give their items as one list |
 
 Vectors: `scripts/record.sh twig-lexer` runs
