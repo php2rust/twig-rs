@@ -60,11 +60,13 @@ fn callable_attr(node: &Node, name: &str) -> Option<Rc<TwigCallable>> {
 /// `isFilterAlwaysAllowedInSandbox()` and the function and test ones.
 fn callable_always_allowed(
     node: &Node,
-    lookup: impl Fn(&[u8]) -> Option<Rc<TwigCallable>>,
-) -> bool {
-    callable_attr(node, "twig_callable")
-        .or_else(|| lookup(&name_of(node)))
-        .is_some_and(|c| c.is_always_allowed_in_sandbox())
+    lookup: impl Fn(&[u8]) -> Result<Option<Rc<TwigCallable>>, Error>,
+) -> Result<bool, Error> {
+    let callable = match callable_attr(node, "twig_callable") {
+        Some(callable) => Some(callable),
+        None => lookup(&name_of(node))?,
+    };
+    Ok(callable.is_some_and(|c| c.is_always_allowed_in_sandbox()))
 }
 
 /// `getStringCoercedChildNames()` of a node that implements
@@ -260,14 +262,14 @@ impl NodeVisitor for SandboxNodeVisitor {
             if let Some(tag) = truthy_tag(&node)
                 && !has(&self.tags, tag.as_bytes())
                 && !env
-                    .token_parser(tag.as_bytes())
+                    .token_parser(tag.as_bytes())?
                     .is_some_and(|p| p.is_always_allowed_in_sandbox())
             {
                 add(&mut self.tags, tag.as_bytes(), line);
             }
             if class.is_a(C::FilterExpression) {
                 let name = name_of(&node);
-                if !has(&self.filters, &name) && !callable_always_allowed(&node, |n| env.filter(n))
+                if !has(&self.filters, &name) && !callable_always_allowed(&node, |n| env.filter(n))?
                 {
                     add(&mut self.filters, &name, line);
                 }
@@ -275,14 +277,14 @@ impl NodeVisitor for SandboxNodeVisitor {
             if class.is_a(C::FunctionExpression) {
                 let name = name_of(&node);
                 if !has(&self.functions, &name)
-                    && !callable_always_allowed(&node, |n| env.function(n))
+                    && !callable_always_allowed(&node, |n| env.function(n))?
                 {
                     add(&mut self.functions, &name, line);
                 }
             }
             if class.is_a(C::TestExpression) {
                 let name = name_of(&node);
-                if !has(&self.tests, &name) && !callable_always_allowed(&node, |n| env.test(n)) {
+                if !has(&self.tests, &name) && !callable_always_allowed(&node, |n| env.test(n))? {
                     add(&mut self.tests, &name, line);
                 }
             }
@@ -292,9 +294,11 @@ impl NodeVisitor for SandboxNodeVisitor {
                 .attr("sandboxed_function_name")
                 .and_then(|a| a.to_php_string())
                 && !has(&self.functions, &name)
-                && !callable_attr(&node, "sandboxed_function")
-                    .or_else(|| env.function(&name))
-                    .is_some_and(|c| c.is_always_allowed_in_sandbox())
+                && !match callable_attr(&node, "sandboxed_function") {
+                    Some(callable) => Some(callable),
+                    None => env.function(&name)?,
+                }
+                .is_some_and(|c| c.is_always_allowed_in_sandbox())
             {
                 add(&mut self.functions, &name, line);
             }
@@ -302,7 +306,7 @@ impl NodeVisitor for SandboxNodeVisitor {
             if class.is_a(C::RangeBinary)
                 && !has(&self.functions, b"range")
                 && !env
-                    .function(b"range")
+                    .function(b"range")?
                     .is_some_and(|c| c.is_always_allowed_in_sandbox())
             {
                 add(&mut self.functions, b"range", line);

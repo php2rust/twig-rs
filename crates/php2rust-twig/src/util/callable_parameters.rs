@@ -41,13 +41,17 @@ pub fn from_node(node: &Node, env: &Environment) -> Option<Vec<Parameter>> {
         c
     } else {
         let name = node.attr("name")?.to_php_string()?;
-        if filter {
-            env.filter(&name)?
+        // A legacy node without its callable. The parser looked the name
+        // up already, so an undefined-callable callback's error stopped
+        // the parse there; here an error counts as not found.
+        let found = if filter {
+            env.filter(&name)
         } else if function {
-            env.function(&name)?
+            env.function(&name)
         } else {
-            env.test(&name)?
-        }
+            env.test(&name)
+        };
+        found.ok().flatten()?
     };
     of_callable(&callable)
 }

@@ -241,14 +241,17 @@ impl TokenParser for TextTag {
 
 /// A callback that gives `callable` for `name` the first time only
 /// (upstream's `$callbackCalled`), then `false`.
-fn once(name: &'static [u8], callable: TwigCallable) -> impl Fn(&[u8]) -> Option<TwigCallable> {
+fn once(
+    name: &'static [u8],
+    callable: TwigCallable,
+) -> impl Fn(&[u8]) -> Result<Option<TwigCallable>, Error> {
     let called = Cell::new(false);
     move |requested| {
         if called.get() || requested != name {
-            return None;
+            return Ok(None);
         }
         called.set(true);
-        Some(callable.clone())
+        Ok(Some(callable.clone()))
     }
 }
 

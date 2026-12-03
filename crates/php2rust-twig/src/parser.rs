@@ -286,7 +286,7 @@ impl<'env> Parser<'env> {
                         return Ok(finish(rv));
                     }
                     let tag = token.value_bytes();
-                    let Some(subparser) = self.env.token_parser(&tag) else {
+                    let Some(subparser) = self.env.token_parser(&tag)? else {
                         let source = Some(self.stream().source_context().clone());
                         let mut e;
                         if let Some(test) = &test {
@@ -583,7 +583,7 @@ impl<'env> Parser<'env> {
 
     /// `getFunction()`.
     pub fn get_function(&self, name: &[u8], line: i64) -> Result<Rc<TwigCallable>, Error> {
-        let Some(function) = self.env.function(name) else {
+        let Some(function) = self.env.function(name)? else {
             if self.should_ignore_unknown_twig_callables() {
                 return Ok(Rc::new(TwigCallable::function(name, Some("{closure}"))));
             }
@@ -597,7 +597,7 @@ impl<'env> Parser<'env> {
 
     /// `getFilter()`.
     pub fn get_filter(&self, name: &[u8], line: i64) -> Result<Rc<TwigCallable>, Error> {
-        let Some(filter) = self.env.filter(name) else {
+        let Some(filter) = self.env.filter(name)? else {
             if self.should_ignore_unknown_twig_callables() {
                 return Ok(Rc::new(TwigCallable::filter(name, Some("{closure}"))));
             }
@@ -615,11 +615,11 @@ impl<'env> Parser<'env> {
         let test = if self.stream().test(TokenType::Name) {
             name.push(b' ');
             name.extend_from_slice(&self.current_token().value_bytes());
-            let test = self.env.test(&name);
+            let test = self.env.test(&name)?;
             self.stream_mut().next()?;
             test
         } else {
-            self.env.test(&name)
+            self.env.test(&name)?
         };
         let Some(test) = test else {
             if self.should_ignore_unknown_twig_callables() {

@@ -80,13 +80,16 @@ impl SafeAnalysisNodeVisitor {
         if let Some(Attr::Callable(c)) = node.attr("twig_callable") {
             return Some(c);
         }
-        // legacy
+        // legacy. The parser looked the name up already, so an
+        // undefined-callable callback's error stopped the parse there; here
+        // an error counts as not found.
         let name = node.attr_bytes("name")?;
-        if filter {
+        let found = if filter {
             env.filter(&name)
         } else {
             env.function(&name)
-        }
+        };
+        found.ok().flatten()
     }
 }
 

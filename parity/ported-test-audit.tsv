@@ -579,3 +579,4 @@
 "tests/TokenStreamTest.php"	"TokenStreamTest::testNext"	"crates/php2rust-twig/tests/token_stream_test.rs::testNext"	"reviewed"	"Templates and assertions as upstream"
 "tests/SourceTest.php"	"SourceTest::testGetColumn"	"crates/php2rust-twig/tests/source_test.rs::testGetColumn"	"reviewed"	"the getColumn(-1) null assertion cannot be written: the offset is a usize"
 "tests/Util/DeprecationCollectorTest.php"	"DeprecationCollectorTest::testCollect"	"crates/php2rust-twig/tests/deprecation_collector_test.rs::testCollect"	"reviewed"	"Templates and assertions as upstream"
+"tests/TokenParser/GuardTokenParserTest.php"	"GuardTokenParserTest::testUndefinedHandlers"	"crates/php2rust-twig/tests/guard_token_parser_test.rs::testUndefinedHandlers"	"reviewed"	"the callback returns the SyntaxError the PHP callback throws"
