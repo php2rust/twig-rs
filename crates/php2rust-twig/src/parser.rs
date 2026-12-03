@@ -205,7 +205,7 @@ impl<'env> Parser<'env> {
             traits,
             embedded,
             self.stream().source_context(),
-        );
+        )?;
 
         let node = match self.visitors.as_mut() {
             Some(visitors) => node_visitor::traverse(self.env, visitors, node)?,

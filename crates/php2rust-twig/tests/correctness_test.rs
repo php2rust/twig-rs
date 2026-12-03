@@ -35,7 +35,8 @@ fn traverse(input: Node) -> Result<Node, twig::Error> {
         Node::empty(0),
         Node::empty(0),
         &source,
-    );
+    )
+    .unwrap();
     let env = Environment::default();
     let mut visitors: Vec<Box<dyn NodeVisitor>> = vec![Box::new(CorrectnessNodeVisitor::default())];
     let module = node_visitor::traverse(&env, &mut visitors, module)?;

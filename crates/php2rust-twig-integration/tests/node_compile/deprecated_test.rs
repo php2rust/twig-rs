@@ -7,9 +7,22 @@
 //! The `node_compile_deprecations` set records each deprecation after the
 //! output.
 //!
+//! `testConstructor` checks the nodes and attributes the constructor
+//! keeps.
+//!
 //! Upstream: twig/twig tests/Node/DeprecatedTest.php
 
+use twig::node::expression::constant;
+use twig::node::statement::deprecated;
 #[test]
 fn testCompile() {
     super::assert_renders_as_in_php("DeprecatedTest/");
+}
+
+#[test]
+fn testConstructor() {
+    let expr = constant("foo", 1);
+    let node = deprecated(expr.clone(), 1);
+
+    super::assert_child(&node, "expr", &expr);
 }

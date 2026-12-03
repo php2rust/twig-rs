@@ -189,6 +189,24 @@ pub fn template_variable(name: Attr, lineno: i64) -> Result<Node, Error> {
     temp_name(NodeClass::TemplateVariable, name, lineno)
 }
 
+/// `new AssignTemplateVariable($var, $global)`, deprecated since Twig
+/// 3.29; `var` is a `TemplateVariable`.
+#[must_use]
+pub fn assign_template_variable(var: Node, global: bool) -> Node {
+    trigger_deprecation(
+        b"twig/twig",
+        b"3.29",
+        br#"The "Twig\Node\Expression\Variable\AssignTemplateVariable" class is deprecated, use "Twig\Node\Expression\Variable\AssignMacroVariable" instead."#,
+    );
+    let lineno = var.line();
+    Node::new(
+        NodeClass::AssignTemplateVariable,
+        named(vec![("var", var)]),
+        vec![("global", Attr::Bool(global))],
+        lineno,
+    )
+}
+
 /// `new AssignMacroVariable($var, $global)`.
 #[must_use]
 pub fn assign_macro_variable(var: Node, global: bool) -> Node {

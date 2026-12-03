@@ -712,7 +712,9 @@
    "ContextVariableTest/always_defined_non_strict": "{{ foo ?: 'd' }}{% set foo = 'F' %}{{ foo ?: 'd' }}",
    "ContextVariableTest/is_defined_test_non_strict": "{{ foo is defined ? 'y' : 'n' }}{% set foo = null %}{{ foo is defined ? 'y' : 'n' }}",
    "ContextVariableTest/is_defined_test_always_defined_non_strict": "{% set foo = 'F' %}{{ foo is defined ? 'y' : 'n' }}",
-   "PrintTest/4": "{% set foo = nc_object() %}{{ foo.items() }}"
+   "PrintTest/4": "{% set foo = nc_object() %}{{ foo.items() }}",
+   "ModuleTest/evil' . print('BAD-EOL') . '.twig": "{% block existing %}ok{% endblock %}",
+   "ModuleTest/use_evil": "{% use \"ModuleTest/evil' . print('BAD-EOL') . '.twig\" with absent_block as alias %}"
   }
  },
  {
