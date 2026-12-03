@@ -1,7 +1,7 @@
 # twig/markdown-extra at 8a8e3c28ed17b03ed4965b2e265a018d61f00ba5: upstream test	method	status	rust test
-Tests/FunctionalTest.php	FunctionalTest::testMarkdown	pending	
-Tests/FunctionalTest.php	FunctionalTest::testMarkdownToHtmlIsNotSafeInJsContext	pending	
-Tests/FunctionalTest.php	FunctionalTest::testStripsCommonIndentation	pending	
-Tests/IntegrationTest.php	IntegrationTest::testIntegration	pending	
-Tests/IntegrationTest.php	IntegrationTest::testLegacyIntegration	pending	
-Tests/LegacyFunctionsTest.php	LegacyFunctionsTest::testHtmlToMarkdown	pending	
+Tests/FunctionalTest.php	FunctionalTest::testMarkdown	ported	crates/php2rust-twig-markdown-extra/tests/functional_test.rs::testMarkdown
+Tests/FunctionalTest.php	FunctionalTest::testMarkdownToHtmlIsNotSafeInJsContext	ported	crates/php2rust-twig-markdown-extra/tests/functional_test.rs::testMarkdownToHtmlIsNotSafeInJsContext
+Tests/FunctionalTest.php	FunctionalTest::testStripsCommonIndentation	ported	crates/php2rust-twig-markdown-extra/tests/functional_test.rs::testStripsCommonIndentation
+Tests/IntegrationTest.php	IntegrationTest::testIntegration	ported	crates/php2rust-twig-markdown-extra/tests/integration_test.rs::testIntegration
+Tests/IntegrationTest.php	IntegrationTest::testLegacyIntegration	n/a: the package has no .legacy.test fixture, so the data provider is empty	
+Tests/LegacyFunctionsTest.php	LegacyFunctionsTest::testHtmlToMarkdown	ported	crates/php2rust-twig-markdown-extra/tests/legacy_functions_test.rs::testHtmlToMarkdown

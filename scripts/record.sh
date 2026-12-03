@@ -7,6 +7,7 @@
 #   scripts/record.sh twig-integration         crates/php2rust-twig-integration/tests/data/integration.json (the integration fixtures run by real Twig)
 #   scripts/record.sh twig-callable-parameters crates/php2rust-twig/tests/data/callable_parameters.json (the sandbox's view of the core callables' parameters)
 #   scripts/record.sh twig-findings            crates/php2rust-twig-integration/tests/data/findings.json (Twig's behavior in the scenarios of the PLAN.md findings)
+#   scripts/record.sh twig-markdown-extra      crates/php2rust-twig-markdown-extra/tests/data/markdown_extra.json (league/html-to-markdown's HtmlConverterTest, MarkdownExtension::htmlToMarkdown() and the markdown-extra fixtures)
 #   scripts/record.sh all
 #
 # Run scripts/fetch-upstream.sh first: the recorders load twig/twig and
@@ -50,6 +51,7 @@ twig_parser() {
 twig_integration() { record "$integration/integration.json" twig_integration.php; }
 twig_callable_parameters() { record "$twig/callable_parameters.json" twig_callable_parameters.php; }
 twig_findings() { record "$integration/findings.json" twig_findings.php; }
+twig_markdown_extra() { record crates/php2rust-twig-markdown-extra/tests/data/markdown_extra.json twig_markdown_extra.php; }
 
 case "${1:-}" in
     twig-lexer) twig_lexer ;;
@@ -57,6 +59,7 @@ case "${1:-}" in
     twig-integration) twig_integration ;;
     twig-callable-parameters) twig_callable_parameters ;;
     twig-findings) twig_findings ;;
-    all) twig_lexer; twig_parser; twig_integration; twig_callable_parameters; twig_findings ;;
-    *) echo "usage: scripts/record.sh twig-lexer|twig-parser|twig-integration|twig-callable-parameters|twig-findings|all" >&2; exit 2 ;;
+    twig-markdown-extra) twig_markdown_extra ;;
+    all) twig_lexer; twig_parser; twig_integration; twig_callable_parameters; twig_findings; twig_markdown_extra ;;
+    *) echo "usage: scripts/record.sh twig-lexer|twig-parser|twig-integration|twig-callable-parameters|twig-findings|twig-markdown-extra|all" >&2; exit 2 ;;
 esac

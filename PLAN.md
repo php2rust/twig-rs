@@ -162,6 +162,12 @@ with it; check the safety boundaries the audit lists (Markdown and CSS
 output stay unsafe in JavaScript context, HTML attribute escaping and
 merge rules, bounded Intl formatter caches).
 
+Progress: `php2rust-twig-markdown-extra` ports markdown-extra (5 tests, 1 n/a)
+with `CommonMark` from pulldown-cmark, and league/html-to-markdown 5.1.1
+itself for `html_to_markdown` (HtmlConverterTest 33 of 34 with all 199
+recorded calls equal, CoerceTest 2; 90 of 91 filter vectors, the other a
+libxml/html5ever tree difference in its README).
+
 ### Phase 8: close out
 
 Re-run every upstream-mapped test and the PHP oracle, reconcile each

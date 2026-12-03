@@ -4,3 +4,6 @@
 # php-src is not fetched: PHP behaviour comes only from the oracle and
 # PHP's documentation.
 symfony/deprecation-contracts	https://github.com/symfony/deprecation-contracts.git	f3202fa1b5097b0af062dc978b32ecf63404e31d
+# league/html-to-markdown 5.1.1, the HtmlConverter that twig/markdown-extra's
+# html_to_markdown filter uses (php2rust-twig-markdown-extra ports it).
+league/html-to-markdown	https://github.com/thephpleague/html-to-markdown.git	0b4066eede55c48f38bcee4fb8f0aa85654390fd
