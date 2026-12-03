@@ -28,7 +28,7 @@ weaker than it looks, **A** API or compatibility boundary.
 | ID | Sev | Finding | AUDIT.md section | Status |
 | --- | --- | --- | --- | --- |
 | T001 | S | `MacroNamespace::get_declared`/`call` skip the defining template's sandbox policy check that PHP `getDeclared()` does | Mapped source comparison | fixed in PR #11 |
-| T002 | S | `EscapeFilter` always selects the built-in escaper; a custom escaper callable (`template_escaper` false) is ignored | Mapped source comparison | open |
+| T002 | S | `EscapeFilter` always selects the built-in escaper; a custom escaper callable (`template_escaper` false) is ignored | Mapped source comparison | fixed in PR #12 |
 | T003 | S | `SandboxStateChangeTest` (16), sandbox bridge (10), sandbox deprecations (5), visitor (4) pending: re-entry, pre-warmed parent/include/macro paths unproven | Pending security regressions | open |
 | T004 | S | Legacy sandbox tests replace PHP's self-referencing `recursion` array with a finite copy; recursive arrays unproven | Further test and exclusion review | open |
 | T005 | S | Legacy core wrappers (sort/filter/map/reduce/column, arrow checks) are absent; their sandbox regressions are unported | Escaper runtime test review | open |

@@ -499,7 +499,7 @@ tests/Node/Expression/ConditionalTest.php	ConditionalTest::testCompile	pending
 tests/Node/Expression/ConditionalTest.php	ConditionalTest::testConstructor	pending	
 tests/Node/Expression/ConstantTest.php	ConstantTest::testCompile	pending	
 tests/Node/Expression/ConstantTest.php	ConstantTest::testConstructor	pending	
-tests/Node/Expression/Filter/EscapeTest.php	EscapeTest::testCompile	pending	
+tests/Node/Expression/Filter/EscapeTest.php	EscapeTest::testCompile	ported	crates/php2rust-twig/tests/escape_test.rs::testCompile
 tests/Node/Expression/Filter/RawTest.php	RawTest::testCompile	pending	
 tests/Node/Expression/Filter/RawTest.php	RawTest::testConstructor	pending	
 tests/Node/Expression/FilterTest.php	FilterTest::testCompile	pending	

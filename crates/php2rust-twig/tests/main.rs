@@ -14,6 +14,7 @@
 mod block_token_parser_test;
 mod callable_parameters;
 mod correctness_test;
+mod escape_test;
 mod expression_parser_test;
 mod file_extension_escaping_strategy_test;
 mod lexer_test;
