@@ -44,7 +44,7 @@ weaker than it looks, **A** API or compatibility boundary.
 | T018 | B | File-extension escaping uses Linux basename rules on every platform | Mapped source comparison | open |
 | T019 | B | `flush` emits nothing; display/stream APIs absent; output is one byte buffer | Mapped source comparison | open |
 | T020 | E | Integration harness: a pending ID passes on any failure (including a panic), missing pending IDs pass, compile-error path does not compare recorded deprecations (4 fixtures affected) | Integration harness observations | fixed in PR #18 |
-| T021 | E | Recorder stores PHP's observed result and does not check it against fixture `--EXPECT--`/`--EXCEPTION--`; invalid fixtures are skipped silently | Integration harness observations | open |
+| T021 | E | Recorder stores PHP's observed result and does not check it against fixture `--EXPECT--`/`--EXCEPTION--`; invalid fixtures are skipped silently | Integration harness observations | fixed in PR #19 |
 | T022 | E | Ported tests that substitute assertions (node representations for object equality, parse for render, buffered for streamed render, containment for exact deprecation sequences) | Further test and exclusion review | open |
 | T023 | E | Vacuous assertions inherited from upstream (`testForVarOptimizer`, `testIfSandBoxIsDisabledAfterSyntaxError`, syntax-error update test) | Initial test comparisons; Escaper runtime test review | open |
 | T030 | A | No `BlockChain` | Initial unmapped source review; Block chain test review | open |
