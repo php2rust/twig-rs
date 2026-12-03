@@ -350,6 +350,8 @@ impl Environment {
             if let Value::Object(o) = name
                 && let Some(wrapper) = o.downcast_ref::<TemplateWrapper>()
             {
+                // `load($wrapper)`: `unwrap($this)` checks the owner
+                wrapper.unwrap_template(self)?;
                 return Ok(wrapper.clone());
             }
             let name = string_argument(name)?;
