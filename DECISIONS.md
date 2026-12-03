@@ -240,3 +240,26 @@ Ledger conventions:
     when the feature is off.
   - **No profiler:** Rely on external Rust profilers. This costs nothing,
     but there is nothing for the Symfony web profiler to show.
+
+## T018: file-extension escaping basename rules
+
+- **Date:** 2026-12-03.
+- **Decision:** Keep Linux basename rules on every platform. The
+  file-extension escaping strategy splits a template name on `/` only,
+  as PHP's `pathinfo()` does on Linux, also when the port runs on
+  Windows. This is a known difference from PHP on Windows.
+- **Why:** Template names are logical names, not file paths, and the
+  compiled templates must choose the same strategy wherever the binary
+  is built or run. PHP's result depends on the host (`\` is also a
+  separator on Windows), which a port should not copy into its output.
+- **Consequences:**
+  - `FileExtensionEscapingStrategyTest::testGuess` stays ported (all
+    17 cases, which use `/`).
+  - The README lists the difference: on Windows, PHP reads a name with
+    `\` (`foo\bar.js`) by its last `\` part, the port by the whole
+    name.
+- **Other options for a future refactor:**
+  - **Windows basename rules on Windows:** Split on `\` as well when
+    the port runs on Windows, as PHP does. This matches PHP on each
+    host, but the same template can then compile to a different
+    escaping strategy depending on where it is built.
