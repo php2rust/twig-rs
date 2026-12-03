@@ -368,8 +368,14 @@ pub fn macro_node(
     ))
 }
 
-/// `new MacrosNode($macros)`.
+/// `new MacrosNode($macros)`: every child is a `MacroNode`.
 pub fn macros(macros: Vec<(Key, Node)>) -> Result<Node, Error> {
+    if let Some((name, macro_node)) = macros.iter().find(|(_, n)| !n.is(NodeClass::MacroNode)) {
+        return Err(Error::invalid_argument(format!(
+            r#"Using "{}" for the macro "{name}" of "Twig\Node\MacrosNode" is not supported. You must pass a "Twig\Node\MacroNode" instance."#,
+            macro_node.class().php_class()
+        )));
+    }
     Ok(Node::new(NodeClass::MacrosNode, macros, Vec::new(), 0))
 }
 

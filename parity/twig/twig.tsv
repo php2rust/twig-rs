@@ -542,7 +542,7 @@ tests/Node/IncludeTest.php	IncludeTest::testConstructor	pending
 tests/Node/MacroTest.php	MacroTest::testCompile	pending	
 tests/Node/MacroTest.php	MacroTest::testConstructor	pending	
 tests/Node/MacrosTest.php	MacrosTest::testCompile	pending	
-tests/Node/MacrosTest.php	MacrosTest::testItRejectsNonMacroNodesAtConstruction	pending	
+tests/Node/MacrosTest.php	MacrosTest::testItRejectsNonMacroNodesAtConstruction	ported	crates/php2rust-twig/tests/macros_test.rs::testItRejectsNonMacroNodesAtConstruction
 tests/Node/MacrosTest.php	MacrosTest::testItRejectsReplacingAMacroWithANonMacroNode	ported	crates/php2rust-twig/tests/macros_test.rs::testItRejectsReplacingAMacroWithANonMacroNode
 tests/Node/ModuleTest.php	ModuleTest::testCompile	pending	
 tests/Node/ModuleTest.php	ModuleTest::testConstructor	pending	
