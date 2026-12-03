@@ -1,8 +1,8 @@
 # twig/html-extra at 7147611979df81edb78baf7d003860b72e335c3f: upstream file	classes	code lines	status	rust files
-Cva.php	Cva	50	pending	
-HtmlAttr/AttributeValueInterface.php	AttributeValueInterface	5	pending	
-HtmlAttr/InlineStyle.php	InlineStyle	45	pending	
-HtmlAttr/MergeableInterface.php	MergeableInterface	6	pending	
-HtmlAttr/SeparatedTokenList.php	SeparatedTokenList	41	pending	
-HtmlExtension.php	HtmlExtension	193	pending	
-Resources/functions.php	-	6	pending	
+Cva.php	Cva	50	ported	crates/php2rust-twig-html-extra/src/cva.rs
+HtmlAttr/AttributeValueInterface.php	AttributeValueInterface	5	ported	crates/php2rust-twig-html-extra/src/html_attr.rs
+HtmlAttr/InlineStyle.php	InlineStyle	45	ported	crates/php2rust-twig-html-extra/src/html_attr.rs
+HtmlAttr/MergeableInterface.php	MergeableInterface	6	ported	crates/php2rust-twig-html-extra/src/html_attr.rs
+HtmlAttr/SeparatedTokenList.php	SeparatedTokenList	41	ported	crates/php2rust-twig-html-extra/src/html_attr.rs
+HtmlExtension.php	HtmlExtension	193	ported	crates/php2rust-twig-html-extra/src/callables.rs crates/php2rust-twig-html-extra/src/extension.rs crates/php2rust-twig-html-extra/src/runtime.rs
+Resources/functions.php	-	6	ported	crates/php2rust-twig-html-extra/src/functions.rs

@@ -7,3 +7,6 @@ symfony/deprecation-contracts	https://github.com/symfony/deprecation-contracts.g
 # league/html-to-markdown 5.1.1, the HtmlConverter that twig/markdown-extra's
 # html_to_markdown filter uses (php2rust-twig-markdown-extra ports it).
 league/html-to-markdown	https://github.com/thephpleague/html-to-markdown.git	0b4066eede55c48f38bcee4fb8f0aa85654390fd
+# symfony/mime v8.1.10, the MimeTypes that twig/html-extra's data_uri filter
+# guesses with (the recorder loads it; php2rust symfony-mime ports it).
+symfony/mime	https://github.com/symfony/mime.git	8d1232052c9cdef170ed9608b3147bca4f61ff69
