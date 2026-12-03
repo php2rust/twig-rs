@@ -243,6 +243,26 @@
             "grandparent.twig": "",
             "middle.twig": "Twig\\Error\\RuntimeError: An exception has been thrown during the rendering of a template (\"Twig\\Template::load(): Argument #1 ($template) must be of type Twig\\TemplateWrapper|array|string, null given, called in /work/upstream/twig/twig/src/Environment.php(434) : eval()'d code on line 42\") in \"middle.twig\" at line 1.",
             "caller.twig": "Twig\\Error\\RuntimeError: An exception has been thrown during the rendering of a template (\"Twig\\Template::load(): Argument #1 ($template) must be of type Twig\\TemplateWrapper|array|string, null given, called in /work/upstream/twig/twig/src/Environment.php(434) : eval()'d code on line 42\") in \"middle.twig\" at line 1."
+        },
+        "sandbox_bridge_content": {
+            "content": "<strong>x</strong>"
+        },
+        "sandbox_bridge": {
+            "safe": "<strong>Fabien</strong>",
+            "js": "\\u003Cstrong\\u003EFabien\\u003C\\/strong\\u003E",
+            "named": "<strong>Fabien</strong>",
+            "normalized": "<strong>Fabien</strong>"
+        },
+        "sandbox_bridge_lazy": {
+            "index": "trusted content"
+        },
+        "environment_runtime_loader": {
+            "func_array": "foo",
+            "func_array_default": "bar",
+            "func_array_named_args": "foo",
+            "func_string": "foo",
+            "func_string_default": "bar",
+            "func_string_named_args": "foo"
         }
     }
 }

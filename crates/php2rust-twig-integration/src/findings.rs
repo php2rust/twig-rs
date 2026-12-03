@@ -23,6 +23,35 @@ pub fn reset_evil_calls() {
     EVIL_CALLS.with(|c| c.set(0));
 }
 
+/// The class of [`EnvironmentTestRuntime`], for the runtime loaders.
+pub const ENVIRONMENT_TEST_RUNTIME: &str = "Twig\\Tests\\EnvironmentTest_Runtime";
+
+/// `EnvironmentTest_Runtime`.
+#[derive(Debug, Default)]
+pub struct EnvironmentTestRuntime;
+
+impl EnvironmentTestRuntime {
+    /// `fromRuntime($name = 'bar')`.
+    #[must_use]
+    #[expect(
+        clippy::wrong_self_convention,
+        clippy::unused_self,
+        reason = "upstream's instance method, called on the loaded runtime"
+    )]
+    pub fn from_runtime(&self, name: Option<Value>) -> Value {
+        name.unwrap_or_else(|| Value::from("bar"))
+    }
+}
+
+/// `[EnvironmentTest_Runtime::class, 'fromRuntime']`, on the runtime that
+/// the environment's runtime loaders give.
+pub fn from_runtime(call: &Call<'_>, arguments: Vec<Value>) -> R {
+    let runtime = call
+        .env
+        .runtime_of::<EnvironmentTestRuntime>(ENVIRONMENT_TEST_RUNTIME)?;
+    Ok(runtime.from_runtime(arguments.into_iter().next()))
+}
+
 /// `static function ($v) use (&$evilCalls) { ++$evilCalls; return $v; }`.
 #[expect(
     clippy::unnecessary_wraps,

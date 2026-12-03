@@ -32,6 +32,10 @@ use Twig\Node\Nodes;
 use Twig\Node\PrintNode;
 use Twig\NodeVisitor\NodeVisitorInterface;
 use Twig\Sandbox\SecurityPolicy;
+use Twig\Extension\SandboxBridgeExtension;
+use Twig\Runtime\SandboxBridgeRuntime;
+use Twig\RuntimeLoader\FactoryRuntimeLoader;
+use Twig\Sandbox\Sandbox;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
@@ -119,6 +123,9 @@ $templates = [
     '1_syntax_error_wrapper' => '{{ include("1_syntax_error", sandboxed: true) }}',
     '1_syntax_error' => '{% syntax error }}',
 ];
+// EnvironmentTest_Runtime (tests/EnvironmentTest.php), in its namespace
+eval('namespace Twig\Tests; class EnvironmentTest_Runtime { public function fromRuntime($name = "bar") { return $name; } }');
+
 set_error_handler(static fn (int $type) => \E_USER_DEPRECATED === $type);
 foreach (['1_syntax_error_wrapper_legacy', '1_syntax_error_wrapper'] as $name) {
     $twig = new Environment(new ArrayLoader($templates), ['debug' => true, 'cache' => false, 'autoescape' => false]);
@@ -156,6 +163,8 @@ final class FindingsExtension extends AbstractExtension
         return [
             new TwigFunction('calls', static fn () => ++self::$calls),
             new TwigFunction('boom', static function (): never { throw new \DomainException('kaboom'); }),
+            new TwigFunction('from_runtime_array', ['Twig\Tests\EnvironmentTest_Runtime', 'fromRuntime']),
+            new TwigFunction('from_runtime_string', 'Twig\Tests\EnvironmentTest_Runtime::fromRuntime'),
             new TwigFunction('evil', static function ($v) { ++self::$evilCalls; return $v; }),
         ];
     }
@@ -215,6 +224,24 @@ foreach ($sets as $set) {
     $twig->addExtension(new FindingsExtension());
     if ($set['sandbox'] ?? false) {
         $twig->addExtension(new SandboxExtension(new SecurityPolicy(), false));
+    }
+    if ($set['runtime_loader'] ?? false) {
+        // EnvironmentTest::testAddRuntimeLoader()
+        $twig->addRuntimeLoader(new FactoryRuntimeLoader([
+            \Twig\Tests\EnvironmentTest_Runtime::class => static fn () => new \Twig\Tests\EnvironmentTest_Runtime(),
+        ]));
+    }
+    if (isset($set['sandbox_bridge'])) {
+        // SandboxBridgeExtensionTest::createEnvironment(): the sandbox
+        // renders the templates of the set named by "sandbox_bridge"
+        $content = array_values(array_filter($sets, static fn ($s) => $s['name'] === $set['sandbox_bridge']))[0];
+        $sandboxEnvironment = new Environment(new ArrayLoader($content['templates']), ['autoescape' => false]);
+        $policy = new SecurityPolicy();
+        $policy->setStrict(true);
+        $twig->addExtension(new SandboxBridgeExtension());
+        $twig->addRuntimeLoader(new FactoryRuntimeLoader([
+            SandboxBridgeRuntime::class => static fn () => new SandboxBridgeRuntime(new Sandbox($sandboxEnvironment, $policy)),
+        ]));
     }
     foreach (array_keys($set['templates']) as $name) {
         FindingsExtension::$calls = 0;

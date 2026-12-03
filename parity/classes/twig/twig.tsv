@@ -54,7 +54,7 @@ src/Extension/LastModifiedExtensionInterface.php	LastModifiedExtensionInterface	
 src/Extension/OptimizerExtension.php	OptimizerExtension	13	ported	crates/php2rust-twig/src/extension/optimizer.rs
 src/Extension/ProfilerExtension.php	ProfilerExtension	28	pending	
 src/Extension/RuntimeExtensionInterface.php	RuntimeExtensionInterface	4	pending	
-src/Extension/SandboxBridgeExtension.php	SandboxBridgeExtension	20	pending	
+src/Extension/SandboxBridgeExtension.php	SandboxBridgeExtension	20	ported	crates/php2rust-twig/src/extension/sandbox_bridge.rs
 src/Extension/SandboxExtension.php	SandboxExtension	84	ported	crates/php2rust-twig/src/extension/sandbox.rs
 src/Extension/StagingExtension.php	StagingExtension	66	pending	
 src/Extension/StringLoaderExtension.php	StringLoaderExtension	17	ported	crates/php2rust-twig/src/extension/string_loader.rs crates/php2rust-twig/src/runtime/string_loader.rs
@@ -136,7 +136,7 @@ src/Node/Expression/FilterExpression.php	FilterExpression	58	ported	crates/php2r
 src/Node/Expression/FunctionExpression.php	FunctionExpression	61	ported	crates/php2rust-twig/src/node/expression.rs
 src/Node/Expression/FunctionNode/EnumCasesFunction.php	EnumCasesFunction	31	ported	crates/php2rust-twig/src/compiler.rs
 src/Node/Expression/FunctionNode/EnumFunction.php	EnumFunction	34	ported	crates/php2rust-twig/src/compiler.rs
-src/Node/Expression/FunctionNode/RenderSandboxedFunction.php	RenderSandboxedFunction	55	pending	
+src/Node/Expression/FunctionNode/RenderSandboxedFunction.php	RenderSandboxedFunction	55	ported	crates/php2rust-twig/src/compiler.rs
 src/Node/Expression/GetAttrExpression.php	GetAttrExpression	170	ported	crates/php2rust-twig/src/compiler.rs crates/php2rust-twig/src/node/expression.rs
 src/Node/Expression/InlinePrint.php	InlinePrint	18	ported	crates/php2rust-twig/src/compiler.rs
 src/Node/Expression/ListExpression.php	ListExpression	23	ported	crates/php2rust-twig/src/node/expression.rs
@@ -228,10 +228,10 @@ src/Resources/debug.php	-	7	pending
 src/Resources/escaper.php	-	19	pending	
 src/Resources/string_loader.php	-	8	pending	
 src/Runtime/EscaperRuntime.php	EscaperRuntime	205	ported	crates/php2rust-twig/src/runtime/escaper.rs
-src/Runtime/SandboxBridgeRuntime.php	SandboxBridgeRuntime	14	pending	
+src/Runtime/SandboxBridgeRuntime.php	SandboxBridgeRuntime	14	ported	crates/php2rust-twig/src/extension/sandbox_bridge.rs crates/php2rust-twig/src/runtime/sandbox_bridge.rs
 src/RuntimeLoader/ContainerRuntimeLoader.php	ContainerRuntimeLoader	13	pending	
-src/RuntimeLoader/FactoryRuntimeLoader.php	FactoryRuntimeLoader	16	pending	
-src/RuntimeLoader/RuntimeLoaderInterface.php	RuntimeLoaderInterface	5	pending	
+src/RuntimeLoader/FactoryRuntimeLoader.php	FactoryRuntimeLoader	16	ported	crates/php2rust-twig/src/runtime_loader.rs
+src/RuntimeLoader/RuntimeLoaderInterface.php	RuntimeLoaderInterface	5	ported	crates/php2rust-twig/src/runtime_loader.rs
 src/Sandbox/Sandbox.php	Sandbox	48	ported	crates/php2rust-twig/src/sandbox/sandbox.rs
 src/Sandbox/SandboxInterface.php	SandboxInterface	12	ported	crates/php2rust-twig/src/sandbox/sandbox.rs
 src/Sandbox/SecurityChecker.php	SecurityChecker	150	ported	crates/php2rust-twig/src/sandbox/security_checker.rs

@@ -426,3 +426,26 @@ fn testLoadReusesTheWrapperOfAnAlreadyLoadedTemplate() {
         &b.unwrap_template(&twig).unwrap()
     ));
 }
+
+/// The `environment_runtime_loader` set (recorded from PHP): the
+/// `from_runtime_*` functions run on `EnvironmentTest_Runtime`, which a
+/// factory runtime loader gives (upstream: a mock loader).
+#[test]
+fn testAddRuntimeLoader() {
+    let twig = environment(&set("environment_runtime_loader"));
+
+    for (name, expected) in [
+        ("func_array", "foo"),
+        ("func_array_default", "bar"),
+        ("func_array_named_args", "foo"),
+        ("func_string", "foo"),
+        ("func_string_default", "bar"),
+        ("func_string_named_args", "foo"),
+    ] {
+        assert_eq!(
+            String::from_utf8(twig.render(name.as_bytes(), PhpArray::new()).unwrap()).unwrap(),
+            expected,
+            "{name}"
+        );
+    }
+}

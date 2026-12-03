@@ -94,7 +94,7 @@ tests/DeprecatedCallableInfoTest.php	DeprecatedCallableInfoTest::testTriggerDepr
 tests/DeprecatedCallableInfoTest.php	DeprecatedCallableInfoTest::testTriggerDeprecationWithoutFileOrLine	pending	
 tests/EnvironmentTest.php	EnvironmentTest::testAddExtension	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testAddExtension
 tests/EnvironmentTest.php	EnvironmentTest::testAddMockExtension	n/a: a PHPUnit mock extension and isTemplateFresh() (cache freshness, T031); getExtension() is testHasGetExtensionByClassName	
-tests/EnvironmentTest.php	EnvironmentTest::testAddRuntimeLoader	pending	
+tests/EnvironmentTest.php	EnvironmentTest::testAddRuntimeLoader	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testAddRuntimeLoader
 tests/EnvironmentTest.php	EnvironmentTest::testAutoReloadCacheHit	n/a: PHP cache and auto_reload (T031: cache excluded; templates are compiled in)	
 tests/EnvironmentTest.php	EnvironmentTest::testAutoReloadCacheMiss	n/a: PHP cache and auto_reload (T031: cache excluded; templates are compiled in)	
 tests/EnvironmentTest.php	EnvironmentTest::testAutoReloadOutdatedCacheHit	n/a: PHP cache and auto_reload (T031: cache excluded; templates are compiled in)	
@@ -210,16 +210,16 @@ tests/Extension/EscaperTest.php	EscaperTest::testLastModified	pending
 tests/Extension/EscaperTest.php	EscaperTest::testSafeClassesUseCustomRuntimeLoader	pending	
 tests/Extension/LegacyDebugFunctionsTest.php	LegacyDebugFunctionsTest::testDump	n/a: T037 (DECISIONS.md): the deprecated twig_* function facades are not ported	
 tests/Extension/LegacyStringLoaderFunctionsTest.php	LegacyStringLoaderFunctionsTest::testTemplateFromString	n/a: T037 (DECISIONS.md): the deprecated twig_* function facades are not ported	
-tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testEscapesOutputForAnotherStrategy	pending	
-tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testLastModifiedIncludesTheRuntime	pending	
-tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testLoadsTheSandboxLazily	pending	
-tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testOutputStrategyIsNotPassedToTheRuntime	pending	
-tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testOutputStrategyIsRequired	pending	
-tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testRejectsADynamicStrategy	pending	
-tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testRejectsTheAllStrategy	pending	
-tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testRendersOutputSafeForTheDeclaredStrategy	pending	
-tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testSupportsANamedOutputStrategy	pending	
-tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testSupportsANormalizedNamedOutputStrategy	pending	
+tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testEscapesOutputForAnotherStrategy	ported	crates/php2rust-twig-integration/tests/sandbox_bridge_extension_test.rs::testEscapesOutputForAnotherStrategy
+tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testLastModifiedIncludesTheRuntime	n/a: getLastModified() is the PHP cache's freshness check (T031: no template cache)	
+tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testLoadsTheSandboxLazily	ported	crates/php2rust-twig-integration/tests/sandbox_bridge_extension_test.rs::testLoadsTheSandboxLazily
+tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testOutputStrategyIsNotPassedToTheRuntime	ported	crates/php2rust-twig-integration/tests/sandbox_bridge_extension_test.rs::testOutputStrategyIsNotPassedToTheRuntime
+tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testOutputStrategyIsRequired	ported	crates/php2rust-twig-integration/tests/sandbox_bridge_extension_test.rs::testOutputStrategyIsRequired
+tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testRejectsADynamicStrategy	ported	crates/php2rust-twig-integration/tests/sandbox_bridge_extension_test.rs::testRejectsADynamicStrategy
+tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testRejectsTheAllStrategy	ported	crates/php2rust-twig-integration/tests/sandbox_bridge_extension_test.rs::testRejectsTheAllStrategy
+tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testRendersOutputSafeForTheDeclaredStrategy	ported	crates/php2rust-twig-integration/tests/sandbox_bridge_extension_test.rs::testRendersOutputSafeForTheDeclaredStrategy
+tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testSupportsANamedOutputStrategy	ported	crates/php2rust-twig-integration/tests/sandbox_bridge_extension_test.rs::testSupportsANamedOutputStrategy
+tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testSupportsANormalizedNamedOutputStrategy	ported	crates/php2rust-twig-integration/tests/sandbox_bridge_extension_test.rs::testSupportsANormalizedNamedOutputStrategy
 tests/Extension/SandboxDeprecationsTest.php	SandboxDeprecationsTest::testDisableSandboxIsDeprecated	pending	
 tests/Extension/SandboxDeprecationsTest.php	SandboxDeprecationsTest::testEnableSandboxIsDeprecated	pending	
 tests/Extension/SandboxDeprecationsTest.php	SandboxDeprecationsTest::testIncludeFunctionFalseSandboxedArgumentIsDeprecated	pending	

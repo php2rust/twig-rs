@@ -400,5 +400,42 @@
    "middle.twig": "{% extends evil(parent_name) %}",
    "caller.twig": "{% import \"middle.twig\" as m %}{{ m.foo() }}"
   }
+ },
+ {
+  "name": "sandbox_bridge_content",
+  "sandbox": true,
+  "templates": {
+   "content": "<strong>{{ name }}</strong>"
+  }
+ },
+ {
+  "name": "sandbox_bridge",
+  "autoescape": "html",
+  "sandbox_bridge": "sandbox_bridge_content",
+  "templates": {
+   "safe": "{{ render_sandboxed(\"content\", {name: \"Fabien\"}, \"html\") }}",
+   "js": "{% autoescape \"js\" %}{{ render_sandboxed(\"content\", {name: \"Fabien\"}, \"html\") }}{% endautoescape %}",
+   "named": "{{ render_sandboxed(\"content\", {name: \"Fabien\"}, output_strategy: \"html\") }}",
+   "normalized": "{{ render_sandboxed(\"content\", {name: \"Fabien\"}, outputStrategy: \"html\") }}"
+  }
+ },
+ {
+  "name": "sandbox_bridge_lazy",
+  "autoescape": "html",
+  "templates": {
+   "index": "trusted content"
+  }
+ },
+ {
+  "name": "environment_runtime_loader",
+  "runtime_loader": true,
+  "templates": {
+   "func_array": "{{ from_runtime_array(\"foo\") }}",
+   "func_array_default": "{{ from_runtime_array() }}",
+   "func_array_named_args": "{{ from_runtime_array(name=\"foo\") }}",
+   "func_string": "{{ from_runtime_string(\"foo\") }}",
+   "func_string_default": "{{ from_runtime_string() }}",
+   "func_string_named_args": "{{ from_runtime_string(name=\"foo\") }}"
+  }
  }
 ]

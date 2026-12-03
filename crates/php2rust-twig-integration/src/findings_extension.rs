@@ -5,7 +5,10 @@
 //! `calls()` returns how many times it was called (a side effect to
 //! observe evaluation order), `boom()` throws a `DomainException`
 //! (`TemplateWrapperTest`), the `evil` filter and function count their
-//! calls and give their argument (`SandboxStateChangeTest`), and a node visitor builds the deprecated
+//! calls and give their argument (`SandboxStateChangeTest`), the
+//! `from_runtime_*` functions call `EnvironmentTest_Runtime::fromRuntime()`
+//! through the runtime loaders (`EnvironmentTest::testAddRuntimeLoader`),
+//! and a node visitor builds the deprecated
 //! node classes a template cannot spell: in a template whose name starts
 //! with `legacy_conditional`, each print `X` becomes
 //! `ConditionalExpression(X, X, 'no')` (PHP's Elvis form); with
@@ -19,7 +22,7 @@ use twig::node::expression::{conditional_expression, constant, null_coalesce_exp
 use twig::node::statement::print;
 use twig::node_visitor::NodeVisitor;
 use twig::util::callable_arguments::Parameter;
-use twig::{Environment, Error, Node, NodeClass, TwigCallable};
+use twig::{Attr, Environment, Error, Node, NodeClass, TwigCallable};
 
 /// `calls()` and the legacy-node visitor.
 pub struct FindingsExtension;
@@ -35,6 +38,22 @@ impl Extension for FindingsExtension {
                 .rust("::twig_integration::findings::calls", Vec::new()),
             TwigCallable::function("boom", Some("{closure}"))
                 .rust("::twig_integration::findings::boom", Vec::new()),
+            TwigCallable::function(
+                "from_runtime_array",
+                Some("[Twig\\Tests\\EnvironmentTest_Runtime, fromRuntime]"),
+            )
+            .rust(
+                "::twig_integration::findings::from_runtime",
+                vec![Parameter::with_default("name", Attr::Str(b"bar".to_vec()))],
+            ),
+            TwigCallable::function(
+                "from_runtime_string",
+                Some("Twig\\Tests\\EnvironmentTest_Runtime::fromRuntime"),
+            )
+            .rust(
+                "::twig_integration::findings::from_runtime",
+                vec![Parameter::with_default("name", Attr::Str(b"bar".to_vec()))],
+            ),
             TwigCallable::function("evil", Some("{closure}")).rust(
                 "::twig_integration::findings::evil",
                 vec![Parameter::required("v")],
