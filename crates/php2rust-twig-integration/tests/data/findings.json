@@ -209,6 +209,288 @@
             "TypeError: Twig\\NodeTraverser::traverse(): Return value must be of type Twig\\Node\\Node, null returned"
         ]
     ],
+    "T041": [
+        [
+            " \\t\\0\\x0B",
+            "{{ 1 ~}}  abc\tdef\nX",
+            "2: | 6:1 | 4: | 0:abc\tdef\nX | -1:",
+            0,
+            null
+        ],
+        [
+            " \\t\\0\\x0B",
+            "{% if 1 ~%}abcz \nX{% endif %}",
+            "1: | 5:if | 6:1 | 3: | 0:abcz \nX | 1: | 5:endif | 3: | -1:",
+            0,
+            null
+        ],
+        [
+            " \\t\\0\\x0B",
+            "{# c ~#}abc  X",
+            "0:abc  X | -1:",
+            0,
+            null
+        ],
+        [
+            " \\t\\0\\x0B",
+            "{## d ~##}cab  X",
+            "0:cab  X | -1:",
+            0,
+            null
+        ],
+        [
+            " \\t\\0\\x0B",
+            "{% verbatim ~%}bb{% endverbatim ~%}ca X",
+            "0:bb | 0:ca X | -1:",
+            0,
+            null
+        ],
+        [
+            "a-c",
+            "{{ 1 ~}}  abc\tdef\nX",
+            "2: | 6:1 | 4: | 0:  abc\tdef\nX | -1:",
+            0,
+            null
+        ],
+        [
+            "a-c",
+            "{% if 1 ~%}abcz \nX{% endif %}",
+            "1: | 5:if | 6:1 | 3: | 0:z \nX | 1: | 5:endif | 3: | -1:",
+            0,
+            null
+        ],
+        [
+            "a-c",
+            "{# c ~#}abc  X",
+            "0:  X | -1:",
+            0,
+            null
+        ],
+        [
+            "a-c",
+            "{## d ~##}cab  X",
+            "0:  X | -1:",
+            0,
+            null
+        ],
+        [
+            "a-c",
+            "{% verbatim ~%}bb{% endverbatim ~%}ca X",
+            "0: X | -1:",
+            0,
+            null
+        ],
+        [
+            "\\s",
+            "{{ 1 ~}}  abc\tdef\nX",
+            "2: | 6:1 | 4: | 0:abc\tdef\nX | -1:",
+            0,
+            null
+        ],
+        [
+            "\\s",
+            "{% if 1 ~%}abcz \nX{% endif %}",
+            "1: | 5:if | 6:1 | 3: | 0:abcz \nX | 1: | 5:endif | 3: | -1:",
+            0,
+            null
+        ],
+        [
+            "\\s",
+            "{# c ~#}abc  X",
+            "0:abc  X | -1:",
+            0,
+            null
+        ],
+        [
+            "\\s",
+            "{## d ~##}cab  X",
+            "0:cab  X | -1:",
+            0,
+            null
+        ],
+        [
+            "\\s",
+            "{% verbatim ~%}bb{% endverbatim ~%}ca X",
+            "0:bb | 0:ca X | -1:",
+            0,
+            null
+        ],
+        [
+            "[:alpha:]",
+            "{{ 1 ~}}  abc\tdef\nX",
+            "2: | 6:1 | 4: | 0:  abc\tdef\nX | -1:",
+            0,
+            null
+        ],
+        [
+            "[:alpha:]",
+            "{% if 1 ~%}abcz \nX{% endif %}",
+            "1: | 5:if | 6:1 | 3: | 0: \nX | 1: | 5:endif | 3: | -1:",
+            0,
+            null
+        ],
+        [
+            "[:alpha:]",
+            "{# c ~#}abc  X",
+            "0:  X | -1:",
+            0,
+            null
+        ],
+        [
+            "[:alpha:]",
+            "{## d ~##}cab  X",
+            "0:  X | -1:",
+            0,
+            null
+        ],
+        [
+            "[:alpha:]",
+            "{% verbatim ~%}bb{% endverbatim ~%}ca X",
+            "0: X | -1:",
+            0,
+            null
+        ],
+        [
+            "^ ",
+            "{{ 1 ~}}  abc\tdef\nX",
+            "2: | 6:1 | 4: | 0:  abc\tdef\nX | -1:",
+            0,
+            null
+        ],
+        [
+            "^ ",
+            "{% if 1 ~%}abcz \nX{% endif %}",
+            "1: | 5:if | 6:1 | 3: | 0: \nX | 1: | 5:endif | 3: | -1:",
+            0,
+            null
+        ],
+        [
+            "^ ",
+            "{# c ~#}abc  X",
+            "0:  X | -1:",
+            0,
+            null
+        ],
+        [
+            "^ ",
+            "{## d ~##}cab  X",
+            "0:  X | -1:",
+            0,
+            null
+        ],
+        [
+            "^ ",
+            "{% verbatim ~%}bb{% endverbatim ~%}ca X",
+            "Twig\\Error\\SyntaxError: Unexpected end of file: Unclosed \"verbatim\" block in \"index\" at line 1.",
+            0,
+            null
+        ],
+        [
+            "x",
+            "{{ 1 ~}}  abc\tdef\nX",
+            "2: | 6:1 | 4: | 0:  abc\tdef\nX | -1:",
+            0,
+            null
+        ],
+        [
+            "x",
+            "{% if 1 ~%}abcz \nX{% endif %}",
+            "1: | 5:if | 6:1 | 3: | 0:abcz \nX | 1: | 5:endif | 3: | -1:",
+            0,
+            null
+        ],
+        [
+            "x",
+            "{# c ~#}abc  X",
+            "0:abc  X | -1:",
+            0,
+            null
+        ],
+        [
+            "x",
+            "{## d ~##}cab  X",
+            "0:cab  X | -1:",
+            0,
+            null
+        ],
+        [
+            "x",
+            "{% verbatim ~%}bb{% endverbatim ~%}ca X",
+            "0:bb | 0:ca X | -1:",
+            0,
+            null
+        ],
+        [
+            "z-a",
+            "{{ 1 ~}}  abc\tdef\nX",
+            "Twig\\Error\\SyntaxError: Unexpected \"}\" in \"index\" at line 1 column 7.",
+            3,
+            "preg_match(): Compilation failed: range out of order in character class at offset 58"
+        ],
+        [
+            "z-a",
+            "{% if 1 ~%}abcz \nX{% endif %}",
+            "Twig\\Error\\SyntaxError: Unexpected \"}\" in \"index\" at line 1 column 11.",
+            6,
+            "preg_match(): Compilation failed: range out of order in character class at offset 67"
+        ],
+        [
+            "z-a",
+            "{# c ~#}abc  X",
+            "Twig\\Error\\SyntaxError: Unclosed comment in \"index\" at line 1.",
+            1,
+            "preg_match(): Compilation failed: range out of order in character class at offset 41"
+        ],
+        [
+            "z-a",
+            "{## d ~##}cab  X",
+            "Twig\\Error\\SyntaxError: Unclosed comment in \"index\" at line 1.",
+            1,
+            "preg_match(): Compilation failed: range out of order in character class at offset 45"
+        ],
+        [
+            "z-a",
+            "{% verbatim ~%}bb{% endverbatim ~%}ca X",
+            "Twig\\Error\\SyntaxError: Unexpected \"}\" in \"index\" at line 1 column 15.",
+            5,
+            "preg_match(): Compilation failed: range out of order in character class at offset 67"
+        ],
+        [
+            "[:nope:]",
+            "{{ 1 ~}}  abc\tdef\nX",
+            "Twig\\Error\\SyntaxError: Unexpected \"}\" in \"index\" at line 1 column 7.",
+            3,
+            "preg_match(): Compilation failed: unknown POSIX class name at offset 58"
+        ],
+        [
+            "[:nope:]",
+            "{% if 1 ~%}abcz \nX{% endif %}",
+            "Twig\\Error\\SyntaxError: Unexpected \"}\" in \"index\" at line 1 column 11.",
+            6,
+            "preg_match(): Compilation failed: unknown POSIX class name at offset 67"
+        ],
+        [
+            "[:nope:]",
+            "{# c ~#}abc  X",
+            "Twig\\Error\\SyntaxError: Unclosed comment in \"index\" at line 1.",
+            1,
+            "preg_match(): Compilation failed: unknown POSIX class name at offset 41"
+        ],
+        [
+            "[:nope:]",
+            "{## d ~##}cab  X",
+            "Twig\\Error\\SyntaxError: Unclosed comment in \"index\" at line 1.",
+            1,
+            "preg_match(): Compilation failed: unknown POSIX class name at offset 45"
+        ],
+        [
+            "[:nope:]",
+            "{% verbatim ~%}bb{% endverbatim ~%}ca X",
+            "Twig\\Error\\SyntaxError: Unexpected \"}\" in \"index\" at line 1 column 15.",
+            5,
+            "preg_match(): Compilation failed: unknown POSIX class name at offset 67"
+        ]
+    ],
     "T054": {
         "nodes": "Twig\\Node\\Nodes\n  nodes:\n    a: Twig\\Node\\TextNode\n         attributes:\n           data: 'z'\n    b: Twig\\Node\\TextNode\n         attributes:\n           data: 'y'",
         "tags": [

@@ -12,8 +12,15 @@
 //! (`ExpressionParsers::getOperatorTokensFor()`); [`Lexer::new`] takes the
 //! core extension's list, [`Lexer::with_operators`] any other.
 //!
-//! The `whitespace_line_chars` option is the set of bytes itself, not
-//! the regex character-class text upstream inserts into its patterns.
+//! The `whitespace_line_chars` option is the text of a PCRE character
+//! class, as upstream inserts it into its closing-tag patterns (T041):
+//! [`Lexer::with_operators`] compiles `[<text>]` once (with `/x`, as the
+//! patterns are) and keeps the bytes it matches. A class that does not
+//! compile fails every pattern it is in, as `preg_match()` returns false
+//! for them; PHP's `preg_match(): Compilation failed` warning is not
+//! raised (see the README). Text that ends the class early (a `]` after
+//! its first character) changes the rest of upstream's pattern, which a
+//! set of bytes does not.
 //!
 //! Upstream: twig/twig src/Lexer.php
 
@@ -96,8 +103,9 @@ pub struct LexerOptions {
     pub tag_variable: (Vec<u8>, Vec<u8>),
     pub whitespace_trim: Vec<u8>,
     pub whitespace_line_trim: Vec<u8>,
-    /// The bytes `~` trims after a closing tag (upstream: `' \t\0\x0B'`,
-    /// a character class).
+    /// The PCRE character class (without its brackets) of the bytes `~`
+    /// trims after a closing tag; upstream's default is the PHP
+    /// single-quoted `' \t\0\x0B'`, so the class text holds backslashes.
     pub whitespace_line_chars: Vec<u8>,
     pub interpolation: (Vec<u8>, Vec<u8>),
 }
@@ -110,7 +118,7 @@ impl Default for LexerOptions {
             tag_variable: (b"{{".to_vec(), b"}}".to_vec()),
             whitespace_trim: b"-".to_vec(),
             whitespace_line_trim: b"~".to_vec(),
-            whitespace_line_chars: b" \t\0\x0B".to_vec(),
+            whitespace_line_chars: br" \t\0\x0B".to_vec(),
             interpolation: (b"#{".to_vec(), b"}".to_vec()),
         }
     }
@@ -122,6 +130,23 @@ pub struct Lexer {
     options: LexerOptions,
     /// The operators, longest first (`arsort()` by length, stable).
     operators: Vec<Vec<u8>>,
+    /// The bytes `[<whitespace_line_chars>]` matches, or `None` when the
+    /// class does not compile.
+    line_chars: Option<[bool; 256]>,
+}
+
+/// The bytes the character class `[<class>]` matches, compiled as
+/// upstream's `{...}x` patterns are; `None` when it does not compile.
+fn line_char_table(class: &[u8]) -> Option<[bool; 256]> {
+    let mut pattern = br"{\A[".to_vec();
+    pattern.extend_from_slice(class);
+    pattern.extend_from_slice(br"]\z}x");
+    let regex = php_pcre::Pcre::new(&pattern).ok()?;
+    let mut table = [false; 256];
+    for (byte, slot) in (0..=u8::MAX).zip(table.iter_mut()) {
+        *slot = regex.is_match(&[byte]).ok()?;
+    }
+    Some(table)
 }
 
 const OPENING_BRACKETS: &[u8] = b"{([";
@@ -171,6 +196,7 @@ impl Lexer {
         // arsort() by length is stable since PHP 8.0
         unique.sort_by_key(|op| Reverse(op.len()));
         Self {
+            line_chars: line_char_table(&options.whitespace_line_chars),
             options,
             operators: unique,
         }
@@ -429,8 +455,11 @@ impl Run<'_> {
     /// The closing alternatives shared by the tag patterns:
     /// `<trim><close>\s*`, `<line_trim><close>[line chars]*`, or
     /// `<close>` followed by `tail` (a newline or nothing).
+    /// Each pattern with these alternatives holds the line-chars class:
+    /// when it does not compile, none of them matches (T041).
     fn closing(&self, at: usize, close: &[u8], tail: fn(&[u8], usize) -> usize) -> Option<usize> {
         let o = self.o;
+        let line_chars = self.lexer.line_chars.as_ref()?;
         let mut ws_close = o.whitespace_trim.clone();
         ws_close.extend_from_slice(close);
         if let Some(len) = lit(self.code, at, &ws_close) {
@@ -440,11 +469,7 @@ impl Run<'_> {
         let mut line_close = o.whitespace_line_trim.clone();
         line_close.extend_from_slice(close);
         if let Some(len) = lit(self.code, at, &line_close) {
-            return Some(
-                len + span(self.code, at + len, |b| {
-                    o.whitespace_line_chars.contains(&b)
-                }),
-            );
+            return Some(len + span(self.code, at + len, |b| line_chars[usize::from(b)]));
         }
         lit(self.code, at, close).map(|len| len + tail(self.code, at + len))
     }
@@ -919,6 +944,7 @@ impl Run<'_> {
     /// `-##}\s*\n?` and `~##}[line chars]*`.
     fn closing_doc(&self, at: usize, doc_close: &[u8]) -> Option<usize> {
         let o = self.o;
+        let line_chars = self.lexer.line_chars.as_ref()?;
         let mut ws_close = o.whitespace_trim.clone();
         ws_close.extend_from_slice(doc_close);
         if let Some(len) = lit(self.code, at, &ws_close) {
@@ -926,11 +952,8 @@ impl Run<'_> {
         }
         let mut line_close = o.whitespace_line_trim.clone();
         line_close.extend_from_slice(doc_close);
-        lit(self.code, at, &line_close).map(|len| {
-            len + span(self.code, at + len, |b| {
-                o.whitespace_line_chars.contains(&b)
-            })
-        })
+        lit(self.code, at, &line_close)
+            .map(|len| len + span(self.code, at + len, |b| line_chars[usize::from(b)]))
     }
 
     fn lex_string(&mut self) -> Result<(), Error> {
