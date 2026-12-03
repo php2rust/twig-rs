@@ -59,7 +59,7 @@ weaker than it looks, **A** API or compatibility boundary.
 | T039 | B | `ExtensionSet` accepts repeated extension names; PHP rejects duplicate extension classes and additions after initialization | Extension registry and escaper runtime | open |
 | T040 | B | `Environment::resolve_template` returns a wrapper from another environment without the ownership check PHP `load` does (downstream `unwrap_template` still checks) | Environment lifecycle | open |
 | T041 | B | Lexer treats `whitespace_line_chars` as a byte set, not PHP's PCRE character class | Remaining large components; parser root/subparse | open |
-| T042 | S | Sandbox string coercion relies on hand-declared `coercion_safe` parameter flags instead of PHP's type reflection; a wrong flag skips the sandbox `__toString` wrap | Callable-parameters and attribute-access | open |
+| T042 | S | Sandbox string coercion relies on hand-declared `coercion_safe` parameter flags instead of PHP's type reflection; a wrong flag skips the sandbox `__toString` wrap | Callable-parameters and attribute-access | not a bug (PR #16) |
 | T043 | B | `filter` on a `Traversable` is eager in Rust (PHP returns a lazy `CallbackFilterIterator`): predicate side effects, errors and infinite iterators differ | Core higher-order filters | open |
 | T044 | B | One-element `join` with a distinct final separator returns the element unconverted; PHP coerces it to string | Merge, slice, join, split helpers | open |
 | T045 | B | `slice` of an iterator traverses it fully; PHP uses `LimitIterator` | Merge, slice, join, split helpers | open |
