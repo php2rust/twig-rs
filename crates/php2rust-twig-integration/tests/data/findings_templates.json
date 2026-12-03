@@ -437,5 +437,38 @@
    "func_string_default": "{{ from_runtime_string() }}",
    "func_string_named_args": "{{ from_runtime_string(name=\"foo\") }}"
   }
+ },
+ {
+  "name": "sandbox_deprecations_include",
+  "sandbox": true,
+  "templates": {
+   "index": "{{ include(\"partial\", sandboxed: true) }}",
+   "partial": "partial content"
+  }
+ },
+ {
+  "name": "sandbox_deprecations_include_false",
+  "templates": {
+   "index": "{{ include(\"partial\", sandboxed: false) }}",
+   "partial": "partial content"
+  }
+ },
+ {
+  "name": "core_sandboxed_include",
+  "autoescape": "html",
+  "sandbox": true,
+  "templates": {
+   "index": "{{ include(\"included\", sandboxed: true) }}",
+   "included": "{{ \"included\"|e }}"
+  }
+ },
+ {
+  "name": "core_sandboxed_include_assigned",
+  "autoescape": "html",
+  "sandbox": true,
+  "templates": {
+   "index": "{% set body = include('included', sandboxed: true) %}[{{ body }}]",
+   "included": "{{ evil }}"
+  }
  }
 ]

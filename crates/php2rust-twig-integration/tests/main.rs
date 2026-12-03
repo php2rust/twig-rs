@@ -13,11 +13,13 @@
 
 mod block_chain_test;
 mod call_macro_test;
+mod core_test;
 mod environment_test;
 mod findings_test;
 mod integration;
 mod legacy_sandbox_test;
 mod sandbox_bridge_extension_test;
+mod sandbox_deprecations_test;
 mod sandbox_state_change_test;
 mod sandbox_test;
 mod template_array_access_test;

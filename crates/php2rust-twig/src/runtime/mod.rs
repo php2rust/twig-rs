@@ -172,6 +172,26 @@ pub fn echo(out: &mut Vec<u8>, value: &Value) -> R<()> {
     Ok(())
 }
 
+/// `yield from $value;` of a `PrintNode` whose expression is a generator
+/// (`is_generator`): each value the array or `\Traversable` holds is
+/// echoed, as `display()` echoes each chunk.
+pub fn yield_from(out: &mut Vec<u8>, value: &Value) -> R<()> {
+    let chunks = match value {
+        Value::Array(_) => iterate(value)?,
+        Value::Object(o) if let Some(pairs) = o.traverse() => pairs?,
+        _ => {
+            return Err(Error::exception(
+                "Error",
+                "Can use \"yield from\" only with arrays and Traversables",
+            ));
+        }
+    };
+    for (_, chunk) in chunks {
+        echo(out, &chunk)?;
+    }
+    Ok(())
+}
+
 /// `(bool) $value`.
 #[must_use]
 pub fn truthy(value: &Value) -> bool {
