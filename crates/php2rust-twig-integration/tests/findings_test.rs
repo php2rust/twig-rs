@@ -14,6 +14,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use php_value::PhpArray;
+use php_value::numeric::Number;
 use php_value::value::Value;
 use serde_json::Value as Json;
 use symfony_deprecation_contracts::{Deprecation, collect};
@@ -484,5 +485,47 @@ fn node_arrays_and_tags_follow_php() {
             "after {first:?}"
         );
         assert_eq!(node.tag().as_deref(), case[2].as_str(), "after {first:?}");
+    }
+}
+
+/// T041: `whitespace_line_chars` is the text of a PCRE character class
+/// (ranges, escapes, POSIX classes, negation); a class that does not
+/// compile fails every closing pattern it is in. Recorded from PHP
+/// (`tests/data/findings.json`, "T041"); PHP's `preg_match()` warnings
+/// for an invalid class are not raised (README known differences).
+#[test]
+fn whitespace_line_chars_is_a_character_class() {
+    for case in recorded()["T041"].as_array().expect("the T041 cases") {
+        let chars = case[0].as_str().expect("a class");
+        let template = case[1].as_str().expect("a template");
+        let lexer = twig::Lexer::new(twig::LexerOptions {
+            whitespace_line_chars: chars.as_bytes().to_vec(),
+            ..twig::LexerOptions::default()
+        });
+        let outcome = match lexer.tokenize(Source::new(template.as_bytes().to_vec(), "index")) {
+            Ok(mut stream) => {
+                let mut tokens = Vec::new();
+                loop {
+                    let token = stream.current().clone();
+                    let value = match token.value() {
+                        twig::TokenValue::Bytes(b) => String::from_utf8_lossy(b).into_owned(),
+                        twig::TokenValue::Number(Number::Int(i)) => i.to_string(),
+                        twig::TokenValue::Number(n) => panic!("an unexpected number {n:?}"),
+                    };
+                    tokens.push(format!("{}:{value}", token.token_type().code()));
+                    if stream.is_eof() {
+                        break;
+                    }
+                    stream.next().expect("a token");
+                }
+                tokens.join(" | ")
+            }
+            Err(e) => format!("{}: {}", e.class(), String::from_utf8_lossy(e.message())),
+        };
+        assert_eq!(
+            outcome,
+            case[2].as_str().expect("an outcome"),
+            "[{chars}] on {template:?}"
+        );
     }
 }

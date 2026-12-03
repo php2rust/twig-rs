@@ -369,6 +369,42 @@ foreach ([-10, 0, 300] as $priority) {
     $out['T017'][] = [$priority, preg_replace('/, called in .* on line \d+/', '', $outcome)];
 }
 
+// T041: the whitespace_line_chars option is the text of a PCRE character
+// class, inserted into each closing-tag pattern. For each class and
+// template: the tokens ("type:value", joined by " | ") or the
+// SyntaxError, and the warnings preg_match() raised (an invalid class
+// fails every pattern it is in).
+$out['T041'] = [];
+$t041Templates = [
+    "{{ 1 ~}}  abc\tdef\nX",
+    "{% if 1 ~%}abcz \nX{% endif %}",
+    "{# c ~#}abc  X",
+    "{## d ~##}cab  X",
+    "{% verbatim ~%}bb{% endverbatim ~%}ca X",
+];
+foreach ([' \t\0\x0B', 'a-c', '\s', '[:alpha:]', '^ ', 'x', 'z-a', '[:nope:]'] as $chars) {
+    $lexer = new \Twig\Lexer(new Environment(new ArrayLoader()), ['whitespace_line_chars' => $chars]);
+    foreach ($t041Templates as $template) {
+        $warnings = [];
+        set_error_handler(static function (int $type, string $message) use (&$warnings) {
+            $warnings[] = $message;
+
+            return true;
+        });
+        $outcome = outcome(static function () use ($lexer, $template) {
+            $stream = $lexer->tokenize(new \Twig\Source($template, 'index'));
+            $tokens = [];
+            foreach ((new ReflectionProperty($stream, 'tokens'))->getValue($stream) as $token) {
+                $tokens[] = (new ReflectionProperty($token, 'type'))->getValue($token).':'.$token->getValue();
+            }
+
+            return implode(' | ', $tokens);
+        });
+        restore_error_handler();
+        $out['T041'][] = [$chars, $template, $outcome, \count($warnings), $warnings[0] ?? null];
+    }
+}
+
 // T054: a node array with a repeated key keeps the last node at the
 // first key's place (a PHP array literal), and setNodeTag() refuses a
 // second tag only after a truthy one.
