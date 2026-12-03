@@ -7,7 +7,6 @@ src/Cache/ReadOnlyFilesystemCache.php	n/a	T031 (DECISIONS.md): excluded. Read-on
 src/Cache/NullCache.php	n/a	T031 (DECISIONS.md): excluded. Null cache public contract unported; see AUDIT.md
 src/Loader/ChainLoader.php	reviewed_with_findings	Ordered loader composition and cache/error behavior unported; see AUDIT.md
 src/Loader/FilesystemLoader.php	reviewed_with_findings	Filesystem loader and path behavior need build-time or runtime equivalent; see AUDIT.md
-src/BlockChain.php	reviewed_with_findings	No equivalent found; dynamic lineage ownership and sandbox behavior require tests
 src/ExpressionParser.php	n/a	T037 (DECISIONS.md): excluded. Legacy parser facade and deprecations distinct from modern parser machinery
 src/OperatorPrecedenceChange.php	n/a	T037 (DECISIONS.md): excluded. Legacy constructor deprecation missing despite related precedence data
 src/Node/NameDeprecation.php	reviewed_with_findings	Node module explicitly does not track deprecated names

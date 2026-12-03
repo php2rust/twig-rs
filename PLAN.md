@@ -10,8 +10,8 @@ pinned upstream test) as the reference.
 
 | Area | State |
 | --- | --- |
-| Core test methods (`parity/twig/twig.tsv`) | 778: 275 ported, 438 pending, 65 n/a (40 by the Phase 3 decisions) |
-| Core source files | 282: 223 mapped, 48 pending, 11 n/a by the Phase 3 decisions (`parity/source-audit.tsv`) |
+| Core test methods (`parity/twig/twig.tsv`) | 778: 315 ported, 395 pending, 68 n/a (40 by the Phase 3 decisions) |
+| Core source files | 282: 224 mapped, 47 pending, 11 n/a by the Phase 3 decisions (`parity/source-audit.tsv`) |
 | Integration fixtures | 490 recorded: 476 pass, 13 skipped, 1 pending |
 | Extra packages | No crate yet; 44 pending test methods, 76 fixture files inventoried |
 
@@ -47,7 +47,7 @@ weaker than it looks, **A** API or compatibility boundary.
 | T021 | E | Recorder stores PHP's observed result and does not check it against fixture `--EXPECT--`/`--EXCEPTION--`; invalid fixtures are skipped silently | Integration harness observations | fixed in PR #19 |
 | T022 | E | Ported tests that substitute assertions (node representations for object equality, parse for render, buffered for streamed render, containment for exact deprecation sequences) | Further test and exclusion review | fixed in PR #23 |
 | T023 | E | Vacuous assertions inherited from upstream (`testForVarOptimizer`, `testIfSandBoxIsDisabledAfterSyntaxError`, syntax-error update test) | Initial test comparisons; Escaper runtime test review | fixed in PR #21 |
-| T030 | A | No `BlockChain` | Initial unmapped source review; Block chain test review | open |
+| T030 | A | No `BlockChain` | Initial unmapped source review; Block chain test review | fixed in PR #24 |
 | T031 | A | No filesystem/chain loader, cache contracts, freshness or runtime source mutation | Cache, loader and profile test review | decided (DECISIONS.md): cache n/a; loaders Phase 6 |
 | T032 | A | No runtime loader (factory/container), no attribute-based extension discovery, no `StagingExtension` rules | Initial unmapped source review | decided (DECISIONS.md): metadata at conversion time; Phase 6 |
 | T033 | A | No `render_sandboxed` / sandbox bridge / output-strategy safety | Initial unmapped source review | open |
