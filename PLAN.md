@@ -57,7 +57,7 @@ weaker than it looks, **A** API or compatibility boundary.
 | T037 | A | Closed enums for nodes, parsers, tokens and callables: no custom subclasses, reflection or legacy facades | Expression parser registry source review | open |
 | T038 | B | Callable argument extractor: when two named arguments normalize to the same key, `original_names` keeps the first spelling (PHP keeps the last); a variadic key or deprecation message can differ | Callable argument extractor | open |
 | T039 | B | `ExtensionSet` accepts repeated extension names; PHP rejects duplicate extension classes and additions after initialization | Extension registry and escaper runtime | open |
-| T040 | B | `Environment::resolve_template` returns a wrapper from another environment without the ownership check PHP `load` does (downstream `unwrap_template` still checks) | Environment lifecycle | open |
+| T040 | B | `Environment::resolve_template` returns a wrapper from another environment without the ownership check PHP `load` does (downstream `unwrap_template` still checks) | Environment lifecycle | fixed in PR #17 |
 | T041 | B | Lexer treats `whitespace_line_chars` as a byte set, not PHP's PCRE character class | Remaining large components; parser root/subparse | open |
 | T042 | S | Sandbox string coercion relies on hand-declared `coercion_safe` parameter flags instead of PHP's type reflection; a wrong flag skips the sandbox `__toString` wrap | Callable-parameters and attribute-access | not a bug (PR #16) |
 | T043 | B | `filter` on a `Traversable` is eager in Rust (PHP returns a lazy `CallbackFilterIterator`): predicate side effects, errors and infinite iterators differ | Core higher-order filters | open |
