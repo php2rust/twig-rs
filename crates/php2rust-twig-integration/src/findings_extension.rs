@@ -64,6 +64,8 @@ impl Extension for FindingsExtension {
         vec![
             TwigCallable::function("calls", Some("{closure}"))
                 .rust("::twig_integration::findings::calls", Vec::new()),
+            TwigCallable::function("next_value", Some("{closure}"))
+                .rust("::twig_integration::findings::next_value", Vec::new()),
             TwigCallable::function("boom", Some("{closure}"))
                 .rust("::twig_integration::findings::boom", Vec::new()),
             TwigCallable::function("fail", Some("{closure}"))

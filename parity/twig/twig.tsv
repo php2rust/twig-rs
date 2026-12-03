@@ -133,14 +133,14 @@ tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithExceptionAndFilesystemL
 tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithMissingVarAndArrayLoader	ported	crates/php2rust-twig-integration/tests/error_test.rs::testTwigExceptionGuessWithMissingVarAndArrayLoader
 tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithMissingVarAndFilesystemLoader	pending	
 tests/ErrorTest.php	ErrorTest::testTwigExceptionUpdateFileAndLineTogether	ported	crates/php2rust-twig-integration/tests/findings_test.rs::testTwigExceptionUpdateFileAndLineTogether
-tests/ExpressionParserTest.php	ExpressionParserTest::testBindingPower	pending	
+tests/ExpressionParserTest.php	ExpressionParserTest::testBindingPower	ported	crates/php2rust-twig-integration/tests/expression_parser_test.rs::testBindingPower
 tests/ExpressionParserTest.php	ExpressionParserTest::testCanOnlyAssignToNames	ported	crates/php2rust-twig/tests/expression_parser_test.rs::testCanOnlyAssignToNames
 tests/ExpressionParserTest.php	ExpressionParserTest::testCompiledCodeForDynamicFilter	ported	crates/php2rust-twig/tests/expression_parser_test.rs::testCompiledCodeForDynamicFilter
 tests/ExpressionParserTest.php	ExpressionParserTest::testCompiledCodeForDynamicFunction	ported	crates/php2rust-twig/tests/expression_parser_test.rs::testCompiledCodeForDynamicFunction
 tests/ExpressionParserTest.php	ExpressionParserTest::testCompiledCodeForDynamicTest	ported	crates/php2rust-twig/tests/expression_parser_test.rs::testCompiledCodeForDynamicTest
 tests/ExpressionParserTest.php	ExpressionParserTest::testEmptyDestructuringThrows	ported	crates/php2rust-twig/tests/expression_parser_test.rs::testEmptyDestructuringThrows
 tests/ExpressionParserTest.php	ExpressionParserTest::testExpressionParserGetOperatorTokensDefaultBehavior	ported	crates/php2rust-twig/tests/expression_parser_test.rs::testExpressionParserGetOperatorTokensDefaultBehavior
-tests/ExpressionParserTest.php	ExpressionParserTest::testInvalidNullSafeOperatorShortCircuiting	pending	
+tests/ExpressionParserTest.php	ExpressionParserTest::testInvalidNullSafeOperatorShortCircuiting	ported	crates/php2rust-twig-integration/tests/expression_parser_test.rs::testInvalidNullSafeOperatorShortCircuiting
 tests/ExpressionParserTest.php	ExpressionParserTest::testLiteralExpressionParserGetOperatorTokensReturnsEmptyArray	ported	crates/php2rust-twig/tests/expression_parser_test.rs::testLiteralExpressionParserGetOperatorTokensReturnsEmptyArray
 tests/ExpressionParserTest.php	ExpressionParserTest::testLiteralIsNotRegisteredAsOperator	ported	crates/php2rust-twig/tests/expression_parser_test.rs::testLiteralIsNotRegisteredAsOperator
 tests/ExpressionParserTest.php	ExpressionParserTest::testMacroDefinitionDoesNotSupportNonConstantDefaultValues	ported	crates/php2rust-twig/tests/expression_parser_test.rs::testMacroDefinitionDoesNotSupportNonConstantDefaultValues
@@ -152,8 +152,8 @@ tests/ExpressionParserTest.php	ExpressionParserTest::testNotReadyFunction	n/a: c
 tests/ExpressionParserTest.php	ExpressionParserTest::testNotReadyFunctionWithNoConstructor	n/a: checks a PHP subclass of the expression node (node_class) and the #[FirstClassTwigCallableReady] attribute on its constructor; the port has no user node classes	
 tests/ExpressionParserTest.php	ExpressionParserTest::testNotReadyTest	n/a: checks a PHP subclass of the expression node (node_class) and the #[FirstClassTwigCallableReady] attribute on its constructor; the port has no user node classes	
 tests/ExpressionParserTest.php	ExpressionParserTest::testNotReadyTestWithNoConstructor	n/a: checks a PHP subclass of the expression node (node_class) and the #[FirstClassTwigCallableReady] attribute on its constructor; the port has no user node classes	
-tests/ExpressionParserTest.php	ExpressionParserTest::testNullSafeOperator	pending	
-tests/ExpressionParserTest.php	ExpressionParserTest::testObjectDestructuringEvaluatesRightHandExpressionOnce	pending	
+tests/ExpressionParserTest.php	ExpressionParserTest::testNullSafeOperator	ported	crates/php2rust-twig-integration/tests/expression_parser_test.rs::testNullSafeOperator
+tests/ExpressionParserTest.php	ExpressionParserTest::testObjectDestructuringEvaluatesRightHandExpressionOnce	ported	crates/php2rust-twig-integration/tests/expression_parser_test.rs::testObjectDestructuringEvaluatesRightHandExpressionOnce
 tests/ExpressionParserTest.php	ExpressionParserTest::testObjectDestructuringUsesAssignmentTargets	ported	crates/php2rust-twig/tests/expression_parser_test.rs::testObjectDestructuringUsesAssignmentTargets
 tests/ExpressionParserTest.php	ExpressionParserTest::testReadyFilter	n/a: checks a PHP subclass of the expression node (node_class) and the #[FirstClassTwigCallableReady] attribute on its constructor; the port has no user node classes	
 tests/ExpressionParserTest.php	ExpressionParserTest::testReadyFunction	n/a: checks a PHP subclass of the expression node (node_class) and the #[FirstClassTwigCallableReady] attribute on its constructor; the port has no user node classes	

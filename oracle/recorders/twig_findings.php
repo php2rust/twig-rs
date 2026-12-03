@@ -237,6 +237,12 @@ final class FindingsExtension extends AbstractExtension
     {
         return [
             new TwigFunction('calls', static fn () => ++self::$calls),
+            // ExpressionParserTest::testObjectDestructuringEvaluatesRightHandExpressionOnce()
+            new TwigFunction('next_value', static function (): object {
+                ++self::$calls;
+
+                return (object) ['first' => self::$calls, 'second' => self::$calls];
+            }),
             new TwigFunction('boom', static function (): never { throw new \DomainException('kaboom'); }),
             new TwigFunction('fail', static function (): never { throw new \Twig\Error\RuntimeError('Runtime error.'); }),
             new TwigFunction('from_runtime_array', ['Twig\Tests\EnvironmentTest_Runtime', 'fromRuntime']),
@@ -474,6 +480,72 @@ foreach (['utf8', 'Utf8', 'utf-8', 'iso-8859-1', '', 'UTF8 '] as $charset) {
     $out['charsets'][] = [$charset, $twig->getCharset(), $set->getCharset()];
 }
 
+// ExpressionParserTest::getBindingPowerTests(): each row's expected
+// result, by row name (the binding_power_* sets hold the templates)
+$out['binding_power'] = [];
+foreach (['*', '/', '//', '%'] as $op1) {
+    foreach (['+', '-'] as $op2) {
+        $e = "12 $op1 6 $op2 3";
+        if ('//' === $op1) {
+            $php = eval("return (int) floor(12 / 6) $op2 3;");
+        } else {
+            $php = eval("return $e;");
+        }
+        $out['binding_power']["$op1 vs $op2"] = $php;
+
+        $e = "12 $op2 6 $op1 3";
+        if ('//' === $op1) {
+            $php = eval("return 12 $op2 (int) floor(6 / 3);");
+        } else {
+            $php = eval("return $e;");
+        }
+        $out['binding_power']["$op2 vs $op1"] = $php;
+    }
+}
+foreach (['+', '-', '*', '/', '//', '%'] as $op1) {
+    foreach (['==', '!=', '<=>', '<', '>', '>=', '<='] as $op2) {
+        $e = "12 $op1 6 $op2 3";
+        if ('//' === $op1) {
+            $php = eval("return (int) floor(12 / 6) $op2 3;");
+        } else {
+            $php = eval("return $e;");
+        }
+        $out['binding_power']["$op1 vs $op2"] = $php;
+    }
+}
+$out['binding_power']['+ vs not in'] = !in_array(1 + 2, [3, 4]);
+$out['binding_power']['+ vs in'] = in_array(1 + 2, [3, 4]);
+$out['binding_power']['+ vs matches'] = preg_match('/^3$/', 1 + 2);
+$out['binding_power']['~ vs starts with'] = str_starts_with('ab', 'a');
+$out['binding_power']['~ vs ends with'] = str_ends_with('ab', 'b');
+$out['binding_power']['[] vs unary -'] = -1 + 3;
+$out['binding_power']['[] vs unary - (multiple levels)'] = -2;
+$out['binding_power']['. vs unary -'] = -1;
+$out['binding_power']['. vs unary - (multiple levels)'] = -2;
+$out['binding_power']['. [] vs unary -'] = -2;
+$out['binding_power']['[] . vs unary -'] = -2;
+$out['binding_power']['() vs unary -'] = -rand(1, 1) + 3;
+$out['binding_power']['+ vs |'] = 10 + strlen(2);
+$out['binding_power']['= same as literal'] = 'a';
+$out['binding_power']['= stronger than .'] = 1;
+$out['binding_power']['= stronger than math'] = 1 + 3;
+$out['binding_power']['= stronger than logical'] = false || true;
+$out['binding_power']['= stronger than ternary'] = 4 ? 0 : -1;
+
+// A set's "context" (else ['name' => 'x', 'nothing' => null]); a value
+// {"(object)": {...}} is a stdClass.
+function findings_value(mixed $v): mixed
+{
+    if (!is_array($v)) {
+        return $v;
+    }
+    if (['(object)'] === array_keys($v)) {
+        return (object) array_map(findings_value(...), $v['(object)']);
+    }
+
+    return array_map(findings_value(...), $v);
+}
+
 $sets = json_decode(file_get_contents('/work/crates/php2rust-twig-integration/tests/data/findings_templates.json'), true, 512, JSON_THROW_ON_ERROR);
 foreach ($sets as $set) {
     $twig = new Environment(new ArrayLoader($set['templates']), [
@@ -512,6 +584,7 @@ foreach ($sets as $set) {
             SandboxBridgeRuntime::class => static fn () => new SandboxBridgeRuntime(new Sandbox($sandboxEnvironment, $policy)),
         ]));
     }
+    $context = isset($set['context']) ? findings_value($set['context']) : ['name' => 'x', 'nothing' => null];
     foreach (array_keys($set['templates']) as $name) {
         FindingsExtension::$calls = 0;
         if ($set['deprecations'] ?? false) {
@@ -522,12 +595,12 @@ foreach ($sets as $set) {
 
                 return true;
             }, \E_USER_DEPRECATED);
-            $outcome = outcome(fn () => $twig->render($name, ['name' => 'x', 'nothing' => null]));
+            $outcome = outcome(fn () => $twig->render($name, $context));
             restore_error_handler();
             $out['renders'][$set['name']][$name] = $outcome.implode('', array_map(static fn ($d) => "\n[deprecated] ".$d, $deprecations));
             continue;
         }
-        $out['renders'][$set['name']][$name] = outcome(fn () => $twig->render($name, ['name' => 'x', 'nothing' => null]));
+        $out['renders'][$set['name']][$name] = outcome(fn () => $twig->render($name, $context));
     }
 }
 restore_error_handler();
