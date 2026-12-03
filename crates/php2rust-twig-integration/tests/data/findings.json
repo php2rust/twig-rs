@@ -7,5 +7,20 @@
     "T002": [
         "custom(<br>)",
         "&lt;br&gt;"
-    ]
+    ],
+    "renders": {
+        "evaluation_order": {
+            "starts_with_non_string": "n",
+            "ends_with_non_string": "n",
+            "starts_with_side_effect": "n1",
+            "ends_with_side_effect": "n1",
+            "starts_with_strings": "yy",
+            "legacy_conditional_side_effect": "1",
+            "legacy_conditional_falsy": "no",
+            "legacy_null_coalesce_attribute": "fallback",
+            "legacy_null_coalesce_variable": "fallback",
+            "legacy_null_coalesce_defined": "x",
+            "legacy_null_coalesce_null": "fallback"
+        }
+    }
 }

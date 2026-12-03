@@ -1,0 +1,19 @@
+[
+ {
+  "name": "evaluation_order",
+  "strict_variables": true,
+  "templates": {
+   "starts_with_non_string": "{{ 1 starts with undefined ? \"y\" : \"n\" }}",
+   "ends_with_non_string": "{{ 1 ends with undefined ? \"y\" : \"n\" }}",
+   "starts_with_side_effect": "{{ (1 starts with calls()) ? \"y\" : \"n\" }}{{ calls() }}",
+   "ends_with_side_effect": "{{ (1 ends with calls()) ? \"y\" : \"n\" }}{{ calls() }}",
+   "starts_with_strings": "{{ \"abc\" starts with \"ab\" ? \"y\" : \"n\" }}{{ \"abc\" ends with \"bc\" ? \"y\" : \"n\" }}",
+   "legacy_conditional_side_effect": "{{ calls() }}",
+   "legacy_conditional_falsy": "{{ 0 }}",
+   "legacy_null_coalesce_attribute": "{{ foo.bar }}",
+   "legacy_null_coalesce_variable": "{{ undefined }}",
+   "legacy_null_coalesce_defined": "{{ name }}",
+   "legacy_null_coalesce_null": "{{ nothing }}"
+  }
+ }
+]

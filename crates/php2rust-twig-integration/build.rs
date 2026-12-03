@@ -33,6 +33,8 @@ use twig::{Autoescape, Environment, EnvironmentOptions, compiler};
 
 #[path = "src/extension.rs"]
 mod extension;
+#[path = "src/findings_extension.rs"]
+mod findings_extension;
 #[path = "src/legacy_sandbox_extension.rs"]
 mod legacy_sandbox_extension;
 #[path = "src/sandbox_extension.rs"]
@@ -172,11 +174,17 @@ fn build() {
     fs::write(out, code).unwrap();
     sandbox_sets();
     legacy_sandbox_sets();
+    findings_sets();
 }
 
 /// The template sets of `tests/data/sandbox_templates.json`.
 fn sandbox_sets() {
-    template_sets("sandbox_templates", "sandbox_sets", "SANDBOX_SETS", false);
+    template_sets(
+        "sandbox_templates",
+        "sandbox_sets",
+        "SANDBOX_SETS",
+        Kind::Sandbox,
+    );
 }
 
 /// The template sets of `tests/data/legacy_sandbox_templates.json`: the
@@ -188,15 +196,38 @@ fn legacy_sandbox_sets() {
         "legacy_sandbox_templates",
         "legacy_sandbox_sets",
         "LEGACY_SANDBOX_SETS",
-        true,
+        Kind::LegacySandbox,
     );
+}
+
+/// The template sets of `tests/data/findings_templates.json`: the
+/// scenarios of the PLAN.md findings, run by `tests/findings_test.rs`.
+fn findings_sets() {
+    println!("cargo:rerun-if-changed=src/findings_extension.rs");
+    template_sets(
+        "findings_templates",
+        "findings_sets",
+        "FINDINGS_SETS",
+        Kind::Findings,
+    );
+}
+
+/// The extensions a template set is compiled with.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Kind {
+    /// tests/Sandbox/SandboxTest.php.
+    Sandbox,
+    /// tests/Extension/SandboxTest.php.
+    LegacySandbox,
+    /// The PLAN.md finding scenarios.
+    Findings,
 }
 
 /// Compiles the sets of `tests/data/<data>.json` into `<out>.rs`, as the
 /// static `<name>`. A legacy set is compiled with the extensions of
 /// tests/Extension/SandboxTest.php; it keeps its templates that do not
 /// compile, and compiles its `strings` as `createTemplate()` would.
-fn template_sets(data: &str, out: &str, name: &str, legacy: bool) {
+fn template_sets(data: &str, out: &str, name: &str, kind: Kind) {
     let data = format!("{}/tests/data/{data}.json", env!("CARGO_MANIFEST_DIR"));
     println!("cargo:rerun-if-changed={data}");
     println!("cargo:rerun-if-changed=src/sandbox_extension.rs");
@@ -207,17 +238,17 @@ fn template_sets(data: &str, out: &str, name: &str, legacy: bool) {
     let mut modules = String::new();
     for (i, set) in sets.iter().enumerate() {
         let name = set["name"].as_str().unwrap();
-        let mut extensions: Vec<Rc<dyn Extension>> = if legacy {
-            vec![
+        let mut extensions: Vec<Rc<dyn Extension>> = match kind {
+            Kind::LegacySandbox => vec![
                 Rc::new(legacy_sandbox_extension::LegacySandboxTestExtension {
                     variant: set["variant"].as_str().unwrap_or_default().to_owned(),
                 }),
                 Rc::new(StringLoaderExtension),
-            ]
-        } else {
-            vec![Rc::new(sandbox_extension::SandboxTestExtension)]
+            ],
+            Kind::Sandbox => vec![Rc::new(sandbox_extension::SandboxTestExtension)],
+            Kind::Findings => vec![Rc::new(findings_extension::FindingsExtension)],
         };
-        if set["sandbox"].as_bool().unwrap_or(true) {
+        if set["sandbox"].as_bool().unwrap_or(kind != Kind::Findings) {
             extensions.push(Rc::new(SandboxExtension::new(
                 Rc::new(SecurityPolicy::default()),
                 false,
@@ -230,6 +261,7 @@ fn template_sets(data: &str, out: &str, name: &str, legacy: bool) {
         } else {
             options.autoescape = Autoescape::Off;
         }
+        options.strict_variables = set["strict_variables"].as_bool().unwrap_or(false);
         let env = Environment::with_options(extensions, options).unwrap();
         let templates: Vec<(Vec<u8>, Vec<u8>)> = set["templates"]
             .as_object()
@@ -254,7 +286,7 @@ fn template_sets(data: &str, out: &str, name: &str, legacy: bool) {
                     })
                     .collect()
             });
-        match compiler::compile_set_with(&env, &templates, &strings, legacy) {
+        match compiler::compile_set_with(&env, &templates, &strings, kind == Kind::LegacySandbox) {
             Ok(module) => {
                 let _ = writeln!(
                     modules,
