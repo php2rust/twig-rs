@@ -149,12 +149,21 @@ try {
 final class FindingsExtension extends AbstractExtension
 {
     public static int $calls = 0;
+    public static int $evilCalls = 0;
 
     public function getFunctions(): array
     {
         return [
             new TwigFunction('calls', static fn () => ++self::$calls),
             new TwigFunction('boom', static function (): never { throw new \DomainException('kaboom'); }),
+            new TwigFunction('evil', static function ($v) { ++self::$evilCalls; return $v; }),
+        ];
+    }
+
+    public function getFilters(): array
+    {
+        return [
+            new TwigFilter('evil', static function ($v) { ++self::$evilCalls; return $v; }),
         ];
     }
 

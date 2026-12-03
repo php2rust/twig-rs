@@ -324,5 +324,81 @@
    "html": "{{ foo }} {{ foo }}",
    "js": "{{ bar }} {{ bar }}"
   }
+ },
+ {
+  "name": "sandbox_state_upper",
+  "sandbox": true,
+  "templates": {
+   "t": "{{ \"foo\"|upper }}",
+   "x": "{{ \"x\"|upper }}"
+  }
+ },
+ {
+  "name": "sandbox_state_extends",
+  "sandbox": true,
+  "templates": {
+   "parent.twig": "{% block c %}default{% endblock %}{{ \"hi\"|upper }}",
+   "child.twig": "{% extends \"parent.twig\" %}{% block c %}child{% endblock %}"
+  }
+ },
+ {
+  "name": "sandbox_state_include",
+  "sandbox": true,
+  "templates": {
+   "top": "{{ include(\"user\", sandboxed=true) }}",
+   "user": "{% extends \"shared\" %}{% block c %}user{% endblock %}",
+   "shared": "{% block c %}{% endblock %}{{ \"ok\"|upper }}"
+  }
+ },
+ {
+  "name": "sandbox_state_macro",
+  "sandbox": true,
+  "templates": {
+   "macros.twig": "{% macro greet(name) %}{{ name|upper }}{% endmacro %}",
+   "caller.twig": "{% import \"macros.twig\" as m %}{{ m.greet(\"world\") }}"
+  }
+ },
+ {
+  "name": "sandbox_state_tag",
+  "sandbox": true,
+  "templates": {
+   "wrapper": "{% sandbox %}{% include \"user\" %}{% endsandbox %}",
+   "user": "{% extends \"shared\" %}{% block c %}user{% endblock %}",
+   "shared": "{% block c %}{% endblock %}{{ \"ok\"|upper }}"
+  }
+ },
+ {
+  "name": "sandbox_state_for",
+  "sandbox": true,
+  "templates": {
+   "parent.twig": "{% block c %}{% for i in 1..2 %}{{ i }}{% endfor %}{% endblock %}",
+   "child.twig": "{% extends \"parent.twig\" %}{% block c %}{{ parent() }}{% endblock %}"
+  }
+ },
+ {
+  "name": "sandbox_state_range",
+  "sandbox": true,
+  "templates": {
+   "parent.twig": "{% block c %}{{ range(1, 2)|first }}{% endblock %}",
+   "child.twig": "{% extends \"parent.twig\" %}{% block c %}{{ parent() }}{% endblock %}"
+  }
+ },
+ {
+  "name": "sandbox_state_dynamic_filter",
+  "sandbox": true,
+  "templates": {
+   "grandparent.twig": "{% macro foo() %}grand{% endmacro %}",
+   "middle.twig": "{% extends parent_name|evil %}",
+   "caller.twig": "{% import \"middle.twig\" as m %}{{ m.foo() }}"
+  }
+ },
+ {
+  "name": "sandbox_state_dynamic_function",
+  "sandbox": true,
+  "templates": {
+   "grandparent.twig": "{% macro foo() %}grand{% endmacro %}",
+   "middle.twig": "{% extends evil(parent_name) %}",
+   "caller.twig": "{% import \"middle.twig\" as m %}{{ m.foo() }}"
+  }
  }
 ]

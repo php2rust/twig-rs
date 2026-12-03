@@ -4,7 +4,8 @@
 //!
 //! `calls()` returns how many times it was called (a side effect to
 //! observe evaluation order), `boom()` throws a `DomainException`
-//! (`TemplateWrapperTest`), and a node visitor builds the deprecated
+//! (`TemplateWrapperTest`), the `evil` filter and function count their
+//! calls and give their argument (`SandboxStateChangeTest`), and a node visitor builds the deprecated
 //! node classes a template cannot spell: in a template whose name starts
 //! with `legacy_conditional`, each print `X` becomes
 //! `ConditionalExpression(X, X, 'no')` (PHP's Elvis form); with
@@ -17,6 +18,7 @@ use twig::extension::Extension;
 use twig::node::expression::{conditional_expression, constant, null_coalesce_expression};
 use twig::node::statement::print;
 use twig::node_visitor::NodeVisitor;
+use twig::util::callable_arguments::Parameter;
 use twig::{Environment, Error, Node, NodeClass, TwigCallable};
 
 /// `calls()` and the legacy-node visitor.
@@ -33,7 +35,18 @@ impl Extension for FindingsExtension {
                 .rust("::twig_integration::findings::calls", Vec::new()),
             TwigCallable::function("boom", Some("{closure}"))
                 .rust("::twig_integration::findings::boom", Vec::new()),
+            TwigCallable::function("evil", Some("{closure}")).rust(
+                "::twig_integration::findings::evil",
+                vec![Parameter::required("v")],
+            ),
         ]
+    }
+
+    fn filters(&self) -> Vec<TwigCallable> {
+        vec![TwigCallable::filter("evil", Some("{closure}")).rust(
+            "::twig_integration::findings::evil",
+            vec![Parameter::required("v")],
+        )]
     }
 
     fn node_visitors(&self) -> Vec<Box<dyn NodeVisitor>> {
