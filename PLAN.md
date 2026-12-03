@@ -10,8 +10,8 @@ pinned upstream test) as the reference.
 
 | Area | State |
 | --- | --- |
-| Core test methods (`parity/twig/twig.tsv`) | 778: 423 ported, 268 pending, 87 n/a (54 by the Phase 3 decisions) |
-| Core source files | 282: 229 mapped, 42 pending, 11 n/a by the Phase 3 decisions (`parity/source-audit.tsv`) |
+| Core test methods (`parity/twig/twig.tsv`) | 778: 423 ported, 255 pending, 100 n/a (67 by the Phase 3 decisions) |
+| Core source files | 282: 229 mapped, 41 pending, 12 n/a by the Phase 3 decisions (`parity/source-audit.tsv`) |
 | Integration fixtures | 490 recorded: 476 pass, 13 skipped, 1 pending |
 | Extra packages | No crate yet; 44 pending test methods, 76 fixture files inventoried |
 
@@ -30,8 +30,8 @@ weaker than it looks, **A** API or compatibility boundary.
 | T001 | S | `MacroNamespace::get_declared`/`call` skip the defining template's sandbox policy check that PHP `getDeclared()` does | Mapped source comparison | fixed in PR #11 |
 | T002 | S | `EscapeFilter` always selects the built-in escaper; a custom escaper callable (`template_escaper` false) is ignored | Mapped source comparison | fixed in PR #12 |
 | T003 | S | `SandboxStateChangeTest` (16), sandbox bridge (10), sandbox deprecations (5), visitor (4) pending: re-entry, pre-warmed parent/include/macro paths unproven | Pending security regressions | fixed: state-change tests in PR #33 (no bypass found), bridge in PR #34, deprecation, visitor, sandboxed-include and undefined-callback tests in PR #35 |
-| T004 | S | Legacy sandbox tests replace PHP's self-referencing `recursion` array with a finite copy; recursive arrays unproven | Further test and exclusion review | open |
-| T005 | S | Legacy core wrappers (sort/filter/map/reduce/column, arrow checks) are absent; their sandbox regressions are unported | Escaper runtime test review | open |
+| T004 | S | Legacy sandbox tests replace PHP's self-referencing `recursion` array with a finite copy; recursive arrays unproven | Further test and exclusion review | decided in PR #36: php2rust-value has no references, so no array can hold itself; object cycles are tracked as in PHP (`testSandboxHandlesCyclicTraversableWithoutStackOverflow`). README known difference |
+| T005 | S | Legacy core wrappers (sort/filter/map/reduce/column, arrow checks) are absent; their sandbox regressions are unported | Escaper runtime test review | decided in PR #36 under T037: the 13 `LegacyCoreTest` methods and `src/Resources/core.php` are n/a (deprecated `twig_*` facades); the modern filters' sandbox checks are ported |
 | T006 | S | Generated-code injection tests check PHP payloads; no Rust-specific payload (macro, module trait name, compiler string escaping) | Further test and exclusion review; Operator node tests | open |
 | T010 | B | `starts with` / `ends with` evaluate the right operand even when PHP short-circuits on a non-string left operand | Mapped source comparison | fixed in PR #13 |
 | T011 | B | Legacy `ConditionalExpression` whose test and true arm are the same node evaluates it twice (PHP Elvis evaluates once) | Mapped source comparison | fixed in PR #13 |

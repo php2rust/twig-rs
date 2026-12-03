@@ -86,6 +86,7 @@ a gap in the PHP behaviour crates.
 | Output | `display()`, `stream()`, `flush` and yield-based streaming | Render collects the output into one buffer; `flush` emits nothing | Decision T019: a streaming API is added if the HTTP layer needs one |
 | Extensibility | PHP subclasses of nodes and parsers, reflection helpers, `#[AsTwig*]` discovery, `twig_*` legacy functions | Typed Rust registrations; closed node and parser types | Decisions T037 and T032: discovery metadata is generated at conversion time |
 | Profiler | `ProfilerExtension` and its dumpers | None | Decision T034: ported with the Symfony web profiler |
+| PHP references in arrays | An array can hold a reference to itself (`$a[] = &$a`); the sandbox's string checks skip a reference they have seen | Arrays are values with no references, so no array contains itself; the checks track object cycles (`\Traversable`s) as PHP does | php2rust-value has no reference type (T004) |
 | Traversables | A generator is read only as far as needed (destructuring stops early) | `PhpObject::traverse()` reads all items | php2rust-value's objects give their items as one list |
 
 Vectors: `scripts/record.sh twig-lexer` runs

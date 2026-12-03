@@ -630,19 +630,19 @@ tests/Profiler/ProfileTest.php	ProfileTest::testReset	pending
 tests/Profiler/ProfileTest.php	ProfileTest::testSerialize	pending	
 tests/Profiler/ProfileTest.php	ProfileTest::testTimeAccessors	pending	
 tests/Profiler/ProfileTest.php	ProfileTest::testUnserializeDoesNotInstantiateArbitraryClasses	pending	
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayColumnEnforcesSandbox	pending	
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayEveryEnforcesGlobalSandbox	pending	
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayEveryRecoversSourceForSourcePolicy	pending	
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayFilterRecoversSourceForSourcePolicy	pending	
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayMapRecoversSourceForSourcePolicy	pending	
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayReduceRecoversSourceForSourcePolicy	pending	
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArraySomeEnforcesGlobalSandbox	pending	
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArraySomeRecoversSourceForSourcePolicy	pending	
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigCheckArrowInSandboxEnforcesGlobalSandbox	pending	
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigCheckArrowInSandboxIsNoopWhenNotSandboxed	pending	
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigCheckArrowInSandboxRecoversSourceForSourcePolicy	pending	
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigSortFilterEnforcesGlobalSandbox	pending	
-tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigSortFilterRecoversSourceForSourcePolicy	pending	
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayColumnEnforcesSandbox	n/a: calls a deprecated twig_* facade of src/Resources/core.php (T037, T005); the filters' own sandbox checks are ported in Extension/SandboxTest (arrow and column tests, global and source-policy)	
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayEveryEnforcesGlobalSandbox	n/a: calls a deprecated twig_* facade of src/Resources/core.php (T037, T005); the filters' own sandbox checks are ported in Extension/SandboxTest (arrow and column tests, global and source-policy)	
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayEveryRecoversSourceForSourcePolicy	n/a: calls a deprecated twig_* facade of src/Resources/core.php (T037, T005); the filters' own sandbox checks are ported in Extension/SandboxTest (arrow and column tests, global and source-policy)	
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayFilterRecoversSourceForSourcePolicy	n/a: calls a deprecated twig_* facade of src/Resources/core.php (T037, T005); the filters' own sandbox checks are ported in Extension/SandboxTest (arrow and column tests, global and source-policy)	
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayMapRecoversSourceForSourcePolicy	n/a: calls a deprecated twig_* facade of src/Resources/core.php (T037, T005); the filters' own sandbox checks are ported in Extension/SandboxTest (arrow and column tests, global and source-policy)	
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArrayReduceRecoversSourceForSourcePolicy	n/a: calls a deprecated twig_* facade of src/Resources/core.php (T037, T005); the filters' own sandbox checks are ported in Extension/SandboxTest (arrow and column tests, global and source-policy)	
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArraySomeEnforcesGlobalSandbox	n/a: calls a deprecated twig_* facade of src/Resources/core.php (T037, T005); the filters' own sandbox checks are ported in Extension/SandboxTest (arrow and column tests, global and source-policy)	
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigArraySomeRecoversSourceForSourcePolicy	n/a: calls a deprecated twig_* facade of src/Resources/core.php (T037, T005); the filters' own sandbox checks are ported in Extension/SandboxTest (arrow and column tests, global and source-policy)	
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigCheckArrowInSandboxEnforcesGlobalSandbox	n/a: calls a deprecated twig_* facade of src/Resources/core.php (T037, T005); the filters' own sandbox checks are ported in Extension/SandboxTest (arrow and column tests, global and source-policy)	
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigCheckArrowInSandboxIsNoopWhenNotSandboxed	n/a: calls a deprecated twig_* facade of src/Resources/core.php (T037, T005); the filters' own sandbox checks are ported in Extension/SandboxTest (arrow and column tests, global and source-policy)	
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigCheckArrowInSandboxRecoversSourceForSourcePolicy	n/a: calls a deprecated twig_* facade of src/Resources/core.php (T037, T005); the filters' own sandbox checks are ported in Extension/SandboxTest (arrow and column tests, global and source-policy)	
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigSortFilterEnforcesGlobalSandbox	n/a: calls a deprecated twig_* facade of src/Resources/core.php (T037, T005); the filters' own sandbox checks are ported in Extension/SandboxTest (arrow and column tests, global and source-policy)	
+tests/Resources/LegacyCoreTest.php	LegacyCoreTest::testTwigSortFilterRecoversSourceForSourcePolicy	n/a: calls a deprecated twig_* facade of src/Resources/core.php (T037, T005); the filters' own sandbox checks are ported in Extension/SandboxTest (arrow and column tests, global and source-policy)	
 tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCssEscapingConvertsSpecialChars	pending	
 tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCssEscapingEscapesOwaspRecommendedRanges	pending	
 tests/Runtime/EscaperRuntimeTest.php	EscaperRuntimeTest::testCssEscapingReturnsStringIfContainsOnlyDigits	pending	
