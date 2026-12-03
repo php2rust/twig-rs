@@ -599,8 +599,6 @@ impl SecurityPolicyInterface for ThrowingOnUseSecurityPolicy {
 
 #[test]
 fn testAPolicyFailureWhileResolvingTraitsKeepsItsTwigContext() {
-    // The port keeps no previous exception, so `getPrevious()` is not
-    // checked; the message holds the wrapped exception's message.
     let sandbox = sandbox(
         "testAPolicyFailureWhileResolvingTraitsKeepsItsTwigContext",
         Rc::new(ThrowingOnUseSecurityPolicy),
@@ -612,6 +610,7 @@ fn testAPolicyFailureWhileResolvingTraitsKeepsItsTwigContext() {
     assert!(text.contains("Policy backend unreachable"), "{text}");
     assert_eq!(error.source_context().unwrap().name(), "index");
     assert_eq!(error.template_line(), 2);
+    assert_eq!(error.previous().map(Error::class), Some("RuntimeException"));
 }
 
 #[test]

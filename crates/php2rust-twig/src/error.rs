@@ -127,8 +127,18 @@ pub struct Error {
     columnno: Option<usize>,
     source: Option<Arc<Source>>,
     message: Vec<u8>,
+    /// What a `SecurityNotAllowed*Error` refused, and the previous
+    /// exception: rare, so boxed together to keep `Error` small.
+    details: Option<Box<Details>>,
+}
+
+/// The rarely set parts of an [`Error`].
+#[derive(Debug, Clone, PartialEq, Default)]
+struct Details {
     /// What a `SecurityNotAllowed*Error` refused.
-    security: Option<Box<Refused>>,
+    security: Option<Refused>,
+    /// `getPrevious()`: the exception this error wraps.
+    previous: Option<Error>,
 }
 
 /// The name (`getTagName()`, `getFilterName()`, ..., `getMethodName()`,
@@ -160,10 +170,23 @@ impl Error {
             columnno: None,
             source,
             message: Vec::new(),
-            security: None,
+            details: None,
         };
         error.update_repr();
         error
+    }
+
+    /// The same error with the `$previous` constructor argument.
+    #[must_use]
+    pub fn with_previous(mut self, previous: Self) -> Self {
+        self.details.get_or_insert_default().previous = Some(previous);
+        self
+    }
+
+    /// `getPrevious()`.
+    #[must_use]
+    pub fn previous(&self) -> Option<&Self> {
+        self.details.as_ref().and_then(|d| d.previous.as_ref())
     }
 
     /// `new SyntaxError($message, $lineno, $source)`.
@@ -214,10 +237,10 @@ impl Error {
     /// filter, function or test kind.
     pub fn security_not_allowed(kind: ErrorKind, message: impl Into<Vec<u8>>, name: &[u8]) -> Self {
         let mut error = Self::new(kind, message, -1, None);
-        error.security = Some(Box::new(Refused {
+        error.details.get_or_insert_default().security = Some(Refused {
             name: name.to_vec(),
             class_name: None,
-        }));
+        });
         error
     }
 
@@ -230,10 +253,10 @@ impl Error {
         name: &[u8],
     ) -> Self {
         let mut error = Self::new(kind, message, -1, None);
-        error.security = Some(Box::new(Refused {
+        error.details.get_or_insert_default().security = Some(Refused {
             name: name.to_vec(),
             class_name: Some(class_name.to_owned()),
-        }));
+        });
         error
     }
 
@@ -242,14 +265,20 @@ impl Error {
     /// `getMethodName()`, `getPropertyName()`).
     #[must_use]
     pub fn security_name(&self) -> Option<&[u8]> {
-        self.security.as_ref().map(|r| r.name.as_slice())
+        self.details
+            .as_ref()
+            .and_then(|d| d.security.as_ref())
+            .map(|r| r.name.as_slice())
     }
 
     /// `getClassName()` of a `SecurityNotAllowedMethodError` or
     /// `SecurityNotAllowedPropertyError`.
     #[must_use]
     pub fn security_class_name(&self) -> Option<&str> {
-        self.security.as_ref().and_then(|r| r.class_name.as_deref())
+        self.details
+            .as_ref()
+            .and_then(|d| d.security.as_ref())
+            .and_then(|r| r.class_name.as_deref())
     }
 
     /// The PHP class (`$e::class`).
@@ -265,7 +294,8 @@ impl Error {
     /// source when it has none, and `line` when its line is unknown (PHP
     /// guesses it from the debug info of the code that threw); any other
     /// exception becomes a `RuntimeError` "An exception has been thrown
-    /// during the rendering of a template".
+    /// during the rendering of a template", with that exception as its
+    /// previous.
     #[must_use]
     #[expect(
         clippy::disallowed_types,
@@ -286,7 +316,7 @@ impl Error {
             b"An exception has been thrown during the rendering of a template (\"".to_vec();
         message.extend_from_slice(&self.message);
         message.extend_from_slice(b"\").");
-        Self::new(ErrorKind::Runtime, message, line, Some(Arc::clone(source)))
+        Self::new(ErrorKind::Runtime, message, line, Some(Arc::clone(source))).with_previous(self)
     }
 
     /// The same error with the `columnno` constructor argument.
