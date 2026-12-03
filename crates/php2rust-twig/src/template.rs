@@ -733,6 +733,34 @@ impl TemplateWrapper {
             .render_block(env, name, context, &Blocks::new(), true)
     }
 
+    /// `displayBlock($name, $context)`: the output goes to `out`.
+    pub fn display_block(
+        &self,
+        env: &Environment,
+        name: &[u8],
+        mut context: Context,
+        out: &mut Vec<u8>,
+    ) -> Result<(), Error> {
+        context.union(&env.globals());
+        self.unwrap_template(env)?.display_block(
+            env,
+            name,
+            context,
+            &Blocks::new(),
+            true,
+            None,
+            out,
+        )
+    }
+
+    /// `getDefaultEscapeStrategy()`.
+    pub fn default_escape_strategy(
+        &self,
+        env: &Environment,
+    ) -> Result<Option<&'static [u8]>, Error> {
+        Ok(self.unwrap_template(env)?.default_escape_strategy())
+    }
+
     /// `hasBlock($name, $context)`.
     pub fn has_block(
         &self,

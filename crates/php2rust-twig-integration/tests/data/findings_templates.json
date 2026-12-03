@@ -28,5 +28,60 @@
   "templates": {
    "index": "\n\n\n\n{{ foo() }}"
   }
+ },
+ {
+  "name": "wrapper_unwrap",
+  "templates": {
+   "index": "content"
+  }
+ },
+ {
+  "name": "wrapper_escape",
+  "autoescape": "name",
+  "templates": {
+   "index.js.twig": "content"
+  }
+ },
+ {
+  "name": "wrapper_blocks",
+  "templates": {
+   "index": "{% block foo %}{% endblock %}",
+   "index_with_use": "{% use \"imported\" %}{% block foo %}{% endblock %}",
+   "index_with_extends": "{% extends \"extended\" %}{% block foo %}{% endblock %}",
+   "imported": "{% block imported %}{% endblock %}",
+   "extended": "{% block extended %}{% endblock %}"
+  }
+ },
+ {
+  "name": "wrapper_globals",
+  "templates": {
+   "index": "{% extends layout %}",
+   "global_parent": "{% block global %}{% endblock %}",
+   "local_parent": "{% block local %}{% endblock %}"
+  }
+ },
+ {
+  "name": "wrapper_parent_variable",
+  "templates": {
+   "index": "{% extends parent %}"
+  }
+ },
+ {
+  "name": "wrapper_parent_boom",
+  "templates": {
+   "index": "{% extends boom() %}"
+  }
+ },
+ {
+  "name": "wrapper_missing_parent",
+  "templates": {
+   "index": "\n\n{% extends 'missing' %}"
+  }
+ },
+ {
+  "name": "wrapper_render_block",
+  "templates": {
+   "index": "{% block foo %}{{ foo }}{{ bar }}{% endblock %}"
+  }
  }
 ]

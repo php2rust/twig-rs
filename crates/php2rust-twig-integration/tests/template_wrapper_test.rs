@@ -1,0 +1,240 @@
+//! TemplateWrapperTest.php at twig/twig 8c737079b726af72ff8ef3c595be9f6a810ea1ef.
+//! The templates are sets of `tests/data/findings_templates.json`
+//! (`wrapper_*`), compiled by the build script with
+//! [`twig_integration::findings_extension`]; real Twig renders the same
+//! sets (`tests/data/findings.json`). Names and assertions are PHPUnit's.
+//!
+//! Not here: `testStreamBlockIncludesGlobals` (no `streamBlock()`,
+//! decision T019) and `testUnwrapCanBeCalledWithoutArguments` (the Rust
+//! `unwrap_template()` always takes the environment).
+//!
+//! Upstream: twig/twig tests/TemplateWrapperTest.php
+
+use php_value::PhpArray;
+use php_value::value::Value;
+use serde_json::Value as Json;
+use twig::error::ErrorKind;
+use twig::{Environment, Error};
+
+use crate::findings_test::{environment, sets};
+
+fn set(name: &str) -> Json {
+    sets()
+        .into_iter()
+        .find(|s| s["name"] == name)
+        .unwrap_or_else(|| panic!("no set {name}"))
+}
+
+fn env(name: &str) -> Environment {
+    environment(&set(name))
+}
+
+fn ctx(entries: &[(&str, &str)]) -> PhpArray {
+    let mut context = PhpArray::new();
+    for (key, value) in entries {
+        context.insert(*key, Value::from(*value));
+    }
+    context
+}
+
+fn names(names: Vec<Vec<u8>>) -> Vec<String> {
+    names
+        .into_iter()
+        .map(|n| String::from_utf8(n).expect("a UTF-8 name"))
+        .collect()
+}
+
+fn source_name(error: &Error) -> Option<String> {
+    error.source_context().map(|s| s.name().to_owned())
+}
+
+#[test]
+fn testUnwrapChecksTheEnvironment() {
+    let twig = env("wrapper_unwrap");
+    let wrapper = twig.load(b"index").unwrap();
+
+    assert_eq!(wrapper.unwrap_template(&twig).unwrap().name(), b"index");
+
+    let error = wrapper
+        .unwrap_template(&Environment::new(Vec::new()))
+        .expect_err("another environment");
+    assert_eq!(error.kind(), ErrorKind::Runtime);
+    assert!(
+        String::from_utf8_lossy(error.message())
+            .contains(r#"can only be used with the "Twig\Environment" that created it"#)
+    );
+}
+
+#[test]
+fn testGetDefaultEscapeStrategy() {
+    let twig = env("wrapper_escape");
+
+    assert_eq!(
+        twig.load(b"index.js.twig")
+            .unwrap()
+            .default_escape_strategy(&twig)
+            .unwrap(),
+        Some(&b"js"[..])
+    );
+}
+
+#[test]
+fn testHasGetBlocks() {
+    let twig = env("wrapper_blocks");
+    let none = PhpArray::new;
+
+    let wrapper = twig.load(b"index").unwrap();
+    assert!(wrapper.has_block(&twig, b"foo", none()).unwrap());
+    assert!(!wrapper.has_block(&twig, b"bar", none()).unwrap());
+    assert_eq!(names(wrapper.block_names(&twig, none()).unwrap()), ["foo"]);
+
+    let wrapper = twig.load(b"index_with_use").unwrap();
+    assert!(wrapper.has_block(&twig, b"foo", none()).unwrap());
+    assert!(wrapper.has_block(&twig, b"imported", none()).unwrap());
+    assert_eq!(
+        names(wrapper.block_names(&twig, none()).unwrap()),
+        ["imported", "foo"]
+    );
+
+    let wrapper = twig.load(b"index_with_extends").unwrap();
+    assert!(wrapper.has_block(&twig, b"foo", none()).unwrap());
+    assert!(wrapper.has_block(&twig, b"extended", none()).unwrap());
+    assert_eq!(
+        names(wrapper.block_names(&twig, none()).unwrap()),
+        ["foo", "extended"]
+    );
+}
+
+#[test]
+fn testBlockIntrospectionIncludesGlobals() {
+    let twig = env("wrapper_globals");
+    twig.add_global("layout", Value::from("global_parent"));
+
+    let wrapper = twig.load(b"index").unwrap();
+    assert!(
+        wrapper
+            .has_block(&twig, b"global", PhpArray::new())
+            .unwrap()
+    );
+    assert!(!wrapper.has_block(&twig, b"local", PhpArray::new()).unwrap());
+    assert_eq!(
+        names(wrapper.block_names(&twig, PhpArray::new()).unwrap()),
+        ["global"]
+    );
+
+    let context = ctx(&[("layout", "local_parent")]);
+    assert!(wrapper.has_block(&twig, b"local", context.clone()).unwrap());
+    assert!(
+        !wrapper
+            .has_block(&twig, b"global", context.clone())
+            .unwrap()
+    );
+    assert_eq!(
+        names(wrapper.block_names(&twig, context).unwrap()),
+        ["local"]
+    );
+}
+
+/// `provideDynamicParentFailures`: a missing parent variable (PHP: a
+/// `TypeError` from `Template::load()`) and a function that throws a
+/// `DomainException`. Each is wrapped in a `RuntimeError` at line 1 of
+/// `index`, both for block introspection and for rendering.
+#[test]
+fn testDynamicParentFailuresAreWrapped() {
+    for (set, previous) in [
+        ("wrapper_parent_variable", "TypeError"),
+        ("wrapper_parent_boom", "DomainException"),
+    ] {
+        let twig = env(set);
+        let introspection = twig
+            .load(b"index")
+            .and_then(|w| w.block_names(&twig, PhpArray::new()))
+            .map(|_| ());
+        let rendering = twig
+            .load(b"index")
+            .and_then(|w| w.render(&twig, PhpArray::new()))
+            .map(|_| ());
+        for (entry_point, result) in [
+            ("block introspection", introspection),
+            ("rendering", rendering),
+        ] {
+            let error = result.expect_err(entry_point);
+            assert_eq!(
+                error.kind(),
+                ErrorKind::Runtime,
+                "{set} {entry_point}: {error}"
+            );
+            assert_eq!(
+                source_name(&error).as_deref(),
+                Some("index"),
+                "{set} {entry_point}"
+            );
+            assert_eq!(error.template_line(), 1, "{set} {entry_point}");
+            assert_eq!(
+                error.previous().map(Error::class),
+                Some(previous),
+                "{set} {entry_point}"
+            );
+        }
+    }
+}
+
+#[test]
+fn testDynamicParentTwigErrorsAreNotWrapped() {
+    let twig = env("wrapper_parent_variable");
+
+    let error = twig
+        .load(b"index")
+        .unwrap()
+        .block_names(&twig, ctx(&[("parent", "missing")]))
+        .expect_err("loading the dynamic parent must fail");
+    assert_eq!(error.kind(), ErrorKind::Loader);
+    assert_eq!(source_name(&error).as_deref(), Some("index"));
+    assert_eq!(error.template_line(), 1);
+    assert!(error.previous().is_none());
+}
+
+#[test]
+fn testBlockIntrospectionReportsTheExtendsLineForAMissingParent() {
+    let twig = env("wrapper_missing_parent");
+
+    let error = twig
+        .load(b"index")
+        .unwrap()
+        .has_block(&twig, b"foo", PhpArray::new())
+        .expect_err("a missing parent");
+    assert_eq!(error.kind(), ErrorKind::Loader);
+    assert_eq!(
+        String::from_utf8_lossy(error.raw_message()),
+        r#"Template "missing" is not defined."#
+    );
+    assert_eq!(error.template_line(), 3);
+}
+
+#[test]
+fn testRenderBlock() {
+    let twig = env("wrapper_render_block");
+    twig.add_global("bar", Value::from("BAR"));
+
+    let wrapper = twig.load(b"index").unwrap();
+    assert_eq!(
+        wrapper
+            .render_block(&twig, b"foo", ctx(&[("foo", "FOO")]))
+            .unwrap(),
+        b"FOOBAR"
+    );
+}
+
+#[test]
+fn testDisplayBlock() {
+    let twig = env("wrapper_render_block");
+    twig.add_global("bar", Value::from("BAR"));
+
+    let wrapper = twig.load(b"index").unwrap();
+    let mut out = Vec::new();
+    wrapper
+        .display_block(&twig, b"foo", ctx(&[("foo", "FOO")]), &mut out)
+        .unwrap();
+
+    assert_eq!(out, b"FOOBAR");
+}

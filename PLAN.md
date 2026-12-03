@@ -10,7 +10,7 @@ pinned upstream test) as the reference.
 
 | Area | State |
 | --- | --- |
-| Core test methods (`parity/twig/twig.tsv`) | 778: 315 ported, 395 pending, 68 n/a (40 by the Phase 3 decisions) |
+| Core test methods (`parity/twig/twig.tsv`) | 778: 324 ported, 385 pending, 69 n/a (40 by the Phase 3 decisions) |
 | Core source files | 282: 224 mapped, 47 pending, 11 n/a by the Phase 3 decisions (`parity/source-audit.tsv`) |
 | Integration fixtures | 490 recorded: 476 pass, 13 skipped, 1 pending |
 | Extra packages | No crate yet; 44 pending test methods, 76 fixture files inventoried |

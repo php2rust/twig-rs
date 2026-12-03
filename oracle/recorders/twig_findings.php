@@ -152,7 +152,10 @@ final class FindingsExtension extends AbstractExtension
 
     public function getFunctions(): array
     {
-        return [new TwigFunction('calls', static fn () => ++self::$calls)];
+        return [
+            new TwigFunction('calls', static fn () => ++self::$calls),
+            new TwigFunction('boom', static function (): never { throw new \DomainException('kaboom'); }),
+        ];
     }
 
     public function getNodeVisitors(): array
