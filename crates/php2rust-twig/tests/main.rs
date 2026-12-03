@@ -12,6 +12,7 @@
 )]
 
 mod array_loader_test;
+mod attribute_extension_test;
 mod block_token_parser_test;
 mod callable_arguments_extractor_test;
 mod callable_parameters;

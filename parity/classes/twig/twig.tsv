@@ -1,8 +1,8 @@
 # twig/twig at 8c737079b726af72ff8ef3c595be9f6a810ea1ef: upstream file	classes	code lines	status	rust files
 src/AbstractTwigCallable.php	AbstractTwigCallable	134	ported	crates/php2rust-twig/src/callable.rs
-src/Attribute/AsTwigFilter.php	AsTwigFilter	21	pending	
-src/Attribute/AsTwigFunction.php	AsTwigFunction	19	pending	
-src/Attribute/AsTwigTest.php	AsTwigTest	17	pending	
+src/Attribute/AsTwigFilter.php	AsTwigFilter	21	ported	crates/php2rust-twig/src/extension/attribute.rs
+src/Attribute/AsTwigFunction.php	AsTwigFunction	19	ported	crates/php2rust-twig/src/extension/attribute.rs
+src/Attribute/AsTwigTest.php	AsTwigTest	17	ported	crates/php2rust-twig/src/extension/attribute.rs
 src/Attribute/FirstClassTwigCallableReady.php	FirstClassTwigCallableReady	5	pending	
 src/Attribute/YieldReady.php	YieldReady	5	pending	
 src/BlockChain.php	BlockChain	135	ported	crates/php2rust-twig/src/block_chain.rs
@@ -44,7 +44,7 @@ src/ExpressionParser/Prefix/LiteralExpressionParser.php	LiteralExpressionParser	
 src/ExpressionParser/Prefix/UnaryOperatorExpressionParser.php	UnaryOperatorExpressionParser	46	ported	crates/php2rust-twig/src/expression_parser/prefix.rs
 src/ExpressionParser/PrefixExpressionParserInterface.php	PrefixExpressionParserInterface	9	ported	crates/php2rust-twig/src/expression_parser/mod.rs
 src/Extension/AbstractExtension.php	AbstractExtension	44	ported	crates/php2rust-twig/src/extension/mod.rs
-src/Extension/AttributeExtension.php	AttributeExtension	122	pending	
+src/Extension/AttributeExtension.php	AttributeExtension	122	ported	crates/php2rust-twig/src/extension/attribute.rs
 src/Extension/CoreExtension.php	CoreExtension	1352	ported	crates/php2rust-twig/src/extension/core.rs crates/php2rust-twig/src/runtime/core.rs
 src/Extension/DebugExtension.php	DebugExtension	38	ported	crates/php2rust-twig/src/extension/debug.rs crates/php2rust-twig/src/runtime/debug.rs
 src/Extension/EscaperExtension.php	EscaperExtension	118	ported	crates/php2rust-twig/src/extension/escaper.rs

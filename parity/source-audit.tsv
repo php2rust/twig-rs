@@ -13,12 +13,12 @@ src/Node/NameDeprecation.php	reviewed_with_findings	Node module explicitly does 
 src/Extension/GlobalsInterface.php	reviewed_with_findings	Related extension globals exist; compare merge and mutation semantics
 src/Extension/LastModifiedExtensionInterface.php	reviewed_with_findings	Extension timestamp cache invalidation has no documented cache equivalent
 src/Extension/RuntimeExtensionInterface.php	reviewed_with_findings	PHP marker; assess runtime-loader and type-discovery boundary
-src/Attribute/AsTwigFilter.php	reviewed_with_findings	Repeatable attribute and callable options need metadata equivalent
-src/Attribute/AsTwigFunction.php	reviewed_with_findings	Repeatable attribute and callable options need metadata equivalent
-src/Attribute/AsTwigTest.php	reviewed_with_findings	Repeatable attribute and callable options need metadata equivalent
+src/Attribute/AsTwigFilter.php	reviewed	Ported (T032, PR #66) as converter metadata (extension/attribute.rs); every argument, repeatable through the method's attribute list
+src/Attribute/AsTwigFunction.php	reviewed	Ported (T032, PR #66) as converter metadata (extension/attribute.rs); every argument, repeatable through the method's attribute list
+src/Attribute/AsTwigTest.php	reviewed	Ported (T032, PR #66) as converter metadata (extension/attribute.rs); every argument, repeatable through the method's attribute list
 src/Attribute/FirstClassTwigCallableReady.php	reviewed_with_findings	PHP custom-node constructor compatibility marker; assess conversion boundary
 src/Attribute/YieldReady.php	reviewed_with_findings	PHP yield-readiness marker; assess custom-node conversion boundary
-src/Extension/AttributeExtension.php	reviewed_with_findings	Reflection-based callable discovery and option validation need equivalent
+src/Extension/AttributeExtension.php	reviewed	Ported (T032, PR #66) over ClassMetadata the converter writes; options, needs_environment detection, variadic, minimal-argument LogicException and name replacement as upstream; getLastModified() excluded (T031); the LogicException is given when the Environment is made
 src/Extension/StagingExtension.php	reviewed_with_findings	Compare mutable registration ordering and duplicate errors with Rust registry
 src/RuntimeLoader/ContainerRuntimeLoader.php	reviewed	Ported (T032, PR #65) over php-fig--container-rs's ContainerInterface; the runtime is the Value the container gives
 src/Node/Expression/Binary/BinaryInterface.php	reviewed_with_findings	Compare binary constructor contract and custom-node extensibility

@@ -254,7 +254,11 @@ impl Environment {
             }
             names.push(name);
         }
-        Ok(Self::build(extensions, options))
+        let env = Self::build(extensions, options);
+        if let Some(e) = env.extension_set.init_error() {
+            return Err(e.clone());
+        }
+        Ok(env)
     }
 
     fn build(extensions: Vec<Rc<dyn Extension>>, options: EnvironmentOptions) -> Self {
@@ -662,14 +666,7 @@ impl Environment {
     /// `getExtension($class)`: the extension of this name (a leading `\`
     /// is ignored), else upstream's `RuntimeError`.
     pub fn extension(&self, name: &str) -> Result<Rc<dyn Extension>, Error> {
-        let name = name.trim_start_matches('\\');
-        self.extension_set.extension(name).ok_or_else(|| {
-            Error::runtime(
-                format!("The \"{name}\" extension is not enabled."),
-                -1,
-                None,
-            )
-        })
+        self.extension_set.get_extension(name)
     }
 
     /// `addRuntimeLoader($loader)`.
