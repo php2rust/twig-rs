@@ -165,8 +165,8 @@ merge rules, bounded Intl formatter caches).
 Progress: `php2rust-twig-markdown-extra` ports markdown-extra (5 tests, 1 n/a)
 with `CommonMark` from pulldown-cmark, and league/html-to-markdown 5.1.1
 itself for `html_to_markdown` (HtmlConverterTest 33 of 34 with all 199
-recorded calls equal, CoerceTest 2; 90 of 91 filter vectors, the other a
-libxml/html5ever tree difference in its README).
+recorded calls equal, CoerceTest 2; all 91 filter vectors), on
+compatibility-tools' php2rust-dom-html (libxml2 2.9.14's HTML parser).
 `php2rust-twig-html-extra` ports html-extra (13 tests, 1 n/a; 113 edge-case
 templates recorded from PHP, 1 known MIME-type difference) with
 symfony-rs's symfony-mime for `data_uri`.
@@ -180,11 +180,11 @@ cover `Any-Latin; Latin-ASCII`), in symfony-string, then enable `slug`
 here.
 `php2rust-twig-inky-extra` ports inky-extra (3 tests, 1 n/a) and
 lorenzo/pinky (38 tests; 199 edge inputs and 21 edge-case templates
-recorded from PHP), with its own reimplementation of libxml2 2.9.14's
-HTML parser and serializer (`src/html`) and pinky's stylesheets as Rust
-transforms. Follow-up: move `src/html` into a shared crate (php2rust-dom
-or a `php2rust-libxml-html`) so cssinliner-extra and markdown-extra's
-`html_to_markdown` use the same `DOMDocument::loadHTML()`.
+recorded from PHP), with pinky's stylesheets as Rust transforms over
+php2rust-dom-html. That crate, libxml2 2.9.14's HTML parser and
+serializer, was written here and moved to compatibility-tools (#25) so
+markdown-extra's `html_to_markdown` and cssinliner-extra share the same
+`DOMDocument::loadHTML()`; markdown-extra now uses it.
 
 ### Phase 8: close out
 

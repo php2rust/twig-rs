@@ -3,23 +3,24 @@
 //!
 //! Upstream: twig/inky-extra extra/inky-extra/InkyExtension.php
 
+use php_dom_html as html;
 use php_value::{PhpString, Value};
 use twig::Error;
 use twig::runtime::{Call, R, to_php_string};
 
-use crate::{html, pinky};
+use crate::pinky;
 
-/// `InkyExtension::inky($body)`: `Pinky\transformString($body)->saveHTML()`
-/// (which does not fail on these documents, so the `false` branch does not
-/// occur).
+/// `InkyExtension::inky($body)`: `Pinky\transformString($body)->saveHTML()`.
 ///
 /// # Errors
 ///
-/// `DOMDocument::loadHTML()`'s `ValueError` for an empty body.
+/// `DOMDocument::loadHTML()`'s `ValueError` for an empty body; a
+/// `RuntimeException` for a `<meta>` charset `saveHTML()` would convert to
+/// with iconv (README.md, "Known differences").
 pub fn inky(body: &[u8]) -> Result<Vec<u8>, Error> {
     let doc = pinky::transform_string(body)
         .map_err(|_| Error::exception("ValueError", pinky::EmptySource::MESSAGE))?;
-    Ok(html::serialize(&doc, false))
+    html::save_html(&doc, false).map_err(|e| Error::exception("RuntimeException", e.to_string()))
 }
 
 /// `string $body`: PHP's coercion of a scalar or a `Stringable` (without

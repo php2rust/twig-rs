@@ -4,8 +4,9 @@
 //!
 //! Upstream: lorenzo/pinky tests/ComponentsTest.php tests/GridTest.php tests/EncodingTest.php
 
+use php_dom_html as html;
 use serde_json::Value as Json;
-use twig_inky_extra::{html, pinky};
+use twig_inky_extra::pinky;
 
 use crate::{bytes, data};
 
@@ -20,8 +21,8 @@ fn differences(cases: &[Json], id: impl Fn(usize, &Json) -> String) -> Vec<Strin
         let source = bytes(&case["source"]);
         let (parsed, output) = match pinky::load_template_string(&source) {
             Ok(doc) => (
-                html::serialize(&doc, true),
-                html::serialize(&pinky::transform_dom(&doc), false),
+                html::save_html(&doc, true).unwrap(),
+                html::save_html(&pinky::transform_dom(&doc), false).unwrap(),
             ),
             Err(_) => (b"error".to_vec(), b"error".to_vec()),
         };

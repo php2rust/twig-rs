@@ -16,7 +16,7 @@
 
 use std::mem;
 
-use crate::html::{self, Attribute, Document, Kind, NodeId};
+use php_dom_html::{self as html, Attribute, Document, Kind, NodeId};
 
 /// `DOMDocument::loadHTML()`'s `ValueError` for an empty string.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -44,10 +44,9 @@ pub fn transform_string(xml: &[u8]) -> Result<Document, EmptySource> {
 ///
 /// [`EmptySource`] for an empty string.
 pub fn load_template_string(source: &[u8]) -> Result<Document, EmptySource> {
-    if source.is_empty() {
-        return Err(EmptySource);
-    }
-    Ok(html::parse(&encode_numeric_entities(source)))
+    // The encoded string is ASCII, which loadHTML() refuses only when it
+    // is empty.
+    html::load_html(&encode_numeric_entities(source)).map_err(|_| EmptySource)
 }
 
 /// `Pinky\transformDOM($doc)`: the centering stylesheet, then the

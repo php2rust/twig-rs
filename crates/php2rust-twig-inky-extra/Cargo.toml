@@ -18,6 +18,8 @@ path = "tests/main.rs"
 name = "twig_inky_extra"
 
 [dependencies]
+# DOMDocument::loadHTML() and saveHTML() (libxml2 2.9.14).
+php-dom-html = { workspace = true }
 php-value = { workspace = true }
 symfony-deprecation-contracts = { workspace = true }
 twig = { package = "php2rust-twig", path = "../php2rust-twig" }
