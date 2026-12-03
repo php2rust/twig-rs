@@ -1,22 +1,126 @@
-# Twig parity work plan
+# Twig port plan
 
-This is an audit and implementation worklist for the pinned Twig 3.30.0 port, not a claim that unreviewed behavior is absent. Read `AUDIT.md` and the parity ledgers before implementing a feature. Preserve upstream behavior and assertions, and record any design boundary the Rust port cannot preserve. Finish the audit before implementation.
+Plan for the pinned Twig 3.30.0 port after the audit of 2 December 2026.
+`AUDIT.md` holds the evidence; this file decides the order of the work.
+Neither file claims behavioral parity. A finding is closed only by a test
+that fails before the fix and passes after it, with PHP (the oracle or the
+pinned upstream test) as the reference.
 
-## Audit to finish
+## Where the port stands
 
-1. Complete review of mapped-but-partial source classes and their public APIs. The initial comparisons of the 59 unmapped core source rows are tracked in `parity/source-audit.tsv`; listed follow-up checks remain open.
-2. The 482 pending core test methods and their providers have received initial coverage review in `parity/pending-test-audit.tsv`. Follow up by classifying actual capability gaps, PHP-only boundaries, and cases already covered elsewhere with direct evidence; translate the 47 inherited `NodeTestCase::testCompile` assertions to Rust behavior.
-3. Review every integration fixture exclusion and confirm the PHP recorder and Rust harness preserve upstream expected output, errors and deprecations. Separate platform skips, unsupported data and known failures, and independently verify the upstream fixture inventory.
-4. Complete source, tests and fixture audits for Twig extra packages, including all eight extra directories in the pinned upstream Twig repository and the separately pinned installed package checkouts. The four separate package test ledgers contain 44 pending methods; they do not include all extra-package fixtures.
-5. Reconcile the test ledger, source maps, package inventory, crate contract and known differences with findings. Record open questions and prioritized dependencies without treating reviewed rows as passed tests.
+| Area | State |
+| --- | --- |
+| Core test methods (`parity/twig/twig.tsv`) | 778: 271 ported (35 with audit findings), 482 pending, 25 n/a |
+| Core source files | 282: 223 mapped, 59 pending (`parity/source-audit.tsv`) |
+| Integration fixtures | 490 recorded: 476 pass, 13 skipped, 1 pending |
+| Extra packages | No crate yet; 44 pending test methods, 76 fixture files inventoried |
 
-## Implementation order after the audit
+The audit of mapped tests, pending tests, n/a rows, fixtures and mapped
+sources is complete enough to start fixing. Further audit happens per
+phase, next to the code it concerns, not as a separate pass.
 
-1. Strengthen parity evidence: ensure upstream fixture expectations, warnings and pending failures are checked; add non-vacuous tests for discovered sandbox and optimizer weaknesses.
-2. Restore core template execution gaps, including template/environment APIs, blocks, macros, dynamic parents and `BlockChain`, with cross-environment ownership and sandbox isolation tested end to end.
-3. Address compiler, nodes, extensions and dynamic callable discovery, including behavior of custom nodes, registration, argument metadata, deprecations and generated code. Use static specialization and monomorphization where they preserve the needed observable behavior.
-4. Design and implement template loader, filesystem, cache and runtime-loader boundaries appropriate for ahead-of-time compilation; cover path confinement, cache invalidation, errors and Symfony DI integration.
-5. Implement the sandbox bridge and output-strategy safety guarantees together with missing sandbox and escaping cases; verify error context and trusted-to-untrusted rendering boundaries.
-6. Port profiler and legacy compatibility surfaces where required by the conversion contract, including profile trees/dumpers, old facades, deprecations and output/streaming APIs.
-7. Port needed extra packages by upstream repository/package boundary, starting with the application's actual dependencies; explicitly handle HTML attribute safety, Markdown conversion and safe contexts, Intl/ICU dependencies, and Symfony extra-bundle wiring.
-8. Re-run each component's upstream-mapped tests and PHP oracle comparisons, reconcile all pending and exclusion decisions, and verify the complete converted application against the intended runtime contract.
+## Findings
+
+IDs are stable; reference them in commits, tests and `AUDIT.md`. Severity:
+**S** security, **B** observable behavior difference, **E** test evidence
+weaker than it looks, **A** API or compatibility boundary.
+
+| ID | Sev | Finding | AUDIT.md section |
+| --- | --- | --- | --- |
+| T001 | S | `MacroNamespace::get_declared`/`call` skip the defining template's sandbox policy check that PHP `getDeclared()` does | Mapped source comparison |
+| T002 | S | `EscapeFilter` always selects the built-in escaper; a custom escaper callable (`template_escaper` false) is ignored | Mapped source comparison |
+| T003 | S | `SandboxStateChangeTest` (16), sandbox bridge (10), sandbox deprecations (5), visitor (4) pending: re-entry, pre-warmed parent/include/macro paths unproven | Pending security regressions |
+| T004 | S | Legacy sandbox tests replace PHP's self-referencing `recursion` array with a finite copy; recursive arrays unproven | Further test and exclusion review |
+| T005 | S | Legacy core wrappers (sort/filter/map/reduce/column, arrow checks) are absent; their sandbox regressions are unported | Escaper runtime test review |
+| T006 | S | Generated-code injection tests check PHP payloads; no Rust-specific payload (macro, module trait name, compiler string escaping) | Further test and exclusion review; Operator node tests |
+| T010 | B | `starts with` / `ends with` evaluate the right operand even when PHP short-circuits on a non-string left operand | Mapped source comparison |
+| T011 | B | Legacy `ConditionalExpression` whose test and true arm are the same node evaluates it twice (PHP Elvis evaluates once) | Mapped source comparison |
+| T012 | B | Legacy `NullCoalesceExpression` evaluates `expr2` directly; an undefined strict lookup can error before the fallback | Mapped source comparison |
+| T013 | B | Errors have no `previous`; `guess_line` drops the wrapped exception | Mapped source comparison |
+| T014 | B | `macros` node constructor accepts arbitrary children (PHP rejects them) | Mapped source comparison |
+| T015 | B | `Environment::add_global` has no freeze after load and no `resetGlobals` | Environment test review |
+| T016 | B | Optimizer visitor and `OptimizerExtension` can be built without `check_mode` | Mapped source comparison |
+| T017 | B | Root-node removal by a visitor keeps the old root (PHP cannot) | Mapped source comparison |
+| T018 | B | File-extension escaping uses Linux basename rules on every platform | Mapped source comparison |
+| T019 | B | `flush` emits nothing; display/stream APIs absent; output is one byte buffer | Mapped source comparison |
+| T020 | E | Integration harness: a pending ID passes on any failure (including a panic), missing pending IDs pass, compile-error path does not compare recorded deprecations (4 fixtures affected) | Integration harness observations |
+| T021 | E | Recorder stores PHP's observed result and does not check it against fixture `--EXPECT--`/`--EXCEPTION--`; invalid fixtures are skipped silently | Integration harness observations |
+| T022 | E | Ported tests that substitute assertions (node representations for object equality, parse for render, buffered for streamed render, containment for exact deprecation sequences) | Further test and exclusion review |
+| T023 | E | Vacuous assertions inherited from upstream (`testForVarOptimizer`, `testIfSandBoxIsDisabledAfterSyntaxError`, syntax-error update test) | Initial test comparisons; Escaper runtime test review |
+| T030 | A | No `BlockChain` | Initial unmapped source review; Block chain test review |
+| T031 | A | No filesystem/chain loader, cache contracts, freshness or runtime source mutation | Cache, loader and profile test review |
+| T032 | A | No runtime loader (factory/container), no attribute-based extension discovery, no `StagingExtension` rules | Initial unmapped source review |
+| T033 | A | No `render_sandboxed` / sandbox bridge / output-strategy safety | Initial unmapped source review |
+| T034 | A | No profiler | Initial unmapped source review |
+| T035 | A | `template_from_string` / `createTemplate` only for strings known at build time | Mapped source comparison |
+| T036 | A | Non-UTF-8 charsets not converted (escaper, `mb_strlen`, random/reverse) | Escaper runtime test review |
+| T037 | A | Closed enums for nodes, parsers, tokens and callables: no custom subclasses, reflection or legacy facades | Expression parser registry source review |
+
+## Phases
+
+Each phase lands as small PRs that pass `python scripts/port_check.py`.
+Every fix starts with a test that fails, recorded from PHP where PHP can
+show the behavior.
+
+### Phase 1: security and evaluation-order fixes
+
+1. T001: port `BlockChainTest::testImportedMacroNamespacesObserveSandboxPolicyChanges` in a form that does not need `BlockChain` (policy change after a warmed import), then add the policy check in `get_declared`/`call`.
+2. T002: test a custom escaper callable on `EscapeFilter`, then honor `template_escaper`.
+3. T010, T011, T012: one differential test each with a side-effecting or throwing operand; then fix the compiler output.
+4. T013: add `previous` to the error type and keep the wrapped error in `guess_line`; port the error tests that check previous-exception identity.
+5. T014: reject invalid children in the `macros` constructor.
+
+### Phase 2: make the evidence trustworthy
+
+1. T020: the harness checks that each pending ID ran and failed for its recorded reason, and compares deprecations on the compile-error path.
+2. T021: the recorder checks PHP's result against the fixture declarations and fails on invalid fixtures; compare the record inventory with all upstream fixtures on each run.
+3. T022, T023: replace substituted or vacuous assertions with non-vacuous ones where Rust can express them; record the remaining ones as known limits in the ledger.
+
+### Phase 3: boundary decisions (Daniel decides, once)
+
+Decide for each item whether the port supports it, emulates it at build
+time, or excludes it. Excluded items become `n/a` rows with the reason,
+so they stop counting as pending.
+
+| Item | Proposal |
+| --- | --- |
+| T035 runtime string templates | Keep build-time only (decided 26 Nov); revisit when an application needs it |
+| T037 custom node/parser subclasses, reflection, legacy facades | Exclude; extension authors register typed Rust items |
+| T032 attribute discovery | Generate the metadata at conversion time |
+| T031 filesystem loader and cache | Support a build-time resolver with the same path-confinement and missing-template rules; exclude PHP bytecode cache |
+| T036 non-UTF-8 charsets | Support through an existing encoding crate (for example `encoding_rs`) if an application needs it; else exclude |
+| T019 streaming/flush | Support a streaming render API if Symfony's HTTP layer needs it |
+| T034 profiler | Port when the Symfony web profiler is ported |
+
+### Phase 4: core template execution
+
+1. T030 `BlockChain` with its 44 tests, then the 29 `TemplateTest`, 11 wrapper, 17 `CallMacroTest` and 4 macro tests.
+2. T015 environment globals freeze and reset, and the other 27 environment tests.
+3. T003 sandbox state-change, bridge (T033) and deprecation tests, with invocation counters and pre-warmed templates.
+4. T004, T005, T006: recursive-array, legacy-wrapper and Rust-specific injection regressions.
+
+### Phase 5: compiler, nodes and extensions
+
+The 120 compiler/node and 58 extension/runtime pending tests. Translate
+the 47 inherited `NodeTestCase::testCompile` cases to Rust-output or
+behavior checks; do not copy PHP expected source. Fix T016, T017 and T018
+here.
+
+### Phase 6: loaders, cache, runtime loader, profiler
+
+Implement what Phase 3 decided for T031, T032 and T034, with their 25
+cache, 25 loader, 16 profiler and runtime-loader tests.
+
+### Phase 7: extra packages
+
+Crates in this repository (`php2rust-twig-<name>-extra`), in the order an
+application needs them: markdown, html, string, intl, then cache, CSS
+inliner, inky and the extra bundle. Port each package's tests and fixtures
+with it; check the safety boundaries the audit lists (Markdown and CSS
+output stay unsafe in JavaScript context, HTML attribute escaping and
+merge rules, bounded Intl formatter caches).
+
+### Phase 8: close out
+
+Re-run every upstream-mapped test and the PHP oracle, reconcile each
+pending and n/a row, and update `README.md` "Known differences".
