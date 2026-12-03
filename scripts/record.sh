@@ -10,6 +10,7 @@
 #   scripts/record.sh twig-markdown-extra      crates/php2rust-twig-markdown-extra/tests/data/markdown_extra.json (league/html-to-markdown's HtmlConverterTest, MarkdownExtension::htmlToMarkdown() and the markdown-extra fixtures)
 #   scripts/record.sh twig-html-extra          crates/php2rust-twig-html-extra/tests/data/html_extra.json (the html-extra test providers, edge-case templates and fixtures)
 #   scripts/record.sh twig-string-extra        crates/php2rust-twig-string-extra/tests/data/string_extra.json (the string classes' methods, edge-case templates and the string-extra fixtures)
+#   scripts/record.sh twig-inky-extra          crates/php2rust-twig-inky-extra/tests/data/inky_extra.json (lorenzo/pinky's tests, edge-case inputs and templates, and the inky-extra fixtures)
 #   scripts/record.sh all
 #
 # Run scripts/fetch-upstream.sh first: the recorders load twig/twig and
@@ -56,6 +57,7 @@ twig_findings() { record "$integration/findings.json" twig_findings.php; }
 twig_markdown_extra() { record crates/php2rust-twig-markdown-extra/tests/data/markdown_extra.json twig_markdown_extra.php; }
 twig_html_extra() { record crates/php2rust-twig-html-extra/tests/data/html_extra.json twig_html_extra.php; }
 twig_string_extra() { record crates/php2rust-twig-string-extra/tests/data/string_extra.json twig_string_extra.php; }
+twig_inky_extra() { record crates/php2rust-twig-inky-extra/tests/data/inky_extra.json twig_inky_extra.php; }
 
 case "${1:-}" in
     twig-lexer) twig_lexer ;;
@@ -66,6 +68,7 @@ case "${1:-}" in
     twig-markdown-extra) twig_markdown_extra ;;
     twig-html-extra) twig_html_extra ;;
     twig-string-extra) twig_string_extra ;;
-    all) twig_lexer; twig_parser; twig_integration; twig_callable_parameters; twig_findings; twig_markdown_extra; twig_html_extra; twig_string_extra ;;
-    *) echo "usage: scripts/record.sh twig-lexer|twig-parser|twig-integration|twig-callable-parameters|twig-findings|twig-markdown-extra|twig-html-extra|twig-string-extra|all" >&2; exit 2 ;;
+    twig-inky-extra) twig_inky_extra ;;
+    all) twig_lexer; twig_parser; twig_integration; twig_callable_parameters; twig_findings; twig_markdown_extra; twig_html_extra; twig_string_extra; twig_inky_extra ;;
+    *) echo "usage: scripts/record.sh twig-lexer|twig-parser|twig-integration|twig-callable-parameters|twig-findings|twig-markdown-extra|twig-html-extra|twig-string-extra|twig-inky-extra|all" >&2; exit 2 ;;
 esac
