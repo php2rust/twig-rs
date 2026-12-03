@@ -225,7 +225,9 @@ try {
 // 10) wraps each print of a legacy_conditional* template in
 // ConditionalExpression(X, X, 'no') and of a legacy_null_coalesce*
 // template in NullCoalesceExpression(X, 'fallback'), and marks the
-// printed expression of PrintTest/4 as a generator (is_generator).
+// printed expression of PrintTest/4 as a generator (is_generator). In a
+// late_escape* template it escapes each print as
+// NodeVisitor/EscaperTest::testEscapeFilterAddedByALaterVisitorStillEscapes.
 final class FindingsExtension extends AbstractExtension
 {
     public static int $calls = 0;
@@ -276,6 +278,12 @@ final class FindingsExtension extends AbstractExtension
                     $expr->setAttribute('is_generator', true);
 
                     return $node;
+                }
+                if (str_starts_with($name, 'late_escape')) {
+                    $filter = $env->getFilter('escape');
+                    $class = $filter->getNodeClass();
+
+                    return new PrintNode(new $class($node->getNode('expr'), $filter, new Nodes([new ConstantExpression('html', 1)]), 1), 1);
                 }
                 if (str_starts_with($name, 'legacy_conditional')) {
                     $expr = new ConditionalExpression($expr, $expr, new ConstantExpression('no', $line), $line);
