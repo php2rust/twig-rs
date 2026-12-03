@@ -9,11 +9,13 @@
 //! Rust compiler does not support a part of it yet, or when its `--DATA--` holds an
 //! object of a class the port does not have (`src/classes.rs` has the
 //! test classes). The cases listed in
-//! `data/integration_pending.txt` must still fail: the list stays exact.
+//! `data/integration_pending.txt` must exist, run and still fail for the
+//! reason the list gives: the list stays exact. A case that does not
+//! compile still has its load deprecations compared.
 //!
 //! Upstream: twig/twig tests/IntegrationTest.php src/Test/IntegrationTestCase.php
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::panic;
 use std::panic::AssertUnwindSafe;
 use std::rc::Rc;
@@ -268,7 +270,7 @@ fn run(record: &Json, compiled: &generated::Compiled) -> Outcome {
     let lossy = |b: &[u8]| String::from_utf8_lossy(b).into_owned();
     let (templates, compile_deprecations) = match compiled {
         Ok(c) => *c,
-        Err(e) => {
+        Err((e, compile_deprecations)) => {
             let e: &[u8] = e;
             if e == b"skipped"
                 || e.starts_with(b"unsupported:")
@@ -276,6 +278,17 @@ fn run(record: &Json, compiled: &generated::Compiled) -> Outcome {
                     .any(|w| w == b"is not supported by the Rust compil")
             {
                 return Outcome::Skip;
+            }
+            // the deprecations PHP triggered while loading, before the error
+            let deprecations: Vec<Vec<u8>> =
+                compile_deprecations.iter().map(|d| d.to_vec()).collect();
+            let expected_load = list(&record["load_deprecations"]);
+            if deprecations != expected_load {
+                return Outcome::Fail(format!(
+                    "load deprecations\n  got:      {:?}\n  expected: {:?}",
+                    deprecations.iter().map(|d| lossy(d)).collect::<Vec<_>>(),
+                    expected_load.iter().map(|d| lossy(d)).collect::<Vec<_>>()
+                ));
             }
             return match record.get("load_error") {
                 Some(expected) if bytes(expected) == e => Outcome::Pass,
@@ -391,17 +404,33 @@ fn render(record: &Json, env: &Environment) -> Outcome {
     Outcome::Pass
 }
 
+/// The cases of `data/integration_pending.txt`, each with the text its
+/// failure must contain: lines `<file> #<case> # <reason> # expect:
+/// <failure text>`.
+fn pending_cases() -> BTreeMap<String, String> {
+    include_str!("data/integration_pending.txt")
+        .lines()
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+        .map(|l| {
+            let mut parts = l.split(" # ");
+            let id = parts.next().unwrap_or(l).trim().to_owned();
+            let expected = parts
+                .find_map(|p| p.strip_prefix("expect: "))
+                .unwrap_or_else(|| panic!("{id}: no \"expect: <failure text>\""))
+                .to_owned();
+            (id, expected)
+        })
+        .collect()
+}
+
 /// `IntegrationTest::testIntegration()`.
 #[test]
 fn testIntegration() {
     let records: Vec<Json> = serde_json::from_str(include_str!("data/integration.json")).unwrap();
     assert_eq!(records.len(), generated::COMPILED.len());
-    let pending: BTreeSet<String> = include_str!("data/integration_pending.txt")
-        .lines()
-        .filter(|l| !l.is_empty() && !l.starts_with('#'))
-        .map(|l| l.split(" # ").next().unwrap_or(l).trim().to_owned())
-        .collect();
-    let (mut passed, mut skipped) = (0, 0);
+    let pending = pending_cases();
+    let mut unseen: BTreeSet<&str> = pending.keys().map(String::as_str).collect();
+    let (mut passed, mut skipped, mut pending_failed) = (0, 0, 0);
     let mut failures = Vec::new();
     let mut fixed = Vec::new();
     for (record, compiled) in records.iter().zip(generated::COMPILED) {
@@ -416,17 +445,28 @@ fn testIntegration() {
         )]
         let outcome = panic::catch_unwind(AssertUnwindSafe(|| run(record, compiled)))
             .unwrap_or_else(|_| Outcome::Fail("panicked".to_owned()));
-        match outcome {
-            Outcome::Pass if pending.contains(&id) => fixed.push(id),
-            Outcome::Pass => passed += 1,
-            Outcome::Skip => skipped += 1,
-            Outcome::Fail(_) if pending.contains(&id) => {}
-            Outcome::Fail(why) => failures.push(format!("{id}: {why}")),
+        unseen.remove(id.as_str());
+        match (outcome, pending.get(&id)) {
+            (Outcome::Pass, Some(_)) => fixed.push(id),
+            (Outcome::Pass, None) => passed += 1,
+            (Outcome::Skip, Some(_)) => {
+                failures.push(format!("{id}: pending, but skipped (it must run and fail)"));
+            }
+            (Outcome::Skip, None) => skipped += 1,
+            (Outcome::Fail(why), Some(expected)) if why.contains(expected.as_str()) => {
+                pending_failed += 1;
+            }
+            (Outcome::Fail(why), Some(expected)) => failures.push(format!(
+                "{id}: pending, but failed for another reason\n  expected: {expected}\n  got:      {why}"
+            )),
+            (Outcome::Fail(why), None) => failures.push(format!("{id}: {why}")),
         }
     }
+    for id in unseen {
+        failures.push(format!("{id}: pending, but no such case"));
+    }
     println!(
-        "{passed} passed, {skipped} skipped, {} pending, {} failed",
-        pending.len(),
+        "{passed} passed, {skipped} skipped, {pending_failed} pending, {} failed",
         failures.len()
     );
     assert!(

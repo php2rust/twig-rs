@@ -115,19 +115,19 @@ fn build() {
     println!("cargo:rerun-if-changed=build.rs");
     let records: Vec<Json> = serde_json::from_str(&fs::read_to_string(data).unwrap()).unwrap();
     let mut code = String::from(
-        "/// A case's templates and the deprecations their compilation triggered, or why it did not compile.\npub type Compiled = Result<(&'static [::twig::loader::CompiledEntry], &'static [&'static [u8]]), &'static [u8]>;\n",
+        "/// A case's templates and the deprecations their compilation triggered, or why it did not compile and the deprecations triggered before.\npub type Compiled = Result<(&'static [::twig::loader::CompiledEntry], &'static [&'static [u8]]), (&'static [u8], &'static [&'static [u8]])>;\n",
     );
     let mut entries = Vec::new();
     for (i, record) in records.iter().enumerate() {
         if record.get("skipped").is_some() {
-            entries.push("Err(b\"skipped\")".to_owned());
+            entries.push("Err((b\"skipped\", &[]))".to_owned());
             continue;
         }
         let options = match options(record["config"].as_object().unwrap()) {
             Ok(o) => o,
             Err(e) => {
                 entries.push(format!(
-                    "Err({})",
+                    "Err(({}, &[]))",
                     byte_lit(format!("unsupported: {e}").as_bytes())
                 ));
                 continue;
@@ -136,7 +136,7 @@ fn build() {
         let env = match Environment::with_options(extension::extensions(), options) {
             Ok(env) => env,
             Err(e) => {
-                entries.push(format!("Err({})", byte_lit(&error_text(&e))));
+                entries.push(format!("Err(({}, &[]))", byte_lit(&error_text(&e))));
                 continue;
             }
         };
@@ -149,20 +149,23 @@ fn build() {
             .collect();
         let (result, deprecations) =
             symfony_deprecation_contracts::collect(|| compiler::compile_set(&env, &templates));
+        let deprecations: Vec<String> = deprecations.iter().map(|d| byte_lit(&d.message)).collect();
         match result {
             Ok(module) => {
                 let _ = writeln!(
                     code,
                     "#[allow(warnings, clippy::all, clippy::pedantic, clippy::nursery, clippy::restriction)]\npub mod c{i} {{\n{module}\n}}"
                 );
-                let deprecations: Vec<String> =
-                    deprecations.iter().map(|d| byte_lit(&d.message)).collect();
                 entries.push(format!(
                     "Ok((c{i}::TEMPLATES, &[{}]))",
                     deprecations.join(", ")
                 ));
             }
-            Err(e) => entries.push(format!("Err({})", byte_lit(&error_text(&e)))),
+            Err(e) => entries.push(format!(
+                "Err(({}, &[{}]))",
+                byte_lit(&error_text(&e)),
+                deprecations.join(", ")
+            )),
         }
     }
     let _ = writeln!(
