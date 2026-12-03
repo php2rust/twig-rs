@@ -18,6 +18,7 @@ mod environment_test;
 mod findings_test;
 mod integration;
 mod legacy_sandbox_test;
+mod node_compile;
 mod rust_injection_test;
 mod sandbox_bridge_extension_test;
 mod sandbox_deprecations_test;
