@@ -369,6 +369,22 @@ foreach ([-10, 0, 300] as $priority) {
     $out['T017'][] = [$priority, preg_replace('/, called in .* on line \d+/', '', $outcome)];
 }
 
+// T054: a node array with a repeated key keeps the last node at the
+// first key's place (a PHP array literal), and setNodeTag() refuses a
+// second tag only after a truthy one.
+$nodes = new Nodes(['a' => new \Twig\Node\TextNode('x', 1), 'b' => new \Twig\Node\TextNode('y', 1), 'a' => new \Twig\Node\TextNode('z', 1)]);
+$out['T054'] = ['nodes' => (string) $nodes, 'tags' => []];
+foreach (['', '0', 'a'] as $first) {
+    $node = new Nodes();
+    $node->setNodeTag($first);
+    $outcome = outcome(static function () use ($node) {
+        $node->setNodeTag('x');
+
+        return 'ok';
+    });
+    $out['T054']['tags'][] = [$first, $outcome, $node->getNodeTag()];
+}
+
 // T048: the core extension keeps the default timezone of its first use
 $twig = new Environment(new ArrayLoader(['t' => '{{ "2020-01-01 00:00"|date("e") }}']));
 $first = $twig->render('t');
