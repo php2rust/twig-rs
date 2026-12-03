@@ -2402,3 +2402,54 @@ fn testAlwaysAllowedInSandboxFunctionStillEnforcesToStringPolicyOnArguments() {
         &format!("Calling \"__tostring\" method on a \"{FOO}\" object is not allowed"),
     );
 }
+
+/// The outcomes real Twig gives in the scenario of finding `id`
+/// (`tests/data/findings.json`, `scripts/record.sh twig-findings`).
+fn php_outcomes(id: &str) -> Vec<String> {
+    let findings: serde_json::Value =
+        serde_json::from_str(include_str!("data/findings.json")).expect("findings.json");
+    findings[id]
+        .as_array()
+        .unwrap_or_else(|| panic!("no recorded outcomes for {id}"))
+        .iter()
+        .map(|o| o.as_str().expect("an outcome text").to_owned())
+        .collect()
+}
+
+/// A step's output, or its error as `Class: message` (as the recorder
+/// writes it).
+fn outcome(result: Result<String, Error>) -> String {
+    result.unwrap_or_else(|e| format!("{}: {}", e.class(), message(&e)))
+}
+
+/// T001 (PLAN.md): the render steps of
+/// `BlockChainTest::testImportedMacroNamespacesObserveSandboxPolicyChanges`
+/// without `BlockChain` (not ported). A macro of an imported template that
+/// was already loaded and checked is checked again against the current
+/// policy, as PHP `MacroNamespace::getDeclared()` does through
+/// `ensureSecurityChecked()`. The upstream test stays pending in the
+/// ledger until `BlockChain` exists.
+#[test]
+fn imported_macro_namespace_observes_sandbox_policy_changes() {
+    let twig = env(
+        "imported_macro_policy",
+        Cfg {
+            tags: &["extends", "import", "block", "macro"],
+            filters: &["upper"],
+            functions: &["block"],
+            ..sandboxed()
+        },
+    );
+    let render_theme = || render(&twig, "theme", map(vec![("value", s("value"))]));
+    let mut outcomes = vec![outcome(render_theme()), outcome(render_theme())];
+    sandbox(&twig).set_security_policy(Rc::new(SecurityPolicy::new(
+        &["extends", "import", "block", "macro"],
+        &[],
+        &[],
+        &[],
+        &["block"],
+        &[],
+    )));
+    outcomes.push(outcome(render_theme()));
+    assert_eq!(outcomes, php_outcomes("T001"));
+}
