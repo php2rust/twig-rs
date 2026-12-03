@@ -12,8 +12,9 @@
 //!
 //! Dates (`date`, `date_modify`, the `date` function) use php2rust-date.
 //!
-//! Not ported yet: `convert_encoding` (iconv),
-//! and the sandbox checks (the sandbox extension is not ported).
+//! `convert_encoding` uses php2rust-iconv. The sandbox checks of
+//! `getAttribute()` and the string-coercion checks call
+//! [`crate::runtime::sandbox`].
 //!
 //! Upstream: twig/twig src/Extension/CoreExtension.php
 
@@ -2595,8 +2596,8 @@ fn class_methods(object: &dyn PhpObject) -> Vec<(String, String)> {
 }
 
 /// `getAttribute($env, $source, $object, $item, $arguments, $type,
-/// $isDefinedTest, $ignoreStrictCheck, $sandboxed, $lineno)` (the sandbox
-/// is not ported: `$sandboxed` is false).
+/// $isDefinedTest, $ignoreStrictCheck, $sandboxed, $lineno)`. With
+/// `$sandboxed`, the sandbox's property and method policy is checked.
 #[allow(clippy::too_many_arguments, clippy::too_many_lines)]
 #[expect(
     clippy::disallowed_types,

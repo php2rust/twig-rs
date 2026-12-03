@@ -75,7 +75,7 @@ weaker than it looks, **A** API or compatibility boundary.
 | T055 | B | Charset normalization: PHP upper-cases the name and keeps an empty string; Rust keeps the casing and maps empty to `UTF-8`; charset cannot change after construction | Environment charset | open |
 | T056 | B | `TemplateWrapper::of` drops the embedded-template index, so unwrapping an embedded template loads the main template | TemplateWrapper | open |
 | T057 | B | Escaper returns an empty string for null before calling a custom escaper; PHP passes null to it (oracle: `**ISO-8859-1`) | Custom-escaper provider | open |
-| T058 | E | Stale runtime comments say sandbox support and `convert_encoding` are unported though the code has them | Core getAttribute comparison | open |
+| T058 | E | Stale runtime comments say sandbox support and `convert_encoding` are unported though the code has them | Core getAttribute comparison | fixed in PR #20 |
 | T059 | B | `get_attribute` has no explicit rejection of `Twig\Template` objects and no DateTime `date`/`timezone`/`timezone_type` properties; reachability depends on `PhpObject` adapters | Core getAttribute comparison | open |
 
 ## Phases
