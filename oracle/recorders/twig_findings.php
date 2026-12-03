@@ -223,6 +223,33 @@ date_default_timezone_set('Asia/Tokyo');
 $out['T048'] = [$first, $twig->render('t'), (new Environment(new ArrayLoader(['t' => '{{ "2020-01-01 00:00"|date("e") }}'])))->render('t')];
 date_default_timezone_set('UTC');
 
+// T038: two named arguments of a variadic call that normalize to the
+// same name (CallableArgumentsExtractorTest's getArguments()): for each
+// order, the deprecations and the keys and values of the arbitrary
+// arguments.
+$out['T038'] = [];
+foreach ([['someTextVariadic', 'some_text_variadic'], ['some_text_variadic', 'someTextVariadic']] as [$first, $second]) {
+    $function = new \Twig\TwigFunction('custom', static fn (...$args) => '', ['is_variadic' => true]);
+    $node = new \Twig\Node\Expression\FunctionExpression($function, new \Twig\Node\EmptyNode(), 2);
+    $node->setSourceContext(new \Twig\Source('', 'test.twig'));
+    $deprecations = [];
+    set_error_handler(static function (int $type, string $message) use (&$deprecations) {
+        $deprecations[] = $message;
+
+        return true;
+    });
+    $arguments = (new \Twig\Util\CallableArgumentsExtractor($node, $function))->extractArguments(new \Twig\Node\Nodes([
+        $first => new ConstantExpression(1, 0),
+        $second => new ConstantExpression(2, 0),
+    ]));
+    restore_error_handler();
+    $pairs = [];
+    foreach ($arguments[0]->getKeyValuePairs() as $pair) {
+        $pairs[] = [$pair['key']->getAttribute('value'), $pair['value']->getAttribute('value')];
+    }
+    $out['T038'][] = [[$first, $second], $deprecations, $pairs];
+}
+
 // T055: getCharset() after the constructor's setCharset() and after a
 // later setCharset()
 $out['charsets'] = [];

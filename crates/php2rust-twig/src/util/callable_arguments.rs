@@ -205,7 +205,12 @@ pub fn extract_arguments(
             Key::Str(s) => {
                 named = true;
                 let normalized = normalize_name(s);
-                original_names.push((normalized.clone(), s.clone()));
+                // `$originalNames[$normalizedName] = $name`: the last spelling
+                if let Some(slot) = original_names.iter_mut().find(|(n, _)| *n == normalized) {
+                    slot.1.clone_from(s);
+                } else {
+                    original_names.push((normalized.clone(), s.clone()));
+                }
                 Key::from_bytes(&normalized)
             }
             Key::Int(_) if named => {

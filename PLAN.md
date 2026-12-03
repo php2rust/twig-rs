@@ -10,7 +10,7 @@ pinned upstream test) as the reference.
 
 | Area | State |
 | --- | --- |
-| Core test methods (`parity/twig/twig.tsv`) | 778: 424 ported, 254 pending, 100 n/a (67 by the Phase 3 decisions) |
+| Core test methods (`parity/twig/twig.tsv`) | 778: 439 ported, 239 pending, 100 n/a (67 by the Phase 3 decisions) |
 | Core source files | 282: 229 mapped, 41 pending, 12 n/a by the Phase 3 decisions (`parity/source-audit.tsv`) |
 | Integration fixtures | 490 recorded: 476 pass, 13 skipped, 1 pending |
 | Extra packages | No crate yet; 44 pending test methods, 76 fixture files inventoried |
@@ -55,7 +55,7 @@ weaker than it looks, **A** API or compatibility boundary.
 | T035 | A | `template_from_string` / `createTemplate` only for strings known at build time | Mapped source comparison | decided (DECISIONS.md): build-time only |
 | T036 | A | Non-UTF-8 charsets not converted (escaper, `mb_strlen`, random/reverse) | Escaper runtime test review | decided (DECISIONS.md): UTF-8 until needed |
 | T037 | A | Closed enums for nodes, parsers, tokens and callables: no custom subclasses, reflection or legacy facades | Expression parser registry source review | decided (DECISIONS.md): excluded |
-| T038 | B | Callable argument extractor: when two named arguments normalize to the same key, `original_names` keeps the first spelling (PHP keeps the last); a variadic key or deprecation message can differ | Callable argument extractor | open |
+| T038 | B | Callable argument extractor: when two named arguments normalize to the same key, `original_names` keeps the first spelling (PHP keeps the last); a variadic key or deprecation message can differ | Callable argument extractor | fixed in PR #40: the last spelling is kept, as PHP's array assignment does (recorded from PHP); `CallableArgumentsExtractorTest` ported |
 | T039 | B | `ExtensionSet` accepts repeated extension names; PHP rejects duplicate extension classes and additions after initialization | Extension registry and escaper runtime | fixed in PR #32 (duplicates; extensions are fixed when the environment is built, so none can be added after initialization) |
 | T040 | B | `Environment::resolve_template` returns a wrapper from another environment without the ownership check PHP `load` does (downstream `unwrap_template` still checks) | Environment lifecycle | fixed in PR #17 |
 | T041 | B | Lexer treats `whitespace_line_chars` as a byte set, not PHP's PCRE character class | Remaining large components; parser root/subparse | open |
