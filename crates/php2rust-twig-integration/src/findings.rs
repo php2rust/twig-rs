@@ -19,7 +19,6 @@ pub fn reset_calls() {
 /// `static fn () => ++$calls`.
 #[expect(
     clippy::unnecessary_wraps,
-    clippy::needless_pass_by_value,
     reason = "a template callable: the runtime calls it through a fixed signature"
 )]
 pub fn calls(_call: &Call<'_>, _arguments: Vec<Value>) -> R {

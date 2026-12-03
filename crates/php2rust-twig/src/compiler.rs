@@ -1520,6 +1520,23 @@ impl<'a> Compiler<'a> {
         Ok(format!("rt::truthy(&{code})"))
     }
 
+    /// `ConditionalExpression::compile()`: PHP's Elvis form (`expr1` runs
+    /// once) when `expr1` and `expr2` are the same node.
+    fn legacy_conditional(&mut self, node: &Node) -> R {
+        let expr1 = node.get_node("expr1")?;
+        let expr2 = node.get_node("expr2")?;
+        let right = self.expr(&node.get_node("expr3")?)?;
+        if expr1.ptr_eq(&expr2) {
+            let test = self.expr(&expr1)?;
+            return Ok(format!(
+                "{{ let __e = {test}; if rt::truthy(&__e) {{ __e }} else {{ {right} }} }}"
+            ));
+        }
+        let test = self.cond(&expr1)?;
+        let left = self.expr(&expr2)?;
+        Ok(format!("(if {test} {{ {left} }} else {{ {right} }})"))
+    }
+
     /// An expression as a Rust expression of type `rt::Value`.
     #[allow(clippy::too_many_lines)]
     pub fn expr(&mut self, node: &Node) -> R {
@@ -1553,12 +1570,7 @@ impl<'a> Compiler<'a> {
                     expr.line()
                 )
             }
-            C::ConditionalExpression => {
-                let test = self.cond(&node.get_node("expr1")?)?;
-                let left = self.expr(&node.get_node("expr2")?)?;
-                let right = self.expr(&node.get_node("expr3")?)?;
-                format!("(if {test} {{ {left} }} else {{ {right} }})")
-            }
+            C::ConditionalExpression => self.legacy_conditional(node)?,
             C::ConditionalTernary | C::ElvisBinary | C::NullCoalesceBinary => {
                 let test = self.cond(&node.get_node("test")?)?;
                 let left = self.expr(&node.get_node("left")?)?;
@@ -1566,9 +1578,17 @@ impl<'a> Compiler<'a> {
                 format!("(if {test} {{ {left} }} else {{ {right} }})")
             }
             C::NullCoalesceExpression => {
-                let left = self.expr(&node.get_node("expr2")?)?;
-                let right = self.expr(&node.get_node("expr3")?)?;
-                format!("{{ let __n = {left}; if __n.is_null() {{ {right} }} else {{ __n }} }}")
+                // `NullCoalesceExpression::compile()`: `??` for a context
+                // variable, else the defined-and-not-null conditional
+                let left = node.get_node("expr2")?;
+                if left.is(C::ContextVariable) {
+                    left.set_attr("always_defined", true);
+                    let left = self.expr(&left)?;
+                    let right = self.expr(&node.get_node("expr3")?)?;
+                    format!("{{ let __n = {left}; if __n.is_null() {{ {right} }} else {{ __n }} }}")
+                } else {
+                    self.legacy_conditional(node)?
+                }
             }
             C::SetBinary => {
                 let left = node.get_node("left")?;
@@ -1694,9 +1714,7 @@ impl<'a> Compiler<'a> {
             | C::LessEqualBinary
             | C::GreaterEqualBinary
             | C::SpaceshipBinary
-            | C::SameAsBinary
-            | C::StartsWithBinary
-            | C::EndsWithBinary => {
+            | C::SameAsBinary => {
                 let function = match class {
                     C::EqualBinary => "eq",
                     C::NotEqualBinary => "ne",
@@ -1705,13 +1723,25 @@ impl<'a> Compiler<'a> {
                     C::LessEqualBinary => "le",
                     C::GreaterEqualBinary => "ge",
                     C::SpaceshipBinary => "spaceship",
-                    C::SameAsBinary => "same",
-                    C::StartsWithBinary => "starts_with",
-                    _ => "ends_with",
+                    _ => "same",
                 };
                 let left = self.expr(&node.get_node("left")?)?;
                 let right = self.expr(&node.get_node("right")?)?;
                 format!("rt::{function}(&{left}, &{right})")
+            }
+            C::StartsWithBinary | C::EndsWithBinary => {
+                // `is_string($l = left) && is_string($r = right) && ...`:
+                // the right operand runs only for a string left operand
+                let function = if class == C::StartsWithBinary {
+                    "starts_with"
+                } else {
+                    "ends_with"
+                };
+                let left = self.expr(&node.get_node("left")?)?;
+                let right = self.expr(&node.get_node("right")?)?;
+                format!(
+                    "{{ let __l = {left}; if matches!(__l, rt::Value::String(_)) {{ rt::{function}(&__l, &{right}) }} else {{ rt::Value::Bool(false) }} }}"
+                )
             }
             C::NotSameAsBinary => {
                 let left = self.expr(&node.get_node("left")?)?;
