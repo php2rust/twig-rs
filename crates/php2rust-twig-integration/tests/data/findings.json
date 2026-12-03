@@ -12,6 +12,20 @@
         "Twig\\Error\\RuntimeError: A \"Twig\\TemplateWrapper\" can only be used with the \"Twig\\Environment\" that created it.",
         "index"
     ],
+    "T023": {
+        "1_syntax_error_wrapper_legacy": [
+            "Twig\\Error\\SyntaxError: Unexpected \"}\" in \"1_syntax_error\" at line 1 column 17.",
+            "not sandboxed"
+        ],
+        "1_syntax_error_wrapper": [
+            "Twig\\Error\\SyntaxError: Unexpected \"}\" in \"1_syntax_error\" at line 1 column 17.",
+            "not sandboxed"
+        ],
+        "error_update": [
+            "Twig\\Error\\SyntaxError: Unknown \"foo\" function in \"index\" at line 5.",
+            5
+        ]
+    },
     "renders": {
         "evaluation_order": {
             "starts_with_non_string": "n",
@@ -28,6 +42,9 @@
         },
         "ownership": {
             "index": "a"
+        },
+        "error_update": {
+            "index": "Twig\\Error\\SyntaxError: Unknown \"foo\" function in \"index\" at line 5."
         }
     }
 }

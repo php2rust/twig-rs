@@ -21,5 +21,12 @@
   "templates": {
    "index": "a"
   }
+ },
+ {
+  "name": "error_update",
+  "keep_broken": true,
+  "templates": {
+   "index": "\n\n\n\n{{ foo() }}"
+  }
  }
 ]

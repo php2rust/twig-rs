@@ -111,6 +111,36 @@ $out['T040'] = [
     outcome(fn () => $a->resolveTemplate([$a->load('index')])->getTemplateName()),
 ];
 
+// T023: Extension/SandboxTest::testIfSandBoxIsDisabledAfterSyntaxError
+// and its legacy variant (getEnvironment(false, [], ...)): the outcome
+// of rendering each wrapper, then whether the sandbox is still enabled.
+$templates = [
+    '1_syntax_error_wrapper_legacy' => '{% sandbox %}{% include "1_syntax_error" %}{% endsandbox %}',
+    '1_syntax_error_wrapper' => '{{ include("1_syntax_error", sandboxed: true) }}',
+    '1_syntax_error' => '{% syntax error }}',
+];
+set_error_handler(static fn (int $type) => \E_USER_DEPRECATED === $type);
+foreach (['1_syntax_error_wrapper_legacy', '1_syntax_error_wrapper'] as $name) {
+    $twig = new Environment(new ArrayLoader($templates), ['debug' => true, 'cache' => false, 'autoescape' => false]);
+    $sandbox = new SandboxExtension(new SecurityPolicy(), false);
+    $twig->addExtension($sandbox);
+    $out['T023'][$name] = [
+        outcome(fn () => $twig->load($name)->render(['name' => 'Fabien'])),
+        $sandbox->isSandboxed() ? 'sandboxed' : 'not sandboxed',
+    ];
+}
+restore_error_handler();
+
+// T023: ErrorTest::testTwigExceptionUpdateFileAndLineTogether: the
+// outcome and the template line of the error.
+$twig = new Environment(new ArrayLoader(['index' => "\n\n\n\n{{ foo() }}"]), ['debug' => true, 'cache' => false]);
+try {
+    $twig->load('index')->render([]);
+    $out['T023']['error_update'] = ['no error'];
+} catch (\Twig\Error\Error $e) {
+    $out['T023']['error_update'] = [sprintf('%s: %s', $e::class, $e->getMessage()), $e->getTemplateLine()];
+}
+
 // The template sets of findings_templates.json, with the extension of
 // src/findings_extension.rs: calls() counts its calls; a visitor (priority
 // 10) wraps each print of a legacy_conditional* template in

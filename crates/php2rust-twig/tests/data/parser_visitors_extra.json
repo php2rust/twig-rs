@@ -183,6 +183,10 @@
  "for with loop": {
   "template": "{% for i in items %}{{ loop.index }}{% endfor %}"
  },
+ "for var optimizer": {
+  "template": "{% for i, j in foo %}{{ loop.index }}{{ i }}{{ j }}{% endfor %}",
+  "autoescape": false
+ },
  "for key value": {
   "template": "{% for k, v in items %}{{ k }}{{ v }}{{ other }}{% endfor %}"
  },

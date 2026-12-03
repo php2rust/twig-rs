@@ -152,3 +152,35 @@ fn resolve_template_checks_the_wrapper_owner() {
         .collect();
     assert_eq!(outcomes, expected);
 }
+
+/// `ErrorTest::testTwigExceptionUpdateFileAndLineTogether` (T023, PLAN.md):
+/// upstream asserts only inside its `catch (SyntaxError)`, so it passes
+/// without the error; here the error is required. Its message and
+/// template line are real Twig's (`tests/data/findings.json`, "T023").
+/// PHP's `getFile()`/`getLine()` (the PHP file and line that threw) have
+/// no Rust counterpart.
+#[test]
+fn testTwigExceptionUpdateFileAndLineTogether() {
+    let set = sets()
+        .into_iter()
+        .find(|s| s["name"] == "error_update")
+        .expect("the error_update set");
+    let env = environment(&set);
+    let error = env
+        .load(b"index")
+        .and_then(|t| t.render(&env, PhpArray::new()))
+        .expect_err("a syntax error");
+    assert_eq!(error.kind(), twig::ErrorKind::Syntax);
+    let recorded = recorded();
+    let expected = &recorded["T023"]["error_update"];
+    assert_eq!(
+        outcome(Err(error.clone())),
+        expected[0].as_str().expect("an outcome")
+    );
+    assert_eq!(
+        String::from_utf8_lossy(error.message()),
+        r#"Unknown "foo" function in "index" at line 5."#
+    );
+    assert_eq!(Some(error.template_line()), expected[1].as_i64());
+    assert_eq!(error.template_line(), 5);
+}

@@ -891,25 +891,44 @@ fn testSandboxNonStringKeyAccessDoesNotTriggerImplicitConversionDeprecation() {
     }
 }
 
+/// Upstream asserts only inside its `catch (SyntaxError)`, so it passes
+/// without a syntax error too (T023, PLAN.md). Real Twig does throw it
+/// (`tests/data/findings.json`, "T023"); the Rust test requires the same
+/// error and then the disabled sandbox.
 #[test]
 fn testIfSandBoxIsDisabledAfterSyntaxErrorLegacy() {
     let twig = env("templates", Cfg::default());
     let (result, _) = collect(|| render(&twig, "1_syntax_error_wrapper_legacy", params()));
-    if let Err(e) = result
-        && e.kind() == ErrorKind::Syntax
-    {
-        assert!(!sandbox(&twig).is_sandboxed(None));
-    }
+    let error = result.expect_err("a syntax error");
+    assert_eq!(error.kind(), ErrorKind::Syntax);
+    let sandboxed = if sandbox(&twig).is_sandboxed(None) {
+        "sandboxed"
+    } else {
+        "not sandboxed"
+    };
+    assert_eq!(
+        vec![outcome(Err(error)), sandboxed.to_owned()],
+        php_outcomes("/T023/1_syntax_error_wrapper_legacy")
+    );
 }
 
+/// As [`testIfSandBoxIsDisabledAfterSyntaxErrorLegacy`], with the
+/// `include()` function's `sandboxed` argument.
 #[test]
 fn testIfSandBoxIsDisabledAfterSyntaxError() {
     let twig = env("templates", Cfg::default());
-    if let Err(e) = render(&twig, "1_syntax_error_wrapper", params())
-        && e.kind() == ErrorKind::Syntax
-    {
-        assert!(!sandbox(&twig).is_sandboxed(None));
-    }
+    let (result, _) = collect(|| render(&twig, "1_syntax_error_wrapper", params()));
+    let error = result.expect_err("a syntax error");
+    assert_eq!(error.kind(), ErrorKind::Syntax);
+    let sandboxed = if sandbox(&twig).is_sandboxed(None) {
+        "sandboxed"
+    } else {
+        "not sandboxed"
+    };
+    assert_eq!(
+        vec![outcome(Err(error)), sandboxed.to_owned()],
+        php_outcomes("/T023/1_syntax_error_wrapper")
+    );
 }
 
 #[test]
@@ -2403,14 +2422,16 @@ fn testAlwaysAllowedInSandboxFunctionStillEnforcesToStringPolicyOnArguments() {
     );
 }
 
-/// The outcomes real Twig gives in the scenario of finding `id`
-/// (`tests/data/findings.json`, `scripts/record.sh twig-findings`).
-fn php_outcomes(id: &str) -> Vec<String> {
+/// The outcomes real Twig gives in a scenario of a finding, at the JSON
+/// pointer `path` (`/T001`, `/T023/<template>`) of
+/// `tests/data/findings.json` (`scripts/record.sh twig-findings`).
+fn php_outcomes(path: &str) -> Vec<String> {
     let findings: serde_json::Value =
         serde_json::from_str(include_str!("data/findings.json")).expect("findings.json");
-    findings[id]
-        .as_array()
-        .unwrap_or_else(|| panic!("no recorded outcomes for {id}"))
+    findings
+        .pointer(path)
+        .and_then(serde_json::Value::as_array)
+        .unwrap_or_else(|| panic!("no recorded outcomes at {path}"))
         .iter()
         .map(|o| o.as_str().expect("an outcome text").to_owned())
         .collect()
@@ -2451,5 +2472,5 @@ fn imported_macro_namespace_observes_sandbox_policy_changes() {
         &[],
     )));
     outcomes.push(outcome(render_theme()));
-    assert_eq!(outcomes, php_outcomes("T001"));
+    assert_eq!(outcomes, php_outcomes("/T001"));
 }
