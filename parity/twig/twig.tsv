@@ -119,18 +119,18 @@ tests/EnvironmentTest.php	EnvironmentTest::testUndefinedFunctionCallback	ported	
 tests/EnvironmentTest.php	EnvironmentTest::testUndefinedTestCallback	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testUndefinedTestCallback
 tests/EnvironmentTest.php	EnvironmentTest::testUndefinedTokenParserCallback	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testUndefinedTokenParserCallback
 tests/EnvironmentTest.php	EnvironmentTest::testVersionConstants	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testVersionConstants
-tests/ErrorTest.php	ErrorTest::testErrorFromArrayLoader	pending	
+tests/ErrorTest.php	ErrorTest::testErrorFromArrayLoader	ported	crates/php2rust-twig-integration/tests/error_test.rs::testErrorFromArrayLoader
 tests/ErrorTest.php	ErrorTest::testErrorFromFilesystemLoader	pending	
-tests/ErrorTest.php	ErrorTest::testErrorWithObjectFilename	pending	
-tests/ErrorTest.php	ErrorTest::testErrorWithoutLineAndContext	pending	
-tests/ErrorTest.php	ErrorTest::testTwigArrayFilterThrowsRuntimeExceptions	pending	
-tests/ErrorTest.php	ErrorTest::testTwigArrayMapThrowsRuntimeExceptions	pending	
-tests/ErrorTest.php	ErrorTest::testTwigArrayReduceThrowsRuntimeExceptions	pending	
-tests/ErrorTest.php	ErrorTest::testTwigErrorIsEnrichedWithoutBeingWrapped	pending	
-tests/ErrorTest.php	ErrorTest::testTwigExceptionAddsFileAndLine	pending	
-tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithExceptionAndArrayLoader	pending	
+tests/ErrorTest.php	ErrorTest::testErrorWithObjectFilename	ported	crates/php2rust-twig-integration/tests/error_test.rs::testErrorWithObjectFilename
+tests/ErrorTest.php	ErrorTest::testErrorWithoutLineAndContext	n/a: Needs a custom token parser returning an anonymous Node subclass with its own compile(); custom node subclasses are excluded (T037, DECISIONS.md)	
+tests/ErrorTest.php	ErrorTest::testTwigArrayFilterThrowsRuntimeExceptions	ported	crates/php2rust-twig-integration/tests/error_test.rs::testTwigArrayFilterThrowsRuntimeExceptions
+tests/ErrorTest.php	ErrorTest::testTwigArrayMapThrowsRuntimeExceptions	ported	crates/php2rust-twig-integration/tests/error_test.rs::testTwigArrayMapThrowsRuntimeExceptions
+tests/ErrorTest.php	ErrorTest::testTwigArrayReduceThrowsRuntimeExceptions	ported	crates/php2rust-twig-integration/tests/error_test.rs::testTwigArrayReduceThrowsRuntimeExceptions
+tests/ErrorTest.php	ErrorTest::testTwigErrorIsEnrichedWithoutBeingWrapped	ported	crates/php2rust-twig-integration/tests/error_test.rs::testTwigErrorIsEnrichedWithoutBeingWrapped
+tests/ErrorTest.php	ErrorTest::testTwigExceptionAddsFileAndLine	ported	crates/php2rust-twig-integration/tests/error_test.rs::testTwigExceptionAddsFileAndLine
+tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithExceptionAndArrayLoader	ported	crates/php2rust-twig-integration/tests/error_test.rs::testTwigExceptionGuessWithExceptionAndArrayLoader
 tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithExceptionAndFilesystemLoader	pending	
-tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithMissingVarAndArrayLoader	pending	
+tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithMissingVarAndArrayLoader	ported	crates/php2rust-twig-integration/tests/error_test.rs::testTwigExceptionGuessWithMissingVarAndArrayLoader
 tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithMissingVarAndFilesystemLoader	pending	
 tests/ErrorTest.php	ErrorTest::testTwigExceptionUpdateFileAndLineTogether	ported	crates/php2rust-twig-integration/tests/findings_test.rs::testTwigExceptionUpdateFileAndLineTogether
 tests/ExpressionParserTest.php	ExpressionParserTest::testBindingPower	pending	

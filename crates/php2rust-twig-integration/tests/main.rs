@@ -15,6 +15,7 @@ mod block_chain_test;
 mod call_macro_test;
 mod core_test;
 mod environment_test;
+mod error_test;
 mod findings_test;
 mod integration;
 mod legacy_sandbox_test;

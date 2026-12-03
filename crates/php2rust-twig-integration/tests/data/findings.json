@@ -1149,6 +1149,45 @@
         },
         "core_include_empty": {
             "included": ""
+        },
+        "error_guess": {
+            "base.html": "",
+            "index.html": "Twig\\Error\\RuntimeError: Variable \"foo\" does not exist in \"index.html\" at line 3."
+        },
+        "error_added_0": {
+            "index": "Twig\\Error\\RuntimeError: Variable \"foo\" does not exist in \"index\" at line 3."
+        },
+        "error_added_1": {
+            "index": "Twig\\Error\\RuntimeError: Variable \"foo\" does not exist in \"partial\" at line 1.",
+            "partial": "Twig\\Error\\RuntimeError: Variable \"foo\" does not exist in \"partial\" at line 1."
+        },
+        "error_added_2": {
+            "index": "Twig\\Error\\RuntimeError: Variable \"foo\" does not exist in \"base\" at line 1.",
+            "base": "Twig\\Error\\RuntimeError: Variable \"foo\" does not exist in \"base\" at line 1."
+        },
+        "error_added_3": {
+            "index": "Twig\\Error\\RuntimeError: Variable \"foo\" does not exist in \"index\" at line 3.",
+            "base": ""
+        },
+        "error_added_4": {
+            "index": "Twig\\Error\\RuntimeError: Variable \"foo\" does not exist in \"base\" at line 1.",
+            "base": "Twig\\Error\\RuntimeError: Variable \"foo\" does not exist in \"base\" at line 1."
+        },
+        "error_added_5": {
+            "index": "Twig\\Error\\RuntimeError: Variable \"foo\" does not exist in \"index\" at line 4.",
+            "base": ""
+        },
+        "error_array_null": {
+            "filter-null.html": "Twig\\Error\\RuntimeError: The \"filter\" filter expects a sequence/mapping or \"Traversable\", got \"null\" in \"filter-null.html\" at line 2.",
+            "map-null.html": "Twig\\Error\\RuntimeError: The \"map\" filter expects a sequence or a mapping, got \"null\" in \"map-null.html\" at line 2.",
+            "reduce-null.html": "Twig\\Error\\RuntimeError: The \"reduce\" filter expects a sequence or a mapping, got \"null\" in \"reduce-null.html\" at line 2."
+        },
+        "error_from_array_loader": {
+            "index.twig": "Twig\\Error\\LoaderError: Template \"invalid.twig\" is not defined in \"include.twig\" at line 4.",
+            "include.twig": "Twig\\Error\\LoaderError: Template \"invalid.twig\" is not defined in \"include.twig\" at line 4."
+        },
+        "error_enriched": {
+            "index": "Twig\\Error\\RuntimeError: Runtime error in \"index\" at line 2."
         }
     }
 }

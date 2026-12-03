@@ -4,7 +4,7 @@
 //!
 //! `calls()` returns how many times it was called (a side effect to
 //! observe evaluation order), `boom()` throws a `DomainException`
-//! (`TemplateWrapperTest`), the `evil` filter and function count their
+//! (`TemplateWrapperTest`), `fail()` a `RuntimeError` (`ErrorTest`), the `evil` filter and function count their
 //! calls and give their argument (`SandboxStateChangeTest`), the
 //! `from_runtime_*` functions call `EnvironmentTest_Runtime::fromRuntime()`
 //! through the runtime loaders (`EnvironmentTest::testAddRuntimeLoader`),
@@ -64,6 +64,8 @@ impl Extension for FindingsExtension {
                 .rust("::twig_integration::findings::calls", Vec::new()),
             TwigCallable::function("boom", Some("{closure}"))
                 .rust("::twig_integration::findings::boom", Vec::new()),
+            TwigCallable::function("fail", Some("{closure}"))
+                .rust("::twig_integration::findings::fail", Vec::new()),
             TwigCallable::function(
                 "from_runtime_array",
                 Some("[Twig\\Tests\\EnvironmentTest_Runtime, fromRuntime]"),

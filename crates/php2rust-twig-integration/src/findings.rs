@@ -92,6 +92,12 @@ pub fn boom(_call: &Call<'_>, _arguments: Vec<Value>) -> R {
     Err(Error::exception("DomainException", "kaboom"))
 }
 
+/// `static function (): never { throw new RuntimeError('Runtime error.'); }`
+/// (`ErrorTest::testTwigErrorIsEnrichedWithoutBeingWrapped`).
+pub fn fail(_call: &Call<'_>, _arguments: Vec<Value>) -> R {
+    Err(Error::runtime("Runtime error.", -1, None))
+}
+
 /// `Twig\Tests\FindingsArrayAccess`: an `ArrayAccess` over `['a', 'b',
 /// 'c']` that is not `Traversable`; `FindingsCountableArrayAccess` adds
 /// `Countable` (`count()` is 3).
