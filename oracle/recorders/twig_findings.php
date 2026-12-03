@@ -102,6 +102,15 @@ $twig->addExtension(new class extends AbstractExtension {
 });
 $out['T002'] = [outcome(fn () => $twig->render('later_visitor')), outcome(fn () => $twig->render('in_template'))];
 
+// T040: resolveTemplate() with a wrapper made by another environment:
+// load() checks the owner before returning it.
+$a = new Environment(new ArrayLoader(['index' => 'a']));
+$b = new Environment(new ArrayLoader(['index' => 'b']));
+$out['T040'] = [
+    outcome(fn () => $b->resolveTemplate([$a->load('index')])->getTemplateName()),
+    outcome(fn () => $a->resolveTemplate([$a->load('index')])->getTemplateName()),
+];
+
 // The template sets of findings_templates.json, with the extension of
 // src/findings_extension.rs: calls() counts its calls; a visitor (priority
 // 10) wraps each print of a legacy_conditional* template in
