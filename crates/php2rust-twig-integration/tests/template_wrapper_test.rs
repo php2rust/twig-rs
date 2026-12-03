@@ -10,10 +10,13 @@
 //!
 //! Upstream: twig/twig tests/TemplateWrapperTest.php
 
+use std::rc::Rc;
+
 use php_value::PhpArray;
 use php_value::value::Value;
 use serde_json::Value as Json;
 use twig::error::ErrorKind;
+use twig::template::TemplateWrapper;
 use twig::{Environment, Error};
 
 use crate::findings_test::{environment, sets};
@@ -238,4 +241,23 @@ fn testDisplayBlock() {
         .unwrap();
 
     assert_eq!(out, b"FOOBAR");
+}
+
+/// T056: the wrapper of an embedded template unwraps to that template,
+/// not to the main template of the same name (PHP's wrapper holds the
+/// `Template` object).
+#[test]
+fn embedded_template_wrapper_unwraps_to_the_embedded_template() {
+    let twig = env("rust_injection");
+    let embedded = (0..4)
+        .find_map(|i| twig.load_template(b"embed", Some(i)).ok())
+        .expect("the embedded template of \"embed\"");
+    let wrapper = TemplateWrapper::of(&embedded);
+
+    let unwrapped = wrapper.unwrap_template(&twig).unwrap();
+    assert!(Rc::ptr_eq(&unwrapped, &embedded));
+    assert!(!Rc::ptr_eq(
+        &unwrapped,
+        &twig.load_template(b"embed", None).unwrap()
+    ));
 }

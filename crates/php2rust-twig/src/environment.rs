@@ -103,6 +103,18 @@ pub struct EnvironmentOptions {
     pub strict_variables: bool,
 }
 
+/// `setCharset()`'s normalisation: `strtoupper()`, and `UTF8` (the name
+/// iconv on Windows does not know) as `UTF-8`. An empty charset stays
+/// empty.
+fn normalize_charset(charset: &[u8]) -> Vec<u8> {
+    let charset = charset.to_ascii_uppercase();
+    if charset == b"UTF8" {
+        b"UTF-8".to_vec()
+    } else {
+        charset
+    }
+}
+
 impl Default for EnvironmentOptions {
     fn default() -> Self {
         Self {
@@ -138,7 +150,10 @@ pub struct Environment {
     /// optimizer inside a loop).
     visitors: RefCell<Option<Vec<Box<dyn NodeVisitor>>>>,
     debug: bool,
-    charset: Vec<u8>,
+    charset: RefCell<Vec<u8>>,
+    /// The escaper runtime is loaded (`getRuntime(EscaperRuntime::class)`):
+    /// a later `setCharset()` no longer reaches it.
+    escaper_loaded: Cell<bool>,
     strict_variables: bool,
     loader: RefCell<Option<Rc<dyn TemplateLoader>>>,
     loaded: RefCell<HashMap<TemplateKey, Rc<Template>>>,
@@ -234,10 +249,7 @@ impl Environment {
         let extension_set = ExtensionSet::new(all);
         let operators = extension_set.expression_parsers().operator_tokens();
         let lexer = Lexer::with_operators(operators.iter().map(Vec::as_slice), options.lexer);
-        let charset = match options.charset.to_ascii_uppercase() {
-            c if c == b"UTF8" || c.is_empty() => b"UTF-8".to_vec(),
-            _ => options.charset.clone(),
-        };
+        let charset = normalize_charset(&options.charset);
         Self {
             id: NEXT_ID.fetch_add(1, Ordering::Relaxed),
             extension_set,
@@ -246,7 +258,8 @@ impl Environment {
             visitors: RefCell::new(None),
             debug: options.debug,
             escaper: RefCell::new(EscaperRuntime::new(&charset)),
-            charset,
+            charset: RefCell::new(charset),
+            escaper_loaded: Cell::new(false),
             strict_variables: options.strict_variables,
             loader: RefCell::new(None),
             loaded: RefCell::new(HashMap::new()),
@@ -278,8 +291,19 @@ impl Environment {
     }
 
     /// `getCharset()`.
-    pub fn charset(&self) -> &[u8] {
-        &self.charset
+    pub fn charset(&self) -> Ref<'_, [u8]> {
+        Ref::map(self.charset.borrow(), Vec::as_slice)
+    }
+
+    /// `setCharset($charset)`: upper-cased, `UTF8` as `UTF-8`. The escaper
+    /// runtime takes the charset when it is loaded (its first use), so a
+    /// later change does not reach it, as in PHP.
+    pub fn set_charset(&self, charset: &[u8]) {
+        let charset = normalize_charset(charset);
+        if !self.escaper_loaded.get() {
+            *self.escaper.borrow_mut() = EscaperRuntime::new(&charset);
+        }
+        *self.charset.borrow_mut() = charset;
     }
 
     /// `isStrictVariables()`.
@@ -392,11 +416,13 @@ impl Environment {
 
     /// `getRuntime(EscaperRuntime::class)`.
     pub fn escaper(&self) -> Ref<'_, EscaperRuntime> {
+        self.escaper_loaded.set(true);
         self.escaper.borrow()
     }
 
     /// `getRuntime(EscaperRuntime::class)`, to configure it.
     pub fn escaper_mut(&self) -> RefMut<'_, EscaperRuntime> {
+        self.escaper_loaded.set(true);
         self.escaper.borrow_mut()
     }
 
@@ -432,7 +458,7 @@ impl Environment {
         })?;
         let compiled = loader.compiled(name, index)?;
         self.runtime_initialized.set(true);
-        let template = Template::new(compiled, self)?;
+        let template = Template::new(compiled, self, index)?;
         self.loaded.borrow_mut().insert(key, Rc::clone(&template));
         Ok(template)
     }
@@ -529,7 +555,7 @@ impl Environment {
 
     /// The charset as a PHP string.
     pub fn charset_string(&self) -> PhpString {
-        PhpString::from(self.charset.clone())
+        PhpString::from(self.charset.borrow().clone())
     }
 
     /// `getExtension(EscaperExtension::class)->getDefaultStrategy($name)`:

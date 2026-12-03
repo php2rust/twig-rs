@@ -26,6 +26,38 @@
             5
         ]
     },
+    "charsets": [
+        [
+            "utf8",
+            "UTF-8",
+            "UTF-8"
+        ],
+        [
+            "Utf8",
+            "UTF-8",
+            "UTF-8"
+        ],
+        [
+            "utf-8",
+            "UTF-8",
+            "UTF-8"
+        ],
+        [
+            "iso-8859-1",
+            "ISO-8859-1",
+            "ISO-8859-1"
+        ],
+        [
+            "",
+            "",
+            ""
+        ],
+        [
+            "UTF8 ",
+            "UTF8 ",
+            "UTF8 "
+        ]
+    ],
     "renders": {
         "evaluation_order": {
             "starts_with_non_string": "n",
@@ -296,6 +328,14 @@
             "tr\"); } fn x() { //": "trait",
             "em\"\\x": "[]",
             "c/*x*/*/ /*": "comment"
+        },
+        "charset_empty": {
+            "escape": "&lt;\u00e9&gt;"
+        },
+        "charset_lower_utf8": {
+            "escape": "&lt;\u00e9&gt;",
+            "upper": "\u00c9",
+            "length": "1"
         }
     }
 }

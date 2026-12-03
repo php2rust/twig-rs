@@ -72,8 +72,8 @@ weaker than it looks, **A** API or compatibility boundary.
 | T052 | B | `php_sprintf` has no `%g`; `sprintf('%g', 1.25)` errors (PHP 8.4 oracle: `1.25`) | Sprintf, round, URL encoding, invoke | open |
 | T053 | B | `invoke`/`call_arrow` also accepts some string function names; PHP requires a `Closure` | Sprintf, round, URL encoding, invoke | open |
 | T054 | B | `Node::new` keeps the first of duplicate keys (PHP array keeps the last); `set_node_tag` rejects a second set after tag `0` (PHP truthiness allows it) | Base Node API | open |
-| T055 | B | Charset normalization: PHP upper-cases the name and keeps an empty string; Rust keeps the casing and maps empty to `UTF-8`; charset cannot change after construction | Environment charset | open |
-| T056 | B | `TemplateWrapper::of` drops the embedded-template index, so unwrapping an embedded template loads the main template | TemplateWrapper | open |
+| T055 | B | Charset normalization: PHP upper-cases the name and keeps an empty string; Rust keeps the casing and maps empty to `UTF-8`; charset cannot change after construction | Environment charset | fixed in PR #38: upper-cased, `UTF8` as `UTF-8`, empty kept (recorded from PHP); `set_charset()` reaches the escaper until its first use |
+| T056 | B | `TemplateWrapper::of` drops the embedded-template index, so unwrapping an embedded template loads the main template | TemplateWrapper | fixed in PR #38: a template keeps its embedded index, so its wrapper unwraps to it |
 | T057 | B | Escaper returns an empty string for null before calling a custom escaper; PHP passes null to it (oracle: `**ISO-8859-1`) | Custom-escaper provider | open |
 | T058 | E | Stale runtime comments say sandbox support and `convert_encoding` are unported though the code has them | Core getAttribute comparison | fixed in PR #20 |
 | T059 | B | `get_attribute` has no explicit rejection of `Twig\Template` objects and no DateTime `date`/`timezone`/`timezone_type` properties; reachability depends on `PhpObject` adapters | Core getAttribute comparison | open |

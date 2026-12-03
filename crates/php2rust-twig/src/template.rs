@@ -201,6 +201,8 @@ pub struct Template {
     compiled: &'static dyn CompiledTemplate,
     /// [`Environment::id`] of the environment that loaded it.
     env_id: usize,
+    /// The index of an embedded template (`loadTemplate()`'s `$index`).
+    index: Option<i64>,
     source: Arc<Source>,
     this: Weak<Self>,
     /// `$this->parent`: `None` is null (not resolved yet), `Some(None)`
@@ -232,10 +234,12 @@ impl Template {
     pub fn new(
         compiled: &'static dyn CompiledTemplate,
         env: &Environment,
+        index: Option<i64>,
     ) -> Result<Rc<Self>, Error> {
         let template = Rc::new_cyclic(|this| Self {
             compiled,
             env_id: env.id(),
+            index,
             source: Arc::new(compiled.source_context()),
             this: this.clone(),
             parent: RefCell::new(None),
@@ -679,7 +683,7 @@ impl TemplateWrapper {
 
     /// The wrapper of a template.
     pub fn of(template: &Template) -> Self {
-        Self::new(template.name(), None, template.env_id)
+        Self::new(template.name(), template.index, template.env_id)
     }
 
     /// `isOwnedBy($env)`.

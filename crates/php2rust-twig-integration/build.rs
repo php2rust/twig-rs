@@ -302,6 +302,9 @@ fn template_sets(data: &str, out: &str, name: &str, kind: Kind) {
         }
         options.strict_variables = set["strict_variables"].as_bool().unwrap_or(false);
         options.debug = set["debug"].as_bool().unwrap_or(false);
+        if let Some(charset) = set["charset"].as_str() {
+            options.charset = charset.as_bytes().to_vec();
+        }
         let env = Environment::with_options(extensions, options).unwrap();
         if set["undefined_callbacks"].as_bool().unwrap_or(false) {
             legacy_sandbox_extension::register_undefined_callbacks(&env);

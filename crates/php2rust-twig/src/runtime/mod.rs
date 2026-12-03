@@ -18,6 +18,7 @@ pub mod sandbox_bridge;
 pub mod string;
 pub mod string_loader;
 
+use std::cell::Ref;
 use std::cmp::Ordering;
 pub use std::rc::Rc;
 #[expect(
@@ -70,7 +71,7 @@ impl<'a> Call<'a> {
 
     /// `$this->env->getCharset()`.
     #[must_use]
-    pub fn charset(&self) -> &[u8] {
+    pub fn charset(&self) -> Ref<'_, [u8]> {
         self.env.charset()
     }
 
