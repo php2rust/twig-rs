@@ -13,15 +13,16 @@
 //!
 //! Upstream: twig/twig tests/Extension/SandboxTest.php
 
+use std::cell::Cell;
 use std::rc::Rc;
 
 use twig::extension::Extension;
-use twig::node::{Node, statement};
+use twig::node::{Node, expression, statement};
 use twig::parser::Parser;
 use twig::token::{Token, TokenType};
 use twig::token_parser::{TokenParser, line_of};
 use twig::util::callable_arguments::Parameter as P;
-use twig::{Error, TwigCallable};
+use twig::{Environment, Error, TwigCallable};
 
 const CLOSURE: Option<&str> = Some("{closure}");
 
@@ -236,4 +237,39 @@ impl TokenParser for TextTag {
     fn is_always_allowed_in_sandbox(&self) -> bool {
         self.always_allowed
     }
+}
+
+/// A callback that gives `callable` for `name` the first time only
+/// (upstream's `$callbackCalled`), then `false`.
+fn once(name: &'static [u8], callable: TwigCallable) -> impl Fn(&[u8]) -> Option<TwigCallable> {
+    let called = Cell::new(false);
+    move |requested| {
+        if called.get() || requested != name {
+            return None;
+        }
+        called.set(true);
+        Some(callable.clone())
+    }
+}
+
+/// The `*FromUndefinedCallbackUsesParsedCallable` tests' undefined-callable
+/// callbacks: each gives an always-allowed callable once, so a second
+/// lookup by the sandbox visitor would not find it.
+pub fn register_undefined_callbacks(env: &Environment) {
+    let upper = |kind: fn(&str, Option<&str>) -> TwigCallable| {
+        kind("callback_upper", Some("strtoupper"))
+            .rust(
+                "::twig_integration::sandbox::strtoupper",
+                vec![P::required("string")],
+            )
+            .always_allowed_in_sandbox()
+    };
+    env.register_undefined_filter_callback(once(b"callback_upper", upper(filter)));
+    env.register_undefined_function_callback(once(b"callback_upper", upper(function)));
+    env.register_undefined_function_callback(once(
+        b"callback_literal",
+        TwigCallable::function("callback_literal", None)
+            .always_allowed_in_sandbox()
+            .parser_callable(|_, _, _, line| Ok(expression::constant("literal", line))),
+    ));
 }

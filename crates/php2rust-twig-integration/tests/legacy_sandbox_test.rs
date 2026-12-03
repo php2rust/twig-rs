@@ -2405,6 +2405,33 @@ fn testAlwaysAllowedInSandboxFunctionAlsoCoversRangeOperator() {
     assert_eq!(render(&twig, "index", PhpArray::new()).unwrap(), "1");
 }
 
+/// The callbacks are registered on the environment that compiles the
+/// `undefined_callbacks` set (the build script); each gives its callable
+/// once, so the sandbox visitor must use the parsed one.
+#[test]
+fn testAlwaysAllowedInSandboxFilterFromUndefinedCallbackUsesParsedCallable() {
+    let twig = env("undefined_callbacks", sandboxed());
+    assert_eq!(render(&twig, "filter", PhpArray::new()).unwrap(), "FABIEN");
+}
+
+#[test]
+fn testAlwaysAllowedInSandboxFunctionFromUndefinedCallbackUsesParsedCallable() {
+    let twig = env("undefined_callbacks", sandboxed());
+    assert_eq!(
+        render(&twig, "function", PhpArray::new()).unwrap(),
+        "FABIEN"
+    );
+}
+
+#[test]
+fn testAlwaysAllowedInSandboxParserCallableFunctionFromUndefinedCallbackUsesParsedCallable() {
+    let twig = env("undefined_callbacks", sandboxed());
+    assert_eq!(
+        render(&twig, "literal", PhpArray::new()).unwrap(),
+        "literal"
+    );
+}
+
 #[test]
 fn testAlwaysAllowedInSandboxTagBypassesAllowList() {
     let twig = env("always_allowed", sandboxed());

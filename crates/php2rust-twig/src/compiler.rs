@@ -1081,7 +1081,12 @@ impl<'a> Compiler<'a> {
                 self.add_debug_info(node);
                 let expr = node.get_node("expr")?;
                 let code = self.expr(&expr)?;
-                self.line(&format!("rt::echo(out, &{code})?;"));
+                // `isGenerator()`: PrintNode compiles `yield from`
+                if expr.attr("is_generator").is_some_and(|a| a.is_truthy()) {
+                    self.line(&format!("rt::yield_from(out, &{code})?;"));
+                } else {
+                    self.line(&format!("rt::echo(out, &{code})?;"));
+                }
             }
             C::BlockReferenceNode => {
                 self.add_debug_info(node);

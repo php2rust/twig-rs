@@ -303,6 +303,9 @@ fn template_sets(data: &str, out: &str, name: &str, kind: Kind) {
         options.strict_variables = set["strict_variables"].as_bool().unwrap_or(false);
         options.debug = set["debug"].as_bool().unwrap_or(false);
         let env = Environment::with_options(extensions, options).unwrap();
+        if set["undefined_callbacks"].as_bool().unwrap_or(false) {
+            legacy_sandbox_extension::register_undefined_callbacks(&env);
+        }
         let templates: Vec<(Vec<u8>, Vec<u8>)> = set["templates"]
             .as_object()
             .unwrap()

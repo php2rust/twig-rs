@@ -495,5 +495,14 @@
    "layout": "{{ block(\"field\") }}",
    "macros": "{% macro label(value) %}{{ value|upper }}{% endmacro %}"
   }
+ },
+ {
+  "name": "undefined_callbacks",
+  "undefined_callbacks": true,
+  "templates": {
+   "filter": "{{ \"fabien\"|callback_upper }}",
+   "function": "{{ callback_upper(\"fabien\") }}",
+   "literal": "{{ callback_literal() }}"
+  }
  }
 ]

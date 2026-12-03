@@ -263,6 +263,22 @@
             "func_string": "foo",
             "func_string_default": "bar",
             "func_string_named_args": "foo"
+        },
+        "sandbox_deprecations_include": {
+            "index": "partial content",
+            "partial": "partial content"
+        },
+        "sandbox_deprecations_include_false": {
+            "index": "partial content",
+            "partial": "partial content"
+        },
+        "core_sandboxed_include": {
+            "index": "Twig\\Sandbox\\SecurityNotAllowedFilterError: Filter \"e\" is not allowed in \"included\" at line 1.",
+            "included": "included"
+        },
+        "core_sandboxed_include_assigned": {
+            "index": "Twig\\Sandbox\\SecurityNotAllowedFilterError: Filter \"escape\" is not allowed in \"included\" at line 1.",
+            "included": ""
         }
     }
 }
