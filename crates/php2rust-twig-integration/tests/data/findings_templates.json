@@ -83,5 +83,94 @@
   "templates": {
    "index": "{% block foo %}{{ foo }}{{ bar }}{% endblock %}"
   }
+ },
+ {
+  "name": "macro_greet",
+  "autoescape": "html",
+  "templates": {
+   "index": "{% macro greet(name, greeting = \"Hello\") %}{{ greeting }} {{ name }}{% endmacro %}"
+  }
+ },
+ {
+  "name": "macro_greet_required",
+  "autoescape": "html",
+  "templates": {
+   "index": "{% macro greet(name) %}Hi {{ name }}{% endmacro %}"
+  }
+ },
+ {
+  "name": "macro_greet_optional",
+  "autoescape": "html",
+  "templates": {
+   "index": "{% macro greet(name = \"\") %}Hi {{ name }}{% endmacro %}"
+  }
+ },
+ {
+  "name": "macro_parent",
+  "autoescape": "html",
+  "templates": {
+   "index": "{% extends \"parent\" %}",
+   "parent": "{% macro greet(name) %}Hi {{ name }}{% endmacro %}"
+  }
+ },
+ {
+  "name": "macro_parent_optional",
+  "autoescape": "html",
+  "templates": {
+   "index": "{% extends \"parent\" %}",
+   "parent": "{% macro greet(name = \"\") %}Hi {{ name }}{% endmacro %}"
+  }
+ },
+ {
+  "name": "macro_lenient_call",
+  "autoescape": "html",
+  "templates": {
+   "index": "{% from _self import greet %}\n{% macro greet(name) %}{% endmacro %}\n{{ greet('a', 'b') }}"
+  }
+ },
+ {
+  "name": "macro_case_mismatch",
+  "autoescape": "html",
+  "templates": {
+   "index": "{% import _self as m %}\n{% macro greet(name = '') %}Hi {{ name }}{% endmacro %}\n{{ m.GREET('World') }}"
+  }
+ },
+ {
+  "name": "macro_prefixed",
+  "autoescape": "html",
+  "templates": {
+   "index": "{% macro macro_greet(name = \"\") %}Prefixed {{ name }}{% endmacro %}{% macro greet(name = \"\") %}Bare {{ name }}{% endmacro %}"
+  }
+ },
+ {
+  "name": "macro_none",
+  "autoescape": "html",
+  "templates": {
+   "index": "no macro here"
+  }
+ },
+ {
+  "name": "macro_block_body_import",
+  "autoescape": "html",
+  "templates": {
+   "index": "{% import \"macros\" as helpers %}{% block field %}{{ helpers.label() }}{% endblock %}",
+   "macros": "{% macro label() %}label{% endmacro %}"
+  }
+ },
+ {
+  "name": "macro_block_import",
+  "autoescape": "html",
+  "templates": {
+   "index": "{% block field %}{% import \"macros\" as helpers %}{{ helpers.label() }}{% endblock %}",
+   "macros": "{% macro label() %}label{% endmacro %}"
+  }
+ },
+ {
+  "name": "macro_body_import_macro",
+  "autoescape": "html",
+  "templates": {
+   "index": "{% from \"macros\" import label %}{% macro row() %}{{ label() }}{% endmacro %}",
+   "macros": "{% macro label() %}label{% endmacro %}"
+  }
  }
 ]

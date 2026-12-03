@@ -75,6 +75,47 @@
         },
         "wrapper_render_block": {
             "index": ""
+        },
+        "macro_greet": {
+            "index": ""
+        },
+        "macro_greet_required": {
+            "index": ""
+        },
+        "macro_greet_optional": {
+            "index": ""
+        },
+        "macro_parent": {
+            "index": "",
+            "parent": ""
+        },
+        "macro_parent_optional": {
+            "index": "",
+            "parent": ""
+        },
+        "macro_lenient_call": {
+            "index": ""
+        },
+        "macro_case_mismatch": {
+            "index": "Hi World"
+        },
+        "macro_prefixed": {
+            "index": ""
+        },
+        "macro_none": {
+            "index": "no macro here"
+        },
+        "macro_block_body_import": {
+            "index": "label",
+            "macros": ""
+        },
+        "macro_block_import": {
+            "index": "label",
+            "macros": ""
+        },
+        "macro_body_import_macro": {
+            "index": "",
+            "macros": ""
         }
     }
 }

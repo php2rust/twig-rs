@@ -12,8 +12,10 @@
 )]
 
 mod block_chain_test;
+mod call_macro_test;
 mod findings_test;
 mod integration;
 mod legacy_sandbox_test;
 mod sandbox_test;
 mod template_wrapper_test;
+mod twig_macro_test;
