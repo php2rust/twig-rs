@@ -236,6 +236,7 @@ final class FindingsExtension extends AbstractExtension
         return [
             new TwigFunction('calls', static fn () => ++self::$calls),
             new TwigFunction('boom', static function (): never { throw new \DomainException('kaboom'); }),
+            new TwigFunction('fail', static function (): never { throw new \Twig\Error\RuntimeError('Runtime error.'); }),
             new TwigFunction('from_runtime_array', ['Twig\Tests\EnvironmentTest_Runtime', 'fromRuntime']),
             new TwigFunction('from_runtime_string', 'Twig\Tests\EnvironmentTest_Runtime::fromRuntime'),
             new TwigFunction('evil', static function ($v) { ++self::$evilCalls; return $v; }),

@@ -859,5 +859,91 @@
   "templates": {
    "included": ""
   }
+ },
+ {
+  "name": "error_guess",
+  "strict_variables": true,
+  "debug": true,
+  "templates": {
+   "base.html": "{% block content %}{% endblock %}",
+   "index.html": "{% extends 'base.html' %}\n{% block content %}\n    {{ foo.bar }}\n{% endblock %}\n{% block foo %}\n    {{ foo.bar }}\n{% endblock %}"
+  }
+ },
+ {
+  "name": "error_added_0",
+  "strict_variables": true,
+  "debug": true,
+  "templates": {
+   "index": "\n\n{{ foo.bar }}\n\n\n{{ 'foo' }}"
+  }
+ },
+ {
+  "name": "error_added_1",
+  "strict_variables": true,
+  "debug": true,
+  "templates": {
+   "index": "{% include 'partial' %}",
+   "partial": "{{ foo.bar }}"
+  }
+ },
+ {
+  "name": "error_added_2",
+  "strict_variables": true,
+  "debug": true,
+  "templates": {
+   "index": "{% extends 'base' %}\n                    {% block content %}\n                        {{ parent() }}\n                    {% endblock %}",
+   "base": "{% block content %}{{ foo.bar }}{% endblock %}"
+  }
+ },
+ {
+  "name": "error_added_3",
+  "strict_variables": true,
+  "debug": true,
+  "templates": {
+   "index": "{% extends 'base' %}\n                    {% block content %}\n                        {{ foo.bar }}\n                    {% endblock %}\n                    {% block foo %}\n                        {{ foo.bar }}\n                    {% endblock %}",
+   "base": "{% block content %}{% endblock %}"
+  }
+ },
+ {
+  "name": "error_added_4",
+  "strict_variables": true,
+  "debug": true,
+  "templates": {
+   "index": "\n                    {% embed 'base' %}\n                    {% endembed %}",
+   "base": "{% block foo %}{{ foo.bar }}{% endblock %}"
+  }
+ },
+ {
+  "name": "error_added_5",
+  "strict_variables": true,
+  "debug": true,
+  "templates": {
+   "index": "\n                    {% embed 'base' %}\n                        {% block foo %}\n                            {{ foo.bar }}\n                        {% endblock %}\n                    {% endembed %}",
+   "base": "{% block foo %}{% endblock %}"
+  }
+ },
+ {
+  "name": "error_array_null",
+  "debug": true,
+  "templates": {
+   "filter-null.html": "{# Argument 1 passed to IteratorIterator::__construct() must implement interface Traversable, null given: #}\n{% for n in variable|filter(x => x > 3) %}\n    This list contains {{n}}.\n{% endfor %}",
+   "map-null.html": "{# We expect a runtime error if `variable` is not traversable #}\n{% for n in variable|map(x => x * 3) %}\n    {{- n -}}\n{% endfor %}",
+   "reduce-null.html": "{# We expect a runtime error if `variable` is not traversable #}\n{{ variable|reduce((carry, x) => carry + x) }}"
+  }
+ },
+ {
+  "name": "error_from_array_loader",
+  "debug": true,
+  "templates": {
+   "index.twig": "{% include \"include.twig\" %}",
+   "include.twig": "\n\n\n{% extends 'invalid.twig' %}"
+  }
+ },
+ {
+  "name": "error_enriched",
+  "debug": true,
+  "templates": {
+   "index": "foo\n{{ fail() }}"
+  }
  }
 ]
