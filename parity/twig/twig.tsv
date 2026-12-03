@@ -695,7 +695,7 @@ tests/Sandbox/SandboxTest.php	SandboxTest::testTheUseTagIsCheckedBeforeTheTraitT
 tests/Sandbox/SandboxTest.php	SandboxTest::testTheUseTagIsCheckedWithoutCheckingTheRestOfThePolicy	ported	crates/php2rust-twig-integration/tests/sandbox_test.rs::testTheUseTagIsCheckedWithoutCheckingTheRestOfThePolicy
 tests/Sandbox/SandboxTest.php	SandboxTest::testTheUseTagMustBeAllowed	ported	crates/php2rust-twig-integration/tests/sandbox_test.rs::testTheUseTagMustBeAllowed
 tests/Sandbox/SandboxTest.php	SandboxTest::testToStringCoercionIsGovernedByThePolicy	ported	crates/php2rust-twig-integration/tests/sandbox_test.rs::testToStringCoercionIsGovernedByThePolicy
-tests/SourceTest.php	SourceTest::testGetColumn	pending	
+tests/SourceTest.php	SourceTest::testGetColumn	ported	crates/php2rust-twig/tests/source_test.rs::testGetColumn
 tests/TemplateEscapeStrategyTest.php	TemplateEscapeStrategyTest::testAnAutoescapeTagDoesNotChangeTheStrategyOfTheTemplate	pending	
 tests/TemplateEscapeStrategyTest.php	TemplateEscapeStrategyTest::testCompiledTemplatesExposeTheirStrategy	pending	
 tests/TemplateEscapeStrategyTest.php	TemplateEscapeStrategyTest::testEmbeddedTemplatesExposeTheStrategyOfTheirTemplate	pending	
@@ -752,9 +752,9 @@ tests/TokenParser/BlockTokenParserTest.php	BlockTokenParserTest::testShortcutAss
 tests/TokenParser/GuardTokenParserTest.php	GuardTokenParserTest::testUndefinedHandlers	pending	
 tests/TokenParser/TypesTokenParserTest.php	TypesTokenParserTest::testDocumentationIsAttachedToTypeNodes	ported	crates/php2rust-twig/tests/types_token_parser_test.rs::testDocumentationIsAttachedToTypeNodes
 tests/TokenParser/TypesTokenParserTest.php	TypesTokenParserTest::testMappingParsing	ported	crates/php2rust-twig/tests/types_token_parser_test.rs::testMappingParsing
-tests/TokenStreamTest.php	TokenStreamTest::testEndOfTemplateLook	pending	
-tests/TokenStreamTest.php	TokenStreamTest::testEndOfTemplateNext	pending	
-tests/TokenStreamTest.php	TokenStreamTest::testNext	pending	
+tests/TokenStreamTest.php	TokenStreamTest::testEndOfTemplateLook	ported	crates/php2rust-twig/tests/token_stream_test.rs::testEndOfTemplateLook
+tests/TokenStreamTest.php	TokenStreamTest::testEndOfTemplateNext	ported	crates/php2rust-twig/tests/token_stream_test.rs::testEndOfTemplateNext
+tests/TokenStreamTest.php	TokenStreamTest::testNext	ported	crates/php2rust-twig/tests/token_stream_test.rs::testNext
 tests/TwigMacroTest.php	TwigMacroTest::testLegacyCallDoesNotReportDeprecationsForACallThatThrows	ported	crates/php2rust-twig-integration/tests/twig_macro_test.rs::testLegacyCallDoesNotReportDeprecationsForACallThatThrows
 tests/TwigMacroTest.php	TwigMacroTest::testLegacyCallEnrichesErrorsWithTheCallSiteSourceAndLine	ported	crates/php2rust-twig-integration/tests/twig_macro_test.rs::testLegacyCallEnrichesErrorsWithTheCallSiteSourceAndLine
 tests/TwigMacroTest.php	TwigMacroTest::testLegacyCallIsLenientButReportsFutureErrors	ported	crates/php2rust-twig-integration/tests/twig_macro_test.rs::testLegacyCallIsLenientButReportsFutureErrors
