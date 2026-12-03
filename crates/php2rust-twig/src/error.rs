@@ -129,6 +129,8 @@ pub struct Error {
     message: Vec<u8>,
     /// What a `SecurityNotAllowed*Error` refused.
     security: Option<Box<Refused>>,
+    /// `getPrevious()`: the exception this error wraps.
+    previous: Option<Box<Self>>,
 }
 
 /// The name (`getTagName()`, `getFilterName()`, ..., `getMethodName()`,
@@ -161,9 +163,23 @@ impl Error {
             source,
             message: Vec::new(),
             security: None,
+            previous: None,
         };
         error.update_repr();
         error
+    }
+
+    /// The same error with the `$previous` constructor argument.
+    #[must_use]
+    pub fn with_previous(mut self, previous: Self) -> Self {
+        self.previous = Some(Box::new(previous));
+        self
+    }
+
+    /// `getPrevious()`.
+    #[must_use]
+    pub fn previous(&self) -> Option<&Self> {
+        self.previous.as_deref()
     }
 
     /// `new SyntaxError($message, $lineno, $source)`.
