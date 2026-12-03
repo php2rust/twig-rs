@@ -92,6 +92,25 @@ Ledger conventions:
     code. This is cheap where a codebase still calls them, but it keeps
     deprecated surface area alive.
 
+## T005: legacy core wrappers (`src/Resources/core.php`)
+
+- **Date:** 2026-12-03, under T037 (accepted on 2026-12-03).
+- **Decision:** Exclude the deprecated `twig_*` functions of
+  `src/Resources/core.php`, as T037 excludes the other `twig_*` facades.
+  T037 kept them pending until Phase 4 checked their sandbox regressions.
+- **Why:** The wrappers exist for PHP templates compiled by older Twig
+  versions, which a Rust port never has. Their regressions (a non-Closure
+  arrow is refused in a sandbox, globally or by source policy; `column`
+  checks property access) are checks of the modern filters they call,
+  and those are ported in `Extension/SandboxTest` (`legacy_sandbox_test.rs`:
+  the arrow and column tests, with a global sandbox and with a source
+  policy).
+- **Consequences:** The 13 `LegacyCoreTest` methods and
+  `src/Resources/core.php` become `n/a`.
+- **Other options for a future refactor:** Port the wrappers as thin
+  functions over the modern runtime, with the caller's source passed in
+  place of PHP's backtrace lookup, if a converted codebase calls them.
+
 ## T032: attribute-based extension discovery and runtime loaders
 
 - **Date:** 2026-12-03.

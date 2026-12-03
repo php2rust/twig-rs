@@ -48,7 +48,7 @@ src/Profiler/Dumper/BaseDumper.php	reviewed_with_findings	Recursive profile tree
 src/Profiler/Dumper/BlackfireDumper.php	reviewed_with_findings	Blackfire edge aggregation output not found
 src/Profiler/Dumper/HtmlDumper.php	reviewed_with_findings	Escaped HTML profile rendering not found
 src/Profiler/Dumper/TextDumper.php	reviewed_with_findings	Text profile rendering not found
-src/Resources/core.php	reviewed_with_findings	Legacy function warnings and caller-source sandbox resolution have no mapped wrappers; underlying runtime coverage varies
+src/Resources/core.php	n/a	T037, T005 (DECISIONS.md): excluded. Deprecated twig_* facades; the modern filters carry the sandbox checks (arrow callables, column properties), tested in Extension/SandboxTest
 src/Resources/debug.php	n/a	T037 (DECISIONS.md): excluded. Legacy twig_var_dump warning and delegation not represented by modern runtime entry point
 src/Resources/escaper.php	n/a	T037 (DECISIONS.md): excluded. Raw escape and safety wrappers each emit legacy deprecation
 src/Resources/string_loader.php	n/a	T037 (DECISIONS.md): excluded. Legacy wrapper emits warning and delegates to runtime string loader
