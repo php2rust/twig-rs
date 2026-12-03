@@ -329,6 +329,46 @@ foreach ([-1, 0, 2, 4, 8, 14, 15, 16] as $mode) {
     $out['T016'][] = [$mode, $steps];
 }
 
+// T017: a visitor whose leaveNode() removes the root (returns null for
+// the ModuleNode). Before another visitor, that visitor's traversal gets
+// null; as the last one, traverse() returns it. For each priority, the
+// outcome of parse(), without PHP's ", called in FILE on line N".
+$out['T017'] = [];
+foreach ([-10, 0, 300] as $priority) {
+    $twig = new Environment(new ArrayLoader([]));
+    $twig->addExtension(new class($priority) extends AbstractExtension {
+        public function __construct(private int $priority)
+        {
+        }
+
+        public function getNodeVisitors(): array
+        {
+            return [new class($this->priority) implements NodeVisitorInterface {
+                public function __construct(private int $priority)
+                {
+                }
+
+                public function enterNode(Node $node, Environment $env): Node
+                {
+                    return $node;
+                }
+
+                public function leaveNode(Node $node, Environment $env): ?Node
+                {
+                    return $node instanceof \Twig\Node\ModuleNode ? null : $node;
+                }
+
+                public function getPriority(): int
+                {
+                    return $this->priority;
+                }
+            }];
+        }
+    });
+    $outcome = outcome(static fn () => $twig->parse($twig->tokenize(new \Twig\Source('{{ 1 }}', 'index')))::class);
+    $out['T017'][] = [$priority, preg_replace('/, called in .* on line \d+/', '', $outcome)];
+}
+
 // T048: the core extension keeps the default timezone of its first use
 $twig = new Environment(new ArrayLoader(['t' => '{{ "2020-01-01 00:00"|date("e") }}']));
 $first = $twig->render('t');

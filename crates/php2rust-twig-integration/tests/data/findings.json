@@ -195,6 +195,20 @@
             ]
         ]
     ],
+    "T017": [
+        [
+            -10,
+            "TypeError: Twig\\NodeTraverser::traverseForVisitor(): Argument #2 ($node) must be of type Twig\\Node\\Node, null given"
+        ],
+        [
+            0,
+            "TypeError: Twig\\NodeTraverser::traverseForVisitor(): Argument #2 ($node) must be of type Twig\\Node\\Node, null given"
+        ],
+        [
+            300,
+            "TypeError: Twig\\NodeTraverser::traverse(): Return value must be of type Twig\\Node\\Node, null returned"
+        ]
+    ],
     "T048": [
         "UTC",
         "UTC",

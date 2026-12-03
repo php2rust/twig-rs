@@ -45,11 +45,25 @@ pub fn traverse(
 ) -> Result<Node, Error> {
     let mut order: Vec<usize> = (0..visitors.len()).collect();
     order.sort_by_key(|&i| visitors[i].priority());
-    for i in order {
-        // The root is never removed: PHP returns null from traverse() and
-        // the caller's ModuleNode type check fails; keep the node.
-        if let Some(n) = traverse_for_visitor(env, visitors[i].as_mut(), node.clone())? {
-            node = n;
+    let last = order.len().saturating_sub(1);
+    for (position, i) in order.into_iter().enumerate() {
+        match traverse_for_visitor(env, visitors[i].as_mut(), node.clone())? {
+            Some(n) => node = n,
+            // A visitor removed the root (T017): PHP passes null to the
+            // next visitor's traversal, or returns it from traverse(), and
+            // its type checks fail.
+            None if position < last => {
+                return Err(Error::exception(
+                    "TypeError",
+                    "Twig\\NodeTraverser::traverseForVisitor(): Argument #2 ($node) must be of type Twig\\Node\\Node, null given",
+                ));
+            }
+            None => {
+                return Err(Error::exception(
+                    "TypeError",
+                    "Twig\\NodeTraverser::traverse(): Return value must be of type Twig\\Node\\Node, null returned",
+                ));
+            }
         }
     }
     Ok(node)
