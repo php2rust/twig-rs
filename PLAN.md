@@ -1,6 +1,6 @@
 # Twig port plan
 
-Plan for the pinned Twig 3.30.0 port after the audit of 2 December 2026.
+Plan for the pinned Twig 3.30.0 port after the audit of 2-3 December 2026.
 `AUDIT.md` holds the evidence; this file decides the order of the work.
 Neither file claims behavioral parity. A finding is closed only by a test
 that fails before the fix and passes after it, with PHP (the oracle or the
@@ -25,36 +25,58 @@ IDs are stable; reference them in commits, tests and `AUDIT.md`. Severity:
 **S** security, **B** observable behavior difference, **E** test evidence
 weaker than it looks, **A** API or compatibility boundary.
 
-| ID | Sev | Finding | AUDIT.md section |
-| --- | --- | --- | --- |
-| T001 | S | `MacroNamespace::get_declared`/`call` skip the defining template's sandbox policy check that PHP `getDeclared()` does | Mapped source comparison |
-| T002 | S | `EscapeFilter` always selects the built-in escaper; a custom escaper callable (`template_escaper` false) is ignored | Mapped source comparison |
-| T003 | S | `SandboxStateChangeTest` (16), sandbox bridge (10), sandbox deprecations (5), visitor (4) pending: re-entry, pre-warmed parent/include/macro paths unproven | Pending security regressions |
-| T004 | S | Legacy sandbox tests replace PHP's self-referencing `recursion` array with a finite copy; recursive arrays unproven | Further test and exclusion review |
-| T005 | S | Legacy core wrappers (sort/filter/map/reduce/column, arrow checks) are absent; their sandbox regressions are unported | Escaper runtime test review |
-| T006 | S | Generated-code injection tests check PHP payloads; no Rust-specific payload (macro, module trait name, compiler string escaping) | Further test and exclusion review; Operator node tests |
-| T010 | B | `starts with` / `ends with` evaluate the right operand even when PHP short-circuits on a non-string left operand | Mapped source comparison |
-| T011 | B | Legacy `ConditionalExpression` whose test and true arm are the same node evaluates it twice (PHP Elvis evaluates once) | Mapped source comparison |
-| T012 | B | Legacy `NullCoalesceExpression` evaluates `expr2` directly; an undefined strict lookup can error before the fallback | Mapped source comparison |
-| T013 | B | Errors have no `previous`; `guess_line` drops the wrapped exception | Mapped source comparison |
-| T014 | B | `macros` node constructor accepts arbitrary children (PHP rejects them) | Mapped source comparison |
-| T015 | B | `Environment::add_global` has no freeze after load and no `resetGlobals` | Environment test review |
-| T016 | B | Optimizer visitor and `OptimizerExtension` can be built without `check_mode` | Mapped source comparison |
-| T017 | B | Root-node removal by a visitor keeps the old root (PHP cannot) | Mapped source comparison |
-| T018 | B | File-extension escaping uses Linux basename rules on every platform | Mapped source comparison |
-| T019 | B | `flush` emits nothing; display/stream APIs absent; output is one byte buffer | Mapped source comparison |
-| T020 | E | Integration harness: a pending ID passes on any failure (including a panic), missing pending IDs pass, compile-error path does not compare recorded deprecations (4 fixtures affected) | Integration harness observations |
-| T021 | E | Recorder stores PHP's observed result and does not check it against fixture `--EXPECT--`/`--EXCEPTION--`; invalid fixtures are skipped silently | Integration harness observations |
-| T022 | E | Ported tests that substitute assertions (node representations for object equality, parse for render, buffered for streamed render, containment for exact deprecation sequences) | Further test and exclusion review |
-| T023 | E | Vacuous assertions inherited from upstream (`testForVarOptimizer`, `testIfSandBoxIsDisabledAfterSyntaxError`, syntax-error update test) | Initial test comparisons; Escaper runtime test review |
-| T030 | A | No `BlockChain` | Initial unmapped source review; Block chain test review |
-| T031 | A | No filesystem/chain loader, cache contracts, freshness or runtime source mutation | Cache, loader and profile test review |
-| T032 | A | No runtime loader (factory/container), no attribute-based extension discovery, no `StagingExtension` rules | Initial unmapped source review |
-| T033 | A | No `render_sandboxed` / sandbox bridge / output-strategy safety | Initial unmapped source review |
-| T034 | A | No profiler | Initial unmapped source review |
-| T035 | A | `template_from_string` / `createTemplate` only for strings known at build time | Mapped source comparison |
-| T036 | A | Non-UTF-8 charsets not converted (escaper, `mb_strlen`, random/reverse) | Escaper runtime test review |
-| T037 | A | Closed enums for nodes, parsers, tokens and callables: no custom subclasses, reflection or legacy facades | Expression parser registry source review |
+| ID | Sev | Finding | AUDIT.md section | Status |
+| --- | --- | --- | --- | --- |
+| T001 | S | `MacroNamespace::get_declared`/`call` skip the defining template's sandbox policy check that PHP `getDeclared()` does | Mapped source comparison | open |
+| T002 | S | `EscapeFilter` always selects the built-in escaper; a custom escaper callable (`template_escaper` false) is ignored | Mapped source comparison | open |
+| T003 | S | `SandboxStateChangeTest` (16), sandbox bridge (10), sandbox deprecations (5), visitor (4) pending: re-entry, pre-warmed parent/include/macro paths unproven | Pending security regressions | open |
+| T004 | S | Legacy sandbox tests replace PHP's self-referencing `recursion` array with a finite copy; recursive arrays unproven | Further test and exclusion review | open |
+| T005 | S | Legacy core wrappers (sort/filter/map/reduce/column, arrow checks) are absent; their sandbox regressions are unported | Escaper runtime test review | open |
+| T006 | S | Generated-code injection tests check PHP payloads; no Rust-specific payload (macro, module trait name, compiler string escaping) | Further test and exclusion review; Operator node tests | open |
+| T010 | B | `starts with` / `ends with` evaluate the right operand even when PHP short-circuits on a non-string left operand | Mapped source comparison | open |
+| T011 | B | Legacy `ConditionalExpression` whose test and true arm are the same node evaluates it twice (PHP Elvis evaluates once) | Mapped source comparison | open |
+| T012 | B | Legacy `NullCoalesceExpression` evaluates `expr2` directly; an undefined strict lookup can error before the fallback | Mapped source comparison | open |
+| T013 | B | Errors have no `previous`; `guess_line` drops the wrapped exception | Mapped source comparison | open |
+| T014 | B | `macros` node constructor accepts arbitrary children (PHP rejects them) | Mapped source comparison | open |
+| T015 | B | `Environment::add_global` has no freeze after load and no `resetGlobals` | Environment test review | open |
+| T016 | B | Optimizer visitor and `OptimizerExtension` can be built without `check_mode` | Mapped source comparison | open |
+| T017 | B | Root-node removal by a visitor keeps the old root (PHP cannot) | Mapped source comparison | open |
+| T018 | B | File-extension escaping uses Linux basename rules on every platform | Mapped source comparison | open |
+| T019 | B | `flush` emits nothing; display/stream APIs absent; output is one byte buffer | Mapped source comparison | open |
+| T020 | E | Integration harness: a pending ID passes on any failure (including a panic), missing pending IDs pass, compile-error path does not compare recorded deprecations (4 fixtures affected) | Integration harness observations | open |
+| T021 | E | Recorder stores PHP's observed result and does not check it against fixture `--EXPECT--`/`--EXCEPTION--`; invalid fixtures are skipped silently | Integration harness observations | open |
+| T022 | E | Ported tests that substitute assertions (node representations for object equality, parse for render, buffered for streamed render, containment for exact deprecation sequences) | Further test and exclusion review | open |
+| T023 | E | Vacuous assertions inherited from upstream (`testForVarOptimizer`, `testIfSandBoxIsDisabledAfterSyntaxError`, syntax-error update test) | Initial test comparisons; Escaper runtime test review | open |
+| T030 | A | No `BlockChain` | Initial unmapped source review; Block chain test review | open |
+| T031 | A | No filesystem/chain loader, cache contracts, freshness or runtime source mutation | Cache, loader and profile test review | open |
+| T032 | A | No runtime loader (factory/container), no attribute-based extension discovery, no `StagingExtension` rules | Initial unmapped source review | open |
+| T033 | A | No `render_sandboxed` / sandbox bridge / output-strategy safety | Initial unmapped source review | open |
+| T034 | A | No profiler | Initial unmapped source review | open |
+| T035 | A | `template_from_string` / `createTemplate` only for strings known at build time | Mapped source comparison | open |
+| T036 | A | Non-UTF-8 charsets not converted (escaper, `mb_strlen`, random/reverse) | Escaper runtime test review | open |
+| T037 | A | Closed enums for nodes, parsers, tokens and callables: no custom subclasses, reflection or legacy facades | Expression parser registry source review | open |
+| T038 | B | Callable argument extractor: when two named arguments normalize to the same key, `original_names` keeps the first spelling (PHP keeps the last); a variadic key or deprecation message can differ | Callable argument extractor | open |
+| T039 | B | `ExtensionSet` accepts repeated extension names; PHP rejects duplicate extension classes and additions after initialization | Extension registry and escaper runtime | open |
+| T040 | B | `Environment::resolve_template` returns a wrapper from another environment without the ownership check PHP `load` does (downstream `unwrap_template` still checks) | Environment lifecycle | open |
+| T041 | B | Lexer treats `whitespace_line_chars` as a byte set, not PHP's PCRE character class | Remaining large components; parser root/subparse | open |
+| T042 | S | Sandbox string coercion relies on hand-declared `coercion_safe` parameter flags instead of PHP's type reflection; a wrong flag skips the sandbox `__toString` wrap | Callable-parameters and attribute-access | open |
+| T043 | B | `filter` on a `Traversable` is eager in Rust (PHP returns a lazy `CallbackFilterIterator`): predicate side effects, errors and infinite iterators differ | Core higher-order filters | open |
+| T044 | B | One-element `join` with a distinct final separator returns the element unconverted; PHP coerces it to string | Merge, slice, join, split helpers | open |
+| T045 | B | `slice` of an iterator traverses it fully; PHP uses `LimitIterator` | Merge, slice, join, split helpers | open |
+| T046 | B | `split` negates a negative `i64` limit: `i64::MIN` can overflow | Merge, slice, join, split helpers | open |
+| T047 | B | `trim` with an explicitly passed default mask drops `Markup` (PHP keeps it), so the result is escaped twice | Core string helpers | open |
+| T048 | B | Default timezone is read on every call; PHP caches the process default on first use | Date/number configuration | open |
+| T049 | B | `cycle` traverses a countable `ArrayAccess` first; a non-traversable one is treated as empty (PHP indexes it) | Cycle, random, reverse, shuffle, sort, batch | open |
+| T050 | B | Sequence destructuring materializes the whole iterable; PHP stops after the requested count | Include, source, enum, constant, traversal helpers | open |
+| T051 | B | `PHP_EOL` is fixed to LF and the PHP version ID is fixed; a Windows PHP host differs | Include, source, enum, constant, traversal helpers | open |
+| T052 | B | `php_sprintf` has no `%g`; `sprintf('%g', 1.25)` errors (PHP 8.4 oracle: `1.25`) | Sprintf, round, URL encoding, invoke | open |
+| T053 | B | `invoke`/`call_arrow` also accepts some string function names; PHP requires a `Closure` | Sprintf, round, URL encoding, invoke | open |
+| T054 | B | `Node::new` keeps the first of duplicate keys (PHP array keeps the last); `set_node_tag` rejects a second set after tag `0` (PHP truthiness allows it) | Base Node API | open |
+| T055 | B | Charset normalization: PHP upper-cases the name and keeps an empty string; Rust keeps the casing and maps empty to `UTF-8`; charset cannot change after construction | Environment charset | open |
+| T056 | B | `TemplateWrapper::of` drops the embedded-template index, so unwrapping an embedded template loads the main template | TemplateWrapper | open |
+| T057 | B | Escaper returns an empty string for null before calling a custom escaper; PHP passes null to it (oracle: `**ISO-8859-1`) | Custom-escaper provider | open |
+| T058 | E | Stale runtime comments say sandbox support and `convert_encoding` are unported though the code has them | Core getAttribute comparison | open |
+| T059 | B | `get_attribute` has no explicit rejection of `Twig\Template` objects and no DateTime `date`/`timezone`/`timezone_type` properties; reachability depends on `PhpObject` adapters | Core getAttribute comparison | open |
 
 ## Phases
 
@@ -69,12 +91,15 @@ show the behavior.
 3. T010, T011, T012: one differential test each with a side-effecting or throwing operand; then fix the compiler output.
 4. T013: add `previous` to the error type and keep the wrapped error in `guess_line`; port the error tests that check previous-exception identity.
 5. T014: reject invalid children in the `macros` constructor.
+6. T042: check every `coercion_safe` flag against the PHP parameter types it replaces; add a sandbox test for each wrong flag before fixing it.
+7. T040: add a cross-environment `resolve_template` test, then check ownership there as PHP `load` does.
 
 ### Phase 2: make the evidence trustworthy
 
 1. T020: the harness checks that each pending ID ran and failed for its recorded reason, and compares deprecations on the compile-error path.
 2. T021: the recorder checks PHP's result against the fixture declarations and fails on invalid fixtures; compare the record inventory with all upstream fixtures on each run.
 3. T022, T023: replace substituted or vacuous assertions with non-vacuous ones where Rust can express them; record the remaining ones as known limits in the ledger.
+4. T058: correct the stale runtime comments so they stop reading as evidence of absence.
 
 ### Phase 3: boundary decisions (Daniel decides, once)
 
@@ -98,13 +123,16 @@ so they stop counting as pending.
 2. T015 environment globals freeze and reset, and the other 27 environment tests.
 3. T003 sandbox state-change, bridge (T033) and deprecation tests, with invocation counters and pre-warmed templates.
 4. T004, T005, T006: recursive-array, legacy-wrapper and Rust-specific injection regressions.
+5. T056, T055: wrapper embedded index and charset normalization.
+6. Core helper differences, each with a PHP-oracle test first: T043, T044, T045, T046, T047, T048, T049, T050, T051, T052, T053, T057, T059.
 
 ### Phase 5: compiler, nodes and extensions
 
 The 120 compiler/node and 58 extension/runtime pending tests. Translate
 the 47 inherited `NodeTestCase::testCompile` cases to Rust-output or
-behavior checks; do not copy PHP expected source. Fix T016, T017 and T018
-here.
+behavior checks; do not copy PHP expected source (the 136 provider cases
+and their proposed checks are in `parity/node-compile-cases.tsv`). Fix
+T016, T017, T018, T038, T039, T041 and T054 here.
 
 ### Phase 6: loaders, cache, runtime loader, profiler
 
