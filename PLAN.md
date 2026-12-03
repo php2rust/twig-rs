@@ -170,6 +170,14 @@ libxml/html5ever tree difference in its README).
 `php2rust-twig-html-extra` ports html-extra (13 tests, 1 n/a; 113 edge-case
 templates recorded from PHP, 1 known MIME-type difference) with
 symfony-rs's symfony-mime for `data_uri`.
+`php2rust-twig-string-extra` ports string-extra (IntegrationTest's 8
+fixtures and 137 edge-case templates recorded from PHP) with the
+symfony-string port of php2rust/symfony-console-rs. `slug`, `ascii()` and
+the `locale*()` methods throw: they need ICU's transliterators and locale
+case mappings. Follow-up: an `AsciiSlugger` (and those methods) on ICU4X
+(`icu_casemap`, and the transliterators of `icu_experimental` once they
+cover `Any-Latin; Latin-ASCII`), in symfony-string, then enable `slug`
+here.
 
 ### Phase 8: close out
 

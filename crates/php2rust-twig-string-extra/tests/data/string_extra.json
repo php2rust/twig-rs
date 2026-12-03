@@ -1,0 +1,3290 @@
+{
+    "classes": {
+        "Symfony\\Component\\String\\UnicodeString": [
+            [
+                "__construct",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "string",
+                        "string",
+                        "''",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "append",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "suffix",
+                        "string",
+                        null,
+                        true
+                    ]
+                ]
+            ],
+            [
+                "chunk",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "length",
+                        "int",
+                        "1",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "endsWith",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "suffix",
+                        "Traversable|Symfony\\Component\\String\\AbstractString|array|string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "equalsTo",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "string",
+                        "Traversable|Symfony\\Component\\String\\AbstractString|array|string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "indexOf",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|Symfony\\Component\\String\\AbstractString|array|string",
+                        null,
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "indexOfLast",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|Symfony\\Component\\String\\AbstractString|array|string",
+                        null,
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "join",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "strings",
+                        "array",
+                        null,
+                        false
+                    ],
+                    [
+                        "lastGlue",
+                        "?string",
+                        "NULL",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "length",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                []
+            ],
+            [
+                "normalize",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "form",
+                        "int",
+                        "16",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "prepend",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "prefix",
+                        "string",
+                        null,
+                        true
+                    ]
+                ]
+            ],
+            [
+                "replace",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "from",
+                        "string",
+                        null,
+                        false
+                    ],
+                    [
+                        "to",
+                        "string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "replaceMatches",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "fromRegexp",
+                        "string",
+                        null,
+                        false
+                    ],
+                    [
+                        "to",
+                        "callable|string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "slice",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "start",
+                        "int",
+                        "0",
+                        false
+                    ],
+                    [
+                        "length",
+                        "?int",
+                        "NULL",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "splice",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "replacement",
+                        "string",
+                        null,
+                        false
+                    ],
+                    [
+                        "start",
+                        "int",
+                        "0",
+                        false
+                    ],
+                    [
+                        "length",
+                        "?int",
+                        "NULL",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "split",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "delimiter",
+                        "string",
+                        null,
+                        false
+                    ],
+                    [
+                        "limit",
+                        "?int",
+                        "NULL",
+                        false
+                    ],
+                    [
+                        "flags",
+                        "?int",
+                        "NULL",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "startsWith",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "prefix",
+                        "Traversable|Symfony\\Component\\String\\AbstractString|array|string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "trimPrefix",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "prefix",
+                        "",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "trimSuffix",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "suffix",
+                        "",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "__unserialize",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                [
+                    [
+                        "data",
+                        "array",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "__clone",
+                "Symfony\\Component\\String\\UnicodeString",
+                false,
+                []
+            ],
+            [
+                "fromCodePoints",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                true,
+                [
+                    [
+                        "codes",
+                        "int",
+                        null,
+                        true
+                    ]
+                ]
+            ],
+            [
+                "ascii",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "rules",
+                        "array",
+                        "array (\n)",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "camel",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                []
+            ],
+            [
+                "codePointsAt",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "offset",
+                        "int",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "folded",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "compat",
+                        "bool",
+                        "true",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "lower",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                []
+            ],
+            [
+                "localeLower",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "locale",
+                        "string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "match",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "regexp",
+                        "string",
+                        null,
+                        false
+                    ],
+                    [
+                        "flags",
+                        "int",
+                        "0",
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "padBoth",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "length",
+                        "int",
+                        null,
+                        false
+                    ],
+                    [
+                        "padStr",
+                        "string",
+                        "' '",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "padEnd",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "length",
+                        "int",
+                        null,
+                        false
+                    ],
+                    [
+                        "padStr",
+                        "string",
+                        "' '",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "padStart",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "length",
+                        "int",
+                        null,
+                        false
+                    ],
+                    [
+                        "padStr",
+                        "string",
+                        "' '",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "reverse",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                []
+            ],
+            [
+                "snake",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                []
+            ],
+            [
+                "title",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "allWords",
+                        "bool",
+                        "false",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "localeTitle",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "locale",
+                        "string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "trim",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "chars",
+                        "string",
+                        "' \t\n\r' . \"\\0\" . '\u000b\f\u00a0\ufeff'",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "trimEnd",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "chars",
+                        "string",
+                        "' \t\n\r' . \"\\0\" . '\u000b\f\u00a0\ufeff'",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "trimStart",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "chars",
+                        "string",
+                        "' \t\n\r' . \"\\0\" . '\u000b\f\u00a0\ufeff'",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "upper",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                []
+            ],
+            [
+                "localeUpper",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "locale",
+                        "string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "width",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "ignoreAnsiDecoration",
+                        "bool",
+                        "true",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "unwrap",
+                "Symfony\\Component\\String\\AbstractString",
+                true,
+                [
+                    [
+                        "values",
+                        "array",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "wrap",
+                "Symfony\\Component\\String\\AbstractString",
+                true,
+                [
+                    [
+                        "values",
+                        "array",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "after",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|array|string",
+                        null,
+                        false
+                    ],
+                    [
+                        "includeNeedle",
+                        "bool",
+                        "false",
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "afterLast",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|array|string",
+                        null,
+                        false
+                    ],
+                    [
+                        "includeNeedle",
+                        "bool",
+                        "false",
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "before",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|array|string",
+                        null,
+                        false
+                    ],
+                    [
+                        "includeNeedle",
+                        "bool",
+                        "false",
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "beforeLast",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|array|string",
+                        null,
+                        false
+                    ],
+                    [
+                        "includeNeedle",
+                        "bool",
+                        "false",
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "bytesAt",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "offset",
+                        "int",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "collapseWhitespace",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "containsAny",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|array|string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "ensureEnd",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "suffix",
+                        "string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "ensureStart",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "prefix",
+                        "string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "ignoreCase",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "isEmpty",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "jsonSerialize",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "repeat",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "multiplier",
+                        "int",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "kebab",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "pascal",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "toByteString",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "toEncoding",
+                        "?string",
+                        "NULL",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "toCodePointString",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "toString",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "toUnicodeString",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "truncate",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "length",
+                        "int",
+                        null,
+                        false
+                    ],
+                    [
+                        "ellipsis",
+                        "string",
+                        "''",
+                        false
+                    ],
+                    [
+                        "cut",
+                        "Symfony\\Component\\String\\TruncateMode|bool",
+                        "\\Symfony\\Component\\String\\TruncateMode::Char",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "wordwrap",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "width",
+                        "int",
+                        "75",
+                        false
+                    ],
+                    [
+                        "break",
+                        "string",
+                        "'\n'",
+                        false
+                    ],
+                    [
+                        "cut",
+                        "bool",
+                        "false",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "__serialize",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "__toString",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ]
+        ],
+        "Symfony\\Component\\String\\CodePointString": [
+            [
+                "__construct",
+                "Symfony\\Component\\String\\CodePointString",
+                false,
+                [
+                    [
+                        "string",
+                        "string",
+                        "''",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "append",
+                "Symfony\\Component\\String\\CodePointString",
+                false,
+                [
+                    [
+                        "suffix",
+                        "string",
+                        null,
+                        true
+                    ]
+                ]
+            ],
+            [
+                "chunk",
+                "Symfony\\Component\\String\\CodePointString",
+                false,
+                [
+                    [
+                        "length",
+                        "int",
+                        "1",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "codePointsAt",
+                "Symfony\\Component\\String\\CodePointString",
+                false,
+                [
+                    [
+                        "offset",
+                        "int",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "endsWith",
+                "Symfony\\Component\\String\\CodePointString",
+                false,
+                [
+                    [
+                        "suffix",
+                        "Traversable|Symfony\\Component\\String\\AbstractString|array|string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "equalsTo",
+                "Symfony\\Component\\String\\CodePointString",
+                false,
+                [
+                    [
+                        "string",
+                        "Traversable|Symfony\\Component\\String\\AbstractString|array|string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "indexOf",
+                "Symfony\\Component\\String\\CodePointString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|Symfony\\Component\\String\\AbstractString|array|string",
+                        null,
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "indexOfLast",
+                "Symfony\\Component\\String\\CodePointString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|Symfony\\Component\\String\\AbstractString|array|string",
+                        null,
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "length",
+                "Symfony\\Component\\String\\CodePointString",
+                false,
+                []
+            ],
+            [
+                "prepend",
+                "Symfony\\Component\\String\\CodePointString",
+                false,
+                [
+                    [
+                        "prefix",
+                        "string",
+                        null,
+                        true
+                    ]
+                ]
+            ],
+            [
+                "replace",
+                "Symfony\\Component\\String\\CodePointString",
+                false,
+                [
+                    [
+                        "from",
+                        "string",
+                        null,
+                        false
+                    ],
+                    [
+                        "to",
+                        "string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "slice",
+                "Symfony\\Component\\String\\CodePointString",
+                false,
+                [
+                    [
+                        "start",
+                        "int",
+                        "0",
+                        false
+                    ],
+                    [
+                        "length",
+                        "?int",
+                        "NULL",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "splice",
+                "Symfony\\Component\\String\\CodePointString",
+                false,
+                [
+                    [
+                        "replacement",
+                        "string",
+                        null,
+                        false
+                    ],
+                    [
+                        "start",
+                        "int",
+                        "0",
+                        false
+                    ],
+                    [
+                        "length",
+                        "?int",
+                        "NULL",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "split",
+                "Symfony\\Component\\String\\CodePointString",
+                false,
+                [
+                    [
+                        "delimiter",
+                        "string",
+                        null,
+                        false
+                    ],
+                    [
+                        "limit",
+                        "?int",
+                        "NULL",
+                        false
+                    ],
+                    [
+                        "flags",
+                        "?int",
+                        "NULL",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "startsWith",
+                "Symfony\\Component\\String\\CodePointString",
+                false,
+                [
+                    [
+                        "prefix",
+                        "Traversable|Symfony\\Component\\String\\AbstractString|array|string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "fromCodePoints",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                true,
+                [
+                    [
+                        "codes",
+                        "int",
+                        null,
+                        true
+                    ]
+                ]
+            ],
+            [
+                "ascii",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "rules",
+                        "array",
+                        "array (\n)",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "camel",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                []
+            ],
+            [
+                "folded",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "compat",
+                        "bool",
+                        "true",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "join",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "strings",
+                        "array",
+                        null,
+                        false
+                    ],
+                    [
+                        "lastGlue",
+                        "?string",
+                        "NULL",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "lower",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                []
+            ],
+            [
+                "localeLower",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "locale",
+                        "string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "match",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "regexp",
+                        "string",
+                        null,
+                        false
+                    ],
+                    [
+                        "flags",
+                        "int",
+                        "0",
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "normalize",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "form",
+                        "int",
+                        "16",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "padBoth",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "length",
+                        "int",
+                        null,
+                        false
+                    ],
+                    [
+                        "padStr",
+                        "string",
+                        "' '",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "padEnd",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "length",
+                        "int",
+                        null,
+                        false
+                    ],
+                    [
+                        "padStr",
+                        "string",
+                        "' '",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "padStart",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "length",
+                        "int",
+                        null,
+                        false
+                    ],
+                    [
+                        "padStr",
+                        "string",
+                        "' '",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "replaceMatches",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "fromRegexp",
+                        "string",
+                        null,
+                        false
+                    ],
+                    [
+                        "to",
+                        "callable|string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "reverse",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                []
+            ],
+            [
+                "snake",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                []
+            ],
+            [
+                "title",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "allWords",
+                        "bool",
+                        "false",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "localeTitle",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "locale",
+                        "string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "trim",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "chars",
+                        "string",
+                        "' \t\n\r' . \"\\0\" . '\u000b\f\u00a0\ufeff'",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "trimEnd",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "chars",
+                        "string",
+                        "' \t\n\r' . \"\\0\" . '\u000b\f\u00a0\ufeff'",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "trimPrefix",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "prefix",
+                        "",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "trimStart",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "chars",
+                        "string",
+                        "' \t\n\r' . \"\\0\" . '\u000b\f\u00a0\ufeff'",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "trimSuffix",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "suffix",
+                        "",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "upper",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                []
+            ],
+            [
+                "localeUpper",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "locale",
+                        "string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "width",
+                "Symfony\\Component\\String\\AbstractUnicodeString",
+                false,
+                [
+                    [
+                        "ignoreAnsiDecoration",
+                        "bool",
+                        "true",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "unwrap",
+                "Symfony\\Component\\String\\AbstractString",
+                true,
+                [
+                    [
+                        "values",
+                        "array",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "wrap",
+                "Symfony\\Component\\String\\AbstractString",
+                true,
+                [
+                    [
+                        "values",
+                        "array",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "after",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|array|string",
+                        null,
+                        false
+                    ],
+                    [
+                        "includeNeedle",
+                        "bool",
+                        "false",
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "afterLast",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|array|string",
+                        null,
+                        false
+                    ],
+                    [
+                        "includeNeedle",
+                        "bool",
+                        "false",
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "before",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|array|string",
+                        null,
+                        false
+                    ],
+                    [
+                        "includeNeedle",
+                        "bool",
+                        "false",
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "beforeLast",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|array|string",
+                        null,
+                        false
+                    ],
+                    [
+                        "includeNeedle",
+                        "bool",
+                        "false",
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "bytesAt",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "offset",
+                        "int",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "collapseWhitespace",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "containsAny",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|array|string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "ensureEnd",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "suffix",
+                        "string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "ensureStart",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "prefix",
+                        "string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "ignoreCase",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "isEmpty",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "jsonSerialize",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "repeat",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "multiplier",
+                        "int",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "kebab",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "pascal",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "toByteString",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "toEncoding",
+                        "?string",
+                        "NULL",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "toCodePointString",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "toString",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "toUnicodeString",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "truncate",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "length",
+                        "int",
+                        null,
+                        false
+                    ],
+                    [
+                        "ellipsis",
+                        "string",
+                        "''",
+                        false
+                    ],
+                    [
+                        "cut",
+                        "Symfony\\Component\\String\\TruncateMode|bool",
+                        "\\Symfony\\Component\\String\\TruncateMode::Char",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "wordwrap",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "width",
+                        "int",
+                        "75",
+                        false
+                    ],
+                    [
+                        "break",
+                        "string",
+                        "'\n'",
+                        false
+                    ],
+                    [
+                        "cut",
+                        "bool",
+                        "false",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "__serialize",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "__clone",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "__toString",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ]
+        ],
+        "Symfony\\Component\\String\\ByteString": [
+            [
+                "__construct",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "string",
+                        "string",
+                        "''",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "fromRandom",
+                "Symfony\\Component\\String\\ByteString",
+                true,
+                [
+                    [
+                        "length",
+                        "int",
+                        "16",
+                        false
+                    ],
+                    [
+                        "alphabet",
+                        "?string",
+                        "NULL",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "bytesAt",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "offset",
+                        "int",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "append",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "suffix",
+                        "string",
+                        null,
+                        true
+                    ]
+                ]
+            ],
+            [
+                "camel",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                []
+            ],
+            [
+                "chunk",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "length",
+                        "int",
+                        "1",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "endsWith",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "suffix",
+                        "Traversable|Symfony\\Component\\String\\AbstractString|array|string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "equalsTo",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "string",
+                        "Traversable|Symfony\\Component\\String\\AbstractString|array|string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "folded",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                []
+            ],
+            [
+                "indexOf",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|Symfony\\Component\\String\\AbstractString|array|string",
+                        null,
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "indexOfLast",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|Symfony\\Component\\String\\AbstractString|array|string",
+                        null,
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "isUtf8",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                []
+            ],
+            [
+                "join",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "strings",
+                        "array",
+                        null,
+                        false
+                    ],
+                    [
+                        "lastGlue",
+                        "?string",
+                        "NULL",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "length",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                []
+            ],
+            [
+                "lower",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                []
+            ],
+            [
+                "match",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "regexp",
+                        "string",
+                        null,
+                        false
+                    ],
+                    [
+                        "flags",
+                        "int",
+                        "0",
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "padBoth",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "length",
+                        "int",
+                        null,
+                        false
+                    ],
+                    [
+                        "padStr",
+                        "string",
+                        "' '",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "padEnd",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "length",
+                        "int",
+                        null,
+                        false
+                    ],
+                    [
+                        "padStr",
+                        "string",
+                        "' '",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "padStart",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "length",
+                        "int",
+                        null,
+                        false
+                    ],
+                    [
+                        "padStr",
+                        "string",
+                        "' '",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "prepend",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "prefix",
+                        "string",
+                        null,
+                        true
+                    ]
+                ]
+            ],
+            [
+                "replace",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "from",
+                        "string",
+                        null,
+                        false
+                    ],
+                    [
+                        "to",
+                        "string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "replaceMatches",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "fromRegexp",
+                        "string",
+                        null,
+                        false
+                    ],
+                    [
+                        "to",
+                        "callable|string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "reverse",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                []
+            ],
+            [
+                "slice",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "start",
+                        "int",
+                        "0",
+                        false
+                    ],
+                    [
+                        "length",
+                        "?int",
+                        "NULL",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "snake",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                []
+            ],
+            [
+                "splice",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "replacement",
+                        "string",
+                        null,
+                        false
+                    ],
+                    [
+                        "start",
+                        "int",
+                        "0",
+                        false
+                    ],
+                    [
+                        "length",
+                        "?int",
+                        "NULL",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "split",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "delimiter",
+                        "string",
+                        null,
+                        false
+                    ],
+                    [
+                        "limit",
+                        "?int",
+                        "NULL",
+                        false
+                    ],
+                    [
+                        "flags",
+                        "?int",
+                        "NULL",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "startsWith",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "prefix",
+                        "Traversable|Symfony\\Component\\String\\AbstractString|array|string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "title",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "allWords",
+                        "bool",
+                        "false",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "toUnicodeString",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "fromEncoding",
+                        "?string",
+                        "NULL",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "toCodePointString",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "fromEncoding",
+                        "?string",
+                        "NULL",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "trim",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "chars",
+                        "string",
+                        "' \t\n\r' . \"\\0\" . '\u000b\f'",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "trimEnd",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "chars",
+                        "string",
+                        "' \t\n\r' . \"\\0\" . '\u000b\f'",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "trimStart",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "chars",
+                        "string",
+                        "' \t\n\r' . \"\\0\" . '\u000b\f'",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "upper",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                []
+            ],
+            [
+                "width",
+                "Symfony\\Component\\String\\ByteString",
+                false,
+                [
+                    [
+                        "ignoreAnsiDecoration",
+                        "bool",
+                        "true",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "unwrap",
+                "Symfony\\Component\\String\\AbstractString",
+                true,
+                [
+                    [
+                        "values",
+                        "array",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "wrap",
+                "Symfony\\Component\\String\\AbstractString",
+                true,
+                [
+                    [
+                        "values",
+                        "array",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "after",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|array|string",
+                        null,
+                        false
+                    ],
+                    [
+                        "includeNeedle",
+                        "bool",
+                        "false",
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "afterLast",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|array|string",
+                        null,
+                        false
+                    ],
+                    [
+                        "includeNeedle",
+                        "bool",
+                        "false",
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "before",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|array|string",
+                        null,
+                        false
+                    ],
+                    [
+                        "includeNeedle",
+                        "bool",
+                        "false",
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "beforeLast",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|array|string",
+                        null,
+                        false
+                    ],
+                    [
+                        "includeNeedle",
+                        "bool",
+                        "false",
+                        false
+                    ],
+                    [
+                        "offset",
+                        "int",
+                        "0",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "collapseWhitespace",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "containsAny",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "needle",
+                        "Traversable|array|string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "ensureEnd",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "suffix",
+                        "string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "ensureStart",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "prefix",
+                        "string",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "ignoreCase",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "isEmpty",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "jsonSerialize",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "repeat",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "multiplier",
+                        "int",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "kebab",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "pascal",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "toByteString",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "toEncoding",
+                        "?string",
+                        "NULL",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "toString",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "trimPrefix",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "prefix",
+                        "",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "trimSuffix",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "suffix",
+                        "",
+                        null,
+                        false
+                    ]
+                ]
+            ],
+            [
+                "truncate",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "length",
+                        "int",
+                        null,
+                        false
+                    ],
+                    [
+                        "ellipsis",
+                        "string",
+                        "''",
+                        false
+                    ],
+                    [
+                        "cut",
+                        "Symfony\\Component\\String\\TruncateMode|bool",
+                        "\\Symfony\\Component\\String\\TruncateMode::Char",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "wordwrap",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                [
+                    [
+                        "width",
+                        "int",
+                        "75",
+                        false
+                    ],
+                    [
+                        "break",
+                        "string",
+                        "'\n'",
+                        false
+                    ],
+                    [
+                        "cut",
+                        "bool",
+                        "false",
+                        false
+                    ]
+                ]
+            ],
+            [
+                "__serialize",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "__clone",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ],
+            [
+                "__toString",
+                "Symfony\\Component\\String\\AbstractString",
+                false,
+                []
+            ]
+        ]
+    },
+    "templates": [
+        {
+            "template": "e3sgImFiYyJ8dSB9fQ==",
+            "output": "YWJj"
+        },
+        {
+            "template": "W3t7ICIifHUgfX1d",
+            "output": "W10="
+        },
+        {
+            "template": "W3t7IG51bGx8dSB9fV0=",
+            "output": "W10="
+        },
+        {
+            "template": "e3sgMXx1IH19",
+            "output": "MQ=="
+        },
+        {
+            "template": "e3sgMS41fHUgfX0=",
+            "output": "MS41"
+        },
+        {
+            "template": "W3t7IHRydWV8dSB9fV1be3sgZmFsc2V8dSB9fV0=",
+            "output": "WzFdW10="
+        },
+        {
+            "template": "e3sgWzFdfHUgfX0=",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlR3aWdcRXh0cmFcU3RyaW5nXFN0cmluZ0V4dGVuc2lvbjo6Y3JlYXRlVW5pY29kZVN0cmluZygpOiBBcmd1bWVudCAjMSAoJHRleHQpIG11c3QgYmUgb2YgdHlwZSA/c3RyaW5nLCBhcnJheSBnaXZlbiwgY2FsbGVkIGluIC93b3JrL3Vwc3RyZWFtL3R3aWcvdHdpZy9zcmMvRW52aXJvbm1lbnQucGhwKDQzNCkgOiBldmFsKCknZCBjb2RlIG9uIGxpbmUgNDciKSBpbiAiaW5kZXgudHdpZyIgYXQgbGluZSAxLg=="
+        },
+        {
+            "template": "e3sgIlx4ZmYifHUgfX0=",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIkludmFsaWQgVVRGLTggc3RyaW5nLiIpIGluICJpbmRleC50d2lnIiBhdCBsaW5lIDEu"
+        },
+        {
+            "template": "e3sgIjxiPiYifHUgfX0=",
+            "output": "Jmx0O2ImZ3Q7JmFtcDs="
+        },
+        {
+            "template": "e3sgIjxiPiYifHV8cmF3IH19",
+            "output": "PGI+Jg=="
+        },
+        {
+            "template": "eyUgYXV0b2VzY2FwZSAianMiICV9e3sgIjxiPiJ8dSB9fXslIGVuZGF1dG9lc2NhcGUgJX0=",
+            "output": "XHUwMDNDYlx1MDAzRQ=="
+        },
+        {
+            "template": "e3sgImEifHV8anNvbl9lbmNvZGUgfX0=",
+            "output": "JnF1b3Q7YSZxdW90Ow=="
+        },
+        {
+            "template": "e3sgImXMgSJ8dSB9fQ==",
+            "output": "w6k="
+        },
+        {
+            "template": "e3sgImXMgSJ8dS5sZW5ndGggfX0=",
+            "output": "MQ=="
+        },
+        {
+            "template": "e3sgKCJhInx1KSB+ICJiIiB9fQ==",
+            "output": "YWI="
+        },
+        {
+            "template": "e3sgImEifHUgPT0gImEiID8gInkiIDogIm4iIH19",
+            "output": "eQ=="
+        },
+        {
+            "template": "e3sgImFiYyJ8dXxsZW5ndGggfX0=",
+            "output": "Mw=="
+        },
+        {
+            "template": "e3sgImFiYyJ8dXx1cHBlciB9fQ==",
+            "output": "QUJD"
+        },
+        {
+            "template": "e3sgIiJ8dSBpcyBlbXB0eSA/ICJ5IiA6ICJuIiB9fXt7ICJhInx1IGlzIGVtcHR5ID8gInkiIDogIm4iIH19",
+            "output": "eW4="
+        },
+        {
+            "template": "e3sgImEsYiJ8dXxzcGxpdCgiLCIpfGpvaW4oIisiKSB9fQ==",
+            "output": "YSti"
+        },
+        {
+            "template": "eyUgZm9yIGMgaW4gImFiYyJ8dS5jaHVuayAlfVt7eyBjIH19XXslIGVuZGZvciAlfQ==",
+            "output": "W2FdW2JdW2Nd"
+        },
+        {
+            "template": "e3sgImFiYyJ8dSgieCIpIH19",
+            "output": "YWJj"
+        },
+        {
+            "template": "e3sgIngifHUuZm9vIH19",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IE5laXRoZXIgdGhlIHByb3BlcnR5ICJmb28iIG5vciBvbmUgb2YgdGhlIG1ldGhvZHMgImZvbygpIiwgImdldGZvbygpIiwgImlzZm9vKCkiLCAiaGFzZm9vKCkiIG9yICJfX2NhbGwoKSIgZXhpc3QgYW5kIGhhdmUgcHVibGljIGFjY2VzcyBpbiBjbGFzcyAiU3ltZm9ueVxDb21wb25lbnRcU3RyaW5nXFVuaWNvZGVTdHJpbmciIGluICJpbmRleC50d2lnIiBhdCBsaW5lIDEu"
+        },
+        {
+            "template": "e3sgIngifHUuZm9vKCkgfX0=",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IE5laXRoZXIgdGhlIHByb3BlcnR5ICJmb28iIG5vciBvbmUgb2YgdGhlIG1ldGhvZHMgImZvbygpIiwgImdldGZvbygpIiwgImlzZm9vKCkiLCAiaGFzZm9vKCkiIG9yICJfX2NhbGwoKSIgZXhpc3QgYW5kIGhhdmUgcHVibGljIGFjY2VzcyBpbiBjbGFzcyAiU3ltZm9ueVxDb21wb25lbnRcU3RyaW5nXFVuaWNvZGVTdHJpbmciIGluICJpbmRleC50d2lnIiBhdCBsaW5lIDEu"
+        },
+        {
+            "template": "e3sgIngifHUuZW1wdHkgPyAieSIgOiAibiIgfX17eyAiInx1LmVtcHR5ID8gInkiIDogIm4iIH19",
+            "output": "bnk="
+        },
+        {
+            "template": "e3sgIngifHUuc3RyaW5nIH19",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IE5laXRoZXIgdGhlIHByb3BlcnR5ICJzdHJpbmciIG5vciBvbmUgb2YgdGhlIG1ldGhvZHMgInN0cmluZygpIiwgImdldHN0cmluZygpIiwgImlzc3RyaW5nKCkiLCAiaGFzc3RyaW5nKCkiIG9yICJfX2NhbGwoKSIgZXhpc3QgYW5kIGhhdmUgcHVibGljIGFjY2VzcyBpbiBjbGFzcyAiU3ltZm9ueVxDb21wb25lbnRcU3RyaW5nXFVuaWNvZGVTdHJpbmciIGluICJpbmRleC50d2lnIiBhdCBsaW5lIDEu"
+        },
+        {
+            "template": "e3sgIngifHUudG9TdHJpbmcgfX0=",
+            "output": "eA=="
+        },
+        {
+            "template": "e3sgIngifHUuX190b1N0cmluZyB9fQ==",
+            "output": "eA=="
+        },
+        {
+            "template": "e3sgIngifHUuanNvblNlcmlhbGl6ZSB9fQ==",
+            "output": "eA=="
+        },
+        {
+            "template": "e3sgIngifHUuX19zZXJpYWxpemV8anNvbl9lbmNvZGUgfX0=",
+            "output": "eyZxdW90O3N0cmluZyZxdW90OzomcXVvdDt4JnF1b3Q7fQ=="
+        },
+        {
+            "template": "e3sgIngifHUuaWdub3JlQ2FzZSB9fQ==",
+            "output": "eA=="
+        },
+        {
+            "template": "e3sgIngifHUuX19jb25zdHJ1Y3QoInkiKSB9fQ==",
+            "output": ""
+        },
+        {
+            "template": "e3sgIngifHUuX19jbG9uZSB9fQ==",
+            "output": ""
+        },
+        {
+            "template": "e3sgIngifHUud3JhcChbImEiXSl8Zmlyc3QgfX0=",
+            "output": "YQ=="
+        },
+        {
+            "template": "e3sgIngifHUudW53cmFwKFsiYSJ8dSwgImIiXSl8anNvbl9lbmNvZGUgfX0=",
+            "output": "WyZxdW90O2EmcXVvdDssJnF1b3Q7YiZxdW90O10="
+        },
+        {
+            "template": "e3sgIngifHUuZnJvbUNvZGVQb2ludHMoNjUsIDY2KSB9fQ==",
+            "output": "QUI="
+        },
+        {
+            "template": "e3sgIngifHUudHJ1bmNhdGUobGVuZ3RoPTEpIH19",
+            "output": "eA=="
+        },
+        {
+            "template": "e3sgImEuYi5jInx1LmFmdGVyKCIuIikgfX18e3sgImEuYi5jInx1LmFmdGVyTGFzdCgiLiIpIH19fHt7ICJhLmIuYyJ8dS5iZWZvcmUoIi4iKSB9fXx7eyAiYS5iLmMifHUuYmVmb3JlTGFzdCgiLiIpIH19",
+            "output": "Yi5jfGN8YXxhLmI="
+        },
+        {
+            "template": "e3sgImEuYi5jInx1LmFmdGVyKCIuIiwgdHJ1ZSkgfX18e3sgImEuYi5jInx1LmFmdGVyTGFzdCgiLiIsIHRydWUpIH19fHt7ICJhLmIuYyJ8dS5iZWZvcmUoIi4iLCB0cnVlKSB9fXx7eyAiYS5iLmMifHUuYmVmb3JlTGFzdCgiLiIsIHRydWUpIH19",
+            "output": "LmIuY3wuY3xhLnxhLmIu"
+        },
+        {
+            "template": "e3sgImEuYi5jInx1LmFmdGVyKCIuIiwgZmFsc2UsIDIpIH19fHt7ICJhLmIuYyJ8dS5iZWZvcmUoIi4iLCBmYWxzZSwgMikgfX0=",
+            "output": "Y3xhLmI="
+        },
+        {
+            "template": "W3t7ICJhLmIuYyJ8dS5hZnRlcigieCIpIH19XVt7eyAiYS5iLmMifHUuYmVmb3JlKCJ4IikgfX1dW3t7ICJhLmIuYyJ8dS5hZnRlckxhc3QoIngiKSB9fV1be3sgImEuYi5jInx1LmJlZm9yZUxhc3QoIngiKSB9fV0=",
+            "output": "W2EuYi5jXVthLmIuY11bYS5iLmNdW2EuYi5jXQ=="
+        },
+        {
+            "template": "e3sgImEtYi5jInx1LmFmdGVyKFsiLiIsICItIl0pIH19fHt7ICJhLWIuYyJ8dS5iZWZvcmUoWyIuIiwgIi0iXSkgfX0=",
+            "output": "Yi5jfGE="
+        },
+        {
+            "template": "e3sgImExYiJ8dS5hZnRlcigxKSB9fQ==",
+            "output": "Yg=="
+        },
+        {
+            "template": "e3sgImExYiJ8dS5hZnRlcihudWxsKSB9fQ==",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlN5bWZvbnlcQ29tcG9uZW50XFN0cmluZ1xBYnN0cmFjdFN0cmluZzo6YWZ0ZXIoKTogQXJndW1lbnQgIzEgKCRuZWVkbGUpIG11c3QgYmUgb2YgdHlwZSBUcmF2ZXJzYWJsZXxhcnJheXxzdHJpbmcsIG51bGwgZ2l2ZW4sIGNhbGxlZCBpbiAvd29yay91cHN0cmVhbS90d2lnL3R3aWcvc3JjL0V4dGVuc2lvbi9Db3JlRXh0ZW5zaW9uLnBocCBvbiBsaW5lIDE5OTYiKSBpbiAiaW5kZXgudHdpZyIgYXQgbGluZSAxLg=="
+        },
+        {
+            "template": "e3sgImEuYiJ8dS5hZnRlcigiLiIsICJ5ZXMiKSB9fQ==",
+            "output": "LmI="
+        },
+        {
+            "template": "e3sgImEuYiJ8dS5hZnRlcigiLiIsIGZhbHNlLCAiMSIpIH19",
+            "output": "Yg=="
+        },
+        {
+            "template": "e3sgImEuYiJ8dS5hZnRlcigiLiIsIGZhbHNlLCAieCIpIH19",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlN5bWZvbnlcQ29tcG9uZW50XFN0cmluZ1xBYnN0cmFjdFN0cmluZzo6YWZ0ZXIoKTogQXJndW1lbnQgIzMgKCRvZmZzZXQpIG11c3QgYmUgb2YgdHlwZSBpbnQsIHN0cmluZyBnaXZlbiwgY2FsbGVkIGluIC93b3JrL3Vwc3RyZWFtL3R3aWcvdHdpZy9zcmMvRXh0ZW5zaW9uL0NvcmVFeHRlbnNpb24ucGhwIG9uIGxpbmUgMTk5NiIpIGluICJpbmRleC50d2lnIiBhdCBsaW5lIDEu"
+        },
+        {
+            "template": "e3sgImEuYiJ8dS5hZnRlcigiLiIsIGZhbHNlLCAxLjUpIH19",
+            "output": "Yg=="
+        },
+        {
+            "template": "e3sgImEuYiJ8dS5hZnRlcigpIH19",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlRvbyBmZXcgYXJndW1lbnRzIHRvIGZ1bmN0aW9uIFN5bWZvbnlcQ29tcG9uZW50XFN0cmluZ1xBYnN0cmFjdFN0cmluZzo6YWZ0ZXIoKSwgMCBwYXNzZWQgaW4gL3dvcmsvdXBzdHJlYW0vdHdpZy90d2lnL3NyYy9FeHRlbnNpb24vQ29yZUV4dGVuc2lvbi5waHAgb24gbGluZSAxOTk2IGFuZCBhdCBsZWFzdCAxIGV4cGVjdGVkIikgaW4gImluZGV4LnR3aWciIGF0IGxpbmUgMS4="
+        },
+        {
+            "template": "e3sgImEuYiJ8dS5hZnRlcigiLiJ8dSkgfX0=",
+            "output": "Yg=="
+        },
+        {
+            "template": "e3sgIkFiQSJ8dS5pZ25vcmVDYXNlLmFmdGVyKCJiIikgfX0=",
+            "output": "QQ=="
+        },
+        {
+            "template": "e3sgImEifHUuYXBwZW5kKCJiIiwgImMiKSB9fXx7eyAiYSJ8dS5wcmVwZW5kKCJiIiwgImMiKSB9fXx7eyAiYSJ8dS5hcHBlbmQgfX0=",
+            "output": "YWJjfGJjYXxh"
+        },
+        {
+            "template": "e3sgImEifHUuYXBwZW5kKDEsIDEuNSwgdHJ1ZSkgfX0=",
+            "output": "YTExLjUx"
+        },
+        {
+            "template": "e3sgImEifHUuYXBwZW5kKG51bGwpIH19",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlN5bWZvbnlcQ29tcG9uZW50XFN0cmluZ1xVbmljb2RlU3RyaW5nOjphcHBlbmQoKTogQXJndW1lbnQgIzEgbXVzdCBiZSBvZiB0eXBlIHN0cmluZywgbnVsbCBnaXZlbiwgY2FsbGVkIGluIC93b3JrL3Vwc3RyZWFtL3R3aWcvdHdpZy9zcmMvRXh0ZW5zaW9uL0NvcmVFeHRlbnNpb24ucGhwIG9uIGxpbmUgMTk5NiIpIGluICJpbmRleC50d2lnIiBhdCBsaW5lIDEu"
+        },
+        {
+            "template": "e3sgImEifHUuYXBwZW5kKFsiYiJdKSB9fQ==",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlN5bWZvbnlcQ29tcG9uZW50XFN0cmluZ1xVbmljb2RlU3RyaW5nOjphcHBlbmQoKTogQXJndW1lbnQgIzEgbXVzdCBiZSBvZiB0eXBlIHN0cmluZywgYXJyYXkgZ2l2ZW4sIGNhbGxlZCBpbiAvd29yay91cHN0cmVhbS90d2lnL3R3aWcvc3JjL0V4dGVuc2lvbi9Db3JlRXh0ZW5zaW9uLnBocCBvbiBsaW5lIDE5OTYiKSBpbiAiaW5kZXgudHdpZyIgYXQgbGluZSAxLg=="
+        },
+        {
+            "template": "e3sgImEifHUuYXBwZW5kKCJceGZmIikgfX0=",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIkludmFsaWQgVVRGLTggc3RyaW5nLiIpIGluICJpbmRleC50d2lnIiBhdCBsaW5lIDEu"
+        },
+        {
+            "template": "e3sgImEifHUuZW5zdXJlRW5kKCIvIikgfX18e3sgImEvInx1LmVuc3VyZUVuZCgiLyIpIH19fHt7ICJhInx1LmVuc3VyZVN0YXJ0KCIvIikgfX18e3sgIi9hInx1LmVuc3VyZVN0YXJ0KCIvIikgfX0=",
+            "output": "YS98YS98L2F8L2E="
+        },
+        {
+            "template": "e3sgImZvbyBiYXJfYmF6LXF1eCJ8dS5jYW1lbCB9fXx7eyAiZm9vIGJhcl9iYXotcXV4Inx1LnNuYWtlIH19fHt7ICJmb28gYmFyX2Jhei1xdXgifHUua2ViYWIgfX18e3sgImZvbyBiYXJfYmF6LXF1eCJ8dS5wYXNjYWwgfX0=",
+            "output": "Zm9vQmFyQmF6UXV4fGZvb19iYXJfYmF6X3F1eHxmb28tYmFyLWJhei1xdXh8Rm9vQmFyQmF6UXV4"
+        },
+        {
+            "template": "e3sgImhlbGxvIHdvcmxkInx1LnRpdGxlIH19fHt7ICJoZWxsbyB3b3JsZCJ8dS50aXRsZSh0cnVlKSB9fXx7eyAiaGVsbG8gd29ybGQifHUudGl0bGUoIjEiKSB9fXx7eyAiaGVsbG8gd29ybGQifHUudGl0bGUoMCkgfX0=",
+            "output": "SGVsbG8gd29ybGR8SGVsbG8gV29ybGR8SGVsbG8gV29ybGR8SGVsbG8gd29ybGQ="
+        },
+        {
+            "template": "e3sgImhlbGxvIHdvcmxkInx1LnRpdGxlKG51bGwpIH19",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlN5bWZvbnlcQ29tcG9uZW50XFN0cmluZ1xBYnN0cmFjdFVuaWNvZGVTdHJpbmc6OnRpdGxlKCk6IEFyZ3VtZW50ICMxICgkYWxsV29yZHMpIG11c3QgYmUgb2YgdHlwZSBib29sLCBudWxsIGdpdmVuLCBjYWxsZWQgaW4gL3dvcmsvdXBzdHJlYW0vdHdpZy90d2lnL3NyYy9FeHRlbnNpb24vQ29yZUV4dGVuc2lvbi5waHAgb24gbGluZSAxOTk2IikgaW4gImluZGV4LnR3aWciIGF0IGxpbmUgMS4="
+        },
+        {
+            "template": "e3sgIsOJQ09MRSDDnyJ8dS5sb3dlciB9fXx7eyAiw6ljb2xlIMOfInx1LnVwcGVyIH19fHt7ICJTdHJhw59lIO+sgSJ8dS5mb2xkZWQgfX18e3sgIlN0cmHDn2Ug76yBInx1LmZvbGRlZChmYWxzZSkgfX0=",
+            "output": "w6ljb2xlIMOffMOJQ09MRSBTU3xzdHJhc3NlIGZpfHN0cmFzc2UgZmk="
+        },
+        {
+            "template": "e3sgImkifHUubG9jYWxlVXBwZXIoInRyIikgfX0=",
+            "output": "xLA="
+        },
+        {
+            "template": "e3sgImkifHUubG9jYWxlTG93ZXIoInRyIikgfX0=",
+            "output": "aQ=="
+        },
+        {
+            "template": "e3sgImkifHUubG9jYWxlVGl0bGUoInRyIikgfX0=",
+            "output": "xLA="
+        },
+        {
+            "template": "e3sgIlfDtHLEt8WhxqXDocOnw6gifHUuYXNjaWkgfX0=",
+            "output": "V29ya3NwYWNl"
+        },
+        {
+            "template": "e3sgIsOpInx1LmJ5dGVzQXQoMCl8am9pbigiLCIpIH19fHt7ICLDqSJ8dS5jb2RlUG9pbnRzQXQoMCl8am9pbigiLCIpIH19fHt7ICLDqSJ8dS5jb2RlUG9pbnRzQXQoNSl8am9pbigiLCIpIH19",
+            "output": "MTk1LDE2OXwyMzN8"
+        },
+        {
+            "template": "e3sgImFiY2RlInx1LmNodW5rKDIpfGpvaW4oIiwiKSB9fXx7eyAiYWJjZGUifHUuY2h1bmt8am9pbigiLCIpIH19",
+            "output": "YWIsY2QsZXxhLGIsYyxkLGU="
+        },
+        {
+            "template": "e3sgImFiYyJ8dS5jaHVuaygwKSB9fQ==",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlRoZSBjaHVuayBsZW5ndGggbXVzdCBiZSBncmVhdGVyIHRoYW4gemVyby4iKSBpbiAiaW5kZXgudHdpZyIgYXQgbGluZSAxLg=="
+        },
+        {
+            "template": "e3sgImFiYyJ8dS5jaHVuaygiMiIpfGpvaW4oIiwiKSB9fQ==",
+            "output": "YWIsYw=="
+        },
+        {
+            "template": "e3sgImFiYyJ8dS5sZW5ndGggfX18e3sgIuaXpeacrCJ8dS53aWR0aCB9fXx7eyAiXGVbMW1hYlxlWzBtInx1LndpZHRoIH19fHt7ICJcZVsxbWFiXGVbMG0ifHUud2lkdGgoZmFsc2UpIH19",
+            "output": "M3w0fDEwfDEw"
+        },
+        {
+            "template": "W3t7ICIgIGEgXG5cdCBiICAifHUuY29sbGFwc2VXaGl0ZXNwYWNlIH19XQ==",
+            "output": "W2EgYl0="
+        },
+        {
+            "template": "e3sgImFiYyJ8dS5jb250YWluc0FueSgiYiIpID8gInkiIDogIm4iIH19e3sgImFiYyJ8dS5jb250YWluc0FueShbIngiLCAiYyJdKSA/ICJ5IiA6ICJuIiB9fXt7ICJhYmMifHUuY29udGFpbnNBbnkoIngiKSA/ICJ5IiA6ICJuIiB9fQ==",
+            "output": "eXlu"
+        },
+        {
+            "template": "e3sgImFiYyJ8dS5lbmRzV2l0aCgiYyIpID8gInkiIDogIm4iIH19e3sgImFiYyJ8dS5lbmRzV2l0aChbIngiLCAiYmMiXSkgPyAieSIgOiAibiIgfX17eyAiYWJjInx1LnN0YXJ0c1dpdGgoImEiKSA/ICJ5IiA6ICJuIiB9fXt7ICJhYmMifHUuc3RhcnRzV2l0aCgiYiIpID8gInkiIDogIm4iIH19",
+            "output": "eXl5bg=="
+        },
+        {
+            "template": "e3sgImFiYyJ8dS5lcXVhbHNUbygiYWJjIikgPyAieSIgOiAibiIgfX17eyAiYWJjInx1LmVxdWFsc1RvKFsieCIsICJhYmMiXSkgPyAieSIgOiAibiIgfX17eyAiYWJjInx1Lmlnbm9yZUNhc2UuZXF1YWxzVG8oIkFCQyIpID8gInkiIDogIm4iIH19",
+            "output": "eXl5"
+        },
+        {
+            "template": "e3sgImFiYyJ8dS5zdGFydHNXaXRoKCJhYmMifHUpID8gInkiIDogIm4iIH19",
+            "output": "eQ=="
+        },
+        {
+            "template": "e3sgImFiYyJ8dS5zdGFydHNXaXRoKG51bGwpIH19",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlN5bWZvbnlcQ29tcG9uZW50XFN0cmluZ1xVbmljb2RlU3RyaW5nOjpzdGFydHNXaXRoKCk6IEFyZ3VtZW50ICMxICgkcHJlZml4KSBtdXN0IGJlIG9mIHR5cGUgVHJhdmVyc2FibGV8U3ltZm9ueVxDb21wb25lbnRcU3RyaW5nXEFic3RyYWN0U3RyaW5nfGFycmF5fHN0cmluZywgbnVsbCBnaXZlbiwgY2FsbGVkIGluIC93b3JrL3Vwc3RyZWFtL3R3aWcvdHdpZy9zcmMvRXh0ZW5zaW9uL0NvcmVFeHRlbnNpb24ucGhwIG9uIGxpbmUgMTk5NiIpIGluICJpbmRleC50d2lnIiBhdCBsaW5lIDEu"
+        },
+        {
+            "template": "e3sgImFiY2FiYyJ8dS5pbmRleE9mKCJiIikgfX18e3sgImFiY2FiYyJ8dS5pbmRleE9mKCJiIiwgMikgfX18e3sgImFiY2FiYyJ8dS5pbmRleE9mTGFzdCgiYiIpIH19fHt7ICJhYmNhYmMifHUuaW5kZXhPZigieCIpIGlzIG51bGwgPyAibnVsbCIgfX0=",
+            "output": "MXw0fDR8bnVsbA=="
+        },
+        {
+            "template": "e3sgImFiY2FiYyJ8dS5pbmRleE9mKFsiYyIsICJiIl0pIH19fHt7ICJhYmNhYmMifHUuaW5kZXhPZigiYiIsIC0yKSB9fXx7eyAiw6lhInx1LmluZGV4T2YoImEiKSB9fQ==",
+            "output": "MXw0fDE="
+        },
+        {
+            "template": "e3sgIiwgInx1LmpvaW4oWyJhIiwgImIiLCAiYyJdKSB9fXx7eyAiLCAifHUuam9pbihbImEiLCAiYiIsICJjIl0sICIgYW5kICIpIH19fHt7ICIsICJ8dS5qb2luKFtdKSB9fQ==",
+            "output": "YSwgYiwgY3xhLCBiIGFuZCBjfA=="
+        },
+        {
+            "template": "e3sgIiwgInx1LmpvaW4oIngiKSB9fQ==",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlN5bWZvbnlcQ29tcG9uZW50XFN0cmluZ1xVbmljb2RlU3RyaW5nOjpqb2luKCk6IEFyZ3VtZW50ICMxICgkc3RyaW5ncykgbXVzdCBiZSBvZiB0eXBlIGFycmF5LCBzdHJpbmcgZ2l2ZW4sIGNhbGxlZCBpbiAvd29yay91cHN0cmVhbS90d2lnL3R3aWcvc3JjL0V4dGVuc2lvbi9Db3JlRXh0ZW5zaW9uLnBocCBvbiBsaW5lIDE5OTYiKSBpbiAiaW5kZXgudHdpZyIgYXQgbGluZSAxLg=="
+        },
+        {
+            "template": "e3sgImFiInx1LnJlcGVhdCgzKSB9fXxbe3sgImFiInx1LnJlcGVhdCgwKSB9fV0=",
+            "output": "YWJhYmFifFtd"
+        },
+        {
+            "template": "e3sgImFiInx1LnJlcGVhdCgtMSkgfX0=",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIk11bHRpcGxpZXIgbXVzdCBiZSBwb3NpdGl2ZSwgLTEgZ2l2ZW4uIikgaW4gImluZGV4LnR3aWciIGF0IGxpbmUgMS4="
+        },
+        {
+            "template": "e3sgImFYYlgifHUucmVwbGFjZSgiWCIsICItIikgfX18e3sgImEuYiJ8dS5yZXBsYWNlTWF0Y2hlcygiL1suXS8iLCAiKyIpIH19fHt7ICJhYiJ8dS5yZXBsYWNlTWF0Y2hlcygiLyhhKShiKS8iLCAiJDIkMSIpIH19",
+            "output": "YS1iLXxhK2J8YmE="
+        },
+        {
+            "template": "e3sgImFiInx1LnJlcGxhY2VNYXRjaGVzKCIvYSIsICJ4IikgfX0=",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoInByZWdfcmVwbGFjZSgpOiBObyBlbmRpbmcgZGVsaW1pdGVyICcvJyBmb3VuZCIpIGluICJpbmRleC50d2lnIiBhdCBsaW5lIDEu"
+        },
+        {
+            "template": "e3sgImFiInx1LnJlcGxhY2VNYXRjaGVzKCIvYS8iLCAic3RydG91cHBlciIpIH19",
+            "output": "c3RydG91cHBlcmI="
+        },
+        {
+            "template": "e3sgImFiw6kifHUucmV2ZXJzZSB9fQ==",
+            "output": "w6liYQ=="
+        },
+        {
+            "template": "e3sgImExYjIifHUubWF0Y2goIi9bYS16XShcXGQpLyIpfGpzb25fZW5jb2RlIH19fHt7ICJhMWIyInx1Lm1hdGNoKCIvW2Etel0oXFxkKS8iLCAyKXxqc29uX2VuY29kZSB9fXx7eyAieCJ8dS5tYXRjaCgiL1xcZC8iKXxqc29uX2VuY29kZSB9fQ==",
+            "output": "WyZxdW90O2ExJnF1b3Q7LCZxdW90OzEmcXVvdDtdfFtbJnF1b3Q7YTEmcXVvdDssJnF1b3Q7MSZxdW90O10sWyZxdW90O2IyJnF1b3Q7LCZxdW90OzImcXVvdDtdXXxbXQ=="
+        },
+        {
+            "template": "e3sgImExYjIifHUubWF0Y2goIi9bYS16XShcXGQpLyIsIDEpfGpzb25fZW5jb2RlIH19",
+            "output": "W1smcXVvdDthMSZxdW90OywmcXVvdDtiMiZxdW90O10sWyZxdW90OzEmcXVvdDssJnF1b3Q7MiZxdW90O11d"
+        },
+        {
+            "template": "e3sgImExYjIifHUubWF0Y2goIi8oXFxkKS8iLCAwLCAyKXxqc29uX2VuY29kZSB9fQ==",
+            "output": "WyZxdW90OzImcXVvdDssJnF1b3Q7MiZxdW90O10="
+        },
+        {
+            "template": "e3sgImEsYixjInx1LnNwbGl0KCIsIil8am9pbigifCIpIH19fHt7ICJhLGIsYyJ8dS5zcGxpdCgiLCIsIDIpfGpvaW4oInwiKSB9fXx7eyAiYTFiMmMifHUuc3BsaXQoIi9cXGQvIiwgbnVsbCwgMCl8am9pbigifCIpIH19",
+            "output": "YXxifGN8YXxiLGN8YXxifGM="
+        },
+        {
+            "template": "e3sgImEsYiJ8dS5zcGxpdCgiIikgfX0=",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlNwbGl0IGRlbGltaXRlciBpcyBlbXB0eS4iKSBpbiAiaW5kZXgudHdpZyIgYXQgbGluZSAxLg=="
+        },
+        {
+            "template": "e3sgImEsYiJ8dS5zcGxpdCgiLCIsIDApIH19",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlNwbGl0IGxpbWl0IG11c3QgYmUgYSBwb3NpdGl2ZSBpbnRlZ2VyLiIpIGluICJpbmRleC50d2lnIiBhdCBsaW5lIDEu"
+        },
+        {
+            "template": "e3sgImXMgSJ8dS5ub3JtYWxpemUoNCl8bGVuZ3RoIH19fHt7ICLDqSJ8dS5ub3JtYWxpemUoNCkubGVuZ3RoIH19fHt7ICLvrIEifHUubm9ybWFsaXplKDMyKSB9fXx7eyAi76yBInx1Lm5vcm1hbGl6ZSg4KSB9fXx7eyAi76yBInx1Lm5vcm1hbGl6ZSB9fQ==",
+            "output": "MnwxfGZpfGZpfO+sgQ=="
+        },
+        {
+            "template": "e3sgImEifHUubm9ybWFsaXplKDQ4KSB9fQ==",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlVuc3VwcG9ydGVkIG5vcm1hbGl6YXRpb24gZm9ybS4iKSBpbiAiaW5kZXgudHdpZyIgYXQgbGluZSAxLg=="
+        },
+        {
+            "template": "e3sgImEifHUubm9ybWFsaXplKDcpIH19",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlVuc3VwcG9ydGVkIG5vcm1hbGl6YXRpb24gZm9ybS4iKSBpbiAiaW5kZXgudHdpZyIgYXQgbGluZSAxLg=="
+        },
+        {
+            "template": "W3t7ICJhYiJ8dS5wYWRCb3RoKDYsICItIikgfX1dW3t7ICJhYiJ8dS5wYWRFbmQoNSkgfX1dW3t7ICJhYiJ8dS5wYWRTdGFydCg1LCAieHkiKSB9fV1be3sgImFiYyJ8dS5wYWRTdGFydCgyKSB9fV0=",
+            "output": "Wy0tYWItLV1bYWIgICBdW3h5eGFiXVthYmNd"
+        },
+        {
+            "template": "e3sgImFiInx1LnBhZEJvdGgoNSwgIiIpIH19",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIkludmFsaWQgVVRGLTggc3RyaW5nLiIpIGluICJpbmRleC50d2lnIiBhdCBsaW5lIDEu"
+        },
+        {
+            "template": "e3sgImFiY2RlZiJ8dS5zbGljZSgyKSB9fXx7eyAiYWJjZGVmInx1LnNsaWNlKDEsIDIpIH19fHt7ICJhYmNkZWYifHUuc2xpY2UoLTIpIH19fHt7ICJhYmNkZWYifHUuc2xpY2UoMCwgLTEpIH19fFt7eyAiYWJjInx1LnNsaWNlKDUpIH19XQ==",
+            "output": "Y2RlZnxiY3xlZnxhYmNkZXxbXQ=="
+        },
+        {
+            "template": "e3sgImFiY2RlZiJ8dS5zbGljZSgiMSIsICIyIikgfX18e3sgImFiY2RlZiJ8dS5zbGljZSgxLjApIH19fHt7ICJhYmNkZWYifHUuc2xpY2UodHJ1ZSkgfX18e3sgImFiY2RlZiJ8dS5zbGljZSgxLCBudWxsKSB9fQ==",
+            "output": "YmN8YmNkZWZ8YmNkZWZ8YmNkZWY="
+        },
+        {
+            "template": "e3sgImFiY2RlZiJ8dS5zbGljZSgxLjUpIH19",
+            "output": "YmNkZWY="
+        },
+        {
+            "template": "e3sgImFiY2RlZiJ8dS5zbGljZSgiMXgiKSB9fQ==",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlN5bWZvbnlcQ29tcG9uZW50XFN0cmluZ1xVbmljb2RlU3RyaW5nOjpzbGljZSgpOiBBcmd1bWVudCAjMSAoJHN0YXJ0KSBtdXN0IGJlIG9mIHR5cGUgaW50LCBzdHJpbmcgZ2l2ZW4sIGNhbGxlZCBpbiAvd29yay91cHN0cmVhbS90d2lnL3R3aWcvc3JjL0V4dGVuc2lvbi9Db3JlRXh0ZW5zaW9uLnBocCBvbiBsaW5lIDE5OTYiKSBpbiAiaW5kZXgudHdpZyIgYXQgbGluZSAxLg=="
+        },
+        {
+            "template": "e3sgImFiY2RlZiJ8dS5zbGljZShbXSkgfX0=",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlN5bWZvbnlcQ29tcG9uZW50XFN0cmluZ1xVbmljb2RlU3RyaW5nOjpzbGljZSgpOiBBcmd1bWVudCAjMSAoJHN0YXJ0KSBtdXN0IGJlIG9mIHR5cGUgaW50LCBhcnJheSBnaXZlbiwgY2FsbGVkIGluIC93b3JrL3Vwc3RyZWFtL3R3aWcvdHdpZy9zcmMvRXh0ZW5zaW9uL0NvcmVFeHRlbnNpb24ucGhwIG9uIGxpbmUgMTk5NiIpIGluICJpbmRleC50d2lnIiBhdCBsaW5lIDEu"
+        },
+        {
+            "template": "e3sgImFiY2RlZiJ8dS5zcGxpY2UoIlgiLCAxLCAyKSB9fXx7eyAiYWJjZGVmInx1LnNwbGljZSgiWCIpIH19fHt7ICJhYmNkZWYifHUuc3BsaWNlKCJYIiwgLTEpIH19",
+            "output": "YVhkZWZ8WHxhYmNkZVg="
+        },
+        {
+            "template": "W3t7ICIgIGEgICJ8dS50cmltIH19XVt7eyAiICBhICAifHUudHJpbVN0YXJ0IH19XVt7eyAiICBhICAifHUudHJpbUVuZCB9fV1be3sgInh4YXh4Inx1LnRyaW0oIngiKSB9fV1be3sgImFiY2JhInx1LnRyaW0oImEtYiIpIH19XQ==",
+            "output": "W2FdW2EgIF1bICBhXVthXVtjXQ=="
+        },
+        {
+            "template": "e3sgImEudHh0Inx1LnRyaW1TdWZmaXgoIi50eHQiKSB9fXx7eyAiYS50eHQifHUudHJpbVN1ZmZpeChbIi5tZCIsICIudHh0Il0pIH19fHt7ICIvYSJ8dS50cmltUHJlZml4KCIvIikgfX18e3sgImEifHUudHJpbVByZWZpeCgiLyIpIH19",
+            "output": "YXxhfGF8YQ=="
+        },
+        {
+            "template": "e3sgIjFhInx1LnRyaW1QcmVmaXgoMSkgfX18e3sgIlhhInx1Lmlnbm9yZUNhc2UudHJpbVByZWZpeCgieCIpIH19",
+            "output": "YXxh"
+        },
+        {
+            "template": "e3sgIkxvcmVtIGlwc3VtIGRvbG9yInx1LnRydW5jYXRlKDgpIH19fHt7ICJMb3JlbSBpcHN1bSBkb2xvciJ8dS50cnVuY2F0ZSg4LCAi4oCmIikgfX18e3sgIkxvcmVtIGlwc3VtIGRvbG9yInx1LnRydW5jYXRlKDgsICLigKYiLCBmYWxzZSkgfX18e3sgIkxvcmVtInx1LnRydW5jYXRlKDEwLCAiLi4uIikgfX0=",
+            "output": "TG9yZW0gaXB8TG9yZW0gaeKApnxMb3JlbSBpcHN1beKApnxMb3JlbQ=="
+        },
+        {
+            "template": "e3sgIkxvcmVtIGlwc3VtIGRvbG9yInx1LnRydW5jYXRlKDIsICIuLi4iKSB9fXxbe3sgIkxvcmVtInx1LnRydW5jYXRlKDApIH19XXx7eyAiTG9yZW0gaXBzdW0ifHUudHJ1bmNhdGUoLTMpIH19",
+            "output": "TG98W118TG9yZW0gaXA="
+        },
+        {
+            "template": "e3sgIkxvcmVtInx1LnRydW5jYXRlKCJ4IikgfX0=",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlN5bWZvbnlcQ29tcG9uZW50XFN0cmluZ1xBYnN0cmFjdFN0cmluZzo6dHJ1bmNhdGUoKTogQXJndW1lbnQgIzEgKCRsZW5ndGgpIG11c3QgYmUgb2YgdHlwZSBpbnQsIHN0cmluZyBnaXZlbiwgY2FsbGVkIGluIC93b3JrL3Vwc3RyZWFtL3R3aWcvdHdpZy9zcmMvRXh0ZW5zaW9uL0NvcmVFeHRlbnNpb24ucGhwIG9uIGxpbmUgMTk5NiIpIGluICJpbmRleC50d2lnIiBhdCBsaW5lIDEu"
+        },
+        {
+            "template": "e3sgIkxvcmVtInx1LnRydW5jYXRlKCkgfX0=",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlRvbyBmZXcgYXJndW1lbnRzIHRvIGZ1bmN0aW9uIFN5bWZvbnlcQ29tcG9uZW50XFN0cmluZ1xBYnN0cmFjdFN0cmluZzo6dHJ1bmNhdGUoKSwgMCBwYXNzZWQgaW4gL3dvcmsvdXBzdHJlYW0vdHdpZy90d2lnL3NyYy9FeHRlbnNpb24vQ29yZUV4dGVuc2lvbi5waHAgb24gbGluZSAxOTk2IGFuZCBhdCBsZWFzdCAxIGV4cGVjdGVkIikgaW4gImluZGV4LnR3aWciIGF0IGxpbmUgMS4="
+        },
+        {
+            "template": "e3sgIkxvcmVtInx1LnRydW5jYXRlKG51bGwpIH19",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlN5bWZvbnlcQ29tcG9uZW50XFN0cmluZ1xBYnN0cmFjdFN0cmluZzo6dHJ1bmNhdGUoKTogQXJndW1lbnQgIzEgKCRsZW5ndGgpIG11c3QgYmUgb2YgdHlwZSBpbnQsIG51bGwgZ2l2ZW4sIGNhbGxlZCBpbiAvd29yay91cHN0cmVhbS90d2lnL3R3aWcvc3JjL0V4dGVuc2lvbi9Db3JlRXh0ZW5zaW9uLnBocCBvbiBsaW5lIDE5OTYiKSBpbiAiaW5kZXgudHdpZyIgYXQgbGluZSAxLg=="
+        },
+        {
+            "template": "e3sgIkxvcmVtIGlwc3VtInx1LnRydW5jYXRlKDUsICIiLCAwKSB9fQ==",
+            "output": "TG9yZW0="
+        },
+        {
+            "template": "e3sgIlRoZSBxdWljayBicm93biBmb3gifHUud29yZHdyYXAoMTApfG5sMmJyIH19fHt7ICJUaGUgcXVpY2sgYnJvd24gZm94Inx1LndvcmR3cmFwKDMsICJ8IiwgdHJ1ZSkgfX18e3sgIlRoZXF1aWNrYnJvd25mb3gifHUud29yZHdyYXAoNSwgIlxuIiwgZmFsc2UpIH19",
+            "output": "VGhlIHF1aWNrPGJyIC8+CmJyb3duIGZveHxUaGV8cXVpfGNrfGJyb3x3bnxmb3h8VGhlcXVpY2ticm93bmZveA=="
+        },
+        {
+            "template": "e3sgImFiYyJ8dS53b3Jkd3JhcCgwKSB9fQ==",
+            "output": "YWJj"
+        },
+        {
+            "template": "e3sgIsOpInx1LnRvQnl0ZVN0cmluZy5sZW5ndGggfX18e3sgIsOpInx1LnRvQ29kZVBvaW50U3RyaW5nLmxlbmd0aCB9fXx7eyAiw6kifHUudG9Vbmljb2RlU3RyaW5nLmxlbmd0aCB9fXx7eyAiw6kifHUudG9CeXRlU3RyaW5nKCJ3aW5kb3dzLTEyNTIiKS5sZW5ndGggfX0=",
+            "output": "MnwxfDF8MQ=="
+        },
+        {
+            "template": "e3sgIsOpInx1LnRvQnl0ZVN0cmluZy5yZXZlcnNlfHVybF9lbmNvZGUgfX0=",
+            "output": "JUE5JUMz"
+        },
+        {
+            "template": "e3sgImFiYyJ8dS50b0J5dGVTdHJpbmcudXBwZXIuYXBwZW5kKCJkIikgfX18e3sgImFiYyJ8dS50b0NvZGVQb2ludFN0cmluZy50aXRsZSB9fQ==",
+            "output": "QUJDZHxBYmM="
+        },
+        {
+            "template": "e3sgIsOpInx1LnRvQnl0ZVN0cmluZygieC11bmtub3duIikgfX0=",
+            "output": ""
+        },
+        {
+            "template": "e3sgImNhdCJ8cGx1cmFsIH19fHt7ICJjYXRzInxzaW5ndWxhciB9fXx7eyAiY3JpdGVyaW9uInxwbHVyYWwgfX18e3sgImNyaXRlcmlhInxzaW5ndWxhciB9fXx7eyAic2hlZXAifHBsdXJhbCB9fXx7eyAiUGVyc29uInxwbHVyYWwgfX0=",
+            "output": "Y2F0c3xjYXR8Y3JpdGVyaWF8Y3JpdGVyaW9ufHNoZWVwfFBlcnNvbnM="
+        },
+        {
+            "template": "e3sgImluZGV4InxwbHVyYWwoImVuIiwgdHJ1ZSl8am9pbigiLCIpIH19fHt7ICJpbmRpY2VzInxzaW5ndWxhcigiZW4iLCB0cnVlKXxqb2luKCIsIikgfX18e3sgImNhdCJ8cGx1cmFsKGFsbD10cnVlKXxsZW5ndGggfX0=",
+            "output": "aW5kaWNpZXMsaW5kZXhlc3xpbmRleCxpbmRpeCxpbmRpY2V8MQ=="
+        },
+        {
+            "template": "e3sgImNoZXZhbCJ8cGx1cmFsKCJmciIpIH19fHt7ICJjaGV2YXV4InxzaW5ndWxhcigiZnIiKSB9fXx7eyAibHV6InxwbHVyYWwoImVzIikgfX18e3sgImx1Y2VzInxzaW5ndWxhcigiZXMiKSB9fQ==",
+            "output": "Y2hldmF1eHxjaGV2YWx8bHVjZXN8bHV6"
+        },
+        {
+            "template": "W3t7ICIifHBsdXJhbCB9fV1be3sgIiJ8c2luZ3VsYXIgfX1d",
+            "output": "W11bXQ=="
+        },
+        {
+            "template": "e3sgMXxwbHVyYWwgfX18e3sgMS41fHNpbmd1bGFyIH19fHt7IHRydWV8cGx1cmFsIH19",
+            "output": "MXN8MS41fDFz"
+        },
+        {
+            "template": "e3sgImNhdCJ8dXxwbHVyYWwgfX0=",
+            "output": "Y2F0cw=="
+        },
+        {
+            "template": "e3sgbnVsbHxwbHVyYWwgfX0=",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlR3aWdcRXh0cmFcU3RyaW5nXFN0cmluZ0V4dGVuc2lvbjo6cGx1cmFsKCk6IEFyZ3VtZW50ICMxICgkdmFsdWUpIG11c3QgYmUgb2YgdHlwZSBzdHJpbmcsIG51bGwgZ2l2ZW4sIGNhbGxlZCBpbiAvd29yay91cHN0cmVhbS90d2lnL3R3aWcvc3JjL0Vudmlyb25tZW50LnBocCg0MzQpIDogZXZhbCgpJ2QgY29kZSBvbiBsaW5lIDQ3IikgaW4gImluZGV4LnR3aWciIGF0IGxpbmUgMS4="
+        },
+        {
+            "template": "e3sgbnVsbHxzaW5ndWxhciB9fQ==",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlR3aWdcRXh0cmFcU3RyaW5nXFN0cmluZ0V4dGVuc2lvbjo6c2luZ3VsYXIoKTogQXJndW1lbnQgIzEgKCR2YWx1ZSkgbXVzdCBiZSBvZiB0eXBlIHN0cmluZywgbnVsbCBnaXZlbiwgY2FsbGVkIGluIC93b3JrL3Vwc3RyZWFtL3R3aWcvdHdpZy9zcmMvRW52aXJvbm1lbnQucGhwKDQzNCkgOiBldmFsKCknZCBjb2RlIG9uIGxpbmUgNDciKSBpbiAiaW5kZXgudHdpZyIgYXQgbGluZSAxLg=="
+        },
+        {
+            "template": "e3sgWzFdfHBsdXJhbCB9fQ==",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlR3aWdcRXh0cmFcU3RyaW5nXFN0cmluZ0V4dGVuc2lvbjo6cGx1cmFsKCk6IEFyZ3VtZW50ICMxICgkdmFsdWUpIG11c3QgYmUgb2YgdHlwZSBzdHJpbmcsIGFycmF5IGdpdmVuLCBjYWxsZWQgaW4gL3dvcmsvdXBzdHJlYW0vdHdpZy90d2lnL3NyYy9FbnZpcm9ubWVudC5waHAoNDM0KSA6IGV2YWwoKSdkIGNvZGUgb24gbGluZSA0NyIpIGluICJpbmRleC50d2lnIiBhdCBsaW5lIDEu"
+        },
+        {
+            "template": "e3sgImEifHBsdXJhbChudWxsKSB9fQ==",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlR3aWdcRXh0cmFcU3RyaW5nXFN0cmluZ0V4dGVuc2lvbjo6cGx1cmFsKCk6IEFyZ3VtZW50ICMyICgkbG9jYWxlKSBtdXN0IGJlIG9mIHR5cGUgc3RyaW5nLCBudWxsIGdpdmVuLCBjYWxsZWQgaW4gL3dvcmsvdXBzdHJlYW0vdHdpZy90d2lnL3NyYy9FbnZpcm9ubWVudC5waHAoNDM0KSA6IGV2YWwoKSdkIGNvZGUgb24gbGluZSA0NyIpIGluICJpbmRleC50d2lnIiBhdCBsaW5lIDEu"
+        },
+        {
+            "template": "e3sgImEifHBsdXJhbCgiRU4iKSB9fQ==",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIkxvY2FsZSAiRU4iIGlzIG5vdCBzdXBwb3J0ZWQuIikgaW4gImluZGV4LnR3aWciIGF0IGxpbmUgMS4="
+        },
+        {
+            "template": "e3sgImEifHNpbmd1bGFyKCJkZSIpIH19",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIkxvY2FsZSAiZGUiIGlzIG5vdCBzdXBwb3J0ZWQuIikgaW4gImluZGV4LnR3aWciIGF0IGxpbmUgMS4="
+        },
+        {
+            "template": "e3sgImEifHBsdXJhbCgiZW4iLCAieCIpfGpvaW4oIiwiKSB9fQ==",
+            "output": "YXM="
+        },
+        {
+            "template": "e3sgImEifHBsdXJhbCgiZW4iLCBudWxsKSB9fQ==",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlR3aWdcRXh0cmFcU3RyaW5nXFN0cmluZ0V4dGVuc2lvbjo6cGx1cmFsKCk6IEFyZ3VtZW50ICMzICgkYWxsKSBtdXN0IGJlIG9mIHR5cGUgYm9vbCwgbnVsbCBnaXZlbiwgY2FsbGVkIGluIC93b3JrL3Vwc3RyZWFtL3R3aWcvdHdpZy9zcmMvRW52aXJvbm1lbnQucGhwKDQzNCkgOiBldmFsKCknZCBjb2RlIG9uIGxpbmUgNDciKSBpbiAiaW5kZXgudHdpZyIgYXQgbGluZSAxLg=="
+        },
+        {
+            "template": "e3sgImEifHBsdXJhbCgiZW4iLCBbXSl8am9pbigiLCIpIH19",
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIlR3aWdcRXh0cmFcU3RyaW5nXFN0cmluZ0V4dGVuc2lvbjo6cGx1cmFsKCk6IEFyZ3VtZW50ICMzICgkYWxsKSBtdXN0IGJlIG9mIHR5cGUgYm9vbCwgYXJyYXkgZ2l2ZW4sIGNhbGxlZCBpbiAvd29yay91cHN0cmVhbS90d2lnL3R3aWcvc3JjL0Vudmlyb25tZW50LnBocCg0MzQpIDogZXZhbCgpJ2QgY29kZSBvbiBsaW5lIDQ3IikgaW4gImluZGV4LnR3aWciIGF0IGxpbmUgMS4="
+        },
+        {
+            "template": "e3sgIjxiPiJ8cGx1cmFsIH19",
+            "output": "Jmx0O2ImZ3Q7cw=="
+        },
+        {
+            "template": "e3sgIlx4ZmYifHBsdXJhbCB9fQ==",
+            "output": "77+9cw=="
+        },
+        {
+            "template": "e3sgInBlcnNvbiJ8cGx1cmFsKCJlbiIsIGZhbHNlLCAxKSB9fQ==",
+            "output": "cGVyc29ucw=="
+        },
+        {
+            "template": "e3sgIkhlbGxvIFdvcmxkInxzbHVnIH19",
+            "output": "SGVsbG8tV29ybGQ="
+        },
+        {
+            "template": "e3sgIkhlbGxvIFdvcmxkInxzbHVnKCJfIiwgImVuIikgfX0=",
+            "output": "SGVsbG9fV29ybGQ="
+        }
+    ],
+    "fixtures": [
+        {
+            "file": "plural-invalid-language.test",
+            "case": 0,
+            "templates": [
+                [
+                    "aW5kZXgudHdpZw==",
+                    "Cnt7ICdwYXJ0aXRpb24nfHBsdXJhbCgnaXQnKSB9fQ=="
+                ]
+            ],
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIkxvY2FsZSAiaXQiIGlzIG5vdCBzdXBwb3J0ZWQuIikgaW4gImluZGV4LnR3aWciIGF0IGxpbmUgMi4="
+        },
+        {
+            "file": "plural.test",
+            "case": 0,
+            "templates": [
+                [
+                    "aW5kZXgudHdpZw==",
+                    "Cnt7ICdwYXJ0aXRpb24nfHBsdXJhbCgnZnInKSB9fQp7eyAncGFydGl0aW9uJ3xwbHVyYWwoJ2ZyJywgYWxsPXRydWUpfGpvaW4oJywnKSB9fQp7eyAncGVyc29uJ3xwbHVyYWwoJ2ZyJykgfX0Ke3sgJ3BlcnNvbid8cGx1cmFsKCdlbicsIGFsbD10cnVlKXxqb2luKCcsJykgfX0K"
+                ]
+            ],
+            "output": "cGFydGl0aW9ucwpwYXJ0aXRpb25zCnBlcnNvbnMKcGVyc29ucyxwZW9wbGU="
+        },
+        {
+            "file": "plural_es.test",
+            "case": 0,
+            "templates": [
+                [
+                    "aW5kZXgudHdpZw==",
+                    "Cnt7ICdhdmnDs24nfHBsdXJhbCgnZXMnKSB9fQp7eyAnYXZpw7NuJ3xwbHVyYWwoJ2VzJywgYWxsPXRydWUpfGpvaW4oJywnKSB9fQo="
+                ]
+            ],
+            "output": "YXZpb25lcwphdmlvbmVz"
+        },
+        {
+            "file": "singular-invalid-language.test",
+            "case": 0,
+            "templates": [
+                [
+                    "aW5kZXgudHdpZw==",
+                    "Cnt7ICdwYXJ0aXRpb25zJ3xzaW5ndWxhcignaXQnKSB9fQ=="
+                ]
+            ],
+            "error": "VHdpZ1xFcnJvclxSdW50aW1lRXJyb3I6IEFuIGV4Y2VwdGlvbiBoYXMgYmVlbiB0aHJvd24gZHVyaW5nIHRoZSByZW5kZXJpbmcgb2YgYSB0ZW1wbGF0ZSAoIkxvY2FsZSAiaXQiIGlzIG5vdCBzdXBwb3J0ZWQuIikgaW4gImluZGV4LnR3aWciIGF0IGxpbmUgMi4="
+        },
+        {
+            "file": "singular.test",
+            "case": 0,
+            "templates": [
+                [
+                    "aW5kZXgudHdpZw==",
+                    "Cnt7ICdwYXJ0aXRpb25zJ3xzaW5ndWxhcignZnInKSB9fQp7eyAncGFydGl0aW9ucyd8c2luZ3VsYXIoJ2ZyJywgYWxsPXRydWUpfGpvaW4oJywnKSB9fQp7eyAncGVyc29ucyd8c2luZ3VsYXIoJ2ZyJykgfX0Ke3sgJ3BlcnNvbnMnfHNpbmd1bGFyKCdlbicsIGFsbD10cnVlKXxqb2luKCcsJykgfX0Ke3sgJ3Blb3BsZSd8c2luZ3VsYXIoJ2VuJykgfX0Ke3sgJ3Blb3BsZSd8c2luZ3VsYXIoJ2VuJywgYWxsPXRydWUpfGpvaW4oJywnKSB9fQo="
+                ]
+            ],
+            "output": "cGFydGl0aW9uCnBhcnRpdGlvbgpwZXJzb24KcGVyc29uCnBlcnNvbgpwZXJzb24="
+        },
+        {
+            "file": "singular_es.test",
+            "case": 0,
+            "templates": [
+                [
+                    "aW5kZXgudHdpZw==",
+                    "Cnt7ICdwZXJzb25hcyd8c2luZ3VsYXIoJ2VzJykgfX0Ke3sgJ3BlcnNvbmFzJ3xzaW5ndWxhcignZXMnLCBhbGw9dHJ1ZSl8am9pbignLCcpIH19Cg=="
+                ]
+            ],
+            "output": "cGVyc29uYQpwZXJzb25h"
+        },
+        {
+            "file": "slug.test",
+            "case": 0,
+            "templates": [
+                [
+                    "aW5kZXgudHdpZw==",
+                    "Cnt7ICdXw7RyxLfFocalw6HDp8OoIH5+c8OoxaV0w6/DscSfxaF+fid8c2x1ZyB9fQoKe3sgJ1fDtHLEt8WhxqXDocOnw6ggfn5zw6jFpXTDr8OxxJ/FoX5+J3xzbHVnKCcvJykgfX0K"
+                ]
+            ],
+            "output": "V29ya3NwYWNlLXNldHRpbmdzCgpXb3Jrc3BhY2Uvc2V0dGluZ3M="
+        },
+        {
+            "file": "string.test",
+            "case": 0,
+            "templates": [
+                [
+                    "aW5kZXgudHdpZw==",
+                    "Cnt7ICdTeW1mb255IFN0cmluZyArIFR3aWcgPSA8Myd8dXxyYXcgfX0KCnt7ICdTeW1mb255IFN0cmluZyArIFR3aWcgPSA8Myd8dS53b3Jkd3JhcCg1KS51cHBlcnxyYXcgfX0KCnt7ICdTeW1mb255U3RyaW5nV2l0aFR3aWcnfHUuc25ha2UgfX0Ke3sgJ3N5bWZvbnlfc3RyaW5nIHdpdGggdHdpZyd8dS5jYW1lbC50aXRsZSB9fQoKe3sgJ0xvcmVtIGlwc3VtJ3x1LnRydW5jYXRlKDgsICcuLi4nKSB9fQo="
+                ]
+            ],
+            "output": "U3ltZm9ueSBTdHJpbmcgKyBUd2lnID0gPDMKClNZTUZPTlkKU1RSSU5HCisKVFdJRwo9IDwzCgpzeW1mb255X3N0cmluZ193aXRoX3R3aWcKU3ltZm9ueVN0cmluZ1dpdGhUd2lnCgpMb3JlbS4uLg=="
+        }
+    ]
+}

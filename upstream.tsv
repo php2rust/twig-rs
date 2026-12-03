@@ -10,3 +10,13 @@ league/html-to-markdown	https://github.com/thephpleague/html-to-markdown.git	0b4
 # symfony/mime v8.1.10, the MimeTypes that twig/html-extra's data_uri filter
 # guesses with (the recorder loads it; php2rust symfony-mime ports it).
 symfony/mime	https://github.com/symfony/mime.git	8d1232052c9cdef170ed9608b3147bca4f61ff69
+# twig/string-extra: extra/string-extra of the twig/twig v3.30.0 monorepo
+# (its split repository stops at v3.24.0), which php2rust-twig-string-extra
+# ports. The recorder loads it from upstream/twig/twig.
+twig/string-extra	https://github.com/twigphp/Twig.git	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+# symfony/string v8.1.10, the UnicodeString and inflectors of twig/string-extra
+# (the recorder loads it; php2rust/symfony-console-rs's symfony-string ports
+# it), and symfony/translation-contracts v3.7.1, whose LocaleAwareInterface
+# the AsciiSlugger StringExtension makes implements.
+symfony/string	https://github.com/symfony/string.git	6c6110979c0150393bbb336170e286d51ab4d76c
+symfony/translation-contracts	https://github.com/symfony/translation-contracts.git	ccb206b98faccc511ebae8e5fad50f2dc0b30621

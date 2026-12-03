@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/php2rust-twig", "crates/php2rust-twig-integration", "crates/php2rust-twig-markdown-extra", "crates/php2rust-twig-html-extra"]
+members = ["crates/php2rust-twig", "crates/php2rust-twig-integration", "crates/php2rust-twig-markdown-extra", "crates/php2rust-twig-html-extra", "crates/php2rust-twig-string-extra"]
 resolver = "3"
 
 # PHP behaviour crates from php2rust/compatibility-tools, pinned to a
@@ -16,6 +16,9 @@ php-iconv = { package = "php2rust-iconv", git = "https://github.com/php2rust/com
 symfony-deprecation-contracts = { package = "php2rust-symfony-deprecation-contracts", git = "https://github.com/php2rust/symfony--symfony-rs", rev = "cf26f77ece03492a39487e31118eb1b267bddb56" }
 # symfony/mime (`MimeTypes`), for html-extra's `data_uri` filter.
 symfony-mime = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "cf26f77ece03492a39487e31118eb1b267bddb56" }
+# symfony/string (`UnicodeString`, the inflectors), for string-extra; the
+# port lives in php2rust/symfony-console-rs.
+symfony-string = { package = "php2rust-symfony-string", git = "https://github.com/php2rust/symfony-console-rs", rev = "88a1b23eb4d85c5b12cd25b94586e1fbcaed7a82" }
 # psr/container (PSR-11), for `ContainerRuntimeLoader`.
 psr-container = { git = "https://github.com/php2rust/php-fig--container-rs", rev = "8e7039d31a0a8ce9295390665121f313a2b88201" }
 
@@ -152,3 +155,11 @@ debug = "line-tables-only"
 
 [profile.test]
 debug = "line-tables-only"
+
+# symfony-string (php2rust/symfony-console-rs) pins an older revision of
+# the same compatibility-tools crates under the repository's former name:
+# build it against this workspace's, so their `Value`s are one type and
+# one regex engine is compiled.
+[patch."https://github.com/php2rust/compatibility-tools-rs"]
+php2rust-value = { git = "https://github.com/php2rust/compatibility-tools", rev = "da65435c3cc4152941a20ba433841daa55a65ccc" }
+php2rust-regex = { git = "https://github.com/php2rust/compatibility-tools", rev = "da65435c3cc4152941a20ba433841daa55a65ccc" }

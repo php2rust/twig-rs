@@ -365,6 +365,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "getrandom"
+version = "0.4.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099"
+dependencies = [
+ "cfg-if",
+ "libc",
+ "r-efi",
+]
+
+[[package]]
 name = "html5ever"
 version = "0.40.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -759,6 +770,18 @@ version = "0.1.0"
 source = "git+https://github.com/php2rust/symfony--symfony-rs?rev=cf26f77ece03492a39487e31118eb1b267bddb56#cf26f77ece03492a39487e31118eb1b267bddb56"
 
 [[package]]
+name = "php2rust-symfony-string"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/symfony-console-rs?rev=88a1b23eb4d85c5b12cd25b94586e1fbcaed7a82#88a1b23eb4d85c5b12cd25b94586e1fbcaed7a82"
+dependencies = [
+ "getrandom",
+ "php2rust-regex",
+ "php2rust-value",
+ "unicode-normalization",
+ "unicode-segmentation",
+]
+
+[[package]]
 name = "php2rust-twig"
 version = "0.1.0"
 dependencies = [
@@ -807,6 +830,16 @@ dependencies = [
  "php2rust-value",
  "pulldown-cmark",
  "scraper",
+ "serde_json",
+]
+
+[[package]]
+name = "php2rust-twig-string-extra"
+version = "0.1.0"
+dependencies = [
+ "php2rust-symfony-string",
+ "php2rust-twig",
+ "php2rust-value",
  "serde_json",
 ]
 
@@ -936,6 +969,12 @@ checksum = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
 dependencies = [
  "proc-macro2",
 ]
+
+[[package]]
+name = "r-efi"
+version = "6.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 
 [[package]]
 name = "redox_syscall"
@@ -1270,6 +1309,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "tinyvec"
+version = "1.13.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
+
+[[package]]
 name = "tracing"
 version = "0.1.44"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1323,6 +1368,21 @@ name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+
+[[package]]
+name = "unicode-normalization"
+version = "0.1.26"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "75cd3fb03d5288b3ba9a1ee103ac7e9cbb59f0b03d64f8ddfcc04dd42758a85d"
+dependencies = [
+ "tinyvec",
+]
+
+[[package]]
+name = "unicode-segmentation"
+version = "1.13.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8"
 
 [[package]]
 name = "uuid"
