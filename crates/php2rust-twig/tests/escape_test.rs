@@ -50,7 +50,7 @@ fn custom_escape() -> TwigCallable {
 
 #[test]
 fn testCompile() {
-    let env = Environment::new(Vec::new());
+    let env = Environment::default();
     let escape = env.filter(b"escape").expect("the escape filter");
 
     // 'not flagged by the escaper node visitor': the filter's callable
@@ -70,7 +70,7 @@ fn testCompile() {
 /// does; a flagged one calls the template's escaper.
 #[test]
 fn unflagged_escape_filter_calls_its_own_callable() {
-    let env = Environment::new(Vec::new());
+    let env = Environment::default();
 
     let code = compile(&env, &escape_filter(custom_escape()));
     assert!(code.contains("custom::escape("), "{code}");

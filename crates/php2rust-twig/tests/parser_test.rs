@@ -26,7 +26,7 @@ use twig::token_stream::TokenStream;
 use twig::{Environment, Source};
 
 fn env() -> Environment {
-    Environment::new(Vec::new())
+    Environment::default()
 }
 
 /// `new Environment(new ArrayLoader(), ['autoescape' => false, 'optimizations' => $optimizations])`.
@@ -43,7 +43,7 @@ fn env_without_autoescape(optimizations: i64, extensions: Vec<Rc<dyn Extension>>
 }
 
 fn env_with(parser: impl TokenParser + 'static) -> Environment {
-    Environment::new(vec![ext(parser)])
+    Environment::new(vec![ext(parser)]).unwrap()
 }
 
 fn ext(parser: impl TokenParser + 'static) -> Rc<dyn Extension> {
@@ -505,7 +505,7 @@ fn testDocumentationIsAvailableToNodeVisitors() {
         }
     }
     let documentation = Rc::new(RefCell::new(Vec::new()));
-    let env = Environment::new(vec![Rc::new(VisitorExtension(documentation.clone()))]);
+    let env = Environment::new(vec![Rc::new(VisitorExtension(documentation.clone()))]).unwrap();
 
     parse(
         &env,

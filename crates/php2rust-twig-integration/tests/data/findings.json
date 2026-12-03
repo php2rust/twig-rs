@@ -199,6 +199,10 @@
         },
         "environment_globals": {
             "index": ""
+        },
+        "environment_autoescape": {
+            "html": " ",
+            "js": " "
         }
     }
 }

@@ -31,7 +31,7 @@ fn tokenize_error(template: impl Into<Vec<u8>>) -> Error {
 
 /// `$env->parse($env->tokenize($source))`, which must fail.
 fn parse_error(template: &str) -> Error {
-    match twig::Environment::new(Vec::new()).parse_source(Source::new(template, "index")) {
+    match twig::Environment::default().parse_source(Source::new(template, "index")) {
         Ok(module) => panic!("A SyntaxError should have been thrown, got {module}"),
         Err(e) => {
             assert_eq!(e.kind(), ErrorKind::Syntax);

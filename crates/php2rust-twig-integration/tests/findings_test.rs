@@ -78,6 +78,7 @@ pub fn environment_with(set: &Json, extensions: Vec<Rc<dyn Extension>>) -> Envir
         autoescape: match set["autoescape"].as_str() {
             None => Autoescape::Off,
             Some("name") => Autoescape::Name,
+            Some("template_name") => Autoescape::Callback(|name| Some(name.to_vec())),
             Some(s) => Autoescape::Strategy(s.as_bytes().to_vec()),
         },
         strict_variables: set["strict_variables"].as_bool().unwrap_or(false),

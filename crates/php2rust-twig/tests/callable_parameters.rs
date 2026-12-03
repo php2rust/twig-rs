@@ -23,7 +23,8 @@ fn core_parameters_match_php() {
     let env = Environment::new(vec![
         Rc::new(DebugExtension::new(false)),
         Rc::new(StringLoaderExtension),
-    ]);
+    ])
+    .unwrap();
     let mut checked = 0;
     let mut failures = Vec::new();
     for row in &data {

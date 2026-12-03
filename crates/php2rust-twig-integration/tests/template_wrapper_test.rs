@@ -56,7 +56,7 @@ fn testUnwrapChecksTheEnvironment() {
     assert_eq!(wrapper.unwrap_template(&twig).unwrap().name(), b"index");
 
     let error = wrapper
-        .unwrap_template(&Environment::new(Vec::new()))
+        .unwrap_template(&Environment::default())
         .expect_err("another environment");
     assert_eq!(error.kind(), ErrorKind::Runtime);
     assert!(

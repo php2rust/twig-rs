@@ -18,7 +18,7 @@ fn collect(node: &Node, refs: &mut Vec<WeakNode>) {
 
 #[test]
 fn testCompilingDoesNotRetainTheAst() {
-    let env = Environment::new(Vec::new());
+    let env = Environment::default();
     let source = Source::new(
         "{{ \"a\"|upper }}{{ foo.bar }}{{ [1, 2]|join(\"-\") }}{{ b ? \"y\" : \"n\" }}",
         "index",

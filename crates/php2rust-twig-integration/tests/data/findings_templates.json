@@ -316,5 +316,13 @@
   "templates": {
    "index": "{{foo}}"
   }
+ },
+ {
+  "name": "environment_autoescape",
+  "autoescape": "template_name",
+  "templates": {
+   "html": "{{ foo }} {{ foo }}",
+   "js": "{{ bar }} {{ bar }}"
+  }
  }
 ]

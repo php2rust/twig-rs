@@ -283,6 +283,8 @@ fn template_sets(data: &str, out: &str, name: &str, kind: Kind) {
         let mut options = EnvironmentOptions::default();
         if set["autoescape"] == "name" {
             options.autoescape = Autoescape::Name;
+        } else if set["autoescape"] == "template_name" {
+            options.autoescape = Autoescape::Callback(|name| Some(name.to_vec()));
         } else if let Some(strategy) = set["autoescape"].as_str() {
             options.autoescape = Autoescape::Strategy(strategy.as_bytes().to_vec());
         } else {
