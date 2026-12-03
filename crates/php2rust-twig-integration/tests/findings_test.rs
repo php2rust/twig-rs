@@ -23,6 +23,7 @@ use twig::extension::sandbox::SandboxExtension;
 use twig::extension::sandbox_bridge::{
     RUNTIME_CLASS, SandboxBridgeExtension, SandboxBridgeRuntime,
 };
+use twig::extension::string_loader::StringLoaderExtension;
 use twig::loader::{CompiledArrayLoader, CompiledEntry};
 use twig::node::statement::text;
 use twig::node_visitor::NodeVisitor;
@@ -98,6 +99,9 @@ pub fn environment_with(set: &Json, extensions: Vec<Rc<dyn Extension>>) -> Envir
     };
     let mut all: Vec<Rc<dyn Extension>> = vec![Rc::new(FindingsExtension)];
     all.extend(extensions);
+    if set["string_loader"].as_bool().unwrap_or(false) {
+        all.push(Rc::new(StringLoaderExtension));
+    }
     let bridge = set["sandbox_bridge"].as_str();
     if bridge.is_some() {
         all.push(Rc::new(SandboxBridgeExtension));

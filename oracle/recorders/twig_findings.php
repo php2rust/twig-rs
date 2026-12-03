@@ -482,6 +482,10 @@ foreach ($sets as $set) {
     if ($set['sandbox'] ?? false) {
         $twig->addExtension(new SandboxExtension(new SecurityPolicy(), false));
     }
+    if ($set['string_loader'] ?? false) {
+        // StringLoaderExtensionTest
+        $twig->addExtension(new \Twig\Extension\StringLoaderExtension());
+    }
     if ($set['runtime_loader'] ?? false) {
         // EnvironmentTest::testAddRuntimeLoader()
         $twig->addRuntimeLoader(new FactoryRuntimeLoader([

@@ -3,8 +3,9 @@
 //! as cases of one test. `render()` in testDocumentationCommentRequiresALineBreak
 //! fails in the parser, so the test parses.
 //!
-//! Not here (pending, they need the runtime): testDocumentationWhitespaceControl,
-//! testShortcutAssignmentNamedDocsRemainsValid.
+//! The two tests that render (testDocumentationWhitespaceControl,
+//! testShortcutAssignmentNamedDocsRemainsValid) are in the integration
+//! crate.
 //!
 //! Upstream: twig/twig tests/TokenParser/BlockTokenParserTest.php
 
