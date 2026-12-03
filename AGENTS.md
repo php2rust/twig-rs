@@ -47,10 +47,10 @@ Before continuing the port, consult `PLAN.md` and `AUDIT.md`. The core
 upstream test ledger is `parity/twig/twig.tsv`; assertion comparisons are
 in `parity/ported-test-audit.tsv`, excluded-test reasons in
 `parity/na-test-audit.tsv`, pending-test inventory in
-`parity/pending-test-audit.tsv`, and unmapped core source review in
-`parity/source-audit.tsv`. Mapped-source review progress is in
-`parity/mapped-source-audit.tsv`. Fixture exclusions are in
-`parity/fixture-audit.tsv`. Extra-package fixtures are inventoried in
+`parity/pending-test-audit.tsv`, preliminary capability classifications in `parity/pending-classification.tsv`, per-method source cues in `parity/pending-assertion-index.tsv`, and unmapped core source review in
+`parity/source-audit.tsv`. Core runtime method locations are in `parity/core-method-audit.tsv`; environment and wrapper API comparisons are in `parity/environment-method-audit.tsv` and `parity/wrapper-method-audit.tsv`. Mapped-source review progress is in
+`parity/mapped-source-audit.tsv`. Inherited compiler-test behavioral translations and provider cases are in `parity/node-compile-audit.tsv` and `parity/node-compile-cases.tsv`. Fixture exclusions are in
+`parity/fixture-audit.tsv`. Extra-package source inventory is in `parity/extra-source-audit.tsv`. Extra-package test mappings are in `parity/extra-test-audit.tsv` and `parity/monorepo-extra-test-audit.tsv`. Extra-package fixtures are inventoried in
 `parity/extra-fixture-audit.tsv`; packages have separate parity ledgers.
 The audit is unfinished: an inventoried or reviewed row is not proof of
 behavioral parity. Preserve upstream assertions and record unresolved
