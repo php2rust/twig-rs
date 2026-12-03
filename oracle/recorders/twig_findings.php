@@ -2,7 +2,10 @@
 // Real Twig's behavior in the scenarios of the PLAN.md findings that
 // Phase 1 fixes (crates/php2rust-twig-integration/tests/data/findings.json,
 // scripts/record.sh twig-findings): for each finding ID, the outcome of
-// each step, as the output text or "Class: message" of the error.
+// each step, as the output text or "Class: message" of the error; and
+// under "renders", the outcome of each template of
+// tests/data/findings_templates.json (rendered by tests/findings_test.rs,
+// with the extension of src/findings_extension.rs).
 
 require '/work/upstream/symfony/deprecation-contracts/function.php';
 spl_autoload_register(function (string $class): void {
@@ -20,14 +23,17 @@ use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\Extension\SandboxExtension;
 use Twig\Loader\ArrayLoader;
+use Twig\Node\Expression\ConditionalExpression;
 use Twig\Node\Expression\ConstantExpression;
 use Twig\Node\Expression\Filter\EscapeFilter;
+use Twig\Node\Expression\NullCoalesceExpression;
 use Twig\Node\Node;
 use Twig\Node\Nodes;
 use Twig\Node\PrintNode;
 use Twig\NodeVisitor\NodeVisitorInterface;
 use Twig\Sandbox\SecurityPolicy;
 use Twig\TwigFilter;
+use Twig\TwigFunction;
 
 /** The output of $step, or its error as "Class: message". */
 function outcome(callable $step): string
@@ -95,5 +101,69 @@ $twig->addExtension(new class extends AbstractExtension {
     }
 });
 $out['T002'] = [outcome(fn () => $twig->render('later_visitor')), outcome(fn () => $twig->render('in_template'))];
+
+// The template sets of findings_templates.json, with the extension of
+// src/findings_extension.rs: calls() counts its calls; a visitor (priority
+// 10) wraps each print of a legacy_conditional* template in
+// ConditionalExpression(X, X, 'no') and of a legacy_null_coalesce*
+// template in NullCoalesceExpression(X, 'fallback').
+final class FindingsExtension extends AbstractExtension
+{
+    public static int $calls = 0;
+
+    public function getFunctions(): array
+    {
+        return [new TwigFunction('calls', static fn () => ++self::$calls)];
+    }
+
+    public function getNodeVisitors(): array
+    {
+        return [new class implements NodeVisitorInterface {
+            public function enterNode(Node $node, Environment $env): Node
+            {
+                return $node;
+            }
+
+            public function leaveNode(Node $node, Environment $env): ?Node
+            {
+                if (!$node instanceof PrintNode) {
+                    return $node;
+                }
+                $name = $node->getTemplateName();
+                $expr = $node->getNode('expr');
+                $line = $node->getTemplateLine();
+                if (str_starts_with($name, 'legacy_conditional')) {
+                    $expr = new ConditionalExpression($expr, $expr, new ConstantExpression('no', $line), $line);
+                } elseif (str_starts_with($name, 'legacy_null_coalesce')) {
+                    $expr = new NullCoalesceExpression($expr, new ConstantExpression('fallback', $line), $line);
+                } else {
+                    return $node;
+                }
+
+                return new PrintNode($expr, $line);
+            }
+
+            public function getPriority(): int
+            {
+                return 10;
+            }
+        }];
+    }
+}
+
+set_error_handler(static fn (int $type) => \E_USER_DEPRECATED === $type);
+$sets = json_decode(file_get_contents('/work/crates/php2rust-twig-integration/tests/data/findings_templates.json'), true, 512, JSON_THROW_ON_ERROR);
+foreach ($sets as $set) {
+    $twig = new Environment(new ArrayLoader($set['templates']), [
+        'autoescape' => $set['autoescape'] ?? false,
+        'strict_variables' => $set['strict_variables'] ?? false,
+    ]);
+    $twig->addExtension(new FindingsExtension());
+    foreach (array_keys($set['templates']) as $name) {
+        FindingsExtension::$calls = 0;
+        $out['renders'][$set['name']][$name] = outcome(fn () => $twig->render($name, ['name' => 'x', 'nothing' => null]));
+    }
+}
+restore_error_handler();
 
 echo json_encode($out, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR), "\n";

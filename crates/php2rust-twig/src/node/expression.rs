@@ -10,6 +10,8 @@
 
 use std::rc::Rc;
 
+use symfony_deprecation_contracts::trigger_deprecation;
+
 use super::{Attr, Key, Node, NodeClass, NodeInterface};
 use crate::callable::TwigCallable;
 use crate::error::Error;
@@ -627,6 +629,80 @@ pub fn conditional_ternary(test: Node, left: Node, right: Node, lineno: i64) -> 
         Vec::new(),
         lineno,
     )
+}
+
+/// `new ConditionalExpression($expr1, $expr2, $expr3, $lineno)`, deprecated
+/// since Twig 3.17. Passing the same node handle as `expr1` and `expr2`
+/// makes PHP's Elvis form (see `Compiler::expr`).
+#[must_use]
+pub fn conditional_expression(expr1: Node, expr2: Node, expr3: Node, lineno: i64) -> Node {
+    trigger_deprecation(
+        b"twig/twig",
+        b"3.17",
+        br#""Twig\Node\Expression\ConditionalExpression" is deprecated; use "Twig\Node\Expression\Ternary\ConditionalTernary" instead."#,
+    );
+    legacy_conditional(
+        NodeClass::ConditionalExpression,
+        expr1,
+        expr2,
+        expr3,
+        lineno,
+    )
+}
+
+fn legacy_conditional(
+    class: NodeClass,
+    expr1: Node,
+    expr2: Node,
+    expr3: Node,
+    lineno: i64,
+) -> Node {
+    Node::new(
+        class,
+        named(vec![("expr1", expr1), ("expr2", expr2), ("expr3", expr3)]),
+        Vec::new(),
+        lineno,
+    )
+}
+
+/// `new NullCoalesceExpression($left, $right, $lineno)`, deprecated since
+/// Twig 3.17: a `ConditionalExpression` whose test is `left is defined
+/// and left is not null` (only `is defined` for a `block()` reference).
+pub fn null_coalesce_expression(left: Node, right: Node, lineno: i64) -> Result<Node, Error> {
+    trigger_deprecation(
+        b"twig/twig",
+        b"3.17",
+        br#""Twig\Node\Expression\NullCoalesceExpression" is deprecated; use "Twig\Node\Expression\Binary\NullCoalesceBinary" instead."#,
+    );
+    let line = left.line();
+    let mut test = defined_test(
+        left.deep_clone(),
+        Rc::new(builtin_test("defined")),
+        Some(Node::empty(0)),
+        line,
+    )?;
+    if !left.is(NodeClass::BlockReferenceExpression) {
+        let null = test_expression(
+            NodeClass::NullTest,
+            left.clone(),
+            Rc::new(builtin_test("null")),
+            Some(Node::empty(0)),
+            line,
+        );
+        test = binary(
+            NodeClass::AndBinary,
+            test,
+            unary(NodeClass::NotUnary, null, line),
+            line,
+        )?;
+    }
+    Ok(legacy_conditional(
+        NodeClass::NullCoalesceExpression,
+        test,
+        left,
+        right,
+        lineno,
+    ))
 }
 
 // ---- operators ----

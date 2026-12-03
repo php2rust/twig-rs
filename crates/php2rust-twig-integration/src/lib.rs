@@ -7,6 +7,8 @@
 pub mod callables;
 pub mod classes;
 pub mod extension;
+pub mod findings;
+pub mod findings_extension;
 pub mod legacy_sandbox;
 pub mod legacy_sandbox_extension;
 pub mod sandbox;
