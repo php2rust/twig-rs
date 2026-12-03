@@ -172,5 +172,78 @@
    "index": "{% from \"macros\" import label %}{% macro row() %}{{ label() }}{% endmacro %}",
    "macros": "{% macro label() %}label{% endmacro %}"
   }
+ },
+ {
+  "name": "template_without_output",
+  "autoescape": "html",
+  "templates": {
+   "empty": "",
+   "for": "{% for var in [] %}{% endfor %}",
+   "if": "{% if false %}{% endif %}"
+  }
+ },
+ {
+  "name": "template_null_coalesce_from",
+  "autoescape": "html",
+  "templates": {
+   "index.twig": "{% from \"helper.twig\" import foo %}{{ foo(\"bar\") ?? \"\" }}",
+   "helper.twig": "{% macro foo(param) %}{{ param }}{% endmacro %}"
+  }
+ },
+ {
+  "name": "template_null_coalesce_undefined",
+  "autoescape": "html",
+  "templates": {
+   "index.twig": "{% from \"helper.twig\" import foo, nonexistent %}{{ nonexistent(\"bar\") ?? \"fallback\" }}",
+   "helper.twig": "{% macro foo(param) %}{{ param }}{% endmacro %}"
+  }
+ },
+ {
+  "name": "template_null_coalesce_twice",
+  "autoescape": "html",
+  "templates": {
+   "index.twig": "{% from \"helper.twig\" import foo %}{{ foo(\"a\") ?? \"\" }}-{{ foo(\"b\") ?? \"\" }}",
+   "helper.twig": "{% macro foo(param) %}{{ param }}{% endmacro %}"
+  }
+ },
+ {
+  "name": "template_for_test",
+  "templates": {
+   "index.twig": "",
+   "parent.twig": ""
+  }
+ },
+ {
+  "name": "template_parent_block_error",
+  "strict_variables": true,
+  "templates": {
+   "parent": "{% block content %}{{ missing.value }}{% endblock %}",
+   "child": "{% extends \"parent\" %}"
+  }
+ },
+ {
+  "name": "template_parent_block_error_debug",
+  "strict_variables": true,
+  "debug": true,
+  "templates": {
+   "parent": "{% block content %}{{ missing.value }}{% endblock %}",
+   "child": "{% extends \"parent\" %}"
+  }
+ },
+ {
+  "name": "template_fixed_parent",
+  "autoescape": "html",
+  "templates": {
+   "no_parent": "",
+   "constant_parent": "{% extends \"no_parent\" %}",
+   "dynamic_parent": "{% extends parent %}"
+  }
+ },
+ {
+  "name": "template_print",
+  "autoescape": "html",
+  "templates": {
+   "index": "foo\n{{ value }}\nbar"
+  }
  }
 ]

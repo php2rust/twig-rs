@@ -706,9 +706,9 @@ tests/TemplateTest.php	TemplateTest::testArrayAccessLookupDoesNotRepeatOffsetChe
 tests/TemplateTest.php	TemplateTest::testArrayAccessWithObjectKeyKeepsTheObjectKey	pending	
 tests/TemplateTest.php	TemplateTest::testArrayWithStringableKeyIsCheckedBySandbox	pending	
 tests/TemplateTest.php	TemplateTest::testArrayWithStringableKeyIsConsistentAcrossStrictModes	pending	
-tests/TemplateTest.php	TemplateTest::testDisplayBlockWithUndefinedBlock	pending	
-tests/TemplateTest.php	TemplateTest::testDisplayBlockWithUndefinedParentBlock	pending	
-tests/TemplateTest.php	TemplateTest::testDisplayBlocksAcceptTemplateOnlyAsBlocks	pending	
+tests/TemplateTest.php	TemplateTest::testDisplayBlockWithUndefinedBlock	ported	crates/php2rust-twig-integration/tests/template_test.rs::testDisplayBlockWithUndefinedBlock
+tests/TemplateTest.php	TemplateTest::testDisplayBlockWithUndefinedParentBlock	ported	crates/php2rust-twig-integration/tests/template_test.rs::testDisplayBlockWithUndefinedParentBlock
+tests/TemplateTest.php	TemplateTest::testDisplayBlocksAcceptTemplateOnlyAsBlocks	n/a: a Rust Blocks entry holds a template by type, so a non-template block cannot be built	
 tests/TemplateTest.php	TemplateTest::testGetAttribute	pending	
 tests/TemplateTest.php	TemplateTest::testGetAttributeCallExceptions	pending	
 tests/TemplateTest.php	TemplateTest::testGetAttributeDefined	pending	
@@ -718,14 +718,14 @@ tests/TemplateTest.php	TemplateTest::testGetAttributeOnArrayWithConfusableKey	pe
 tests/TemplateTest.php	TemplateTest::testGetAttributeStrict	pending	
 tests/TemplateTest.php	TemplateTest::testGetAttributeWithSandbox	pending	
 tests/TemplateTest.php	TemplateTest::testGetIsMethods	pending	
-tests/TemplateTest.php	TemplateTest::testHasFixedParentOnlyReportsLineagesThatCanNoLongerMove	pending	
+tests/TemplateTest.php	TemplateTest::testHasFixedParentOnlyReportsLineagesThatCanNoLongerMove	ported	crates/php2rust-twig-integration/tests/template_test.rs::testHasFixedParentOnlyReportsLineagesThatCanNoLongerMove
 tests/TemplateTest.php	TemplateTest::testInternalArrayAccessWithStringableKeyIsCheckedBySandbox	pending	
-tests/TemplateTest.php	TemplateTest::testNullCoalesceWithImportedMacro	pending	
-tests/TemplateTest.php	TemplateTest::testPrintingANonStringReportsTheErrorAtThePrintLocation	pending	
+tests/TemplateTest.php	TemplateTest::testNullCoalesceWithImportedMacro	ported	crates/php2rust-twig-integration/tests/template_test.rs::testNullCoalesceWithImportedMacro
+tests/TemplateTest.php	TemplateTest::testPrintingANonStringReportsTheErrorAtThePrintLocation	ported	crates/php2rust-twig-integration/tests/template_test.rs::testPrintingANonStringReportsTheErrorAtThePrintLocation
 tests/TemplateTest.php	TemplateTest::testRejectedStringableArrayAccessKeyRethrowsOriginalTypeError	pending	
-tests/TemplateTest.php	TemplateTest::testRenderBlockWithUndefinedBlock	pending	
-tests/TemplateTest.php	TemplateTest::testRenderParentBlockRestoresOutputBuffersOnError	pending	
-tests/TemplateTest.php	TemplateTest::testRenderTemplateWithoutOutput	pending	
+tests/TemplateTest.php	TemplateTest::testRenderBlockWithUndefinedBlock	ported	crates/php2rust-twig-integration/tests/template_test.rs::testRenderBlockWithUndefinedBlock
+tests/TemplateTest.php	TemplateTest::testRenderParentBlockRestoresOutputBuffersOnError	ported	crates/php2rust-twig-integration/tests/template_test.rs::testRenderParentBlockRestoresOutputBuffersOnError
+tests/TemplateTest.php	TemplateTest::testRenderTemplateWithoutOutput	ported	crates/php2rust-twig-integration/tests/template_test.rs::testRenderTemplateWithoutOutput
 tests/TemplateTest.php	TemplateTest::testSandboxDoesNotAuthorizeStringPropertyForArrayAccessObjectKey	pending	
 tests/TemplateTest.php	TemplateTest::testSandboxedArrayAccessWithObjectKeyKeepsTheObjectKey	pending	
 tests/TemplateTest.php	TemplateTest::testStringableKeyIsCoercedForInternalArrayAccess	pending	

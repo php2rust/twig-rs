@@ -199,6 +199,7 @@ foreach ($sets as $set) {
     $twig = new Environment(new ArrayLoader($set['templates']), [
         'autoescape' => $set['autoescape'] ?? false,
         'strict_variables' => $set['strict_variables'] ?? false,
+        'debug' => $set['debug'] ?? false,
     ]);
     $twig->addExtension(new FindingsExtension());
     foreach (array_keys($set['templates']) as $name) {
