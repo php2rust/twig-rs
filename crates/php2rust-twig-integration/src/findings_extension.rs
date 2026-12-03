@@ -3,7 +3,8 @@
 //! the same scenarios in PHP: `oracle/recorders/twig_findings.php`).
 //!
 //! `calls()` returns how many times it was called (a side effect to
-//! observe evaluation order), and a node visitor builds the deprecated
+//! observe evaluation order), `boom()` throws a `DomainException`
+//! (`TemplateWrapperTest`), and a node visitor builds the deprecated
 //! node classes a template cannot spell: in a template whose name starts
 //! with `legacy_conditional`, each print `X` becomes
 //! `ConditionalExpression(X, X, 'no')` (PHP's Elvis form); with
@@ -30,6 +31,8 @@ impl Extension for FindingsExtension {
         vec![
             TwigCallable::function("calls", Some("{closure}"))
                 .rust("::twig_integration::findings::calls", Vec::new()),
+            TwigCallable::function("boom", Some("{closure}"))
+                .rust("::twig_integration::findings::boom", Vec::new()),
         ]
     }
 

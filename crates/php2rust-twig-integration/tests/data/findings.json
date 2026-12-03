@@ -45,6 +45,36 @@
         },
         "error_update": {
             "index": "Twig\\Error\\SyntaxError: Unknown \"foo\" function in \"index\" at line 5."
+        },
+        "wrapper_unwrap": {
+            "index": "content"
+        },
+        "wrapper_escape": {
+            "index.js.twig": "content"
+        },
+        "wrapper_blocks": {
+            "index": "",
+            "index_with_use": "",
+            "index_with_extends": "",
+            "imported": "",
+            "extended": ""
+        },
+        "wrapper_globals": {
+            "index": "Twig\\Error\\RuntimeError: An exception has been thrown during the rendering of a template (\"Twig\\Template::load(): Argument #1 ($template) must be of type Twig\\TemplateWrapper|array|string, null given, called in /work/upstream/twig/twig/src/Environment.php(434) : eval()'d code on line 41\") in \"index\" at line 1.",
+            "global_parent": "",
+            "local_parent": ""
+        },
+        "wrapper_parent_variable": {
+            "index": "Twig\\Error\\RuntimeError: An exception has been thrown during the rendering of a template (\"Twig\\Template::load(): Argument #1 ($template) must be of type Twig\\TemplateWrapper|array|string, null given, called in /work/upstream/twig/twig/src/Environment.php(434) : eval()'d code on line 41\") in \"index\" at line 1."
+        },
+        "wrapper_parent_boom": {
+            "index": "Twig\\Error\\RuntimeError: An exception has been thrown during the rendering of a template (\"kaboom\") in \"index\" at line 1."
+        },
+        "wrapper_missing_parent": {
+            "index": "Twig\\Error\\LoaderError: Template \"missing\" is not defined in \"index\" at line 3."
+        },
+        "wrapper_render_block": {
+            "index": ""
         }
     }
 }

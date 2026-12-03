@@ -5,6 +5,7 @@
 use std::cell::Cell;
 
 use php_value::value::Value;
+use twig::Error;
 use twig::runtime::{Call, R};
 
 thread_local! {
@@ -26,4 +27,9 @@ pub fn calls(_call: &Call<'_>, _arguments: Vec<Value>) -> R {
         c.set(c.get() + 1);
         c.get()
     })))
+}
+
+/// `static function (): never { throw new \DomainException('kaboom'); }`.
+pub fn boom(_call: &Call<'_>, _arguments: Vec<Value>) -> R {
+    Err(Error::exception("DomainException", "kaboom"))
 }

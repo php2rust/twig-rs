@@ -16,3 +16,4 @@ mod findings_test;
 mod integration;
 mod legacy_sandbox_test;
 mod sandbox_test;
+mod template_wrapper_test;

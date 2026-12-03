@@ -33,12 +33,12 @@ mod compiled {
     include!(concat!(env!("OUT_DIR"), "/findings_sets.rs"));
 }
 
-fn sets() -> Vec<Json> {
+pub fn sets() -> Vec<Json> {
     serde_json::from_str(include_str!("data/findings_templates.json"))
         .expect("findings_templates.json")
 }
 
-fn recorded() -> Json {
+pub fn recorded() -> Json {
     serde_json::from_str(include_str!("data/findings.json")).expect("findings.json")
 }
 
@@ -55,12 +55,14 @@ fn compiled_set(name: &str) -> &'static [CompiledEntry] {
     })
 }
 
-fn environment(set: &Json) -> Environment {
+pub fn environment(set: &Json) -> Environment {
     let name = set["name"].as_str().expect("a set name");
     let options = EnvironmentOptions {
-        autoescape: set["autoescape"].as_str().map_or(Autoescape::Off, |s| {
-            Autoescape::Strategy(s.as_bytes().to_vec())
-        }),
+        autoescape: match set["autoescape"].as_str() {
+            None => Autoescape::Off,
+            Some("name") => Autoescape::Name,
+            Some(s) => Autoescape::Strategy(s.as_bytes().to_vec()),
+        },
         strict_variables: set["strict_variables"].as_bool().unwrap_or(false),
         ..EnvironmentOptions::default()
     };
@@ -88,6 +90,24 @@ fn context() -> PhpArray {
     context
 }
 
+/// PHP's `TypeError` text names the PHP file and line of the call
+/// (`, called in <file> on line <n>`), which compiled templates do not
+/// have: the outcome without it.
+fn without_php_call_site(outcome: &str) -> String {
+    let Some(start) = outcome.find(", called in ") else {
+        return outcome.to_owned();
+    };
+    let rest = &outcome[start..];
+    let Some(line) = rest.find(" on line ") else {
+        return outcome.to_owned();
+    };
+    let digits = rest[line + 9..]
+        .bytes()
+        .take_while(u8::is_ascii_digit)
+        .count();
+    format!("{}{}", &outcome[..start], &rest[line + 9 + digits..])
+}
+
 /// Every template of every set renders as in PHP.
 #[test]
 fn findings_templates_render_as_in_php() {
@@ -103,9 +123,11 @@ fn findings_templates_render_as_in_php() {
                 env.load(name.as_bytes())
                     .and_then(|t| t.render(&env, context())),
             );
-            let expected = recorded["renders"][set_name][name]
-                .as_str()
-                .unwrap_or_else(|| panic!("no recorded outcome for {set_name}/{name}"));
+            let expected = without_php_call_site(
+                recorded["renders"][set_name][name]
+                    .as_str()
+                    .unwrap_or_else(|| panic!("no recorded outcome for {set_name}/{name}")),
+            );
             if actual != expected {
                 differences.push(format!(
                     "{set_name}/{name}: PHP {expected:?}, Rust {actual:?}"
