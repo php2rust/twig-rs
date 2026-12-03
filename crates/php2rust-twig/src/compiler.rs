@@ -526,7 +526,7 @@ fn compile_check_security(check: &Node, guessed_line: i64) -> String {
 }
 
 /// The Rust path and PHP parameters of a callable.
-fn resolve_callable(node: &Node, callable: &TwigCallable) -> R<(String, Vec<Parameter>)> {
+fn resolve_callable(callable: &TwigCallable) -> R<(String, Vec<Parameter>)> {
     if let Some(rust) = callable.rust_callable() {
         return Ok((rust.path.clone(), rust.parameters.clone()));
     }
@@ -535,14 +535,13 @@ fn resolve_callable(node: &Node, callable: &TwigCallable) -> R<(String, Vec<Para
     {
         return Ok((path.to_owned(), params));
     }
-    Err(unsupported(
-        node,
-        &format!(
-            "The {} \"{}\" (no Rust implementation)",
-            callable.callable_type().as_str(),
-            String::from_utf8_lossy(callable.name())
-        ),
-    ))
+    // `new ReflectionCallable()`: without a Rust implementation the
+    // callable cannot be called
+    Err(Error::logic(format!(
+        "Callback for {} \"{}\" is not callable in the current scope.",
+        callable.callable_type().as_str(),
+        String::from_utf8_lossy(callable.name())
+    )))
 }
 
 /// What the function being compiled has in scope.
@@ -2248,7 +2247,7 @@ impl<'a> Compiler<'a> {
                 .map(|(p, params)| (p.to_owned(), params))
                 .ok_or_else(|| Error::logic("The escaper is known."))?
         } else {
-            resolve_callable(node, &callable)?
+            resolve_callable(&callable)?
         };
         let mut pushes: Vec<String> = Vec::new();
         for argument in callable.arguments() {

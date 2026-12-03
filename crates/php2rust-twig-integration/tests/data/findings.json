@@ -31,6 +31,36 @@
         "UTC",
         "Asia/Tokyo"
     ],
+    "T038": [
+        [
+            [
+                "someTextVariadic",
+                "some_text_variadic"
+            ],
+            [],
+            [
+                [
+                    "some_text_variadic",
+                    2
+                ]
+            ]
+        ],
+        [
+            [
+                "some_text_variadic",
+                "someTextVariadic"
+            ],
+            [
+                "Since twig/twig 3.15: Using \"snake_case\" for variadic arguments is required for a smooth upgrade with Twig 4.0; rename \"someTextVariadic\" to \"some_text_variadic\" in \"test.twig\" at line 2."
+            ],
+            [
+                [
+                    "some_text_variadic",
+                    2
+                ]
+            ]
+        ]
+    ],
     "charsets": [
         [
             "utf8",
