@@ -17,13 +17,13 @@
 
 use std::cell::RefCell;
 use std::collections::HashMap;
-use std::fmt;
 use std::rc::{Rc, Weak};
 #[expect(
     clippy::disallowed_types,
     reason = "shared PHP object handles and template sources (see the items that use it)"
 )]
 use std::sync::Arc;
+use std::{fmt, ptr};
 
 use php_value::{PhpArray, PhpObject, PhpString, Value};
 
@@ -264,6 +264,12 @@ impl Template {
     /// `getTemplateName()`.
     pub fn name(&self) -> &'static [u8] {
         self.compiled.template_name()
+    }
+
+    /// Whether this is an instance of `compiled` (PHP's same class).
+    #[must_use]
+    pub fn is_compiled_from(&self, compiled: &'static dyn CompiledTemplate) -> bool {
+        ptr::eq(self.compiled, compiled)
     }
 
     /// `getSourceContext()` (the `$this->source` property).

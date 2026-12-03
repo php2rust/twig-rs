@@ -66,7 +66,7 @@ const SECURITY_TESTS: &[&[u8]] = &[
 fn testSecurity() {
     for template in SECURITY_TESTS {
         let fixtures = format!("{DIR}/../Fixtures");
-        let mut loader = FilesystemLoader::new([fixtures.clone()], None).unwrap();
+        let loader = FilesystemLoader::new([fixtures.clone()], None).unwrap();
         loader.add_path(&fixtures, "foo").unwrap();
 
         let e = loader.get_cache_key(template).unwrap_err();
@@ -118,7 +118,7 @@ fn testPaths() {
         "Cargo runs the tests from the crate directory"
     );
     for (base_path, cache_key, root_path) in base_paths() {
-        let mut loader = FilesystemLoader::new(
+        let loader = FilesystemLoader::new(
             [
                 format!("{base_path}/normal"),
                 format!("{base_path}/normal_bis"),
@@ -210,7 +210,7 @@ fn testEmptyConstructor() {
 #[test]
 fn testGetNamespaces() {
     let temp = env::temp_dir().into_os_string().into_string().unwrap();
-    let mut loader = FilesystemLoader::new([temp.clone()], None).unwrap();
+    let loader = FilesystemLoader::new([temp.clone()], None).unwrap();
     assert_eq!(vec![MAIN_NAMESPACE], loader.namespaces());
 
     loader.add_path(&temp, "named").unwrap();
@@ -221,7 +221,7 @@ fn testGetNamespaces() {
 fn testFindTemplateExceptionNamespace() {
     let base_path = format!("{DIR}/Fixtures");
 
-    let mut loader = FilesystemLoader::new([format!("{base_path}/normal")], None).unwrap();
+    let loader = FilesystemLoader::new([format!("{base_path}/normal")], None).unwrap();
     loader
         .add_path(&format!("{base_path}/named"), "named")
         .unwrap();
@@ -240,7 +240,7 @@ fn testFindTemplateExceptionNamespace() {
 fn testFindTemplateWithCache() {
     let base_path = format!("{DIR}/Fixtures");
 
-    let mut loader = FilesystemLoader::new([format!("{base_path}/normal")], None).unwrap();
+    let loader = FilesystemLoader::new([format!("{base_path}/normal")], None).unwrap();
     loader
         .add_path(&format!("{base_path}/named"), "named")
         .unwrap();
@@ -258,7 +258,7 @@ fn testFindTemplateWithCache() {
 
 #[test]
 fn testTemplateExistsAlwaysReturnsBool() {
-    let mut loader = FilesystemLoader::new(Vec::<String>::new(), None).unwrap();
+    let loader = FilesystemLoader::new(Vec::<String>::new(), None).unwrap();
     assert!(!loader.exists(b"foo\0.twig"));
     assert!(!loader.exists(b"../foo.twig"));
     assert!(!loader.exists(b"@foo"));
@@ -283,7 +283,7 @@ fn error_messages_are_upstreams() {
         String::from_utf8_lossy(loader.get_source_context(name).unwrap_err().message()).into_owned()
     };
     let normal = format!("{DIR}/Fixtures/normal");
-    let mut loader = FilesystemLoader::new([normal.clone()], None).unwrap();
+    let loader = FilesystemLoader::new([normal.clone()], None).unwrap();
 
     assert_eq!(
         "A template name cannot contain NUL bytes.",

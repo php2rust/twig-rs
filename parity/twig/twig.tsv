@@ -106,7 +106,7 @@ tests/EnvironmentTest.php	EnvironmentTest::testGlobals	ported	crates/php2rust-tw
 tests/EnvironmentTest.php	EnvironmentTest::testHasGetExtensionByClassName	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testHasGetExtensionByClassName
 tests/EnvironmentTest.php	EnvironmentTest::testHotCache	n/a: PHP cache and removeCache() (T031: cache excluded; templates are compiled in)	
 tests/EnvironmentTest.php	EnvironmentTest::testLegacyEchoingNode	n/a: a PHP node subclass that compiles to echo (T037: custom node subclasses excluded)	
-tests/EnvironmentTest.php	EnvironmentTest::testLoadFollowsALoaderThatResolvesANameDifferently	pending	
+tests/EnvironmentTest.php	EnvironmentTest::testLoadFollowsALoaderThatResolvesANameDifferently	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testLoadFollowsALoaderThatResolvesANameDifferently
 tests/EnvironmentTest.php	EnvironmentTest::testLoadReusesTheWrapperOfAnAlreadyLoadedTemplate	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testLoadReusesTheWrapperOfAnAlreadyLoadedTemplate
 tests/EnvironmentTest.php	EnvironmentTest::testOverrideExtension	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testOverrideExtension
 tests/EnvironmentTest.php	EnvironmentTest::testRejectsTemplateWrapperFromAnotherEnvironment	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testRejectsTemplateWrapperFromAnotherEnvironment
@@ -120,7 +120,7 @@ tests/EnvironmentTest.php	EnvironmentTest::testUndefinedTestCallback	ported	crat
 tests/EnvironmentTest.php	EnvironmentTest::testUndefinedTokenParserCallback	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testUndefinedTokenParserCallback
 tests/EnvironmentTest.php	EnvironmentTest::testVersionConstants	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testVersionConstants
 tests/ErrorTest.php	ErrorTest::testErrorFromArrayLoader	ported	crates/php2rust-twig-integration/tests/error_test.rs::testErrorFromArrayLoader
-tests/ErrorTest.php	ErrorTest::testErrorFromFilesystemLoader	pending	
+tests/ErrorTest.php	ErrorTest::testErrorFromFilesystemLoader	ported	crates/php2rust-twig-integration/tests/error_test.rs::testErrorFromFilesystemLoader
 tests/ErrorTest.php	ErrorTest::testErrorWithObjectFilename	ported	crates/php2rust-twig-integration/tests/error_test.rs::testErrorWithObjectFilename
 tests/ErrorTest.php	ErrorTest::testErrorWithoutLineAndContext	n/a: Needs a custom token parser returning an anonymous Node subclass with its own compile(); custom node subclasses are excluded (T037, DECISIONS.md)	
 tests/ErrorTest.php	ErrorTest::testTwigArrayFilterThrowsRuntimeExceptions	ported	crates/php2rust-twig-integration/tests/error_test.rs::testTwigArrayFilterThrowsRuntimeExceptions
@@ -129,9 +129,9 @@ tests/ErrorTest.php	ErrorTest::testTwigArrayReduceThrowsRuntimeExceptions	ported
 tests/ErrorTest.php	ErrorTest::testTwigErrorIsEnrichedWithoutBeingWrapped	ported	crates/php2rust-twig-integration/tests/error_test.rs::testTwigErrorIsEnrichedWithoutBeingWrapped
 tests/ErrorTest.php	ErrorTest::testTwigExceptionAddsFileAndLine	ported	crates/php2rust-twig-integration/tests/error_test.rs::testTwigExceptionAddsFileAndLine
 tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithExceptionAndArrayLoader	ported	crates/php2rust-twig-integration/tests/error_test.rs::testTwigExceptionGuessWithExceptionAndArrayLoader
-tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithExceptionAndFilesystemLoader	pending	
+tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithExceptionAndFilesystemLoader	ported	crates/php2rust-twig-integration/tests/error_test.rs::testTwigExceptionGuessWithExceptionAndFilesystemLoader
 tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithMissingVarAndArrayLoader	ported	crates/php2rust-twig-integration/tests/error_test.rs::testTwigExceptionGuessWithMissingVarAndArrayLoader
-tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithMissingVarAndFilesystemLoader	pending	
+tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithMissingVarAndFilesystemLoader	ported	crates/php2rust-twig-integration/tests/error_test.rs::testTwigExceptionGuessWithMissingVarAndFilesystemLoader
 tests/ErrorTest.php	ErrorTest::testTwigExceptionUpdateFileAndLineTogether	ported	crates/php2rust-twig-integration/tests/findings_test.rs::testTwigExceptionUpdateFileAndLineTogether
 tests/ExpressionParserTest.php	ExpressionParserTest::testBindingPower	ported	crates/php2rust-twig-integration/tests/expression_parser_test.rs::testBindingPower
 tests/ExpressionParserTest.php	ExpressionParserTest::testCanOnlyAssignToNames	ported	crates/php2rust-twig/tests/expression_parser_test.rs::testCanOnlyAssignToNames
@@ -437,13 +437,13 @@ tests/Loader/ChainTest.php	ChainTest::testGetCacheKey	ported	crates/php2rust-twi
 tests/Loader/ChainTest.php	ChainTest::testGetCacheKeyWhenTemplateDoesNotExist	ported	crates/php2rust-twig/tests/chain_loader_test.rs::testGetCacheKeyWhenTemplateDoesNotExist
 tests/Loader/ChainTest.php	ChainTest::testGetSourceContext	ported	crates/php2rust-twig/tests/chain_loader_test.rs::testGetSourceContext
 tests/Loader/ChainTest.php	ChainTest::testGetSourceContextWhenTemplateDoesNotExist	ported	crates/php2rust-twig/tests/chain_loader_test.rs::testGetSourceContextWhenTemplateDoesNotExist
-tests/Loader/FilesystemTest.php	FilesystemTest::testArrayInheritance	pending	
+tests/Loader/FilesystemTest.php	FilesystemTest::testArrayInheritance	ported	crates/php2rust-twig-integration/tests/filesystem_loader_test.rs::testArrayInheritance
 tests/Loader/FilesystemTest.php	FilesystemTest::testEmptyConstructor	ported	crates/php2rust-twig/tests/filesystem_loader_test.rs::testEmptyConstructor
 tests/Loader/FilesystemTest.php	FilesystemTest::testFindTemplateExceptionNamespace	ported	crates/php2rust-twig/tests/filesystem_loader_test.rs::testFindTemplateExceptionNamespace
 tests/Loader/FilesystemTest.php	FilesystemTest::testFindTemplateWithCache	ported	crates/php2rust-twig/tests/filesystem_loader_test.rs::testFindTemplateWithCache
 tests/Loader/FilesystemTest.php	FilesystemTest::testGetNamespaces	ported	crates/php2rust-twig/tests/filesystem_loader_test.rs::testGetNamespaces
 tests/Loader/FilesystemTest.php	FilesystemTest::testGetSourceContext	ported	crates/php2rust-twig/tests/filesystem_loader_test.rs::testGetSourceContext
-tests/Loader/FilesystemTest.php	FilesystemTest::testLoadTemplateAndRenderBlockWithCache	pending	
+tests/Loader/FilesystemTest.php	FilesystemTest::testLoadTemplateAndRenderBlockWithCache	ported	crates/php2rust-twig-integration/tests/filesystem_loader_test.rs::testLoadTemplateAndRenderBlockWithCache
 tests/Loader/FilesystemTest.php	FilesystemTest::testLoadTemplateFromPhar	n/a: Needs PHP's phar:// stream wrapper and a binary .phar fixture; a phar:// path is absolute (isAbsolutePath) and is not a directory here, so addPath() gives upstream's LoaderError	
 tests/Loader/FilesystemTest.php	FilesystemTest::testPaths	ported	crates/php2rust-twig/tests/filesystem_loader_test.rs::testPaths
 tests/Loader/FilesystemTest.php	FilesystemTest::testSecurity	ported	crates/php2rust-twig/tests/filesystem_loader_test.rs::testSecurity

@@ -2524,13 +2524,33 @@ pub fn compile_set(env: &Environment, templates: &[(Vec<u8>, Vec<u8>)]) -> R {
 ///   PHP's loader compiles a template only when it is loaded.
 ///
 /// String templates that do not compile are always kept that way.
+pub fn compile_set_with(
+    env: &Environment,
+    templates: &[(Vec<u8>, Vec<u8>)],
+    strings: &[(Option<Vec<u8>>, Vec<u8>)],
+    keep_failures: bool,
+) -> R {
+    let sources: Vec<Source> = templates
+        .iter()
+        .map(|(name, code)| Source::new(code.clone(), String::from_utf8_lossy(name)))
+        .collect();
+    compile_sources(env, &sources, strings, keep_failures)
+}
+
+/// A template [`compile_sources`] compiles: name, code, path, and
+/// whether a failure is kept.
+type Queued = (Vec<u8>, Vec<u8>, Vec<u8>, bool);
+
+/// [`compile_set_with`] for sources a loader gave: each template is
+/// compiled with its path, which its errors give (`getFile()`), as PHP
+/// compiles `getSourceContext($name)`.
 #[expect(
     clippy::disallowed_types,
     reason = "the template Source is shared by its tokens, nodes, errors and template, like the PHP object"
 )]
-pub fn compile_set_with(
+pub fn compile_sources(
     env: &Environment,
-    templates: &[(Vec<u8>, Vec<u8>)],
+    templates: &[Source],
     strings: &[(Option<Vec<u8>>, Vec<u8>)],
     keep_failures: bool,
 ) -> R {
@@ -2538,19 +2558,33 @@ pub fn compile_set_with(
     let mut entries = Vec::new();
     // the set's templates, then the string templates they pass to
     // `template_from_string()` (runtime/string_loader.rs)
-    let mut queue: VecDeque<(Vec<u8>, Vec<u8>, bool)> = templates
+    let mut queue: VecDeque<Queued> = templates
         .iter()
-        .map(|(n, s)| (n.clone(), s.clone(), keep_failures))
+        .map(|s| {
+            (
+                s.name().as_bytes().to_vec(),
+                s.code().to_vec(),
+                s.path().to_vec(),
+                keep_failures,
+            )
+        })
         .collect();
-    let mut seen: HashSet<Vec<u8>> = templates.iter().map(|(n, _)| n.clone()).collect();
+    let mut seen: HashSet<Vec<u8>> = templates
+        .iter()
+        .map(|s| s.name().as_bytes().to_vec())
+        .collect();
     for (name, string) in strings {
         let full = string_loader::template_name(string, name.as_deref());
         if seen.insert(full.clone()) {
-            queue.push_back((full, string.clone(), true));
+            queue.push_back((full, string.clone(), Vec::new(), true));
         }
     }
-    while let Some((name, source, from_string)) = queue.pop_front() {
-        let src = Source::new(source.clone(), String::from_utf8_lossy(&name).into_owned());
+    while let Some((name, source, path, from_string)) = queue.pop_front() {
+        let src = Source::with_path(
+            source.clone(),
+            String::from_utf8_lossy(&name).into_owned(),
+            path,
+        );
         let arc = Arc::new(src.clone());
         // as `compileSource()`: errors get the source
         let mut strings = Vec::new();
@@ -2606,7 +2640,7 @@ pub fn compile_set_with(
         for (string, string_name) in strings {
             let full = string_loader::template_name(&string, string_name.as_deref());
             if seen.insert(full.clone()) {
-                queue.push_back((full, string, true));
+                queue.push_back((full, string, Vec::new(), true));
             }
         }
     }

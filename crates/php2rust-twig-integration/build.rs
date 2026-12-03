@@ -29,8 +29,9 @@ use twig::extension::Extension;
 use twig::extension::sandbox::SandboxExtension;
 use twig::extension::sandbox_bridge::SandboxBridgeExtension;
 use twig::extension::string_loader::StringLoaderExtension;
+use twig::loader::{FilesystemLoader, Loader};
 use twig::sandbox::SecurityPolicy;
-use twig::{Autoescape, Environment, EnvironmentOptions, compiler};
+use twig::{Autoescape, Environment, EnvironmentOptions, Source, compiler};
 
 #[path = "src/extension.rs"]
 mod extension;
@@ -180,6 +181,7 @@ fn build() {
     legacy_sandbox_sets();
     findings_sets();
     block_chain_sets();
+    filesystem_sets();
 }
 
 /// The template sets of `tests/data/sandbox_templates.json`.
@@ -226,6 +228,121 @@ fn block_chain_sets() {
         "BLOCK_CHAIN_SETS",
         Kind::BlockChain,
     );
+}
+
+/// The fixtures of the loader tests: twig/twig's `tests/` directory.
+const FIXTURES: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../php2rust-twig/tests/data/twig/tests"
+);
+
+/// The templates of the tests that load templates with a
+/// `FilesystemLoader`, compiled as a build step would compile an
+/// application's: the loader lists them (`template_names()`) and gives
+/// their sources. Each set: name, the paths of each namespace (relative
+/// to [`FIXTURES`]), `strict_variables` and `debug`, and templates
+/// given as strings (the files a test writes).
+#[allow(clippy::type_complexity)]
+const FILESYSTEM_SETS: &[(&str, &[(&str, &[&str])], bool, bool, &[(&str, &str)])] = &[
+    // FilesystemTest::testLoadTemplateAndRenderBlockWithCache()
+    (
+        "themes",
+        &[
+            (
+                "__main__",
+                &[
+                    "Loader/Fixtures/themes/theme2",
+                    "Loader/Fixtures/themes/theme1",
+                ],
+            ),
+            ("default_theme", &["Loader/Fixtures/themes/theme1"]),
+        ],
+        false,
+        false,
+        &[],
+    ),
+    // FilesystemTest::testArrayInheritance()
+    (
+        "inheritance",
+        &[("__main__", &["Loader/Fixtures/inheritance"])],
+        false,
+        false,
+        &[],
+    ),
+    // ErrorTest::testTwigExceptionGuessWith*AndFilesystemLoader()
+    (
+        "errors",
+        &[("__main__", &["Fixtures/errors"])],
+        true,
+        true,
+        &[],
+    ),
+    // ErrorTest::testErrorFromFilesystemLoader()
+    (
+        "errors_extends",
+        &[("__main__", &["Fixtures/errors/extends"])],
+        false,
+        true,
+        &[],
+    ),
+    // EnvironmentTest::testLoadFollowsALoaderThatResolvesANameDifferently():
+    // the two files the test writes
+    ("loader_change_a", &[], false, false, &[("index.twig", "a")]),
+    ("loader_change_b", &[], false, false, &[("index.twig", "b")]),
+];
+
+/// Compiles [`FILESYSTEM_SETS`] into `filesystem_sets.rs`, as the static
+/// `FILESYSTEM_SETS` (set name, compiled templates). A template that
+/// does not compile gives its error when it is loaded, as in PHP.
+fn filesystem_sets() {
+    println!("cargo:rerun-if-changed={FIXTURES}");
+    let mut code = String::from(
+        "/// The compiled templates of each set, by name.
+pub static FILESYSTEM_SETS: &[(&str, &[::twig::loader::CompiledEntry])] = &[
+",
+    );
+    let mut modules = String::new();
+    for (i, (name, namespaces, strict_variables, debug, strings)) in
+        FILESYSTEM_SETS.iter().enumerate()
+    {
+        let options = EnvironmentOptions {
+            strict_variables: *strict_variables,
+            debug: *debug,
+            ..EnvironmentOptions::default()
+        };
+        let env = Environment::with_options(Vec::new(), options).unwrap();
+        let loader = FilesystemLoader::new(Vec::<String>::new(), None).unwrap();
+        for (namespace, paths) in *namespaces {
+            for path in *paths {
+                loader
+                    .add_path(&format!("{FIXTURES}/{path}"), namespace)
+                    .unwrap();
+            }
+        }
+        let mut sources: Vec<Source> = loader
+            .template_names()
+            .unwrap()
+            .iter()
+            .map(|n| loader.get_source_context(n).unwrap())
+            .collect();
+        sources.extend(strings.iter().map(|(n, c)| Source::new(*c, *n)));
+        let module = compiler::compile_sources(&env, &sources, &[], true).unwrap();
+        let _ = writeln!(
+            modules,
+            "#[allow(warnings, clippy::all, clippy::pedantic, clippy::nursery, clippy::restriction)]
+pub mod s{i} {{
+{module}
+}}"
+        );
+        let _ = writeln!(code, "    ({name:?}, s{i}::TEMPLATES),");
+    }
+    code.push_str(
+        "];
+",
+    );
+    code.push_str(&modules);
+    let out = Path::new(&env::var("OUT_DIR").unwrap()).join("filesystem_sets.rs");
+    fs::write(out, code).unwrap();
 }
 
 /// The extensions a template set is compiled with.

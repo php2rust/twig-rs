@@ -14,7 +14,7 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::path::{MAIN_SEPARATOR_STR, Path};
 use std::time::UNIX_EPOCH;
-use std::{env, fs};
+use std::{env, fs, io};
 
 use super::Loader;
 use crate::error::Error;
@@ -100,7 +100,7 @@ pub struct FilesystemLoader<F: FileSystem = NativeFileSystem> {
     files: F,
     /// `$paths`: the paths of each namespace, in the order the namespaces
     /// were first given.
-    paths: Vec<(String, Vec<String>)>,
+    paths: RefCell<Vec<(String, Vec<String>)>>,
     /// `$cache`: the file of each normalized name found.
     cache: RefCell<HashMap<Vec<u8>, String>>,
     /// `$errorCache`: the error of each normalized name not found.
@@ -123,6 +123,57 @@ impl FilesystemLoader {
     }
 }
 
+impl FilesystemLoader {
+    /// The names of the templates in the paths, for a build step that
+    /// compiles them all (as a cache warmer lists them): each file under a
+    /// path of a namespace, as `relative/path` in the main namespace and
+    /// `@namespace/relative/path` in another; sorted, without duplicates.
+    /// Directories that are links are not followed.
+    ///
+    /// # Errors
+    ///
+    /// When a directory cannot be read.
+    pub fn template_names(&self) -> io::Result<Vec<Vec<u8>>> {
+        let mut names = Vec::new();
+        for (namespace, paths) in self.paths.borrow().iter() {
+            let prefix = if namespace == MAIN_NAMESPACE {
+                String::new()
+            } else {
+                format!("@{namespace}/")
+            };
+            for path in paths {
+                let dir = if is_absolute_path(path) {
+                    path.clone()
+                } else {
+                    format!("{}{path}", self.root_path)
+                };
+                list_files(Path::new(&dir), &prefix, &mut names)?;
+            }
+        }
+        names.sort();
+        names.dedup();
+        Ok(names)
+    }
+}
+
+/// Adds `prefix` + the path of each file under `dir`, with `/`.
+fn list_files(dir: &Path, prefix: &str, names: &mut Vec<Vec<u8>>) -> io::Result<()> {
+    for entry in fs::read_dir(dir)? {
+        let entry = entry?;
+        let file_type = entry.file_type()?;
+        let Ok(file_name) = entry.file_name().into_string() else {
+            continue;
+        };
+        let name = format!("{prefix}{file_name}");
+        if file_type.is_dir() {
+            list_files(&entry.path(), &format!("{name}/"), names)?;
+        } else if entry.path().is_file() {
+            names.push(name.into_bytes());
+        }
+    }
+    Ok(())
+}
+
 impl<F: FileSystem> FilesystemLoader<F> {
     /// The identifier of the main namespace (`MAIN_NAMESPACE`).
     pub const MAIN_NAMESPACE: &'static str = MAIN_NAMESPACE;
@@ -143,9 +194,9 @@ impl<F: FileSystem> FilesystemLoader<F> {
             Some(path) => files.realpath(path).unwrap_or_else(|| path.to_owned()),
         };
         root.push_str(MAIN_SEPARATOR_STR);
-        let mut loader = Self {
+        let loader = Self {
             files,
-            paths: Vec::new(),
+            paths: RefCell::default(),
             cache: RefCell::default(),
             error_cache: RefCell::default(),
             root_path: root,
@@ -160,14 +211,18 @@ impl<F: FileSystem> FilesystemLoader<F> {
 
     /// `getPaths($namespace)`.
     #[must_use]
-    pub fn paths(&self, namespace: &str) -> &[String] {
+    pub fn paths(&self, namespace: &str) -> Vec<String> {
         self.namespace_paths(namespace).unwrap_or_default()
     }
 
     /// `getNamespaces()`.
     #[must_use]
-    pub fn namespaces(&self) -> Vec<&str> {
-        self.paths.iter().map(|(ns, _)| ns.as_str()).collect()
+    pub fn namespaces(&self) -> Vec<String> {
+        self.paths
+            .borrow()
+            .iter()
+            .map(|(ns, _)| ns.clone())
+            .collect()
     }
 
     /// `setPaths($paths, $namespace)`.
@@ -177,11 +232,11 @@ impl<F: FileSystem> FilesystemLoader<F> {
     /// When a path is not a directory (see [`Self::add_path`]); the paths
     /// before it are kept, as in PHP.
     pub fn set_paths<P: Into<String>>(
-        &mut self,
+        &self,
         paths: impl IntoIterator<Item = P>,
         namespace: &str,
     ) -> Result<(), Error> {
-        self.namespace_entry(namespace).clear();
+        self.with_namespace(namespace, Vec::clear);
         for path in paths {
             self.add_path(&path.into(), namespace)?;
         }
@@ -193,9 +248,9 @@ impl<F: FileSystem> FilesystemLoader<F> {
     /// # Errors
     ///
     /// A `LoaderError` when the path is not a directory.
-    pub fn add_path(&mut self, path: &str, namespace: &str) -> Result<(), Error> {
+    pub fn add_path(&self, path: &str, namespace: &str) -> Result<(), Error> {
         let path = self.checked_path(path)?;
-        self.namespace_entry(namespace).push(path);
+        self.with_namespace(namespace, |paths| paths.push(path));
         Ok(())
     }
 
@@ -204,9 +259,9 @@ impl<F: FileSystem> FilesystemLoader<F> {
     /// # Errors
     ///
     /// A `LoaderError` when the path is not a directory.
-    pub fn prepend_path(&mut self, path: &str, namespace: &str) -> Result<(), Error> {
+    pub fn prepend_path(&self, path: &str, namespace: &str) -> Result<(), Error> {
         let path = self.checked_path(path)?;
-        self.namespace_entry(namespace).insert(0, path);
+        self.with_namespace(namespace, |paths| paths.insert(0, path));
         Ok(())
     }
 
@@ -224,9 +279,9 @@ impl<F: FileSystem> FilesystemLoader<F> {
     /// Invalidates the caches (`$this->cache = $this->errorCache = []`),
     /// then the path as kept: without trailing slashes, once it is a
     /// directory.
-    fn checked_path(&mut self, path: &str) -> Result<String, Error> {
-        self.cache.get_mut().clear();
-        self.error_cache.get_mut().clear();
+    fn checked_path(&self, path: &str) -> Result<String, Error> {
+        self.cache.borrow_mut().clear();
+        self.error_cache.borrow_mut().clear();
         let check_path = if is_absolute_path(path) {
             path.to_owned()
         } else {
@@ -242,21 +297,24 @@ impl<F: FileSystem> FilesystemLoader<F> {
         Ok(path.trim_end_matches(['/', '\\']).to_owned())
     }
 
-    fn namespace_paths(&self, namespace: &str) -> Option<&[String]> {
+    fn namespace_paths(&self, namespace: &str) -> Option<Vec<String>> {
         self.paths
+            .borrow()
             .iter()
             .find(|(ns, _)| ns == namespace)
-            .map(|(_, paths)| paths.as_slice())
+            .map(|(_, paths)| paths.clone())
     }
 
-    fn namespace_entry(&mut self, namespace: &str) -> &mut Vec<String> {
-        let index = if let Some(index) = self.paths.iter().position(|(ns, _)| ns == namespace) {
-            index
+    /// Changes the paths of a namespace, which is added if new.
+    fn with_namespace(&self, namespace: &str, change: impl FnOnce(&mut Vec<String>)) {
+        let mut all = self.paths.borrow_mut();
+        if let Some((_, paths)) = all.iter_mut().find(|(ns, _)| ns == namespace) {
+            change(paths);
         } else {
-            self.paths.push((namespace.to_owned(), Vec::new()));
-            self.paths.len() - 1
-        };
-        &mut self.paths[index].1
+            let mut paths = Vec::new();
+            change(&mut paths);
+            all.push((namespace.to_owned(), paths));
+        }
     }
 
     /// `findTemplate($name)`; the error is the `LoaderError` message.
@@ -281,7 +339,7 @@ impl<F: FileSystem> FilesystemLoader<F> {
         };
 
         let shortname = String::from_utf8_lossy(shortname);
-        for path in paths {
+        for path in &paths {
             let path = if is_absolute_path(path) {
                 path.clone()
             } else {

@@ -337,6 +337,29 @@ impl Error {
         &self.message
     }
 
+    /// `getFile()` when `updateRepr()` set it: the path of the template
+    /// file (`getSourceContext()->getPath()`), for a Twig error whose
+    /// source has one. `None` is PHP's file where the exception was made,
+    /// which has no Rust counterpart.
+    #[must_use]
+    pub fn file(&self) -> Option<&[u8]> {
+        if !self.kind.is_twig_error() {
+            return None;
+        }
+        self.source
+            .as_deref()
+            .map(Source::path)
+            .filter(|path| !path.is_empty())
+    }
+
+    /// `getLine()` when `updateRepr()` set it with [`Self::file`]: the
+    /// template line, or -1 when unknown.
+    #[must_use]
+    pub fn line(&self) -> Option<i64> {
+        self.file()
+            .map(|_| if self.lineno > 0 { self.lineno } else { -1 })
+    }
+
     /// `getRawMessage()`.
     #[must_use]
     pub fn raw_message(&self) -> &[u8] {
