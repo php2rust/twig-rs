@@ -51,7 +51,7 @@ fn custom_escape() -> TwigCallable {
 #[test]
 fn testCompile() {
     let env = Environment::default();
-    let escape = env.filter(b"escape").expect("the escape filter");
+    let escape = env.filter(b"escape").unwrap().expect("the escape filter");
 
     // 'not flagged by the escaper node visitor': the filter's callable
     let node = escape_filter((*escape).clone());

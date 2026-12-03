@@ -59,11 +59,31 @@ pub const EXTRA_VERSION: &str = "";
 
 /// `registerUndefinedFilterCallback()` and the function and test ones:
 /// the callable for a name, `None` for PHP's `false`.
-pub type UndefinedCallableCallback = dyn Fn(&[u8]) -> Option<TwigCallable>;
+///
+/// An error is the exception the PHP callback throws (Symfony's `UndefinedCallableHandler`
+/// throws a `SyntaxError`); the lookup returns it.
+pub type UndefinedCallableCallback = dyn Fn(&[u8]) -> Result<Option<TwigCallable>, Error>;
 
 /// `registerUndefinedTokenParserCallback()`: the parser for a tag, `None`
-/// for PHP's `false`.
-pub type UndefinedTokenParserCallback = dyn Fn(&[u8]) -> Option<Rc<dyn TokenParser>>;
+/// for PHP's `false`, or the exception the callback throws.
+pub type UndefinedTokenParserCallback = dyn Fn(&[u8]) -> Result<Option<Rc<dyn TokenParser>>, Error>;
+
+/// An undefined-name callback that gives a `T`.
+type LookupCallback<T> = dyn Fn(&[u8]) -> Result<Option<T>, Error>;
+
+/// The first callback's answer that is not `None`: `false !==
+/// $callback($name)`. An error stops the search, as PHP's exception does.
+fn first_callback<T>(
+    callbacks: &[Box<LookupCallback<T>>],
+    name: &[u8],
+) -> Result<Option<T>, Error> {
+    for callback in callbacks {
+        if let Some(found) = callback(name)? {
+            return Ok(Some(found));
+        }
+    }
+    Ok(None)
+}
 
 /// The `autoescape` option: `EscaperExtension`'s default strategy.
 #[derive(Clone, Debug)]
@@ -613,17 +633,22 @@ impl Environment {
 
     /// `getTokenParser()`: a registered parser, else the first one an
     /// undefined-tag callback gives.
-    pub fn token_parser(&self, tag: &[u8]) -> Option<Rc<dyn TokenParser>> {
+    ///
+    /// # Errors
+    ///
+    /// The error a callback returns.
+    pub fn token_parser(&self, tag: &[u8]) -> Result<Option<Rc<dyn TokenParser>>, Error> {
         self.init_extensions();
-        self.extension_set
-            .token_parser(tag)
-            .or_else(|| self.parser_callbacks.borrow().iter().find_map(|c| c(tag)))
+        match self.extension_set.token_parser(tag) {
+            Some(parser) => Ok(Some(parser)),
+            None => first_callback(&self.parser_callbacks.borrow(), tag),
+        }
     }
 
     /// `registerUndefinedTokenParserCallback()`.
     pub fn register_undefined_token_parser_callback(
         &self,
-        callback: impl Fn(&[u8]) -> Option<Rc<dyn TokenParser>> + 'static,
+        callback: impl Fn(&[u8]) -> Result<Option<Rc<dyn TokenParser>>, Error> + 'static,
     ) {
         self.parser_callbacks.borrow_mut().push(Box::new(callback));
     }
@@ -701,42 +726,44 @@ impl Environment {
 
     /// `getFilter()`: a registered or dynamic filter, else the first one
     /// an undefined-filter callback gives.
-    pub fn filter(&self, name: &[u8]) -> Option<Rc<TwigCallable>> {
+    ///
+    /// # Errors
+    ///
+    /// The error a callback returns.
+    pub fn filter(&self, name: &[u8]) -> Result<Option<Rc<TwigCallable>>, Error> {
         self.init_extensions();
-        self.extension_set.filter(name).or_else(|| {
-            self.filter_callbacks
-                .borrow()
-                .iter()
-                .find_map(|c| c(name))
-                .map(Rc::new)
-        })
+        match self.extension_set.filter(name) {
+            Some(callable) => Ok(Some(callable)),
+            None => Ok(first_callback(&self.filter_callbacks.borrow(), name)?.map(Rc::new)),
+        }
     }
 
     /// `registerUndefinedFilterCallback()`.
     pub fn register_undefined_filter_callback(
         &self,
-        callback: impl Fn(&[u8]) -> Option<TwigCallable> + 'static,
+        callback: impl Fn(&[u8]) -> Result<Option<TwigCallable>, Error> + 'static,
     ) {
         self.filter_callbacks.borrow_mut().push(Box::new(callback));
     }
 
     /// `getFunction()`: a registered or dynamic function, else the first one
     /// an undefined-function callback gives.
-    pub fn function(&self, name: &[u8]) -> Option<Rc<TwigCallable>> {
+    ///
+    /// # Errors
+    ///
+    /// The error a callback returns.
+    pub fn function(&self, name: &[u8]) -> Result<Option<Rc<TwigCallable>>, Error> {
         self.init_extensions();
-        self.extension_set.function(name).or_else(|| {
-            self.function_callbacks
-                .borrow()
-                .iter()
-                .find_map(|c| c(name))
-                .map(Rc::new)
-        })
+        match self.extension_set.function(name) {
+            Some(callable) => Ok(Some(callable)),
+            None => Ok(first_callback(&self.function_callbacks.borrow(), name)?.map(Rc::new)),
+        }
     }
 
     /// `registerUndefinedFunctionCallback()`.
     pub fn register_undefined_function_callback(
         &self,
-        callback: impl Fn(&[u8]) -> Option<TwigCallable> + 'static,
+        callback: impl Fn(&[u8]) -> Result<Option<TwigCallable>, Error> + 'static,
     ) {
         self.function_callbacks
             .borrow_mut()
@@ -745,21 +772,22 @@ impl Environment {
 
     /// `getTest()`: a registered or dynamic test, else the first one
     /// an undefined-test callback gives.
-    pub fn test(&self, name: &[u8]) -> Option<Rc<TwigCallable>> {
+    ///
+    /// # Errors
+    ///
+    /// The error a callback returns.
+    pub fn test(&self, name: &[u8]) -> Result<Option<Rc<TwigCallable>>, Error> {
         self.init_extensions();
-        self.extension_set.test(name).or_else(|| {
-            self.test_callbacks
-                .borrow()
-                .iter()
-                .find_map(|c| c(name))
-                .map(Rc::new)
-        })
+        match self.extension_set.test(name) {
+            Some(callable) => Ok(Some(callable)),
+            None => Ok(first_callback(&self.test_callbacks.borrow(), name)?.map(Rc::new)),
+        }
     }
 
     /// `registerUndefinedTestCallback()`.
     pub fn register_undefined_test_callback(
         &self,
-        callback: impl Fn(&[u8]) -> Option<TwigCallable> + 'static,
+        callback: impl Fn(&[u8]) -> Result<Option<TwigCallable>, Error> + 'static,
     ) {
         self.test_callbacks.borrow_mut().push(Box::new(callback));
     }

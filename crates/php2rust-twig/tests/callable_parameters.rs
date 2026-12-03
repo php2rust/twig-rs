@@ -34,7 +34,7 @@ fn core_parameters_match_php() {
             "function" => env.function(name.as_bytes()),
             _ => env.test(name.as_bytes()),
         };
-        let Some(callable) = callable else {
+        let Some(callable) = callable.unwrap() else {
             failures.push(format!("{} {name} is missing", row["type"]));
             continue;
         };

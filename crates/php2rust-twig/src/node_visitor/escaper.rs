@@ -183,7 +183,10 @@ impl EscaperNodeVisitor {
         let callable = match filter.attr("twig_callable") {
             Some(Attr::Callable(c)) => Some(c),
             // legacy
-            _ => filter.attr_bytes("name").and_then(|name| env.filter(&name)),
+            _ => match filter.attr_bytes("name") {
+                Some(name) => env.filter(&name)?,
+                None => None,
+            },
         };
         let Some(strategy) = callable.and_then(|c| c.get_pre_escape().map(<[u8]>::to_vec)) else {
             return Ok(filter);
@@ -232,7 +235,7 @@ impl EscaperNodeVisitor {
         node: Node,
     ) -> Result<Node, Error> {
         let line = node.line();
-        let Some(filter) = env.filter(b"escape") else {
+        let Some(filter) = env.filter(b"escape")? else {
             return Err(Error::logic(
                 "Call to a member function getNodeClass() on null",
             ));

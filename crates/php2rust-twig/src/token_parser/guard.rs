@@ -3,7 +3,7 @@
 //! Upstream: twig/twig src/TokenParser/GuardTokenParser.php
 
 use super::TokenParser;
-use crate::error::Error;
+use crate::error::{Error, ErrorKind};
 use crate::node::Node;
 use crate::parser::{EndTest, Parser};
 use crate::token::{Token, TokenType};
@@ -42,10 +42,16 @@ impl TokenParser for GuardTokenParser {
             parser.stream_mut().next()?;
         }
         let env = parser.environment();
-        let exists = match kind.as_slice() {
-            b"function" => env.function(&name).is_some(),
-            b"filter" => env.filter(&name).is_some(),
-            _ => env.test(&name).is_some(),
+        let found = match kind.as_slice() {
+            b"function" => env.function(&name),
+            b"filter" => env.filter(&name),
+            _ => env.test(&name),
+        };
+        let exists = match found {
+            Ok(callable) => callable.is_some(),
+            // an undefined-callable callback's SyntaxError means it does not exist
+            Err(error) if error.kind() == ErrorKind::Syntax => false,
+            Err(error) => return Err(error),
         };
         parser.stream_mut().expect(TokenType::BlockEnd)?;
         let fork = EndTest::new("guard", decide_guard_fork);

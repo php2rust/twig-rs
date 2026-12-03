@@ -356,11 +356,11 @@ fn testOverrideExtension() {
 fn testUndefinedFunctionCallback() {
     let twig = Environment::default();
     twig.register_undefined_function_callback(|name| {
-        (name == b"dynamic").then(|| TwigCallable::function("dynamic", None))
+        Ok((name == b"dynamic").then(|| TwigCallable::function("dynamic", None)))
     });
 
-    assert!(twig.function(b"does_not_exist").is_none());
-    let function = twig.function(b"dynamic").expect("a TwigFunction");
+    assert!(twig.function(b"does_not_exist").unwrap().is_none());
+    let function = twig.function(b"dynamic").unwrap().expect("a TwigFunction");
     assert_eq!(function.name(), b"dynamic");
 }
 
@@ -368,11 +368,11 @@ fn testUndefinedFunctionCallback() {
 fn testUndefinedFilterCallback() {
     let twig = Environment::default();
     twig.register_undefined_filter_callback(|name| {
-        (name == b"dynamic").then(|| TwigCallable::filter("dynamic", None))
+        Ok((name == b"dynamic").then(|| TwigCallable::filter("dynamic", None)))
     });
 
-    assert!(twig.filter(b"does_not_exist").is_none());
-    let filter = twig.filter(b"dynamic").expect("a TwigFilter");
+    assert!(twig.filter(b"does_not_exist").unwrap().is_none());
+    let filter = twig.filter(b"dynamic").unwrap().expect("a TwigFilter");
     assert_eq!(filter.name(), b"dynamic");
 }
 
@@ -380,11 +380,11 @@ fn testUndefinedFilterCallback() {
 fn testUndefinedTestCallback() {
     let twig = Environment::default();
     twig.register_undefined_test_callback(|name| {
-        (name == b"dynamic").then(|| TwigCallable::test("dynamic", None))
+        Ok((name == b"dynamic").then(|| TwigCallable::test("dynamic", None)))
     });
 
-    assert!(twig.test(b"does_not_exist").is_none());
-    let test = twig.test(b"dynamic").expect("a TwigTest");
+    assert!(twig.test(b"does_not_exist").unwrap().is_none());
+    let test = twig.test(b"dynamic").unwrap().expect("a TwigTest");
     assert_eq!(test.name(), b"dynamic");
 }
 
@@ -405,12 +405,13 @@ impl TokenParser for DynamicTokenParser {
 fn testUndefinedTokenParserCallback() {
     let twig = Environment::default();
     twig.register_undefined_token_parser_callback(|name| {
-        (name == b"dynamic").then(|| Rc::new(DynamicTokenParser) as Rc<dyn TokenParser>)
+        Ok((name == b"dynamic").then(|| Rc::new(DynamicTokenParser) as Rc<dyn TokenParser>))
     });
 
-    assert!(twig.token_parser(b"does_not_exist").is_none());
+    assert!(twig.token_parser(b"does_not_exist").unwrap().is_none());
     let parser = twig
         .token_parser(b"dynamic")
+        .unwrap()
         .expect("a TokenParserInterface");
     assert_eq!(parser.tag(), "dynamic");
 }
