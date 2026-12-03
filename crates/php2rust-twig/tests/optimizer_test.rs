@@ -27,8 +27,7 @@ fn parse(env: &Environment, template: &str) -> Node {
 
 #[test]
 fn testConstructor() {
-    OptimizerNodeVisitor::check_mode(OPTIMIZE_FOR).unwrap();
-    let _ = OptimizerNodeVisitor::new(OPTIMIZE_FOR);
+    OptimizerNodeVisitor::new(OPTIMIZE_FOR).unwrap();
 }
 
 #[test]

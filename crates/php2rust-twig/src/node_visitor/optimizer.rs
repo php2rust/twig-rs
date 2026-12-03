@@ -30,9 +30,10 @@ pub struct OptimizerNodeVisitor {
 }
 
 impl OptimizerNodeVisitor {
-    /// The constructor's checks and deprecations, for `new
-    /// Environment(['optimizations' => $optimizers])`.
-    pub fn check_mode(optimizers: i64) -> Result<(), Error> {
+    /// `new OptimizerNodeVisitor($optimizers)`: an invalid mode is
+    /// upstream's `InvalidArgumentException`; the deprecated modes trigger
+    /// their deprecations.
+    pub fn new(optimizers: i64) -> Result<Self, Error> {
         if optimizers > (OPTIMIZE_FOR | OPTIMIZE_RAW_FILTER | OPTIMIZE_TEXT_NODES) {
             return Err(Error::invalid_argument(format!(
                 "Optimizer mode \"{optimizers}\" is not valid."
@@ -52,18 +53,11 @@ impl OptimizerNodeVisitor {
                 b"The \"Twig\\NodeVisitor\\OptimizerNodeVisitor::OPTIMIZE_TEXT_NODES\" option is deprecated and does nothing.",
             );
         }
-        Ok(())
-    }
-
-    /// `new OptimizerNodeVisitor($optimizers)`, for a mode that
-    /// [`OptimizerNodeVisitor::check_mode`] accepted.
-    #[must_use]
-    pub const fn new(optimizers: i64) -> Self {
-        Self {
+        Ok(Self {
             optimizers,
             loops: Vec::new(),
             loops_targets: Vec::new(),
-        }
+        })
     }
 
     const fn optimizes_for(&self) -> bool {

@@ -16,7 +16,7 @@ use std::sync::Arc;
 use php_value::PhpArray;
 use php_value::value::Value;
 use serde_json::Value as Json;
-use symfony_deprecation_contracts::collect;
+use symfony_deprecation_contracts::{Deprecation, collect};
 use twig::extension::Extension;
 use twig::extension::sandbox::SandboxExtension;
 use twig::extension::sandbox_bridge::{
@@ -26,7 +26,7 @@ use twig::loader::{CompiledArrayLoader, CompiledEntry};
 use twig::runtime_loader::{FactoryRuntimeLoader, Runtime};
 use twig::sandbox::{Sandbox, SecurityPolicy};
 use twig::template::TemplateWrapper;
-use twig::{Autoescape, Environment, EnvironmentOptions, Error};
+use twig::{Autoescape, Environment, EnvironmentOptions, Error, Source};
 use twig_integration::findings::{ENVIRONMENT_TEST_RUNTIME, EnvironmentTestRuntime, reset_calls};
 use twig_integration::findings_extension::FindingsExtension;
 
@@ -316,4 +316,57 @@ fn testTwigExceptionUpdateFileAndLineTogether() {
     );
     assert_eq!(Some(error.template_line()), expected[1].as_i64());
     assert_eq!(error.template_line(), 5);
+}
+
+/// T016: the `optimizations` mode is checked, and its deprecations
+/// triggered, when the extensions are initialized (the first parse), not
+/// by the constructor; an invalid mode fails every parse. Recorded from
+/// PHP (`tests/data/findings.json`, "T016"): for each mode, the outcome
+/// and deprecations of the constructor, a first parse and a second one.
+#[test]
+fn optimizations_mode_is_checked_when_the_extensions_initialize() {
+    let mut actual = Vec::new();
+    for case in recorded()["T016"].as_array().expect("T016") {
+        let mode = case[0].as_i64().expect("a mode");
+        let options = EnvironmentOptions {
+            optimizations: mode,
+            ..EnvironmentOptions::default()
+        };
+        let (env, deprecations) = collect(|| Environment::with_options(Vec::new(), options));
+        let env = env.expect("an environment");
+        let mut steps = vec![serde_json::json!([
+            "construct",
+            "ok",
+            messages(&deprecations)
+        ])];
+        for step in ["parse", "parse again"] {
+            let (result, deprecations) = collect(|| {
+                env.parse_source(Source::new(
+                    "{% for i in [1] %}{{ i }}{% endfor %}",
+                    "index",
+                ))
+            });
+            let outcome = match result {
+                Ok(module) => {
+                    let with_loop = module
+                        .get_node("body")
+                        .and_then(|b| b.get_node("0"))
+                        .and_then(|f| f.get_attr("with_loop"))
+                        .expect("the for node's with_loop");
+                    format!("with_loop: {}", with_loop.is_truthy())
+                }
+                Err(e) => format!("{}: {}", e.class(), String::from_utf8_lossy(e.message())),
+            };
+            steps.push(serde_json::json!([step, outcome, messages(&deprecations)]));
+        }
+        actual.push(serde_json::json!([mode, steps]));
+    }
+    assert_eq!(Json::Array(actual), recorded()["T016"]);
+}
+
+fn messages(deprecations: &[Deprecation]) -> Vec<String> {
+    deprecations
+        .iter()
+        .map(|d| String::from_utf8_lossy(&d.message).into_owned())
+        .collect()
 }

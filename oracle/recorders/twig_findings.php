@@ -296,6 +296,39 @@ final class FindingsExtension extends AbstractExtension
 }
 
 set_error_handler(static fn (int $type) => \E_USER_DEPRECATED === $type);
+// T016: an optimizations mode is checked, and its deprecations
+// triggered, when the extensions are initialized (the first parse), not
+// by the constructor. For each mode: the outcome and deprecations of
+// new Environment(), of a first parse, then of a second parse.
+$out['T016'] = [];
+foreach ([-1, 0, 2, 4, 8, 14, 15, 16] as $mode) {
+    $steps = [];
+    $twig = null;
+    $source = new \Twig\Source('{% for i in [1] %}{{ i }}{% endfor %}', 'index');
+    foreach (['construct', 'parse', 'parse again'] as $step) {
+        $deprecations = [];
+        set_error_handler(static function (int $type, string $message) use (&$deprecations) {
+            $deprecations[] = $message;
+
+            return true;
+        }, \E_USER_DEPRECATED);
+        $outcome = outcome(static function () use ($step, $mode, &$twig, $source) {
+            if ('construct' === $step) {
+                $twig = new Environment(new ArrayLoader([]), ['optimizations' => $mode]);
+
+                return 'ok';
+            }
+            $module = $twig->parse($twig->tokenize($source));
+            $for = $module->getNode('body')->getNode('0');
+
+            return 'with_loop: '.var_export($for->getAttribute('with_loop'), true);
+        });
+        restore_error_handler();
+        $steps[] = [$step, $outcome, $deprecations];
+    }
+    $out['T016'][] = [$mode, $steps];
+}
+
 // T048: the core extension keeps the default timezone of its first use
 $twig = new Environment(new ArrayLoader(['t' => '{{ "2020-01-01 00:00"|date("e") }}']));
 $first = $twig->render('t');
