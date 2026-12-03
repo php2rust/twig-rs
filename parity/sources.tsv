@@ -294,6 +294,7 @@ crates/php2rust-twig/src/runtime/string_loader.rs	twig/twig	src/Extension/String
 crates/php2rust-twig/src/runtime/string_loader.rs	twig/twig	src/Environment.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/src/runtime_loader.rs	twig/twig	src/RuntimeLoader/RuntimeLoaderInterface.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/src/runtime_loader.rs	twig/twig	src/RuntimeLoader/FactoryRuntimeLoader.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig/src/runtime_loader.rs	twig/twig	src/RuntimeLoader/ContainerRuntimeLoader.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/src/sandbox/mod.rs	twig/twig	src/Sandbox/SecurityPolicyInterface.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/src/sandbox/mod.rs	twig/twig	src/Sandbox/SourcePolicyInterface.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/src/sandbox/sandbox.rs	twig/twig	src/Sandbox/Sandbox.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
@@ -337,12 +338,14 @@ crates/php2rust-twig/tests/array_loader_test.rs	twig/twig	tests/Loader/ArrayTest
 crates/php2rust-twig/tests/block_token_parser_test.rs	twig/twig	tests/TokenParser/BlockTokenParserTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/callable_arguments_extractor_test.rs	twig/twig	tests/Util/CallableArgumentsExtractorTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/chain_loader_test.rs	twig/twig	tests/Loader/ChainTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig/tests/container_runtime_loader_test.rs	twig/twig	tests/ContainerRuntimeLoaderTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/correctness_test.rs	twig/twig	tests/NodeVisitor/CorrectnessTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/deprecated_callable_info_test.rs	twig/twig	tests/DeprecatedCallableInfoTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/deprecation_collector_test.rs	twig/twig	tests/Util/DeprecationCollectorTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/escape_test.rs	twig/twig	tests/Node/Expression/Filter/EscapeTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/escaper_runtime_test.rs	twig/twig	tests/Runtime/EscaperRuntimeTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/expression_parser_test.rs	twig/twig	tests/ExpressionParserTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig/tests/factory_runtime_loader_test.rs	twig/twig	tests/FactoryRuntimeLoaderTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/file_extension_escaping_strategy_test.rs	twig/twig	tests/FileExtensionEscapingStrategyTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/filesystem_loader_test.rs	twig/twig	tests/Loader/FilesystemTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/guard_token_parser_test.rs	twig/twig	tests/TokenParser/GuardTokenParserTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef

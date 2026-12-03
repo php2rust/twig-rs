@@ -229,7 +229,7 @@ src/Resources/escaper.php	-	19	pending
 src/Resources/string_loader.php	-	8	pending	
 src/Runtime/EscaperRuntime.php	EscaperRuntime	205	ported	crates/php2rust-twig/src/runtime/escaper.rs
 src/Runtime/SandboxBridgeRuntime.php	SandboxBridgeRuntime	14	ported	crates/php2rust-twig/src/extension/sandbox_bridge.rs crates/php2rust-twig/src/runtime/sandbox_bridge.rs
-src/RuntimeLoader/ContainerRuntimeLoader.php	ContainerRuntimeLoader	13	pending	
+src/RuntimeLoader/ContainerRuntimeLoader.php	ContainerRuntimeLoader	13	ported	crates/php2rust-twig/src/runtime_loader.rs
 src/RuntimeLoader/FactoryRuntimeLoader.php	FactoryRuntimeLoader	16	ported	crates/php2rust-twig/src/runtime_loader.rs
 src/RuntimeLoader/RuntimeLoaderInterface.php	RuntimeLoaderInterface	5	ported	crates/php2rust-twig/src/runtime_loader.rs
 src/Sandbox/Sandbox.php	Sandbox	48	ported	crates/php2rust-twig/src/sandbox/sandbox.rs

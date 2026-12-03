@@ -20,7 +20,7 @@ src/Attribute/FirstClassTwigCallableReady.php	reviewed_with_findings	PHP custom-
 src/Attribute/YieldReady.php	reviewed_with_findings	PHP yield-readiness marker; assess custom-node conversion boundary
 src/Extension/AttributeExtension.php	reviewed_with_findings	Reflection-based callable discovery and option validation need equivalent
 src/Extension/StagingExtension.php	reviewed_with_findings	Compare mutable registration ordering and duplicate errors with Rust registry
-src/RuntimeLoader/ContainerRuntimeLoader.php	reviewed_with_findings	PSR-container class lookup and lazy runtime loading not found
+src/RuntimeLoader/ContainerRuntimeLoader.php	reviewed	Ported (T032, PR #65) over php-fig--container-rs's ContainerInterface; the runtime is the Value the container gives
 src/Node/Expression/Binary/BinaryInterface.php	reviewed_with_findings	Compare binary constructor contract and custom-node extensibility
 src/Node/Expression/Unary/UnaryInterface.php	reviewed_with_findings	Compare unary constructor contract and custom-node extensibility
 src/Node/Expression/OperatorEscapeInterface.php	reviewed_with_findings	Rust enum and visitor analogue exist; compare implementers and custom nodes
