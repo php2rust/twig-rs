@@ -209,6 +209,26 @@
             "TypeError: Twig\\NodeTraverser::traverse(): Return value must be of type Twig\\Node\\Node, null returned"
         ]
     ],
+    "T054": {
+        "nodes": "Twig\\Node\\Nodes\n  nodes:\n    a: Twig\\Node\\TextNode\n         attributes:\n           data: 'z'\n    b: Twig\\Node\\TextNode\n         attributes:\n           data: 'y'",
+        "tags": [
+            [
+                "",
+                "ok",
+                "x"
+            ],
+            [
+                "0",
+                "ok",
+                "x"
+            ],
+            [
+                "a",
+                "LogicException: The tag of a node can only be set once.",
+                "a"
+            ]
+        ]
+    },
     "T048": [
         "UTC",
         "UTC",

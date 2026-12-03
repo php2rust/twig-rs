@@ -23,11 +23,12 @@ use twig::extension::sandbox_bridge::{
     RUNTIME_CLASS, SandboxBridgeExtension, SandboxBridgeRuntime,
 };
 use twig::loader::{CompiledArrayLoader, CompiledEntry};
+use twig::node::statement::text;
 use twig::node_visitor::NodeVisitor;
 use twig::runtime_loader::{FactoryRuntimeLoader, Runtime};
 use twig::sandbox::{Sandbox, SecurityPolicy};
 use twig::template::TemplateWrapper;
-use twig::{Autoescape, Environment, EnvironmentOptions, Error, Node, NodeClass, Source};
+use twig::{Attr, Autoescape, Environment, EnvironmentOptions, Error, Node, NodeClass, Source};
 use twig_integration::findings::{ENVIRONMENT_TEST_RUNTIME, EnvironmentTestRuntime, reset_calls};
 use twig_integration::findings_extension::FindingsExtension;
 
@@ -424,5 +425,64 @@ fn removing_the_root_fails_as_in_php() {
             case[1].as_str().expect("an outcome"),
             "priority {priority}"
         );
+    }
+}
+
+/// T054: a repeated key of the nodes keeps the last node at the first
+/// key's place, as a PHP array literal does; `setNodeTag()` refuses a
+/// second tag only after a truthy one (`''` and `'0'` are not). Recorded
+/// from PHP (`tests/data/findings.json`, "T054").
+#[test]
+fn node_arrays_and_tags_follow_php() {
+    let expected = &recorded()["T054"];
+    let nodes = Node::nodes(
+        vec![
+            ("a".into(), text(b"x", 1)),
+            ("b".into(), text(b"y", 1)),
+            ("a".into(), text(b"z", 1)),
+        ],
+        1,
+    );
+    assert_eq!(
+        String::from_utf8_lossy(&nodes.repr()),
+        expected["nodes"].as_str().expect("the nodes")
+    );
+    // attributes are a PHP array literal too
+    let node = Node::new(
+        NodeClass::Nodes,
+        Vec::new(),
+        vec![
+            ("x", Attr::Int(1)),
+            ("y", Attr::Int(2)),
+            ("x", Attr::Int(3)),
+        ],
+        1,
+    );
+    let attributes: Vec<(String, Option<Vec<u8>>)> = node
+        .attributes()
+        .into_iter()
+        .map(|(name, value)| (name, value.to_php_string()))
+        .collect();
+    assert_eq!(
+        attributes,
+        [
+            ("x".to_owned(), Some(b"3".to_vec())),
+            ("y".to_owned(), Some(b"2".to_vec()))
+        ]
+    );
+    for case in expected["tags"].as_array().expect("the tags") {
+        let first = case[0].as_str().expect("a first tag");
+        let node = Node::nodes(Vec::new(), 0);
+        node.set_tag(first).expect("a first tag");
+        let outcome = match node.set_tag("x") {
+            Ok(()) => "ok".to_owned(),
+            Err(e) => format!("{}: {}", e.class(), String::from_utf8_lossy(e.message())),
+        };
+        assert_eq!(
+            outcome,
+            case[1].as_str().expect("an outcome"),
+            "after {first:?}"
+        );
+        assert_eq!(node.tag().as_deref(), case[2].as_str(), "after {first:?}");
     }
 }

@@ -293,6 +293,19 @@ struct Data {
     parsed_by: Option<usize>,
 }
 
+/// The entries of a PHP array literal: a repeated key keeps its first
+/// place and its last value (T054).
+fn php_array<K: PartialEq, V>(entries: Vec<(K, V)>) -> Vec<(K, V)> {
+    let mut array: Vec<(K, V)> = Vec::with_capacity(entries.len());
+    for (key, value) in entries {
+        match array.iter_mut().find(|(k, _)| *k == key) {
+            Some(entry) => entry.1 = value,
+            None => array.push((key, value)),
+        }
+    }
+    array
+}
+
 /// A node handle. `clone()` shares the node; [`Node::deep_clone`] copies it.
 #[derive(Clone)]
 pub struct Node(Rc<RefCell<Data>>);
@@ -327,11 +340,13 @@ impl Node {
     ) -> Self {
         Self(Rc::new(RefCell::new(Data {
             class,
-            nodes,
-            attributes: attributes
-                .into_iter()
-                .map(|(k, v)| (k.to_owned(), v))
-                .collect(),
+            nodes: php_array(nodes),
+            attributes: php_array(
+                attributes
+                    .into_iter()
+                    .map(|(k, v)| (k.to_owned(), v))
+                    .collect(),
+            ),
             lineno,
             tag: None,
             documentation: None,
@@ -425,7 +440,12 @@ impl Node {
     /// `setNodeTag()`.
     pub fn set_tag(&self, tag: &str) -> Result<(), Error> {
         let mut data = self.0.borrow_mut();
-        if data.tag.as_deref().is_some_and(|t| !t.is_empty()) {
+        // `if ($this->tag)`: `''` and `'0'` are false (T054)
+        if data
+            .tag
+            .as_deref()
+            .is_some_and(|t| !t.is_empty() && t != "0")
+        {
             return Err(Error::logic("The tag of a node can only be set once."));
         }
         data.tag = Some(tag.to_owned());
