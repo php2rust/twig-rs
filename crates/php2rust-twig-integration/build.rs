@@ -229,7 +229,8 @@ enum Kind {
 /// Compiles the sets of `tests/data/<data>.json` into `<out>.rs`, as the
 /// static `<name>`. A legacy set is compiled with the extensions of
 /// tests/Extension/SandboxTest.php; it keeps its templates that do not
-/// compile, and compiles its `strings` as `createTemplate()` would.
+/// compile (as does a set with `keep_broken`), and compiles its
+/// `strings` as `createTemplate()` would.
 fn template_sets(data: &str, out: &str, name: &str, kind: Kind) {
     let data = format!("{}/tests/data/{data}.json", env!("CARGO_MANIFEST_DIR"));
     println!("cargo:rerun-if-changed={data}");
@@ -289,7 +290,9 @@ fn template_sets(data: &str, out: &str, name: &str, kind: Kind) {
                     })
                     .collect()
             });
-        match compiler::compile_set_with(&env, &templates, &strings, kind == Kind::LegacySandbox) {
+        let keep_failures =
+            kind == Kind::LegacySandbox || set["keep_broken"].as_bool().unwrap_or(false);
+        match compiler::compile_set_with(&env, &templates, &strings, keep_failures) {
             Ok(module) => {
                 let _ = writeln!(
                     modules,
