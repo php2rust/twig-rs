@@ -64,6 +64,7 @@ pub fn environment(set: &Json) -> Environment {
             Some(s) => Autoescape::Strategy(s.as_bytes().to_vec()),
         },
         strict_variables: set["strict_variables"].as_bool().unwrap_or(false),
+        debug: set["debug"].as_bool().unwrap_or(false),
         ..EnvironmentOptions::default()
     };
     let env = Environment::with_options(vec![Rc::new(FindingsExtension)], options)

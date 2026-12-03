@@ -116,6 +116,43 @@
         "macro_body_import_macro": {
             "index": "",
             "macros": ""
+        },
+        "template_without_output": {
+            "empty": "",
+            "for": "",
+            "if": ""
+        },
+        "template_null_coalesce_from": {
+            "index.twig": "bar",
+            "helper.twig": ""
+        },
+        "template_null_coalesce_undefined": {
+            "index.twig": "fallback",
+            "helper.twig": ""
+        },
+        "template_null_coalesce_twice": {
+            "index.twig": "a-b",
+            "helper.twig": ""
+        },
+        "template_for_test": {
+            "index.twig": "",
+            "parent.twig": ""
+        },
+        "template_parent_block_error": {
+            "parent": "Twig\\Error\\RuntimeError: Variable \"missing\" does not exist in \"parent\" at line 1.",
+            "child": "Twig\\Error\\RuntimeError: Variable \"missing\" does not exist in \"parent\" at line 1."
+        },
+        "template_parent_block_error_debug": {
+            "parent": "Twig\\Error\\RuntimeError: Variable \"missing\" does not exist in \"parent\" at line 1.",
+            "child": "Twig\\Error\\RuntimeError: Variable \"missing\" does not exist in \"parent\" at line 1."
+        },
+        "template_fixed_parent": {
+            "no_parent": "",
+            "constant_parent": "",
+            "dynamic_parent": "Twig\\Error\\RuntimeError: An exception has been thrown during the rendering of a template (\"Twig\\Template::load(): Argument #1 ($template) must be of type Twig\\TemplateWrapper|array|string, null given, called in /work/upstream/twig/twig/src/Environment.php(434) : eval()'d code on line 41\") in \"dynamic_parent\" at line 1."
+        },
+        "template_print": {
+            "index": "foo\n\nbar"
         }
     }
 }
