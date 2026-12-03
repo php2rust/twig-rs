@@ -172,14 +172,14 @@ tests/ExpressionParserTest.php	ExpressionParserTest::testUnknownFunction	ported	
 tests/ExpressionParserTest.php	ExpressionParserTest::testUnknownFunctionWithoutSuggestions	ported	crates/php2rust-twig/tests/expression_parser_test.rs::testUnknownFunctionWithoutSuggestions
 tests/ExpressionParserTest.php	ExpressionParserTest::testUnknownTest	ported	crates/php2rust-twig/tests/expression_parser_test.rs::testUnknownTest
 tests/ExpressionParserTest.php	ExpressionParserTest::testUnknownTestWithoutSuggestions	ported	crates/php2rust-twig/tests/expression_parser_test.rs::testUnknownTestWithoutSuggestions
-tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testFilter	pending	
-tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testFilterRequireOneArgument	pending	
-tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testFunction	pending	
-tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testLastModifiedWithClass	pending	
-tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testLastModifiedWithObject	pending	
-tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testMultipleRegistrations	pending	
-tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testTest	pending	
-tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testTestRequireOneArgument	pending	
+tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testFilter	ported	crates/php2rust-twig/tests/attribute_extension_test.rs::testFilter
+tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testFilterRequireOneArgument	ported	crates/php2rust-twig/tests/attribute_extension_test.rs::testFilterRequireOneArgument
+tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testFunction	ported	crates/php2rust-twig/tests/attribute_extension_test.rs::testFunction
+tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testLastModifiedWithClass	n/a: getLastModified() is the template cache freshness check, and the test requires a PHP file at run time; excluded with the cache by T031	
+tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testLastModifiedWithObject	n/a: getLastModified() is the template cache freshness check (filemtime of the class file), excluded with the cache by T031	
+tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testMultipleRegistrations	ported	crates/php2rust-twig/tests/attribute_extension_test.rs::testMultipleRegistrations
+tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testTest	ported	crates/php2rust-twig/tests/attribute_extension_test.rs::testTest
+tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testTestRequireOneArgument	ported	crates/php2rust-twig/tests/attribute_extension_test.rs::testTestRequireOneArgument
 tests/Extension/CoreTest.php	CoreTest::testArrayKeysFilter	ported	crates/php2rust-twig-integration/tests/core_test.rs::testArrayKeysFilter
 tests/Extension/CoreTest.php	CoreTest::testCompare	ported	crates/php2rust-twig-integration/tests/core_test.rs::testCompare
 tests/Extension/CoreTest.php	CoreTest::testCompareNAN	ported	crates/php2rust-twig-integration/tests/core_test.rs::testCompareNAN

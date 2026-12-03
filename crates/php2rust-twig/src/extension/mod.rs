@@ -9,6 +9,7 @@
 //!
 //! Upstream: twig/twig src/Extension/ExtensionInterface.php src/Extension/AbstractExtension.php src/ExtensionSet.php
 
+pub mod attribute;
 pub mod core;
 pub mod debug;
 pub mod escaper;
@@ -21,6 +22,7 @@ use std::collections::HashMap;
 use std::rc::Rc;
 
 use crate::callable::TwigCallable;
+use crate::error::Error;
 use crate::expression_parser::{ExpressionParser, ExpressionParsers};
 use crate::node_visitor::NodeVisitor;
 use crate::token_parser::TokenParser;
@@ -29,6 +31,13 @@ use crate::token_parser::TokenParser;
 pub trait Extension {
     /// The PHP class name (`Twig\Extension\CoreExtension`).
     fn name(&self) -> &str;
+
+    /// The error the getters of PHP's extension throw when it is
+    /// initialized (`AttributeExtension`'s `LogicException`); the
+    /// environment gives it when it is made.
+    fn check(&self) -> Result<(), Error> {
+        Ok(())
+    }
 
     fn token_parsers(&self) -> Vec<Rc<dyn TokenParser>> {
         Vec::new()
@@ -157,6 +166,8 @@ pub struct ExtensionSet {
     pub(crate) tests: CallableMap,
     token_parsers: Vec<(String, Rc<dyn TokenParser>)>,
     expression_parsers: ExpressionParsers,
+    /// The first error of [`Extension::check`].
+    init_error: Option<Error>,
 }
 
 impl ExtensionSet {
@@ -170,8 +181,14 @@ impl ExtensionSet {
             tests: CallableMap::default(),
             token_parsers: Vec::new(),
             expression_parsers: ExpressionParsers::default(),
+            init_error: None,
         };
         for extension in extensions {
+            if let Err(e) = extension.check()
+                && set.init_error.is_none()
+            {
+                set.init_error = Some(e);
+            }
             for filter in extension.filters() {
                 set.filters.add(filter);
             }
@@ -195,6 +212,12 @@ impl ExtensionSet {
         set
     }
 
+    /// The error an extension gave when it was initialized.
+    #[must_use]
+    pub const fn init_error(&self) -> Option<&Error> {
+        self.init_error.as_ref()
+    }
+
     /// `hasExtension()`, by class name.
     pub fn has_extension(&self, name: &str) -> bool {
         self.extensions.iter().any(|e| e.name() == name)
@@ -203,6 +226,29 @@ impl ExtensionSet {
     /// `getExtension($class)`, when there is one.
     pub fn extension(&self, name: &str) -> Option<Rc<dyn Extension>> {
         self.extensions.iter().find(|e| e.name() == name).cloned()
+    }
+
+    /// `getExtension($class)`: the extension registered under this class
+    /// (a leading `\` is ignored), else upstream's `RuntimeError`.
+    ///
+    /// # Errors
+    ///
+    /// When no extension has this class.
+    pub fn get_extension(&self, class: &str) -> Result<Rc<dyn Extension>, Error> {
+        let class = class.trim_start_matches('\\');
+        self.extension(class).ok_or_else(|| {
+            Error::runtime(
+                format!("The \"{class}\" extension is not enabled."),
+                -1,
+                None,
+            )
+        })
+    }
+
+    /// `getExtensions()`.
+    #[must_use]
+    pub fn extensions(&self) -> &[Rc<dyn Extension>] {
+        &self.extensions
     }
 
     /// `getExtension(SandboxExtension::class)`, when there is one.
