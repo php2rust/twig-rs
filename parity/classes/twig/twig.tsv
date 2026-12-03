@@ -281,6 +281,6 @@ src/TwigMacro.php	TwigMacro	111	ported	crates/php2rust-twig/src/twig_macro.rs
 src/TwigTest.php	TwigTest	37	ported	crates/php2rust-twig/src/callable.rs
 src/Util/CallableArgumentsExtractor.php	CallableArgumentsExtractor	157	ported	crates/php2rust-twig/src/util/callable_arguments.rs
 src/Util/CallableParameters.php	CallableParameters	88	ported	crates/php2rust-twig/src/util/callable_parameters.rs
-src/Util/DeprecationCollector.php	DeprecationCollector	38	pending	
+src/Util/DeprecationCollector.php	DeprecationCollector	38	ported	crates/php2rust-twig/src/util/deprecation_collector.rs
 src/Util/ReflectionCallable.php	ReflectionCallable	86	ported	crates/php2rust-twig/src/util/callable_arguments.rs
-src/Util/TemplateDirIterator.php	TemplateDirIterator	14	pending	
+src/Util/TemplateDirIterator.php	TemplateDirIterator	14	ported	crates/php2rust-twig/src/util/deprecation_collector.rs
