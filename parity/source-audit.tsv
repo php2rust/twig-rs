@@ -6,7 +6,7 @@ src/Cache/FilesystemCache.php	n/a	T031 (DECISIONS.md): excluded. Filesystem cach
 src/Cache/ReadOnlyFilesystemCache.php	n/a	T031 (DECISIONS.md): excluded. Read-only filesystem cache contract unported; see AUDIT.md
 src/Cache/NullCache.php	n/a	T031 (DECISIONS.md): excluded. Null cache public contract unported; see AUDIT.md
 src/Loader/ChainLoader.php	reviewed	Ported (T031, PR #62): loader order, exists cache, error lists; loaders are collected when the chain is made
-src/Loader/FilesystemLoader.php	reviewed_with_findings	Filesystem loader and path behavior need build-time or runtime equivalent; see AUDIT.md
+src/Loader/FilesystemLoader.php	reviewed	Ported (T031, PR #63): name rules, namespaces, path order, caches and messages, over a FileSystem trait (disk by default); compiled templates resolved by these rules come next
 src/ExpressionParser.php	n/a	T037 (DECISIONS.md): excluded. Legacy parser facade and deprecations distinct from modern parser machinery
 src/OperatorPrecedenceChange.php	n/a	T037 (DECISIONS.md): excluded. Legacy constructor deprecation missing despite related precedence data
 src/Node/NameDeprecation.php	reviewed_with_findings	Node module explicitly does not track deprecated names

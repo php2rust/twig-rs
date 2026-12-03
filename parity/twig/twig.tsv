@@ -435,19 +435,19 @@ tests/Loader/ChainTest.php	ChainTest::testAddLoader	ported	crates/php2rust-twig/
 tests/Loader/ChainTest.php	ChainTest::testExists	ported	crates/php2rust-twig/tests/chain_loader_test.rs::testExists
 tests/Loader/ChainTest.php	ChainTest::testGetCacheKey	ported	crates/php2rust-twig/tests/chain_loader_test.rs::testGetCacheKey
 tests/Loader/ChainTest.php	ChainTest::testGetCacheKeyWhenTemplateDoesNotExist	ported	crates/php2rust-twig/tests/chain_loader_test.rs::testGetCacheKeyWhenTemplateDoesNotExist
-tests/Loader/ChainTest.php	ChainTest::testGetSourceContext	pending	
+tests/Loader/ChainTest.php	ChainTest::testGetSourceContext	ported	crates/php2rust-twig/tests/chain_loader_test.rs::testGetSourceContext
 tests/Loader/ChainTest.php	ChainTest::testGetSourceContextWhenTemplateDoesNotExist	ported	crates/php2rust-twig/tests/chain_loader_test.rs::testGetSourceContextWhenTemplateDoesNotExist
 tests/Loader/FilesystemTest.php	FilesystemTest::testArrayInheritance	pending	
-tests/Loader/FilesystemTest.php	FilesystemTest::testEmptyConstructor	pending	
-tests/Loader/FilesystemTest.php	FilesystemTest::testFindTemplateExceptionNamespace	pending	
-tests/Loader/FilesystemTest.php	FilesystemTest::testFindTemplateWithCache	pending	
-tests/Loader/FilesystemTest.php	FilesystemTest::testGetNamespaces	pending	
-tests/Loader/FilesystemTest.php	FilesystemTest::testGetSourceContext	pending	
+tests/Loader/FilesystemTest.php	FilesystemTest::testEmptyConstructor	ported	crates/php2rust-twig/tests/filesystem_loader_test.rs::testEmptyConstructor
+tests/Loader/FilesystemTest.php	FilesystemTest::testFindTemplateExceptionNamespace	ported	crates/php2rust-twig/tests/filesystem_loader_test.rs::testFindTemplateExceptionNamespace
+tests/Loader/FilesystemTest.php	FilesystemTest::testFindTemplateWithCache	ported	crates/php2rust-twig/tests/filesystem_loader_test.rs::testFindTemplateWithCache
+tests/Loader/FilesystemTest.php	FilesystemTest::testGetNamespaces	ported	crates/php2rust-twig/tests/filesystem_loader_test.rs::testGetNamespaces
+tests/Loader/FilesystemTest.php	FilesystemTest::testGetSourceContext	ported	crates/php2rust-twig/tests/filesystem_loader_test.rs::testGetSourceContext
 tests/Loader/FilesystemTest.php	FilesystemTest::testLoadTemplateAndRenderBlockWithCache	pending	
-tests/Loader/FilesystemTest.php	FilesystemTest::testLoadTemplateFromPhar	pending	
-tests/Loader/FilesystemTest.php	FilesystemTest::testPaths	pending	
-tests/Loader/FilesystemTest.php	FilesystemTest::testSecurity	pending	
-tests/Loader/FilesystemTest.php	FilesystemTest::testTemplateExistsAlwaysReturnsBool	pending	
+tests/Loader/FilesystemTest.php	FilesystemTest::testLoadTemplateFromPhar	n/a: Needs PHP's phar:// stream wrapper and a binary .phar fixture; a phar:// path is absolute (isAbsolutePath) and is not a directory here, so addPath() gives upstream's LoaderError	
+tests/Loader/FilesystemTest.php	FilesystemTest::testPaths	ported	crates/php2rust-twig/tests/filesystem_loader_test.rs::testPaths
+tests/Loader/FilesystemTest.php	FilesystemTest::testSecurity	ported	crates/php2rust-twig/tests/filesystem_loader_test.rs::testSecurity
+tests/Loader/FilesystemTest.php	FilesystemTest::testTemplateExistsAlwaysReturnsBool	ported	crates/php2rust-twig/tests/filesystem_loader_test.rs::testTemplateExistsAlwaysReturnsBool
 tests/Node/AutoEscapeTest.php	AutoEscapeTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/auto_escape_test.rs::testCompile
 tests/Node/AutoEscapeTest.php	AutoEscapeTest::testConstructor	ported	crates/php2rust-twig-integration/tests/node_compile/auto_escape_test.rs::testConstructor
 tests/Node/BlockReferenceTest.php	BlockReferenceTest::testCompile	ported	crates/php2rust-twig-integration/tests/node_compile/block_reference_test.rs::testCompile

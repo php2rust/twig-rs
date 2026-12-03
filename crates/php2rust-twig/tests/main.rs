@@ -23,6 +23,7 @@ mod escape_test;
 mod escaper_runtime_test;
 mod expression_parser_test;
 mod file_extension_escaping_strategy_test;
+mod filesystem_loader_test;
 mod guard_token_parser_test;
 mod lexer_test;
 mod lexer_vectors;

@@ -64,7 +64,7 @@ src/FileExtensionEscapingStrategy.php	FileExtensionEscapingStrategy	25	ported	cr
 src/Lexer.php	Lexer	528	ported	crates/php2rust-twig/src/lexer.rs
 src/Loader/ArrayLoader.php	ArrayLoader	39	ported	crates/php2rust-twig/src/loader/array_loader.rs crates/php2rust-twig/src/loader/mod.rs
 src/Loader/ChainLoader.php	ChainLoader	84	ported	crates/php2rust-twig/src/loader/chain_loader.rs
-src/Loader/FilesystemLoader.php	FilesystemLoader	185	pending	
+src/Loader/FilesystemLoader.php	FilesystemLoader	185	ported	crates/php2rust-twig/src/loader/filesystem_loader.rs
 src/Loader/LoaderInterface.php	LoaderInterface	10	ported	crates/php2rust-twig/src/loader/mod.rs
 src/MacroNamespace.php	MacroNamespace	90	ported	crates/php2rust-twig/src/macro_namespace.rs
 src/Markup.php	Markup	29	ported	crates/php2rust-twig/src/markup.rs

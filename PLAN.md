@@ -151,7 +151,7 @@ Implement what Phase 3 decided for T031, T032 and T034 (`DECISIONS.md`),
 with their 25 loader, 8 attribute-extension, 4 runtime-loader and 16
 profiler tests. The 25 cache tests are `n/a` (T031).
 
-Progress: PR #62 ports `LoaderInterface`, `ArrayLoader` and `ChainLoader` with 13 tests.
+Progress: PR #62 ports `LoaderInterface`, `ArrayLoader` and `ChainLoader` with 13 tests. PR #63 ports `FilesystemLoader` (9 tests, 1 n/a).
 
 ### Phase 7: extra packages
 
