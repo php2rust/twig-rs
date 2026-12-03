@@ -97,7 +97,7 @@ impl MacroNamespace {
         line: i64,
         source: &Source,
     ) -> Result<Value, Error> {
-        if let Some(found) = self.get_declared(name) {
+        if let Some(found) = self.get_declared(env, name)? {
             return found.call_legacy(&self.template, env, arguments, source, line);
         }
         if let Some((template, found)) = self.resolve(env, name, context)? {
@@ -155,14 +155,20 @@ impl MacroNamespace {
         }
     }
 
-    fn get_declared(&self, name: &[u8]) -> Option<&TwigMacro> {
+    /// `getDeclared($name)`: the macro, after the template's sandbox
+    /// check against the current policy.
+    fn get_declared(&self, env: &Environment, name: &[u8]) -> Result<Option<&TwigMacro>, Error> {
         if let Some(m) = self.macros.iter().find(|m| m.name() == name) {
-            return Some(m);
+            self.template.ensure_security_checked(env)?;
+            return Ok(Some(m));
         }
-        let m = self
+        let Some(m) = self
             .macros
             .iter()
-            .find(|m| m.name().eq_ignore_ascii_case(name))?;
+            .find(|m| m.name().eq_ignore_ascii_case(name))
+        else {
+            return Ok(None);
+        };
         trigger_deprecation(
             b"twig/twig",
             b"3.29",
@@ -174,7 +180,8 @@ impl MacroNamespace {
             )
             .as_bytes(),
         );
-        Some(m)
+        self.template.ensure_security_checked(env)?;
+        Ok(Some(m))
     }
 
     fn resolve(
@@ -186,7 +193,7 @@ impl MacroNamespace {
         let mut namespace: Option<Rc<Self>> = None;
         loop {
             let current = namespace.as_deref().unwrap_or(self);
-            if let Some(m) = current.get_declared(name) {
+            if let Some(m) = current.get_declared(env, name)? {
                 return Ok(Some((Rc::clone(&current.template), m.clone())));
             }
             match current.parent(env, context)? {

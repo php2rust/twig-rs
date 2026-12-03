@@ -6,6 +6,7 @@
 #   scripts/record.sh twig-parser              crates/php2rust-twig/tests/data/parser.json, parser_visitors.json and parser_sandbox.json (parser trees without and with the node visitors, and with the sandbox visitor)
 #   scripts/record.sh twig-integration         crates/php2rust-twig-integration/tests/data/integration.json (the integration fixtures run by real Twig)
 #   scripts/record.sh twig-callable-parameters crates/php2rust-twig/tests/data/callable_parameters.json (the sandbox's view of the core callables' parameters)
+#   scripts/record.sh twig-findings            crates/php2rust-twig-integration/tests/data/findings.json (Twig's behavior in the scenarios of the PLAN.md findings)
 #   scripts/record.sh all
 #
 # Run scripts/fetch-upstream.sh first: the recorders load twig/twig and
@@ -48,12 +49,14 @@ twig_parser() {
 }
 twig_integration() { record "$integration/integration.json" twig_integration.php; }
 twig_callable_parameters() { record "$twig/callable_parameters.json" twig_callable_parameters.php; }
+twig_findings() { record "$integration/findings.json" twig_findings.php; }
 
 case "${1:-}" in
     twig-lexer) twig_lexer ;;
     twig-parser) twig_parser ;;
     twig-integration) twig_integration ;;
     twig-callable-parameters) twig_callable_parameters ;;
-    all) twig_lexer; twig_parser; twig_integration; twig_callable_parameters ;;
-    *) echo "usage: scripts/record.sh twig-lexer|twig-parser|twig-integration|twig-callable-parameters|all" >&2; exit 2 ;;
+    twig-findings) twig_findings ;;
+    all) twig_lexer; twig_parser; twig_integration; twig_callable_parameters; twig_findings ;;
+    *) echo "usage: scripts/record.sh twig-lexer|twig-parser|twig-integration|twig-callable-parameters|twig-findings|all" >&2; exit 2 ;;
 esac

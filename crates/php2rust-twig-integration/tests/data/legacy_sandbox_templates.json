@@ -481,5 +481,13 @@
   "templates": {
    "index": "{{ (1..2)[0] }}"
   }
+ },
+ {
+  "name": "imported_macro_policy",
+  "templates": {
+   "theme": "{% extends \"layout\" %}{% import \"macros\" as macros %}{% block field %}{{ macros.label(value) }}{% endblock %}",
+   "layout": "{{ block(\"field\") }}",
+   "macros": "{% macro label(value) %}{{ value|upper }}{% endmacro %}"
+  }
  }
 ]

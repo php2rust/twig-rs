@@ -1,0 +1,7 @@
+{
+    "T001": [
+        "VALUE",
+        "VALUE",
+        "Twig\\Sandbox\\SecurityNotAllowedFilterError: Filter \"upper\" is not allowed in \"macros\" at line 1."
+    ]
+}
