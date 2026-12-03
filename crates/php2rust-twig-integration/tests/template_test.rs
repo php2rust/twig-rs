@@ -15,7 +15,7 @@
 use std::rc::Rc;
 
 use php_value::object::StdClass;
-use php_value::{PhpArray, Value};
+use php_value::{PhpArray, Thrown, Value, error_handler};
 use twig::template::{BlockRef, Blocks, Template};
 use twig::{Environment, Error, ErrorKind};
 
@@ -181,40 +181,50 @@ fn testHasFixedParentOnlyReportsLineagesThatCanNoLongerMove() {
 }
 
 /// `provideNonStringPrintValues`: the error is reported at the print,
-/// with the conversion error as its previous error. Only the
-/// `non-Stringable object` data set: the `array` one needs PHP's
-/// "Array to string conversion" warning, which PHPUnit's error handler
-/// turns into an exception, and Rust has no warnings (T060, PLAN.md).
+/// with the conversion error as its previous error. PHPUnit's error
+/// handler turns PHP's "Array to string conversion" warning into an
+/// exception; `error_handler::with_handler` does the same here.
 #[test]
 fn testPrintingANonStringReportsTheErrorAtThePrintLocation() {
-    let (case, value, expected_message) = (
-        "non-Stringable object",
-        StdClass::object(PhpArray::new()),
-        "Object of class stdClass could not be converted to string",
-    );
-    let twig = env("template_print");
-    let mut context = PhpArray::new();
-    context.insert("value", value);
+    for (case, value, expected_message) in [
+        (
+            "array",
+            Value::Array(PhpArray::new()),
+            "Array to string conversion",
+        ),
+        (
+            "non-Stringable object",
+            StdClass::object(PhpArray::new()),
+            "Object of class stdClass could not be converted to string",
+        ),
+    ] {
+        let twig = env("template_print");
+        let mut context = PhpArray::new();
+        context.insert("value", value);
 
-    let error = twig
-        .render(b"index", context)
+        let error = error_handler::with_handler(
+            error_handler::E_ALL,
+            |e| Err(Thrown::new("ErrorException", e.message.clone(), 0)),
+            || twig.render(b"index", context),
+        )
         .expect_err("Printing a non-string value should fail.");
-    assert_eq!(error.kind(), ErrorKind::Runtime, "{case}: {error}");
-    assert_eq!(
-        error
-            .source_context()
-            .map(|s| s.name().to_owned())
-            .as_deref(),
-        Some("index"),
-        "{case}"
-    );
-    assert_eq!(error.template_line(), 2, "{case}");
-    assert_eq!(
-        error
-            .previous()
-            .map(|p| String::from_utf8_lossy(p.message()).into_owned())
-            .as_deref(),
-        Some(expected_message),
-        "{case}"
-    );
+        assert_eq!(error.kind(), ErrorKind::Runtime, "{case}: {error}");
+        assert_eq!(
+            error
+                .source_context()
+                .map(|s| s.name().to_owned())
+                .as_deref(),
+            Some("index"),
+            "{case}"
+        );
+        assert_eq!(error.template_line(), 2, "{case}");
+        assert_eq!(
+            error
+                .previous()
+                .map(|p| String::from_utf8_lossy(p.message()).into_owned())
+                .as_deref(),
+            Some(expected_message),
+            "{case}"
+        );
+    }
 }
