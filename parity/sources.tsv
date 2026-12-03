@@ -201,8 +201,10 @@ crates/php2rust-twig/src/extension/sandbox_bridge.rs	twig/twig	src/Runtime/Sandb
 crates/php2rust-twig/src/extension/string_loader.rs	twig/twig	src/Extension/StringLoaderExtension.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/src/file_extension_escaping_strategy.rs	twig/twig	src/FileExtensionEscapingStrategy.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/src/lexer.rs	twig/twig	src/Lexer.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
-crates/php2rust-twig/src/loader.rs	twig/twig	src/Loader/LoaderInterface.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
-crates/php2rust-twig/src/loader.rs	twig/twig	src/Loader/ArrayLoader.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig/src/loader/array_loader.rs	twig/twig	src/Loader/ArrayLoader.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig/src/loader/chain_loader.rs	twig/twig	src/Loader/ChainLoader.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig/src/loader/mod.rs	twig/twig	src/Loader/LoaderInterface.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig/src/loader/mod.rs	twig/twig	src/Loader/ArrayLoader.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/src/macro_namespace.rs	twig/twig	src/MacroNamespace.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/src/markup.rs	twig/twig	src/Markup.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/src/node/expression.rs	twig/twig	src/Node/Expression/AbstractExpression.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
@@ -328,8 +330,10 @@ crates/php2rust-twig/src/util/callable_arguments.rs	twig/twig	src/Util/Reflectio
 crates/php2rust-twig/src/util/callable_parameters.rs	twig/twig	src/Util/CallableParameters.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/src/util/deprecation_collector.rs	twig/twig	src/Util/DeprecationCollector.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/src/util/deprecation_collector.rs	twig/twig	src/Util/TemplateDirIterator.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig/tests/array_loader_test.rs	twig/twig	tests/Loader/ArrayTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/block_token_parser_test.rs	twig/twig	tests/TokenParser/BlockTokenParserTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/callable_arguments_extractor_test.rs	twig/twig	tests/Util/CallableArgumentsExtractorTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig/tests/chain_loader_test.rs	twig/twig	tests/Loader/ChainTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/correctness_test.rs	twig/twig	tests/NodeVisitor/CorrectnessTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/deprecated_callable_info_test.rs	twig/twig	tests/DeprecatedCallableInfoTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/deprecation_collector_test.rs	twig/twig	tests/Util/DeprecationCollectorTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef

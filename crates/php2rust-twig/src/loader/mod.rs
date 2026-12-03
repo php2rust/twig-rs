@@ -1,12 +1,44 @@
-//! Where compiled templates come from: the runtime counterpart of
-//! Twig\Loader\LoaderInterface.php, giving compiled templates instead of
-//! sources (templates are compiled to Rust ahead of time).
+//! Where templates come from.
+//!
+//! [`Loader`] is `LoaderInterface`: it gives template sources, as the
+//! build step that compiles templates reads them ([`ArrayLoader`],
+//! [`ChainLoader`]). [`TemplateLoader`] is its runtime counterpart, giving
+//! compiled templates instead of sources (templates are compiled to Rust
+//! ahead of time).
 //!
 //! Upstream: twig/twig src/Loader/LoaderInterface.php src/Loader/ArrayLoader.php
 
 use crate::error::Error;
 use crate::source::Source;
 use crate::template::CompiledTemplate;
+
+mod array_loader;
+mod chain_loader;
+
+pub use array_loader::ArrayLoader;
+pub use chain_loader::ChainLoader;
+
+/// `LoaderInterface`: the sources of templates by name.
+pub trait Loader {
+    /// The PHP class (`$loader::class`), which `ChainLoader` puts in its
+    /// error messages.
+    fn class(&self) -> &str;
+
+    /// `getSourceContext($name)`: the source of a template, or a
+    /// `LoaderError` when it is not defined.
+    fn get_source_context(&self, name: &[u8]) -> Result<Source, Error>;
+
+    /// `getCacheKey($name)`: the key that tells this template's compiled
+    /// form apart, or a `LoaderError`.
+    fn get_cache_key(&self, name: &[u8]) -> Result<Vec<u8>, Error>;
+
+    /// `isFresh($name, $time)`: whether the template has not changed since
+    /// `time` (a Unix timestamp), or a `LoaderError`.
+    fn is_fresh(&self, name: &[u8], time: i64) -> Result<bool, Error>;
+
+    /// `exists($name)`.
+    fn exists(&self, name: &[u8]) -> bool;
+}
 
 /// The compiled templates an environment can load.
 pub trait TemplateLoader {
@@ -43,7 +75,7 @@ pub type CompiledEntry = (
     &'static [u8],
 );
 
-fn not_defined(name: &[u8]) -> Error {
+pub(crate) fn not_defined(name: &[u8]) -> Error {
     Error::loader(
         format!(
             "Template \"{}\" is not defined.",

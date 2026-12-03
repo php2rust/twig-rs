@@ -423,20 +423,20 @@ tests/LexerTest.php	LexerTest::testUnclosedBracketInExpression	ported	crates/php
 tests/LexerTest.php	LexerTest::testUnexpectedBracketInExpression	ported	crates/php2rust-twig/tests/lexer_test.rs::testUnexpectedBracketInExpression
 tests/LexerTest.php	LexerTest::testUnterminatedBlock	ported	crates/php2rust-twig/tests/lexer_test.rs::testUnterminatedBlock
 tests/LexerTest.php	LexerTest::testUnterminatedVariable	ported	crates/php2rust-twig/tests/lexer_test.rs::testUnterminatedVariable
-tests/Loader/ArrayTest.php	ArrayTest::testGetCacheKey	pending	
-tests/Loader/ArrayTest.php	ArrayTest::testGetCacheKeyIsProtectedFromEdgeCollisions	pending	
-tests/Loader/ArrayTest.php	ArrayTest::testGetCacheKeyWhenTemplateDoesNotExist	pending	
-tests/Loader/ArrayTest.php	ArrayTest::testGetCacheKeyWhenTemplateHasDuplicateContent	pending	
-tests/Loader/ArrayTest.php	ArrayTest::testGetSourceContextWhenTemplateDoesNotExist	pending	
-tests/Loader/ArrayTest.php	ArrayTest::testIsFresh	pending	
-tests/Loader/ArrayTest.php	ArrayTest::testIsFreshWhenTemplateDoesNotExist	pending	
-tests/Loader/ArrayTest.php	ArrayTest::testSetTemplate	pending	
-tests/Loader/ChainTest.php	ChainTest::testAddLoader	pending	
-tests/Loader/ChainTest.php	ChainTest::testExists	pending	
-tests/Loader/ChainTest.php	ChainTest::testGetCacheKey	pending	
-tests/Loader/ChainTest.php	ChainTest::testGetCacheKeyWhenTemplateDoesNotExist	pending	
+tests/Loader/ArrayTest.php	ArrayTest::testGetCacheKey	ported	crates/php2rust-twig/tests/array_loader_test.rs::testGetCacheKey
+tests/Loader/ArrayTest.php	ArrayTest::testGetCacheKeyIsProtectedFromEdgeCollisions	ported	crates/php2rust-twig/tests/array_loader_test.rs::testGetCacheKeyIsProtectedFromEdgeCollisions
+tests/Loader/ArrayTest.php	ArrayTest::testGetCacheKeyWhenTemplateDoesNotExist	ported	crates/php2rust-twig/tests/array_loader_test.rs::testGetCacheKeyWhenTemplateDoesNotExist
+tests/Loader/ArrayTest.php	ArrayTest::testGetCacheKeyWhenTemplateHasDuplicateContent	ported	crates/php2rust-twig/tests/array_loader_test.rs::testGetCacheKeyWhenTemplateHasDuplicateContent
+tests/Loader/ArrayTest.php	ArrayTest::testGetSourceContextWhenTemplateDoesNotExist	ported	crates/php2rust-twig/tests/array_loader_test.rs::testGetSourceContextWhenTemplateDoesNotExist
+tests/Loader/ArrayTest.php	ArrayTest::testIsFresh	ported	crates/php2rust-twig/tests/array_loader_test.rs::testIsFresh
+tests/Loader/ArrayTest.php	ArrayTest::testIsFreshWhenTemplateDoesNotExist	ported	crates/php2rust-twig/tests/array_loader_test.rs::testIsFreshWhenTemplateDoesNotExist
+tests/Loader/ArrayTest.php	ArrayTest::testSetTemplate	ported	crates/php2rust-twig/tests/array_loader_test.rs::testSetTemplate
+tests/Loader/ChainTest.php	ChainTest::testAddLoader	ported	crates/php2rust-twig/tests/chain_loader_test.rs::testAddLoader
+tests/Loader/ChainTest.php	ChainTest::testExists	ported	crates/php2rust-twig/tests/chain_loader_test.rs::testExists
+tests/Loader/ChainTest.php	ChainTest::testGetCacheKey	ported	crates/php2rust-twig/tests/chain_loader_test.rs::testGetCacheKey
+tests/Loader/ChainTest.php	ChainTest::testGetCacheKeyWhenTemplateDoesNotExist	ported	crates/php2rust-twig/tests/chain_loader_test.rs::testGetCacheKeyWhenTemplateDoesNotExist
 tests/Loader/ChainTest.php	ChainTest::testGetSourceContext	pending	
-tests/Loader/ChainTest.php	ChainTest::testGetSourceContextWhenTemplateDoesNotExist	pending	
+tests/Loader/ChainTest.php	ChainTest::testGetSourceContextWhenTemplateDoesNotExist	ported	crates/php2rust-twig/tests/chain_loader_test.rs::testGetSourceContextWhenTemplateDoesNotExist
 tests/Loader/FilesystemTest.php	FilesystemTest::testArrayInheritance	pending	
 tests/Loader/FilesystemTest.php	FilesystemTest::testEmptyConstructor	pending	
 tests/Loader/FilesystemTest.php	FilesystemTest::testFindTemplateExceptionNamespace	pending	
