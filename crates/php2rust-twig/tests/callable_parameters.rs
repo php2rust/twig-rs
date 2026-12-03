@@ -6,15 +6,24 @@
 //!
 //! Upstream: none
 
+use std::rc::Rc;
+
 use serde_json::Value as Json;
 use twig::Environment;
+use twig::extension::debug::DebugExtension;
+use twig::extension::string_loader::StringLoaderExtension;
 use twig::util::callable_parameters;
 
 #[test]
 fn core_parameters_match_php() {
     let data: Vec<Json> = serde_json::from_str(include_str!("data/callable_parameters.json"))
         .expect("callable_parameters.json");
-    let env = Environment::new(Vec::new());
+    // The recorder's environment: core, escaper, debug, string loader
+    // (and sandbox, which has no callables).
+    let env = Environment::new(vec![
+        Rc::new(DebugExtension::new(false)),
+        Rc::new(StringLoaderExtension),
+    ]);
     let mut checked = 0;
     let mut failures = Vec::new();
     for row in &data {
@@ -24,13 +33,8 @@ fn core_parameters_match_php() {
             "function" => env.function(name.as_bytes()),
             _ => env.test(name.as_bytes()),
         };
-        // The debug and string loader extensions are not in a plain
-        // environment.
         let Some(callable) = callable else {
-            assert!(
-                ["dump", "template_from_string"].contains(&name),
-                "{name} is missing"
-            );
+            failures.push(format!("{} {name} is missing", row["type"]));
             continue;
         };
         checked += 1;
@@ -52,11 +56,6 @@ fn core_parameters_match_php() {
                 })
                 .collect()
         });
-        // convert_encoding has no Rust implementation yet; the sandbox
-        // then checks all its arguments, as PHP does for its untyped ones.
-        if name == "convert_encoding" && got.is_none() {
-            continue;
-        }
         if got != want {
             failures.push(format!(
                 "{} {name}:\n  got  {got:?}\n  want {want:?}",
