@@ -34,7 +34,9 @@ fn compile(env: &Environment, node: &Node) -> String {
 
 /// The Rust path of the escaper runtime's `escape()`.
 fn escaper_path() -> &'static str {
-    core_callable(ESCAPER).expect("the escaper is a core callable").0
+    core_callable(ESCAPER)
+        .expect("the escaper is a core callable")
+        .0
 }
 
 /// The filter's own callable: a Rust function with the escaper's

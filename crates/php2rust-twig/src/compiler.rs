@@ -2153,7 +2153,11 @@ impl<'a> Compiler<'a> {
             let arguments = node.get_node("arguments")?;
             arguments.set_node("checkDefined", constant(true, node.line()))?;
         }
-        let (path, params) = if node.is(NodeClass::EscapeFilter) {
+        // `EscapeFilter::compileCallable()`: the template's escaper once the
+        // escaper node visitor flagged the node, else the filter's callable.
+        let (path, params) = if node.is(NodeClass::EscapeFilter)
+            && matches!(node.attr("template_escaper"), Some(Attr::Bool(true)))
+        {
             core_callable("Twig\\Runtime\\EscaperRuntime::escape")
                 .map(|(p, params)| (p.to_owned(), params))
                 .ok_or_else(|| Error::logic("The escaper is known."))?
