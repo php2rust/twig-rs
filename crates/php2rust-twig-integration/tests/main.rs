@@ -11,6 +11,7 @@
     reason = "test code; a panic is a test failure"
 )]
 
+mod block_chain_test;
 mod findings_test;
 mod integration;
 mod legacy_sandbox_test;

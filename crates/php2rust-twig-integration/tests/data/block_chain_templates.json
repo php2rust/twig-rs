@@ -1,0 +1,257 @@
+[
+ {
+  "name": "lineages",
+  "templates": {
+   "theme1": "{% extends \"parent1\" %}{% block first %}theme1{% endblock %}",
+   "parent1": "{% block shared %}parent1{% endblock %}{% block parent1 %}parent1{% endblock %}",
+   "theme2": "{% extends \"parent2\" %}{% block shared %}theme2{% endblock %}{% block second %}theme2{% endblock %}",
+   "parent2": "{% block parent2 %}parent2{% endblock %}"
+  }
+ },
+ {
+  "name": "nested_parent",
+  "templates": {
+   "theme": "{% extends parent %}{% block field %}theme/{{ parent() }}/{{ block(\"suffix\") }}{% endblock %}",
+   "parent1": "{% block field %}parent1{% endblock %}",
+   "parent2": "{% block field %}parent2{% endblock %}",
+   "suffix": "{% block suffix %}suffix{% endblock %}"
+  }
+ },
+ {
+  "name": "explicit",
+  "templates": {
+   "theme": "{% block field %}{{ block(\"suffix\", \"explicit\") }}{% endblock %}",
+   "chain": "{% block suffix %}chain{% endblock %}",
+   "explicit": "{% block suffix %}explicit{% endblock %}"
+  }
+ },
+ {
+  "name": "dynamic_parent",
+  "templates": {
+   "theme": "{% extends parent %}{% block field %}{{ parent() }}{% endblock %}",
+   "parent1": "{% block field %}one{% endblock %}",
+   "parent2": "{% block field %}two{% endblock %}"
+  }
+ },
+ {
+  "name": "introspection",
+  "templates": {
+   "theme": "{% extends parent %}{% block field %}{{ parent() }}{% endblock %}",
+   "parent1": "{% block field %}one{% endblock %}{% block only1 %}{% endblock %}",
+   "parent2": "{% block field %}two{% endblock %}{% block only2 %}{% endblock %}"
+  }
+ },
+ {
+  "name": "globals_layout",
+  "templates": {
+   "theme": "{% extends layout %}{% block field %}{{ parent() }}{% endblock %}",
+   "parent": "{% block field %}parent{% endblock %}"
+  }
+ },
+ {
+  "name": "trait_aliases",
+  "templates": {
+   "base_trait": "{% block field %}base{% endblock %}",
+   "trait": "{% use \"base_trait\" %}{% block field %}trait/{{ parent() }}{% endblock %}",
+   "theme": "{% use \"trait\" with field as aliased %}"
+  }
+ },
+ {
+  "name": "add_globals",
+  "templates": {
+   "theme": "{% block field %}{{ local }}:{{ global|default(\"none\") }}{% endblock %}"
+  }
+ },
+ {
+  "name": "chained_position",
+  "templates": {
+   "override": "{% block field %}override{% endblock %}",
+   "base": "{% block field %}base{% endblock %}{% block shared %}base{% endblock %}",
+   "fallback": "{% block shared %}fallback{% endblock %}{% block last %}fallback{% endblock %}"
+  }
+ },
+ {
+  "name": "chained_nested_calls",
+  "templates": {
+   "override": "{% block field %}override/{{ block(\"widget\") }}{% endblock %}",
+   "base": "{% block field %}base{% endblock %}{% block widget %}base-widget{% endblock %}"
+  }
+ },
+ {
+  "name": "chained_lineage",
+  "templates": {
+   "override": "{% block field %}override{% endblock %}",
+   "base": "{% extends \"layout\" %}{% block widget %}base-widget{% endblock %}",
+   "layout": "{% block field %}layout{% endblock %}{% block row %}layout-row{% endblock %}"
+  }
+ },
+ {
+  "name": "chained_dynamic",
+  "templates": {
+   "theme": "{% extends parent %}",
+   "parent1": "{% block field %}one{% endblock %}{% block only1 %}{% endblock %}",
+   "parent2": "{% block field %}two{% endblock %}{% block only2 %}{% endblock %}"
+  }
+ },
+ {
+  "name": "empty_theme",
+  "templates": {
+   "theme": ""
+  }
+ },
+ {
+  "name": "other_parent",
+  "templates": {
+   "parent": ""
+  }
+ },
+ {
+  "name": "extends_parent",
+  "templates": {
+   "theme": "{% extends parent %}"
+  }
+ },
+ {
+  "name": "sandbox_dynamic_parent",
+  "templates": {
+   "theme": "{% extends parent|upper %}",
+   "PARENT": ""
+  },
+  "sandbox": true
+ },
+ {
+  "name": "sandbox_defining",
+  "templates": {
+   "theme": "{% block field %}{{ value|upper }}{% endblock %}"
+  },
+  "sandbox": true
+ },
+ {
+  "name": "sandbox_policy",
+  "templates": {
+   "policy_theme": "{% extends \"parent\" %}{% block field %}{{ value|upper }}{% endblock %}",
+   "parent": ""
+  },
+  "sandbox": true
+ },
+ {
+  "name": "sandbox_intermediate",
+  "templates": {
+   "theme": "{% extends \"middle\" %}{% block field %}{{ parent() }}{% endblock %}",
+   "middle": "{% extends parent|upper %}",
+   "GRANDPARENT": "{% block field %}safe{% endblock %}"
+  },
+  "sandbox": true
+ },
+ {
+  "name": "sandbox_imported_macros",
+  "templates": {
+   "theme": "{% extends \"layout\" %}{% import \"macros\" as macros %}{% block field %}{{ macros.label(value) }}{% endblock %}",
+   "layout": "{{ block(\"field\") }}",
+   "macros": "{% macro label(value) %}{{ value|upper }}{% endmacro %}"
+  },
+  "sandbox": true
+ },
+ {
+  "name": "macro_owner",
+  "templates": {
+   "theme1": "{% macro label() %}one{% endmacro %}{% block field %}{{ _self.label() }}{% endblock %}",
+   "theme2": "{% macro label() %}two{% endmacro %}{% block field %}{{ _self.label() }}{% endblock %}"
+  }
+ },
+ {
+  "name": "inherited_macro",
+  "templates": {
+   "theme": "{% extends parent %}{% block field %}{{ _self.label() }}{% endblock %}",
+   "parent1": "{% macro label() %}one{% endmacro %}",
+   "parent2": "{% macro label() %}two{% endmacro %}"
+  }
+ },
+ {
+  "name": "self_import",
+  "templates": {
+   "theme": "{% extends parent %}{% import _self as own %}{% block field %}{{ own.label() }}{% endblock %}",
+   "parent1": "{% macro label() %}one{% endmacro %}{{ block(\"field\") }}",
+   "parent2": "{% macro label() %}two{% endmacro %}{{ block(\"field\") }}"
+  }
+ },
+ {
+  "name": "from_self",
+  "templates": {
+   "theme": "{% extends \"parent\" %}{% from _self import label %}{% macro wrapped() %}{{ label() }}{% endmacro %}{% block field %}{{ label() }}/{{ _self.wrapped() }}{% endblock %}",
+   "parent": "{% macro label() %}one{% endmacro %}"
+  }
+ },
+ {
+  "name": "imported_lineage",
+  "templates": {
+   "theme": "{% extends parent %}{% import parent as inherited %}{% block field %}{{ inherited.label() }}{% endblock %}",
+   "parent1": "{% macro label() %}one{% endmacro %}{{ block(\"field\") }}",
+   "parent2": "{% macro label() %}two{% endmacro %}{{ block(\"field\") }}"
+  }
+ },
+ {
+  "name": "module_imports",
+  "templates": {
+   "theme": "{% extends \"layout\" %}{% import helper as macros %}{% block field %}{{ macros.label() }}{% endblock %}",
+   "layout": "{{ block(\"field\") }}",
+   "macros1": "{% macro label() %}one{% endmacro %}",
+   "macros2": "{% macro label() %}two{% endmacro %}"
+  }
+ },
+ {
+  "name": "self_import_in_macro",
+  "templates": {
+   "theme": "{% extends \"parent\" %}{% import _self as own %}{% macro wrapped() %}{{ own.label() }}{% endmacro %}{% block field %}{{ _self.wrapped() }}{% endblock %}",
+   "parent": "{% macro label() %}one{% endmacro %}"
+  }
+ },
+ {
+  "name": "macro_dynamic_parent",
+  "templates": {
+   "theme": "{% extends parent %}{% import _self as own %}{% macro wrapped() %}{{ own.label() }}{% endmacro %}{% block field %}{{ _self.wrapped() }}{% endblock %}",
+   "parent": "{% macro label() %}one{% endmacro %}{{ block(\"field\") }}"
+  }
+ },
+ {
+  "name": "macro_import_updates",
+  "templates": {
+   "theme": "{% extends \"layout\" %}{% import helper as macros %}{% macro wrapped() %}{{ macros.label() }}{% endmacro %}{% block field %}{{ _self.wrapped() }}{% endblock %}",
+   "layout": "{{ block(\"field\") }}",
+   "macros1": "{% macro label() %}one{% endmacro %}",
+   "macros2": "{% macro label() %}two{% endmacro %}"
+  }
+ },
+ {
+  "name": "pre_warmed",
+  "templates": {
+   "theme": "{% extends \"layout\" %}{% import \"macros\" as macros %}{% block field %}{{ macros.label() }}{% endblock %}",
+   "layout": "{{ block(\"field\") }}",
+   "macros": "{% extends macro_parent %}",
+   "macros1": "{% macro label() %}one{% endmacro %}",
+   "macros2": "{% macro label() %}two{% endmacro %}"
+  }
+ },
+ {
+  "name": "interleaved",
+  "templates": {
+   "theme": "{% extends parent %}{% block field %}before/{{ parent() }}/after{% endblock %}",
+   "parent1": "{% block field %}one{% endblock %}",
+   "parent2": "{% block field %}two{% endblock %}"
+  }
+ },
+ {
+  "name": "error_line",
+  "templates": {
+   "theme": "{% block field %}\n{{ missing.value }}\n{% endblock %}"
+  },
+  "strict_variables": true
+ },
+ {
+  "name": "circular",
+  "templates": {
+   "one": "{% extends \"two\" %}",
+   "two": "{% extends \"one\" %}"
+  }
+ }
+]

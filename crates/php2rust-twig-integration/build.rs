@@ -178,6 +178,7 @@ fn build() {
     sandbox_sets();
     legacy_sandbox_sets();
     findings_sets();
+    block_chain_sets();
 }
 
 /// The template sets of `tests/data/sandbox_templates.json`.
@@ -215,6 +216,17 @@ fn findings_sets() {
     );
 }
 
+/// The template sets of `tests/data/block_chain_templates.json`, run by
+/// `tests/block_chain_test.rs` (tests/BlockChainTest.php).
+fn block_chain_sets() {
+    template_sets(
+        "block_chain_templates",
+        "block_chain_sets",
+        "BLOCK_CHAIN_SETS",
+        Kind::BlockChain,
+    );
+}
+
 /// The extensions a template set is compiled with.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Kind {
@@ -224,6 +236,8 @@ enum Kind {
     LegacySandbox,
     /// The PLAN.md finding scenarios.
     Findings,
+    /// tests/BlockChainTest.php.
+    BlockChain,
 }
 
 /// Compiles the sets of `tests/data/<data>.json` into `<out>.rs`, as the
@@ -254,8 +268,12 @@ fn template_sets(data: &str, out: &str, name: &str, kind: Kind) {
             ],
             Kind::Sandbox => vec![Rc::new(sandbox_extension::SandboxTestExtension)],
             Kind::Findings => vec![Rc::new(findings_extension::FindingsExtension)],
+            Kind::BlockChain => Vec::new(),
         };
-        if set["sandbox"].as_bool().unwrap_or(kind != Kind::Findings) {
+        if set["sandbox"]
+            .as_bool()
+            .unwrap_or(!matches!(kind, Kind::Findings | Kind::BlockChain))
+        {
             extensions.push(Rc::new(SandboxExtension::new(
                 Rc::new(SecurityPolicy::default()),
                 false,
