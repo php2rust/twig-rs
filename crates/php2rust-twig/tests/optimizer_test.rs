@@ -87,6 +87,45 @@ fn check_for_var_configuration(node: &Node, target: &str) {
     }
 }
 
+/// T023 (PLAN.md): [`testForVarOptimizer`] reproduces upstream's
+/// exact-class check, which no parsed variable passes (they are
+/// `ContextVariable`s), so it asserts nothing. This checks every
+/// `NameExpression` instance named `loop`, `i` or `j`, and that each
+/// target is found. The whole optimized tree is compared with real
+/// Twig's by `parser_vectors.rs` ("for var optimizer" of
+/// `data/parser_visitors_extra.json`).
+#[test]
+fn for_var_optimizer_marks_the_loop_variables_always_defined() {
+    let template = "{% for i, j in foo %}{{ loop.index }}{{ i }}{{ j }}{% endfor %}";
+    let stream = parse(&env_without_autoescape(), template);
+
+    for target in ["loop", "i", "j"] {
+        let mut found = Vec::new();
+        find_names(&stream, target, &mut found);
+        assert!(!found.is_empty(), "no {target} variable");
+        for node in found {
+            assert!(node.is(NodeClass::ContextVariable), "{target}");
+            assert!(
+                matches!(node.get_attr("always_defined").unwrap(), Attr::Bool(true)),
+                "{target} is not always defined"
+            );
+        }
+    }
+}
+
+/// The `NameExpression` instances (`instanceof`) named `target`.
+fn find_names(node: &Node, target: &str, found: &mut Vec<Node>) {
+    for n in node.child_nodes() {
+        if n.is(NodeClass::NameExpression)
+            && n.attr_bytes("name").as_deref() == Some(target.as_bytes())
+        {
+            found.push(n);
+        } else {
+            find_names(&n, target, found);
+        }
+    }
+}
+
 #[test]
 fn testForLoopOptimizer() {
     let env = Environment::new(Vec::new());

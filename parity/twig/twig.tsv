@@ -132,7 +132,7 @@ tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithExceptionAndArrayLoader
 tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithExceptionAndFilesystemLoader	pending	
 tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithMissingVarAndArrayLoader	pending	
 tests/ErrorTest.php	ErrorTest::testTwigExceptionGuessWithMissingVarAndFilesystemLoader	pending	
-tests/ErrorTest.php	ErrorTest::testTwigExceptionUpdateFileAndLineTogether	pending	
+tests/ErrorTest.php	ErrorTest::testTwigExceptionUpdateFileAndLineTogether	ported	crates/php2rust-twig-integration/tests/findings_test.rs::testTwigExceptionUpdateFileAndLineTogether
 tests/ExpressionParserTest.php	ExpressionParserTest::testBindingPower	pending	
 tests/ExpressionParserTest.php	ExpressionParserTest::testCanOnlyAssignToNames	ported	crates/php2rust-twig/tests/expression_parser_test.rs::testCanOnlyAssignToNames
 tests/ExpressionParserTest.php	ExpressionParserTest::testCompiledCodeForDynamicFilter	pending	
