@@ -574,3 +574,7 @@
 "tests/ErrorTest.php"	"ErrorTest::testTwigExceptionAddsFileAndLine"	"crates/php2rust-twig-integration/tests/error_test.rs::testTwigExceptionAddsFileAndLine"	"reviewed"	"Templates and assertions as upstream"
 "tests/ErrorTest.php"	"ErrorTest::testTwigExceptionGuessWithExceptionAndArrayLoader"	"crates/php2rust-twig-integration/tests/error_test.rs::testTwigExceptionGuessWithExceptionAndArrayLoader"	"reviewed"	"Templates and assertions as upstream"
 "tests/ErrorTest.php"	"ErrorTest::testTwigExceptionGuessWithMissingVarAndArrayLoader"	"crates/php2rust-twig-integration/tests/error_test.rs::testTwigExceptionGuessWithMissingVarAndArrayLoader"	"reviewed"	"Templates and assertions as upstream"
+"tests/TokenStreamTest.php"	"TokenStreamTest::testEndOfTemplateLook"	"crates/php2rust-twig/tests/token_stream_test.rs::testEndOfTemplateLook"	"reviewed"	"Templates and assertions as upstream"
+"tests/TokenStreamTest.php"	"TokenStreamTest::testEndOfTemplateNext"	"crates/php2rust-twig/tests/token_stream_test.rs::testEndOfTemplateNext"	"reviewed"	"Templates and assertions as upstream"
+"tests/TokenStreamTest.php"	"TokenStreamTest::testNext"	"crates/php2rust-twig/tests/token_stream_test.rs::testNext"	"reviewed"	"Templates and assertions as upstream"
+"tests/SourceTest.php"	"SourceTest::testGetColumn"	"crates/php2rust-twig/tests/source_test.rs::testGetColumn"	"reviewed"	"the getColumn(-1) null assertion cannot be written: the offset is a usize"

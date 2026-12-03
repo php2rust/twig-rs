@@ -335,4 +335,6 @@ crates/php2rust-twig/tests/optimizer_test.rs	twig/twig	tests/NodeVisitor/Optimiz
 crates/php2rust-twig/tests/parser_test.rs	twig/twig	tests/ParserTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/safe_analysis_test.rs	twig/twig	tests/NodeVisitor/SafeAnalysisTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/sandbox_visitor_test.rs	twig/twig	tests/NodeVisitor/SandboxTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig/tests/source_test.rs	twig/twig	tests/SourceTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig/tests/token_stream_test.rs	twig/twig	tests/TokenStreamTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig/tests/types_token_parser_test.rs	twig/twig	tests/TokenParser/TypesTokenParserTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
