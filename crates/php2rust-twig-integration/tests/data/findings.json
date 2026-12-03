@@ -279,6 +279,23 @@
         "core_sandboxed_include_assigned": {
             "index": "Twig\\Sandbox\\SecurityNotAllowedFilterError: Filter \"escape\" is not allowed in \"included\" at line 1.",
             "included": ""
+        },
+        "rust_injection": {
+            "text": "a\"b\\c\"#); panic!(\"text\"); /* */ } r#\"x\"# \\x00 \\u{0}",
+            "string": "q\"b\\c\"#); panic!(\"s\");",
+            "hash_key": "k\"); panic!(\"x\"); //",
+            "attribute": "v",
+            "include_name": "included",
+            "import_macro": "hi",
+            "use_trait": "trait",
+            "embed": "[embedded]",
+            "comment_name": "comment",
+            "block_function": "trait",
+            "in\"#); panic!(\"i\"); //": "included",
+            "m\"#)}\\": "",
+            "tr\"); } fn x() { //": "trait",
+            "em\"\\x": "[]",
+            "c/*x*/*/ /*": "comment"
         }
     }
 }

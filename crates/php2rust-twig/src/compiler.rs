@@ -110,6 +110,17 @@ pub fn module_name(name: &[u8], index: Option<i64>) -> String {
     }
 }
 
+/// A template name as the text of the module's `/* ... */` header (PHP's
+/// `/* name */`): Rust block comments nest, so neither `*/` nor `/*` may
+/// stay in it.
+fn comment_text(name: &str) -> String {
+    let mut text = name.to_owned();
+    while text.contains("*/") || text.contains("/*") {
+        text = text.replace("*/", "* /").replace("/*", "/ *");
+    }
+    text
+}
+
 /// A Rust byte string literal.
 #[must_use]
 pub fn byte_lit(bytes: &[u8]) -> String {
@@ -697,7 +708,7 @@ impl<'a> Compiler<'a> {
         let index = module.attr("index").and_then(|a| a.as_int());
         let module_name = module_name(&name, index);
         let mut out = String::new();
-        let _ = writeln!(out, "/* {} */", source.name().replace("*/", "* /"));
+        let _ = writeln!(out, "/* {} */", comment_text(source.name()));
         out.push_str("#[allow(clippy::all, clippy::pedantic, clippy::nursery, clippy::restriction, non_snake_case, unused_mut, unused_variables, unused_assignments, unused_braces, unused_parens, unreachable_code, dead_code)]\n");
         let _ = writeln!(out, "pub mod {module_name} {{");
         out.push_str("    use ::twig::runtime as rt;\n\n");

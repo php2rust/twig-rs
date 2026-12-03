@@ -470,5 +470,25 @@
    "index": "{% set body = include('included', sandboxed: true) %}[{{ body }}]",
    "included": "{{ evil }}"
   }
+ },
+ {
+  "name": "rust_injection",
+  "templates": {
+   "text": "a\"b\\c\"#); panic!(\"text\"); /* */ } r#\"x\"# \\x00 \\u{0}",
+   "string": "{{ \"q\\\"b\\\\c\\\"#); panic!(\\\"s\\\");\" }}",
+   "hash_key": "{{ {\"k\\\"); panic!(\\\"x\\\"); //\": 1}|keys|join }}",
+   "attribute": "{{ attribute({\"a\\\"#b\": \"v\"}, \"a\\\"#b\") }}",
+   "include_name": "{{ include(\"in\\\"#); panic!(\\\"i\\\"); //\") }}",
+   "import_macro": "{% import \"m\\\"#)}\\\\\" as m %}{{ m.hello() }}",
+   "use_trait": "{% use \"tr\\\"); } fn x() { //\" %}{{ block(\"b\") }}",
+   "embed": "{% embed \"em\\\"\\\\x\" %}{% block c %}embedded{% endblock %}{% endembed %}",
+   "comment_name": "{{ include(\"c/*x*/*/ /*\") }}",
+   "block_function": "{{ block(\"b\", \"tr\\\"); } fn x() { //\") }}",
+   "in\"#); panic!(\"i\"); //": "included",
+   "m\"#)}\\": "{% macro hello() %}hi{% endmacro %}",
+   "tr\"); } fn x() { //": "{% block b %}trait{% endblock %}",
+   "em\"\\x": "[{% block c %}{% endblock %}]",
+   "c/*x*/*/ /*": "comment"
+  }
  }
 ]
