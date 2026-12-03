@@ -102,7 +102,7 @@ tests/EnvironmentTest.php	EnvironmentTest::testAutoescapeOption	pending
 tests/EnvironmentTest.php	EnvironmentTest::testCloningIsDeprecated	pending	
 tests/EnvironmentTest.php	EnvironmentTest::testExtensionsAreNotInitializedWhenRenderingACompiledTemplate	pending	
 tests/EnvironmentTest.php	EnvironmentTest::testFailLoadTemplate	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testGlobals	pending	
+tests/EnvironmentTest.php	EnvironmentTest::testGlobals	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testGlobals
 tests/EnvironmentTest.php	EnvironmentTest::testHasGetExtensionByClassName	pending	
 tests/EnvironmentTest.php	EnvironmentTest::testHotCache	pending	
 tests/EnvironmentTest.php	EnvironmentTest::testLegacyEchoingNode	pending	
@@ -111,7 +111,7 @@ tests/EnvironmentTest.php	EnvironmentTest::testLoadReusesTheWrapperOfAnAlreadyLo
 tests/EnvironmentTest.php	EnvironmentTest::testOverrideExtension	pending	
 tests/EnvironmentTest.php	EnvironmentTest::testRejectsTemplateWrapperFromAnotherEnvironment	pending	
 tests/EnvironmentTest.php	EnvironmentTest::testRepeatedlyRemovingACacheDoesNotAccumulateWrappers	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testResettingGlobals	pending	
+tests/EnvironmentTest.php	EnvironmentTest::testResettingGlobals	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testResettingGlobals
 tests/EnvironmentTest.php	EnvironmentTest::testTemplateClassFollowsDebugAndStrictVariablesChanges	pending	
 tests/EnvironmentTest.php	EnvironmentTest::testTemplateClassFollowsExtensionsAddedAfterItWasComputed	pending	
 tests/EnvironmentTest.php	EnvironmentTest::testUndefinedFilterCallback	pending	

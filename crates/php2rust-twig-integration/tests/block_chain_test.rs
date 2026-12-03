@@ -256,7 +256,7 @@ fn testRenderingThroughTheChainDoesNotChangeTheLoadedTemplate() {
 #[test]
 fn testStructuralContextIncludesEnvironmentGlobals() {
     let twig = env("globals_layout");
-    twig.add_global("layout", Value::from("parent"));
+    twig.add_global("layout", Value::from("parent")).unwrap();
 
     let chain = chain(&twig, names(&["theme"]), PhpArray::new());
 
@@ -346,7 +346,7 @@ fn testRenderCapturesLegacyEchoingBlocks() {
 #[test]
 fn testRenderingDisplayingAndStreamingAddGlobals() {
     let twig = env("add_globals");
-    twig.add_global("global", Value::from("GLOBAL"));
+    twig.add_global("global", Value::from("GLOBAL")).unwrap();
     let chain = chain(&twig, names(&["theme"]), PhpArray::new());
 
     assert_eq!(

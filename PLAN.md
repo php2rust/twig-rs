@@ -10,7 +10,7 @@ pinned upstream test) as the reference.
 
 | Area | State |
 | --- | --- |
-| Core test methods (`parity/twig/twig.tsv`) | 778: 371 ported, 335 pending, 72 n/a (40 by the Phase 3 decisions) |
+| Core test methods (`parity/twig/twig.tsv`) | 778: 373 ported, 333 pending, 72 n/a (40 by the Phase 3 decisions) |
 | Core source files | 282: 224 mapped, 47 pending, 11 n/a by the Phase 3 decisions (`parity/source-audit.tsv`) |
 | Integration fixtures | 490 recorded: 476 pass, 13 skipped, 1 pending |
 | Extra packages | No crate yet; 44 pending test methods, 76 fixture files inventoried |
@@ -38,7 +38,7 @@ weaker than it looks, **A** API or compatibility boundary.
 | T012 | B | Legacy `NullCoalesceExpression` evaluates `expr2` directly; an undefined strict lookup can error before the fallback | Mapped source comparison | fixed in PR #13 |
 | T013 | B | Errors have no `previous`; `guess_line` drops the wrapped exception | Mapped source comparison | fixed in PR #14 |
 | T014 | B | `macros` node constructor accepts arbitrary children (PHP rejects them) | Mapped source comparison | fixed in PR #15 |
-| T015 | B | `Environment::add_global` has no freeze after load and no `resetGlobals` | Environment test review | open |
+| T015 | B | `Environment::add_global` has no freeze after load and no `resetGlobals` | Environment test review | fixed in PR #30 |
 | T016 | B | Optimizer visitor and `OptimizerExtension` can be built without `check_mode` | Mapped source comparison | open |
 | T017 | B | Root-node removal by a visitor keeps the old root (PHP cannot) | Mapped source comparison | open |
 | T018 | B | File-extension escaping uses Linux basename rules on every platform | Mapped source comparison | open |

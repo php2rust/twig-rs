@@ -309,5 +309,12 @@
    "array_key": "{{ array[key] }}",
    "defined": "{{ data[key] is defined ? \"yes\" : \"no\" }}"
   }
+ },
+ {
+  "name": "environment_globals",
+  "autoescape": "html",
+  "templates": {
+   "index": "{{foo}}"
+  }
  }
 ]
