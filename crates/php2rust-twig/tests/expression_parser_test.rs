@@ -429,7 +429,7 @@ fn testUnaryPrecedenceChange() {
 
 #[test]
 fn testLiteralExpressionParserGetOperatorTokensReturnsEmptyArray() {
-    let env = Environment::new(Vec::new());
+    let env = Environment::default();
     let parsers = env.expression_parsers();
     let parser = parsers.get(
         parsers
@@ -443,7 +443,7 @@ fn testLiteralExpressionParserGetOperatorTokensReturnsEmptyArray() {
 
 #[test]
 fn testExpressionParserGetOperatorTokensDefaultBehavior() {
-    let env = Environment::new(Vec::new());
+    let env = Environment::default();
     let parsers = env.expression_parsers();
     for id in parsers.ids() {
         let parser = parsers.get(id);
@@ -464,7 +464,7 @@ fn testExpressionParserGetOperatorTokensDefaultBehavior() {
 #[test]
 fn testLiteralIsNotRegisteredAsOperator() {
     // Ensure "literal" is not in the operator registry
-    let env = Environment::new(Vec::new());
+    let env = Environment::default();
     let parsers = env.expression_parsers();
     assert!(
         parsers

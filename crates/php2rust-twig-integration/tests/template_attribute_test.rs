@@ -508,7 +508,8 @@ fn testGetAttributeWithSandbox() {
         (object(TemplateMethodObject), true),
     ] {
         let policy = Rc::new(SecurityPolicy::default());
-        let twig = Environment::new(vec![Rc::new(SandboxExtension::new(policy, !allowed, None))]);
+        let twig =
+            Environment::new(vec![Rc::new(SandboxExtension::new(policy, !allowed, None))]).unwrap();
 
         let result = get_attribute(
             &twig,

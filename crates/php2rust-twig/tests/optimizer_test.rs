@@ -128,7 +128,7 @@ fn find_names(node: &Node, target: &str, found: &mut Vec<Node>) {
 
 #[test]
 fn testForLoopOptimizer() {
-    let env = Environment::new(Vec::new());
+    let env = Environment::default();
     let cases: Vec<(&str, Vec<(&str, bool)>)> = vec![
         ("{% for i in foo %}{% endfor %}", vec![("i", false)]),
         (

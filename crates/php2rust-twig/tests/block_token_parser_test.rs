@@ -149,7 +149,7 @@ fn testDocumentationDoesNotCrossSpecialConstructs() {
 
 #[test]
 fn testDocumentationCommentRequiresALineBreak() {
-    let result = Environment::new(Vec::new()).parse_source(Source::new(
+    let result = Environment::default().parse_source(Source::new(
         "{% block ## Description %}Hello{% endblock %}",
         "index",
     ));

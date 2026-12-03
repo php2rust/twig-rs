@@ -45,6 +45,24 @@ use crate::token_stream::TokenStream;
 
 /// `Environment::VERSION`.
 pub const VERSION: &str = "3.30.0";
+/// `Environment::VERSION_ID`.
+pub const VERSION_ID: i64 = 33000;
+/// `Environment::MAJOR_VERSION`.
+pub const MAJOR_VERSION: i64 = 3;
+/// `Environment::MINOR_VERSION`.
+pub const MINOR_VERSION: i64 = 30;
+/// `Environment::RELEASE_VERSION`.
+pub const RELEASE_VERSION: i64 = 0;
+/// `Environment::EXTRA_VERSION`.
+pub const EXTRA_VERSION: &str = "";
+
+/// `registerUndefinedFilterCallback()` and the function and test ones:
+/// the callable for a name, `None` for PHP's `false`.
+pub type UndefinedCallableCallback = dyn Fn(&[u8]) -> Option<TwigCallable>;
+
+/// `registerUndefinedTokenParserCallback()`: the parser for a tag, `None`
+/// for PHP's `false`.
+pub type UndefinedTokenParserCallback = dyn Fn(&[u8]) -> Option<Rc<dyn TokenParser>>;
 
 /// The `autoescape` option: `EscaperExtension`'s default strategy.
 #[derive(Clone, Debug)]
@@ -138,27 +156,35 @@ pub struct Environment {
     arrows: RefCell<Vec<Rc<ArrowFn>>>,
     core: RefCell<CoreOptions>,
     escaper: RefCell<EscaperRuntime>,
+    filter_callbacks: RefCell<Vec<Box<UndefinedCallableCallback>>>,
+    function_callbacks: RefCell<Vec<Box<UndefinedCallableCallback>>>,
+    test_callbacks: RefCell<Vec<Box<UndefinedCallableCallback>>>,
+    parser_callbacks: RefCell<Vec<Box<UndefinedTokenParserCallback>>>,
 }
 
 impl Default for Environment {
+    /// `new Environment($loader)` with the core, escaper and optimizer
+    /// extensions only.
     fn default() -> Self {
-        Self::new(Vec::new())
+        Self::build(Vec::new(), EnvironmentOptions::default())
     }
 }
 
 impl Environment {
     /// `new Environment($loader)`: the core, escaper and optimizer
     /// extensions, then these ones (`addExtension()`), with the default
-    /// options.
-    #[must_use]
-    pub fn new(extensions: Vec<Rc<dyn Extension>>) -> Self {
-        Self::build(extensions, EnvironmentOptions::default())
+    /// options. Two extensions with the same name are upstream's
+    /// `LogicException`.
+    pub fn new(extensions: Vec<Rc<dyn Extension>>) -> Result<Self, Error> {
+        Self::with_options(extensions, EnvironmentOptions::default())
     }
 
     /// As [`Environment::new`], with `setLexer(new Lexer($env, $options))`.
-    #[must_use]
-    pub fn with_lexer_options(extensions: Vec<Rc<dyn Extension>>, options: LexerOptions) -> Self {
-        Self::build(
+    pub fn with_lexer_options(
+        extensions: Vec<Rc<dyn Extension>>,
+        options: LexerOptions,
+    ) -> Result<Self, Error> {
+        Self::with_options(
             extensions,
             EnvironmentOptions {
                 lexer: options,
@@ -167,13 +193,29 @@ impl Environment {
         )
     }
 
-    /// `new Environment($loader, $options)`; an invalid `optimizations`
-    /// mode is upstream's `InvalidArgumentException`.
+    /// `new Environment($loader, $options)`, then `addExtension()` for
+    /// each extension. An invalid `optimizations` mode is upstream's
+    /// `InvalidArgumentException`; an extension whose name is already
+    /// registered is its `LogicException`.
     pub fn with_options(
         extensions: Vec<Rc<dyn Extension>>,
         options: EnvironmentOptions,
     ) -> Result<Self, Error> {
         OptimizerNodeVisitor::check_mode(options.optimizations)?;
+        let mut names = vec![
+            "Twig\\Extension\\CoreExtension",
+            "Twig\\Extension\\EscaperExtension",
+            "Twig\\Extension\\OptimizerExtension",
+        ];
+        for extension in &extensions {
+            let name = extension.name();
+            if names.contains(&name) {
+                return Err(Error::logic(format!(
+                    "Unable to register extension \"{name}\" as it is already registered."
+                )));
+            }
+            names.push(name);
+        }
         Ok(Self::build(extensions, options))
     }
 
@@ -211,6 +253,10 @@ impl Environment {
             runtime_initialized: Cell::new(false),
             arrows: RefCell::new(Vec::new()),
             core: RefCell::new(CoreOptions::default()),
+            filter_callbacks: RefCell::new(Vec::new()),
+            function_callbacks: RefCell::new(Vec::new()),
+            test_callbacks: RefCell::new(Vec::new()),
+            parser_callbacks: RefCell::new(Vec::new()),
         }
     }
 
@@ -391,6 +437,13 @@ impl Environment {
         Ok(TemplateWrapper::of(&template))
     }
 
+    /// `load($wrapper)`: the wrapper, once its template is loaded; a
+    /// wrapper from another environment is upstream's `RuntimeError`.
+    pub fn load_wrapper(&self, wrapper: &TemplateWrapper) -> Result<TemplateWrapper, Error> {
+        wrapper.unwrap_template(self)?;
+        Ok(wrapper.clone())
+    }
+
     /// `createTemplate($template, $name)`: the template compiled from this
     /// string. Templates are compiled ahead of time, so the string must be
     /// in the loader under the name `createTemplate()` gives it (see
@@ -527,10 +580,40 @@ impl Environment {
         self.parse(self.tokenize(source)?)
     }
 
-    /// `getTokenParser()`.
+    /// `getTokenParser()`: a registered parser, else the first one an
+    /// undefined-tag callback gives.
     pub fn token_parser(&self, tag: &[u8]) -> Option<Rc<dyn TokenParser>> {
         self.init_extensions();
-        self.extension_set.token_parser(tag)
+        self.extension_set
+            .token_parser(tag)
+            .or_else(|| self.parser_callbacks.borrow().iter().find_map(|c| c(tag)))
+    }
+
+    /// `registerUndefinedTokenParserCallback()`.
+    pub fn register_undefined_token_parser_callback(
+        &self,
+        callback: impl Fn(&[u8]) -> Option<Rc<dyn TokenParser>> + 'static,
+    ) {
+        self.parser_callbacks.borrow_mut().push(Box::new(callback));
+    }
+
+    /// `getExtension($class)`: the extension of this name (a leading `\`
+    /// is ignored), else upstream's `RuntimeError`.
+    pub fn extension(&self, name: &str) -> Result<Rc<dyn Extension>, Error> {
+        let name = name.trim_start_matches('\\');
+        self.extension_set.extension(name).ok_or_else(|| {
+            Error::runtime(
+                format!("The \"{name}\" extension is not enabled."),
+                -1,
+                None,
+            )
+        })
+    }
+
+    /// `hasExtension($class)`.
+    pub fn has_extension(&self, name: &str) -> bool {
+        self.extension_set
+            .has_extension(name.trim_start_matches('\\'))
     }
 
     /// `array_keys(getTokenParsers())`.
@@ -545,22 +628,69 @@ impl Environment {
         self.extension_set.expression_parsers()
     }
 
-    /// `getFilter()`.
+    /// `getFilter()`: a registered or dynamic filter, else the first one
+    /// an undefined-filter callback gives.
     pub fn filter(&self, name: &[u8]) -> Option<Rc<TwigCallable>> {
         self.init_extensions();
-        self.extension_set.filter(name)
+        self.extension_set.filter(name).or_else(|| {
+            self.filter_callbacks
+                .borrow()
+                .iter()
+                .find_map(|c| c(name))
+                .map(Rc::new)
+        })
     }
 
-    /// `getFunction()`.
+    /// `registerUndefinedFilterCallback()`.
+    pub fn register_undefined_filter_callback(
+        &self,
+        callback: impl Fn(&[u8]) -> Option<TwigCallable> + 'static,
+    ) {
+        self.filter_callbacks.borrow_mut().push(Box::new(callback));
+    }
+
+    /// `getFunction()`: a registered or dynamic function, else the first one
+    /// an undefined-function callback gives.
     pub fn function(&self, name: &[u8]) -> Option<Rc<TwigCallable>> {
         self.init_extensions();
-        self.extension_set.function(name)
+        self.extension_set.function(name).or_else(|| {
+            self.function_callbacks
+                .borrow()
+                .iter()
+                .find_map(|c| c(name))
+                .map(Rc::new)
+        })
     }
 
-    /// `getTest()`.
+    /// `registerUndefinedFunctionCallback()`.
+    pub fn register_undefined_function_callback(
+        &self,
+        callback: impl Fn(&[u8]) -> Option<TwigCallable> + 'static,
+    ) {
+        self.function_callbacks
+            .borrow_mut()
+            .push(Box::new(callback));
+    }
+
+    /// `getTest()`: a registered or dynamic test, else the first one
+    /// an undefined-test callback gives.
     pub fn test(&self, name: &[u8]) -> Option<Rc<TwigCallable>> {
         self.init_extensions();
-        self.extension_set.test(name)
+        self.extension_set.test(name).or_else(|| {
+            self.test_callbacks
+                .borrow()
+                .iter()
+                .find_map(|c| c(name))
+                .map(Rc::new)
+        })
+    }
+
+    /// `registerUndefinedTestCallback()`.
+    pub fn register_undefined_test_callback(
+        &self,
+        callback: impl Fn(&[u8]) -> Option<TwigCallable> + 'static,
+    ) {
+        self.test_callbacks.borrow_mut().push(Box::new(callback));
     }
 
     /// `array_keys(getFilters())`.

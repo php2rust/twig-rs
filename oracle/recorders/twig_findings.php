@@ -197,7 +197,9 @@ set_error_handler(static fn (int $type) => \E_USER_DEPRECATED === $type);
 $sets = json_decode(file_get_contents('/work/crates/php2rust-twig-integration/tests/data/findings_templates.json'), true, 512, JSON_THROW_ON_ERROR);
 foreach ($sets as $set) {
     $twig = new Environment(new ArrayLoader($set['templates']), [
-        'autoescape' => $set['autoescape'] ?? false,
+        'autoescape' => 'template_name' === ($set['autoescape'] ?? false)
+            ? static fn (string $name) => $name
+            : $set['autoescape'] ?? false,
         'strict_variables' => $set['strict_variables'] ?? false,
         'debug' => $set['debug'] ?? false,
     ]);

@@ -3,8 +3,8 @@
 //! The extensions an environment holds and the registry of their filters,
 //! functions, tests, tag parsers, expression parsers and node visitors.
 //!
-//! `getOperators()` (deprecated since 3.21) and the undefined-callable
-//! callbacks are not ported. The runtime part of an extension's callables
+//! `getOperators()` (deprecated since 3.21) is not ported; the
+//! undefined-callable callbacks are the environment's. The runtime part of an extension's callables
 //! is the Rust function each callable names (see [`TwigCallable`]).
 //!
 //! Upstream: twig/twig src/Extension/ExtensionInterface.php src/Extension/AbstractExtension.php src/ExtensionSet.php
@@ -197,6 +197,11 @@ impl ExtensionSet {
     /// `hasExtension()`, by class name.
     pub fn has_extension(&self, name: &str) -> bool {
         self.extensions.iter().any(|e| e.name() == name)
+    }
+
+    /// `getExtension($class)`, when there is one.
+    pub fn extension(&self, name: &str) -> Option<Rc<dyn Extension>> {
+        self.extensions.iter().find(|e| e.name() == name).cloned()
     }
 
     /// `getExtension(SandboxExtension::class)`, when there is one.

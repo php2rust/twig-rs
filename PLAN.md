@@ -10,7 +10,7 @@ pinned upstream test) as the reference.
 
 | Area | State |
 | --- | --- |
-| Core test methods (`parity/twig/twig.tsv`) | 778: 373 ported, 333 pending, 72 n/a (40 by the Phase 3 decisions) |
+| Core test methods (`parity/twig/twig.tsv`) | 778: 384 ported, 310 pending, 84 n/a (51 by the Phase 3 decisions) |
 | Core source files | 282: 224 mapped, 47 pending, 11 n/a by the Phase 3 decisions (`parity/source-audit.tsv`) |
 | Integration fixtures | 490 recorded: 476 pass, 13 skipped, 1 pending |
 | Extra packages | No crate yet; 44 pending test methods, 76 fixture files inventoried |
@@ -56,7 +56,7 @@ weaker than it looks, **A** API or compatibility boundary.
 | T036 | A | Non-UTF-8 charsets not converted (escaper, `mb_strlen`, random/reverse) | Escaper runtime test review | decided (DECISIONS.md): UTF-8 until needed |
 | T037 | A | Closed enums for nodes, parsers, tokens and callables: no custom subclasses, reflection or legacy facades | Expression parser registry source review | decided (DECISIONS.md): excluded |
 | T038 | B | Callable argument extractor: when two named arguments normalize to the same key, `original_names` keeps the first spelling (PHP keeps the last); a variadic key or deprecation message can differ | Callable argument extractor | open |
-| T039 | B | `ExtensionSet` accepts repeated extension names; PHP rejects duplicate extension classes and additions after initialization | Extension registry and escaper runtime | open |
+| T039 | B | `ExtensionSet` accepts repeated extension names; PHP rejects duplicate extension classes and additions after initialization | Extension registry and escaper runtime | fixed in PR #32 (duplicates; extensions are fixed when the environment is built, so none can be added after initialization) |
 | T040 | B | `Environment::resolve_template` returns a wrapper from another environment without the ownership check PHP `load` does (downstream `unwrap_template` still checks) | Environment lifecycle | fixed in PR #17 |
 | T041 | B | Lexer treats `whitespace_line_chars` as a byte set, not PHP's PCRE character class | Remaining large components; parser root/subparse | open |
 | T042 | S | Sandbox string coercion relies on hand-declared `coercion_safe` parameter flags instead of PHP's type reflection; a wrong flag skips the sandbox `__toString` wrap | Callable-parameters and attribute-access | not a bug (PR #16) |
@@ -126,7 +126,7 @@ consequences and the other options for a future refactor.
 ### Phase 4: core template execution
 
 1. T030 `BlockChain` with its 44 tests, then the 29 `TemplateTest`, 11 wrapper, 17 `CallMacroTest` and 4 macro tests (done: PRs #24–#29).
-2. T015 environment globals freeze and reset, and the other 27 environment tests.
+2. T015 environment globals freeze and reset, and the other 27 environment tests (done: PRs #30, #32; 12 cache and class-name tests n/a by T031/T037, runtime loader and filesystem loader tests in Phase 6).
 3. T003 sandbox state-change, bridge (T033) and deprecation tests, with invocation counters and pre-warmed templates.
 4. T004, T005, T006: recursive-array, legacy-wrapper and Rust-specific injection regressions.
 5. T056, T055: wrapper embedded index and charset normalization.

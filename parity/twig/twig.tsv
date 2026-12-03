@@ -92,33 +92,33 @@ tests/ContainerRuntimeLoaderTest.php	ContainerRuntimeLoaderTest::testLoadUnknown
 tests/CustomExtensionTest.php	CustomExtensionTest::testGetInvalidOperators	n/a: T037 (DECISIONS.md): the deprecated getOperators() table is not ported; operators are registered as typed expression parsers	
 tests/DeprecatedCallableInfoTest.php	DeprecatedCallableInfoTest::testTriggerDeprecation	pending	
 tests/DeprecatedCallableInfoTest.php	DeprecatedCallableInfoTest::testTriggerDeprecationWithoutFileOrLine	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testAddExtension	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testAddMockExtension	pending	
+tests/EnvironmentTest.php	EnvironmentTest::testAddExtension	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testAddExtension
+tests/EnvironmentTest.php	EnvironmentTest::testAddMockExtension	n/a: a PHPUnit mock extension and isTemplateFresh() (cache freshness, T031); getExtension() is testHasGetExtensionByClassName	
 tests/EnvironmentTest.php	EnvironmentTest::testAddRuntimeLoader	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testAutoReloadCacheHit	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testAutoReloadCacheMiss	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testAutoReloadOutdatedCacheHit	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testAutoescapeOption	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testCloningIsDeprecated	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testExtensionsAreNotInitializedWhenRenderingACompiledTemplate	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testFailLoadTemplate	pending	
+tests/EnvironmentTest.php	EnvironmentTest::testAutoReloadCacheHit	n/a: PHP cache and auto_reload (T031: cache excluded; templates are compiled in)	
+tests/EnvironmentTest.php	EnvironmentTest::testAutoReloadCacheMiss	n/a: PHP cache and auto_reload (T031: cache excluded; templates are compiled in)	
+tests/EnvironmentTest.php	EnvironmentTest::testAutoReloadOutdatedCacheHit	n/a: PHP cache and auto_reload (T031: cache excluded; templates are compiled in)	
+tests/EnvironmentTest.php	EnvironmentTest::testAutoescapeOption	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testAutoescapeOption
+tests/EnvironmentTest.php	EnvironmentTest::testCloningIsDeprecated	n/a: Environment does not implement Clone: cloning is a compile error, the Twig 4.0 behaviour this deprecation leads to	
+tests/EnvironmentTest.php	EnvironmentTest::testExtensionsAreNotInitializedWhenRenderingACompiledTemplate	n/a: needs a PHP cache of compiled classes (T031); Rust reads every extension's definitions when the environment is built, and they cannot throw	
+tests/EnvironmentTest.php	EnvironmentTest::testFailLoadTemplate	n/a: loading a cached template class that is missing (T031: no cache or classes; a missing compiled template is a loader error)	
 tests/EnvironmentTest.php	EnvironmentTest::testGlobals	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testGlobals
-tests/EnvironmentTest.php	EnvironmentTest::testHasGetExtensionByClassName	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testHotCache	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testLegacyEchoingNode	pending	
+tests/EnvironmentTest.php	EnvironmentTest::testHasGetExtensionByClassName	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testHasGetExtensionByClassName
+tests/EnvironmentTest.php	EnvironmentTest::testHotCache	n/a: PHP cache and removeCache() (T031: cache excluded; templates are compiled in)	
+tests/EnvironmentTest.php	EnvironmentTest::testLegacyEchoingNode	n/a: a PHP node subclass that compiles to echo (T037: custom node subclasses excluded)	
 tests/EnvironmentTest.php	EnvironmentTest::testLoadFollowsALoaderThatResolvesANameDifferently	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testLoadReusesTheWrapperOfAnAlreadyLoadedTemplate	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testOverrideExtension	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testRejectsTemplateWrapperFromAnotherEnvironment	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testRepeatedlyRemovingACacheDoesNotAccumulateWrappers	pending	
+tests/EnvironmentTest.php	EnvironmentTest::testLoadReusesTheWrapperOfAnAlreadyLoadedTemplate	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testLoadReusesTheWrapperOfAnAlreadyLoadedTemplate
+tests/EnvironmentTest.php	EnvironmentTest::testOverrideExtension	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testOverrideExtension
+tests/EnvironmentTest.php	EnvironmentTest::testRejectsTemplateWrapperFromAnotherEnvironment	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testRejectsTemplateWrapperFromAnotherEnvironment
+tests/EnvironmentTest.php	EnvironmentTest::testRepeatedlyRemovingACacheDoesNotAccumulateWrappers	n/a: PHP cache and removeCache() (T031: cache excluded; templates are compiled in)	
 tests/EnvironmentTest.php	EnvironmentTest::testResettingGlobals	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testResettingGlobals
-tests/EnvironmentTest.php	EnvironmentTest::testTemplateClassFollowsDebugAndStrictVariablesChanges	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testTemplateClassFollowsExtensionsAddedAfterItWasComputed	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testUndefinedFilterCallback	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testUndefinedFunctionCallback	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testUndefinedTestCallback	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testUndefinedTokenParserCallback	pending	
-tests/EnvironmentTest.php	EnvironmentTest::testVersionConstants	pending	
+tests/EnvironmentTest.php	EnvironmentTest::testTemplateClassFollowsDebugAndStrictVariablesChanges	n/a: getTemplateClass() is the PHP cache class name (T031); templates are compiled with their options at build time	
+tests/EnvironmentTest.php	EnvironmentTest::testTemplateClassFollowsExtensionsAddedAfterItWasComputed	n/a: getTemplateClass() is the PHP cache class name (T031); extensions are fixed when the environment is built	
+tests/EnvironmentTest.php	EnvironmentTest::testUndefinedFilterCallback	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testUndefinedFilterCallback
+tests/EnvironmentTest.php	EnvironmentTest::testUndefinedFunctionCallback	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testUndefinedFunctionCallback
+tests/EnvironmentTest.php	EnvironmentTest::testUndefinedTestCallback	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testUndefinedTestCallback
+tests/EnvironmentTest.php	EnvironmentTest::testUndefinedTokenParserCallback	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testUndefinedTokenParserCallback
+tests/EnvironmentTest.php	EnvironmentTest::testVersionConstants	ported	crates/php2rust-twig-integration/tests/environment_test.rs::testVersionConstants
 tests/ErrorTest.php	ErrorTest::testErrorFromArrayLoader	pending	
 tests/ErrorTest.php	ErrorTest::testErrorFromFilesystemLoader	pending	
 tests/ErrorTest.php	ErrorTest::testErrorWithObjectFilename	pending	

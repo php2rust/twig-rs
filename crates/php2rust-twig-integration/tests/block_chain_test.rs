@@ -328,7 +328,7 @@ static ECHOING_TEMPLATES: [CompiledEntry; 1] = [(b"echoing", None, &ECHOING, b""
 
 #[test]
 fn testRenderCapturesLegacyEchoingBlocks() {
-    let twig = Environment::new(Vec::new());
+    let twig = Environment::default();
     twig.set_loader(Rc::new(CompiledArrayLoader {
         templates: &ECHOING_TEMPLATES,
     }));
@@ -846,7 +846,7 @@ fn testCircularInheritanceIsRejected() {
 
 #[test]
 fn testRequiresAtLeastOneTemplate() {
-    let twig = Environment::new(Vec::new());
+    let twig = Environment::default();
 
     assert_error(
         BlockChain::new(&twig, Vec::new(), PhpArray::new()),
