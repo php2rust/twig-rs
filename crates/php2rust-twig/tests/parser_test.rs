@@ -272,9 +272,12 @@ fn testMacroTargetsWithParenthesesAreDeprecatedInDefinedTest() {
             &env,
             &format!("{{% import _self as macros %}}{{{{ {expression} is defined }}}}"),
         );
-        assert!(
-            deprecations.iter().any(|d| d == "Since twig/twig 3.29: Using parentheses when testing a macro with the \"defined\" test is deprecated and will throw a SyntaxError in Twig 4.0; remove the parentheses after the macro name in \"index\" at line 1."),
-            "{expression}: {deprecations:?}"
+        assert_eq!(
+            deprecations,
+            [
+                "Since twig/twig 3.29: Using parentheses when testing a macro with the \"defined\" test is deprecated and will throw a SyntaxError in Twig 4.0; remove the parentheses after the macro name in \"index\" at line 1."
+            ],
+            "{expression}"
         );
         assert_eq!(collect_expressions(&module), (1, 0), "{expression}");
     }
@@ -597,7 +600,12 @@ fn testDuplicateMacroKeepsOnlyTheLastDocumentation() {
         &env(),
         "{## First #}{% macro input() %}{% endmacro %}{## Second #}{% macro input() %}{% endmacro %}",
     );
-    assert!(deprecations.contains(&"Since twig/twig 3.29: Defining the macro \"input\" more than once in \"index\" is deprecated and will throw a SyntaxError in Twig 4.0 (previous definition at line 1, new definition at line 1). The last definition is used in Twig 3.".to_owned()), "{deprecations:?}");
+    assert_eq!(
+        deprecations,
+        [
+            "Since twig/twig 3.29: Defining the macro \"input\" more than once in \"index\" is deprecated and will throw a SyntaxError in Twig 4.0 (previous definition at line 1, new definition at line 1). The last definition is used in Twig 3."
+        ]
+    );
 
     assert_eq!(
         doc(&child(&child(&module, "macros"), "input")).as_deref(),
@@ -614,8 +622,13 @@ fn testDuplicateMacroDeprecationsReferToPreviousDefinition() {
         &env(),
         "{% macro input() %}{% endmacro %}\n{% macro input() %}{% endmacro %}\n{% macro input() %}{% endmacro %}",
     );
-    assert!(deprecations.contains(&"Since twig/twig 3.29: Defining the macro \"input\" more than once in \"index\" is deprecated and will throw a SyntaxError in Twig 4.0 (previous definition at line 1, new definition at line 2). The last definition is used in Twig 3.".to_owned()), "{deprecations:?}");
-    assert!(deprecations.contains(&"Since twig/twig 3.29: Defining the macro \"input\" more than once in \"index\" is deprecated and will throw a SyntaxError in Twig 4.0 (previous definition at line 2, new definition at line 3). The last definition is used in Twig 3.".to_owned()), "{deprecations:?}");
+    assert_eq!(
+        deprecations,
+        [
+            "Since twig/twig 3.29: Defining the macro \"input\" more than once in \"index\" is deprecated and will throw a SyntaxError in Twig 4.0 (previous definition at line 1, new definition at line 2). The last definition is used in Twig 3.",
+            "Since twig/twig 3.29: Defining the macro \"input\" more than once in \"index\" is deprecated and will throw a SyntaxError in Twig 4.0 (previous definition at line 2, new definition at line 3). The last definition is used in Twig 3."
+        ]
+    );
 }
 
 #[test]
@@ -645,10 +658,7 @@ fn testMacroTargetsWithoutParenthesesAreDeprecated() {
             &env,
             &format!("{{% import _self as macros %}}{{{{ {expression} }}}}"),
         );
-        assert!(
-            deprecations.contains(&expected),
-            "{expression}: {deprecations:?}"
-        );
+        assert_eq!(deprecations, [expected], "{expression}");
         assert_eq!(collect_expressions(&module), (1, 0), "{expression}");
     }
 }
