@@ -23,10 +23,11 @@ use twig::extension::sandbox_bridge::{
     RUNTIME_CLASS, SandboxBridgeExtension, SandboxBridgeRuntime,
 };
 use twig::loader::{CompiledArrayLoader, CompiledEntry};
+use twig::node_visitor::NodeVisitor;
 use twig::runtime_loader::{FactoryRuntimeLoader, Runtime};
 use twig::sandbox::{Sandbox, SecurityPolicy};
 use twig::template::TemplateWrapper;
-use twig::{Autoescape, Environment, EnvironmentOptions, Error, Source};
+use twig::{Autoescape, Environment, EnvironmentOptions, Error, Node, NodeClass, Source};
 use twig_integration::findings::{ENVIRONMENT_TEST_RUNTIME, EnvironmentTestRuntime, reset_calls};
 use twig_integration::findings_extension::FindingsExtension;
 
@@ -369,4 +370,59 @@ fn messages(deprecations: &[Deprecation]) -> Vec<String> {
         .iter()
         .map(|d| String::from_utf8_lossy(&d.message).into_owned())
         .collect()
+}
+
+/// The extension of the T017 test: a visitor of this priority whose
+/// `leaveNode()` removes the root (the `ModuleNode`).
+struct RootRemover(i64);
+
+impl Extension for RootRemover {
+    fn name(&self) -> &'static str {
+        "RootRemover"
+    }
+
+    fn node_visitors(&self) -> Vec<Box<dyn NodeVisitor>> {
+        vec![Box::new(RootRemovingVisitor(self.0))]
+    }
+}
+
+struct RootRemovingVisitor(i64);
+
+impl NodeVisitor for RootRemovingVisitor {
+    fn enter_node(&mut self, node: Node, _env: &Environment) -> Result<Node, Error> {
+        Ok(node)
+    }
+
+    fn leave_node(&mut self, node: Node, _env: &Environment) -> Result<Option<Node>, Error> {
+        Ok((!node.is(NodeClass::ModuleNode)).then_some(node))
+    }
+
+    fn priority(&self) -> i64 {
+        self.0
+    }
+}
+
+/// T017: a visitor that removes the root fails the parse with PHP's
+/// `TypeError`: the next visitor's traversal gets null, or, after the
+/// last visitor, `traverse()` returns it. Recorded from PHP
+/// (`tests/data/findings.json`, "T017") for three priorities.
+#[test]
+fn removing_the_root_fails_as_in_php() {
+    for case in recorded()["T017"].as_array().expect("T017") {
+        let priority = case[0].as_i64().expect("a priority");
+        let env = Environment::with_options(
+            vec![Rc::new(RootRemover(priority))],
+            EnvironmentOptions::default(),
+        )
+        .expect("an environment");
+        let outcome = match env.parse_source(Source::new("{{ 1 }}", "index")) {
+            Ok(_) => "parsed".to_owned(),
+            Err(e) => format!("{}: {}", e.class(), String::from_utf8_lossy(e.message())),
+        };
+        assert_eq!(
+            outcome,
+            case[1].as_str().expect("an outcome"),
+            "priority {priority}"
+        );
+    }
 }
