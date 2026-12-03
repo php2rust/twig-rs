@@ -711,7 +711,8 @@
    "ContextVariableTest/ignore_strict_check_non_strict": "{{ foo.bar is defined ? 'y' : 'n' }}",
    "ContextVariableTest/always_defined_non_strict": "{{ foo ?: 'd' }}{% set foo = 'F' %}{{ foo ?: 'd' }}",
    "ContextVariableTest/is_defined_test_non_strict": "{{ foo is defined ? 'y' : 'n' }}{% set foo = null %}{{ foo is defined ? 'y' : 'n' }}",
-   "ContextVariableTest/is_defined_test_always_defined_non_strict": "{% set foo = 'F' %}{{ foo is defined ? 'y' : 'n' }}"
+   "ContextVariableTest/is_defined_test_always_defined_non_strict": "{% set foo = 'F' %}{{ foo is defined ? 'y' : 'n' }}",
+   "PrintTest/4": "{% set foo = nc_object() %}{{ foo.items() }}"
   }
  },
  {
@@ -766,6 +767,83 @@
    "SandboxTest/0": "{% sandbox %}{% include 'SandboxTest/foo' %}{% endsandbox %}",
    "SandboxTest/denied": "{% sandbox %}{% include 'SandboxTest/filter' %}{% endsandbox %}",
    "SandboxTest/restored": "{% sandbox %}{% include 'SandboxTest/foo' %}{% endsandbox %}{{ name|upper }}"
+  }
+ },
+ {
+  "name": "node_compile_callables",
+  "deprecations": true,
+  "templates": {
+   "FilterTest/0": "{{ 'foo'|upper|number_format(2, '.', ',') }}|{{ '1234.5'|upper|number_format(2, '.', ',') }}",
+   "FilterTest/1": "{{ 0|date(timezone: 'America/Chicago', format: 'd/m/Y H:i:s P') }}",
+   "FilterTest/2": "{{ 0|date(timezone: 'America/Chicago') }}",
+   "FilterTest/3": "{{ 'abc'|reverse(preserve_keys: true) }}",
+   "FilterTest/4": "{{ 'abc'|reverse(preserveKeys: true) }}",
+   "FilterTest/5": "{{ 'foo'|nc_anonymous }}",
+   "FilterTest/6": "{{ 'abc'|nc_sandbox }}",
+   "FilterTest/7": "{{ 'abc'|nc_all }}",
+   "FilterTest/8": "{{ 'abc'|nc_env }}",
+   "FilterTest/9": "{{ 'abc'|nc_env_closure }}",
+   "FilterTest/10": "{{ 'abc'|nc_env('bar') }}",
+   "FilterTest/11": "{{ 'abc'|nc_barbar }}",
+   "FilterTest/12": "{{ 'abc'|nc_barbar(foo: 'bar') }}",
+   "FilterTest/13": "{{ 'abc'|nc_barbar(arg2: 'bar') }}",
+   "FilterTest/14": "{{ 'abc'|nc_static }}",
+   "FilterTest/15": "{{ 'abc'|nc_object }}",
+   "FilterTest/16": "{{ 'abc'|nc_barbar('1', '2', '3', foo: 'bar') }}",
+   "FilterTest/17": "{% set v = 'abc' %}{{ v|nc_object }}",
+   "FilterTest/18": "{{ 'abc'|nc_foobar }}",
+   "FilterTest/19": "{{ 'abc'|nc_magic }}",
+   "FunctionTest/0": "{{ nc_dummy() }}",
+   "FunctionTest/1": "{{ nc_dummy_closure() }}",
+   "FunctionTest/2": "{{ nc_dummy('bar', 'foobar') }}",
+   "FunctionTest/3": "{{ nc_dummy_env() }}",
+   "FunctionTest/4": "{{ nc_dummy_env('bar') }}",
+   "FunctionTest/5": "{{ nc_dummy_ctx() }}",
+   "FunctionTest/6": "{% set local = 1 %}{{ nc_dummy_ctx('bar') }}",
+   "FunctionTest/7": "{{ nc_dummy_env_ctx() }}",
+   "FunctionTest/8": "{{ nc_dummy_env_ctx('bar') }}",
+   "FunctionTest/9": "{{ date(0, 'America/Chicago')|date('Y-m-d H:i:s e') }}|{{ date(timezone: 'America/Chicago', date: 0)|date('Y-m-d H:i:s e') }}",
+   "FunctionTest/10": "{{ nc_barbar() }}",
+   "FunctionTest/11": "{{ nc_barbar(foo: 'bar') }}",
+   "FunctionTest/12": "{{ nc_barbar(arg2: 'bar') }}",
+   "FunctionTest/13": "{{ nc_barbar('1', '2', '3', foo: 'bar') }}",
+   "FunctionTest/14": "{{ nc_anonymous('foo') }}",
+   "TestTest/0": "{{ 'foo' is null ? 'y' : 'n' }}{{ nothing is null ? 'y' : 'n' }}",
+   "TestTest/1": "{{ 'foo' is nc_anonymous('foo') ? 'y' : 'n' }}|{{ nc_test_log() }}",
+   "TestTest/2": "{{ 'abc' is nc_barbar ? 'y' : 'n' }}|{{ nc_test_log() }}",
+   "TestTest/3": "{{ 'abc' is nc_barbar(foo: 'bar') ? 'y' : 'n' }}|{{ nc_test_log() }}",
+   "TestTest/4": "{{ 'abc' is nc_barbar(arg2: 'bar') ? 'y' : 'n' }}|{{ nc_test_log() }}",
+   "TestTest/5": "{{ 'abc' is nc_barbar('1', '2', '3', foo: 'bar') ? 'y' : 'n' }}|{{ nc_test_log() }}",
+   "GetAttrTest/0": "{% set foo = {bar: 'B'} %}{{ foo.bar }}|{{ nc_object().prop }}|{{ nc_object().bar }}|[{{ missing.bar }}]",
+   "GetAttrTest/1": "{{ foo?.bar is null ? 'null' : 'x' }}|{% set foo = {bar: 'B'} %}{{ foo?.bar }}",
+   "GetAttrTest/1_once": "{{ calls()?.bar is null ? 'null' : 'x' }}{{ calls() }}",
+   "GetAttrTest/2": "{{ foo?.bar.baz() is null ? 'null' : 'x' }}|{% set foo = {bar: nc_object()} %}{{ foo?.bar.baz().bar('x') }}",
+   "GetAttrTest/3": "{{ foo?.bar.baz?.qux().corge is null ? 'null' : 'x' }}|{% set foo = {bar: {baz: null}} %}{{ foo?.bar.baz?.qux().corge is null ? 'null' : 'x' }}|{% set foo = {bar: {baz: nc_object()}} %}{{ foo?.bar.baz?.qux().corge }}",
+   "GetAttrTest/4": "[{{ foo['bar'] }}]{% set foo = 'str' %}[{{ foo['bar'] }}]{% set foo = {bar: 'B'} %}[{{ foo['bar'] }}]{% set foo = array_access() %}[{{ foo[1] }}]",
+   "GetAttrTest/5": "{% set foo = nc_object() %}{{ foo.bar(foo, 'bar') }}|{{ foo.bar() }}"
+  }
+ },
+ {
+  "name": "node_compile_callables_strict",
+  "strict_variables": true,
+  "templates": {
+   "GetAttrTest/2_strict": "{% set foo = null %}{{ foo?.bar.baz() is null ? 'null' : 'x' }}",
+   "GetAttrTest/4_strict": "{% set foo = 'str' %}[{{ foo['bar'] }}]",
+   "GetAttrTest/0_strict": "{% set foo = {bar: 'B'} %}{{ foo.baz }}"
+  }
+ },
+ {
+  "name": "node_compile_wrong_named",
+  "compile_error": true,
+  "templates": {
+   "FilterTest/wrong_named": "{{ 0|date(foobar: 'America/Chicago') }}"
+  }
+ },
+ {
+  "name": "node_compile_missing_named",
+  "compile_error": true,
+  "templates": {
+   "FilterTest/missing_named": "{{ 0|replace(to: 'foo') }}"
   }
  }
 ]

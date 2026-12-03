@@ -32,8 +32,11 @@ crates/php2rust-twig-integration/tests/node_compile/div_test.rs	twig/twig	tests/
 crates/php2rust-twig-integration/tests/node_compile/do_test.rs	twig/twig	tests/Node/DoTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/node_compile/embed_test.rs	twig/twig	tests/Node/EmbedTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/node_compile/expression_null_coalesce_test.rs	twig/twig	tests/Node/Expression/NullCoalesceTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig-integration/tests/node_compile/filter_test.rs	twig/twig	tests/Node/Expression/FilterTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/node_compile/floor_div_test.rs	twig/twig	tests/Node/Expression/Binary/FloorDivTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/node_compile/for_test.rs	twig/twig	tests/Node/ForTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig-integration/tests/node_compile/function_test.rs	twig/twig	tests/Node/Expression/FunctionTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig-integration/tests/node_compile/get_attr_test.rs	twig/twig	tests/Node/Expression/GetAttrTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/node_compile/if_test.rs	twig/twig	tests/Node/IfTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/node_compile/import_test.rs	twig/twig	tests/Node/ImportTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/node_compile/include_test.rs	twig/twig	tests/Node/IncludeTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
@@ -55,6 +58,7 @@ crates/php2rust-twig-integration/tests/node_compile/sandbox_test.rs	twig/twig	te
 crates/php2rust-twig-integration/tests/node_compile/sequence_destructuring_set_test.rs	twig/twig	tests/Node/Expression/Binary/SequenceDestructuringSetTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/node_compile/set_test.rs	twig/twig	tests/Node/SetTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/node_compile/sub_test.rs	twig/twig	tests/Node/Expression/Binary/SubTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+crates/php2rust-twig-integration/tests/node_compile/test_test.rs	twig/twig	tests/Node/Expression/TestTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/node_compile/text_test.rs	twig/twig	tests/Node/TextTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/node_compile/types_test.rs	twig/twig	tests/Node/TypesTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 crates/php2rust-twig-integration/tests/sandbox_bridge_extension_test.rs	twig/twig	tests/Extension/SandboxBridgeExtensionTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef

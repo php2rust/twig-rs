@@ -5,7 +5,8 @@
 //! `node_compile*` sets of `tests/data/findings_templates.json`).
 //!
 //! Case 4 (a method call that yields, `is_generator`) has no template
-//! syntax and is left to `GetAttrTest`.
+//! syntax: the findings visitor marks the printed expression of
+//! `PrintTest/4`, in PHP and in Rust.
 //!
 //! Upstream: twig/twig tests/Node/PrintTest.php
 

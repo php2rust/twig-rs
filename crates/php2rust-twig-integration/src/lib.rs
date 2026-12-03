@@ -11,6 +11,7 @@ pub mod findings;
 pub mod findings_extension;
 pub mod legacy_sandbox;
 pub mod legacy_sandbox_extension;
+pub mod node_compile;
 pub mod sandbox;
 pub mod sandbox_extension;
 pub mod template_classes;
