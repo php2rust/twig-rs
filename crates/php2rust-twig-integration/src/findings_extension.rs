@@ -64,6 +64,18 @@ impl Extension for FindingsExtension {
                 "::twig_integration::findings::countable_array_access",
                 Vec::new(),
             ),
+            TwigCallable::function("log_iterator", Some("{closure}")).rust(
+                "::twig_integration::findings::log_iterator",
+                vec![Parameter::with_default("infinite", Attr::Bool(false))],
+            ),
+            TwigCallable::function("log_body", Some("{closure}")).rust(
+                "::twig_integration::findings::log_body",
+                vec![Parameter::required("it"), Parameter::required("text")],
+            ),
+            TwigCallable::function("iterator_log", Some("{closure}")).rust(
+                "::twig_integration::findings::iterator_log",
+                vec![Parameter::required("it")],
+            ),
         ]
     }
 

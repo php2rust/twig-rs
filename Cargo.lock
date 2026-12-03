@@ -132,7 +132,7 @@ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 [[package]]
 name = "php2rust-date"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?rev=0d8807039297ae1a6b4c1e3359f5e94f06a29923#0d8807039297ae1a6b4c1e3359f5e94f06a29923"
+source = "git+https://github.com/php2rust/compatibility-tools?rev=da65435c3cc4152941a20ba433841daa55a65ccc#da65435c3cc4152941a20ba433841daa55a65ccc"
 dependencies = [
  "jiff",
  "php2rust-value",
@@ -141,7 +141,7 @@ dependencies = [
 [[package]]
 name = "php2rust-iconv"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?rev=0d8807039297ae1a6b4c1e3359f5e94f06a29923#0d8807039297ae1a6b4c1e3359f5e94f06a29923"
+source = "git+https://github.com/php2rust/compatibility-tools?rev=da65435c3cc4152941a20ba433841daa55a65ccc#da65435c3cc4152941a20ba433841daa55a65ccc"
 dependencies = [
  "encoding_rs",
 ]
@@ -149,7 +149,7 @@ dependencies = [
 [[package]]
 name = "php2rust-regex"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?rev=0d8807039297ae1a6b4c1e3359f5e94f06a29923#0d8807039297ae1a6b4c1e3359f5e94f06a29923"
+source = "git+https://github.com/php2rust/compatibility-tools?rev=da65435c3cc4152941a20ba433841daa55a65ccc#da65435c3cc4152941a20ba433841daa55a65ccc"
 dependencies = [
  "fancy-regex",
 ]
@@ -157,7 +157,7 @@ dependencies = [
 [[package]]
 name = "php2rust-symfony-deprecation-contracts"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/symfony--symfony-rs?rev=a22590bd56307b3c1e5842bce519989ac8c10af5#a22590bd56307b3c1e5842bce519989ac8c10af5"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?rev=cf26f77ece03492a39487e31118eb1b267bddb56#cf26f77ece03492a39487e31118eb1b267bddb56"
 
 [[package]]
 name = "php2rust-twig"
@@ -186,7 +186,7 @@ dependencies = [
 [[package]]
 name = "php2rust-value"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?rev=0d8807039297ae1a6b4c1e3359f5e94f06a29923#0d8807039297ae1a6b4c1e3359f5e94f06a29923"
+source = "git+https://github.com/php2rust/compatibility-tools?rev=da65435c3cc4152941a20ba433841daa55a65ccc#da65435c3cc4152941a20ba433841daa55a65ccc"
 dependencies = [
  "jiff",
 ]

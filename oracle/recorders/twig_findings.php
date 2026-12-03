@@ -126,6 +126,10 @@ $templates = [
 // EnvironmentTest_Runtime (tests/EnvironmentTest.php), in its namespace
 // T049: an ArrayAccess that is not Traversable, with and without Countable
 eval('namespace Twig\Tests; class FindingsArrayAccess implements \ArrayAccess { public function offsetExists($o): bool { return isset(["a", "b", "c"][$o]); } public function offsetGet($o): mixed { return ["a", "b", "c"][$o] ?? null; } public function offsetSet($o, $v): void {} public function offsetUnset($o): void {} } class FindingsCountableArrayAccess extends FindingsArrayAccess implements \Countable { public function count(): int { return 3; } }');
+// T043, T045, T050: an Iterator that logs its calls ("method position").
+// Finite: a=>x, b=>y, c=>z, d=>w; infinite: n=>n from 0. log_body()
+// adds "body TEXT" to the log of an iterator, iterator_log() gives it.
+eval('namespace Twig\Tests; final class FindingsLogIterator implements \Iterator { public array $log = []; private int $position = 0; private const ITEMS = [["a", "x"], ["b", "y"], ["c", "z"], ["d", "w"]]; public function __construct(private bool $infinite = false) {} public function rewind(): void { $this->log[] = "rewind " . $this->position; $this->position = 0; } public function valid(): bool { $this->log[] = "valid " . $this->position; return $this->infinite || $this->position < 4; } public function current(): mixed { $this->log[] = "current " . $this->position; return $this->infinite ? $this->position : (self::ITEMS[$this->position][1] ?? null); } public function key(): mixed { $this->log[] = "key " . $this->position; return $this->infinite ? $this->position : (self::ITEMS[$this->position][0] ?? null); } public function next(): void { $this->log[] = "next " . $this->position; ++$this->position; } }');
 eval('namespace Twig\Tests; class EnvironmentTest_Runtime { public function fromRuntime($name = "bar") { return $name; } }');
 
 set_error_handler(static fn (int $type) => \E_USER_DEPRECATED === $type);
@@ -170,6 +174,9 @@ final class FindingsExtension extends AbstractExtension
             new TwigFunction('evil', static function ($v) { ++self::$evilCalls; return $v; }),
             new TwigFunction('array_access', static fn () => new \Twig\Tests\FindingsArrayAccess()),
             new TwigFunction('countable_array_access', static fn () => new \Twig\Tests\FindingsCountableArrayAccess()),
+            new TwigFunction('log_iterator', static fn (bool $infinite = false) => new \Twig\Tests\FindingsLogIterator($infinite)),
+            new TwigFunction('log_body', static function ($it, $text) { $it->log[] = 'body '.$text; return ''; }),
+            new TwigFunction('iterator_log', static fn ($it) => implode(',', $it->log)),
         ];
     }
 

@@ -36,16 +36,17 @@ use std::{iter, str};
 
 use php_date::object as date_object;
 use php_date::object::DateTime;
-use php_value::constants::Registry;
+use php_value::constants::{PHP_EOL, Registry};
 use php_value::date_interval::DateInterval;
+use php_value::iteration::Keys;
 use php_value::json::EncodeFailure;
-use php_value::object::{self, ArrayIterator, ArrayObject};
+use php_value::object::{self, ArrayObject};
 use php_value::url::QueryEncoding;
 use php_value::{
     Key, PhpArray, PhpObject, PhpString, Thrown, Value, args, compare, json, numeric, ops, url,
 };
 
-use super::{Call, R, string as mb};
+use super::{Call, R, iteration, string as mb};
 use crate::environment::Environment;
 use crate::error::{Error, ErrorKind};
 use crate::markup::Markup;
@@ -208,15 +209,9 @@ fn is_traversable(value: &Value) -> bool {
     matches!(value, Value::Object(o) if o.instance_of("Traversable"))
 }
 
-fn traverse(value: &Value) -> R<Vec<(Value, Value)>> {
-    match value {
-        Value::Object(o) => match o.traverse() {
-            Some(pairs) => Ok(pairs?),
-            None => Ok(Vec::new()),
-        },
-        Value::Array(a) => Ok(a.iter().map(|(k, v)| (k.to_value(), v.clone())).collect()),
-        _ => Ok(Vec::new()),
-    }
+/// Every pair of `foreach ($value as $key => $item)`.
+fn traverse(env: &Environment, value: &Value) -> R<Vec<(Value, Value)>> {
+    iteration::pairs(env, value)
 }
 
 fn key_of(key: &Value) -> R<Key> {
@@ -229,9 +224,19 @@ fn key_of(key: &Value) -> R<Key> {
 }
 
 /// `iterator_to_array($value, $preserveKeys)`.
-pub(crate) fn iterator_to_array(value: &Value, preserve_keys: bool) -> R<PhpArray> {
+pub(crate) fn iterator_to_array(
+    env: &Environment,
+    value: &Value,
+    preserve_keys: bool,
+) -> R<PhpArray> {
+    let keys = if preserve_keys {
+        Keys::With
+    } else {
+        Keys::Without
+    };
     let mut out = PhpArray::new();
-    for (k, v) in traverse(value)? {
+    for pair in iteration::foreach(env, value, keys)? {
+        let (k, v) = pair?;
         if preserve_keys {
             out.insert(key_of(&k)?, v);
         } else {
@@ -255,9 +260,9 @@ pub fn ensure_traversable(seq: Value) -> Value {
 }
 
 /// `toArray($seq, $preserveKeys)`.
-pub fn to_array(seq: &Value, preserve_keys: bool) -> R {
+pub fn to_array(env: &Environment, seq: &Value, preserve_keys: bool) -> R {
     if is_traversable(seq) {
-        return Ok(Value::Array(iterator_to_array(seq, preserve_keys)?));
+        return Ok(Value::Array(iterator_to_array(env, seq, preserve_keys)?));
     }
     match seq {
         Value::Array(a) if !preserve_keys => Ok(Value::Array(values_of(a))),
@@ -266,8 +271,8 @@ pub fn to_array(seq: &Value, preserve_keys: bool) -> R {
 }
 
 /// `toArray()` of a value that must give an array.
-fn array_of(seq: &Value, preserve_keys: bool) -> R<PhpArray> {
-    match to_array(seq, preserve_keys)? {
+fn array_of(env: &Environment, seq: &Value, preserve_keys: bool) -> R<PhpArray> {
+    match to_array(env, seq, preserve_keys)? {
         Value::Array(a) => Ok(a),
         other => Ok(object::to_array(&other)),
     }
@@ -343,7 +348,7 @@ pub fn compare(a: &Value, b: &Value) -> i64 {
 }
 
 /// `inFilter($value, $compare)`.
-pub fn in_filter(value: &Value, compare_to: &Value) -> R<bool> {
+pub fn in_filter(env: &Environment, value: &Value, compare_to: &Value) -> R<bool> {
     let unwrap = |v: &Value| -> Value {
         match v {
             Value::Object(o) => match o.downcast_ref::<Markup>() {
@@ -367,11 +372,19 @@ pub fn in_filter(value: &Value, compare_to: &Value) -> R<bool> {
     if !is_iterable_value(&compare_to) {
         return Ok(false);
     }
-    let items = traverse(&compare_to)?;
-    if matches!(value, Value::Object(_)) {
-        return Ok(items.iter().any(|(_, item)| item.identical(&value)));
+    let object = matches!(value, Value::Object(_));
+    for pair in iteration::foreach(env, &compare_to, Keys::Without)? {
+        let (_, item) = pair?;
+        let found = if object {
+            item.identical(&value)
+        } else {
+            compare(&value, &item) == 0
+        };
+        if found {
+            return Ok(true);
+        }
     }
-    Ok(items.iter().any(|(_, item)| compare(&value, item) == 0))
+    Ok(false)
 }
 
 fn contains(haystack: &[u8], needle: &[u8]) -> bool {
@@ -400,13 +413,13 @@ pub fn matches(regexp: &Value, subject: &Value) -> R {
 }
 
 /// `testEmpty($value)`.
-pub fn test_empty_value(value: &Value) -> R<bool> {
+pub fn test_empty_value(env: &Environment, value: &Value) -> R<bool> {
     if let Value::Object(o) = value {
         if let Some(count) = o.php_count() {
             return Ok(count? == 0);
         }
         if o.instance_of("Traversable") {
-            return Ok(traverse(value)?.is_empty());
+            return Ok(iteration::count(env, value)? == 0);
         }
         if o.is_stringable() {
             return Ok(string_of(value)?.is_empty());
@@ -422,7 +435,7 @@ pub fn test_empty_value(value: &Value) -> R<bool> {
     })
 }
 
-fn sequence_value(value: &Value) -> R<Option<PhpArray>> {
+fn sequence_value(env: &Environment, value: &Value) -> R<Option<PhpArray>> {
     if let Value::Object(o) = value {
         if o.class() == "ArrayObject"
             && let Some(Ok(Value::Array(a))) = o.call_method("getArrayCopy", &[])
@@ -430,7 +443,7 @@ fn sequence_value(value: &Value) -> R<Option<PhpArray>> {
             return Ok(Some(a));
         }
         if o.instance_of("Traversable") {
-            return Ok(Some(iterator_to_array(value, true)?));
+            return Ok(Some(iterator_to_array(env, value, true)?));
         }
         return Ok(None);
     }
@@ -441,8 +454,8 @@ fn sequence_value(value: &Value) -> R<Option<PhpArray>> {
 // tests
 
 /// The `empty` test.
-pub fn test_empty(_: &Call<'_>, args: Vec<Value>) -> R {
-    Ok(Value::Bool(test_empty_value(&arg(&args, 0))?))
+pub fn test_empty(call: &Call<'_>, args: Vec<Value>) -> R {
+    Ok(Value::Bool(test_empty_value(call.env, &arg(&args, 0))?))
 }
 
 /// The `iterable` test (`is_iterable`).
@@ -455,20 +468,20 @@ pub fn is_iterable(_: &Call<'_>, args: Vec<Value>) -> R {
 }
 
 /// The `sequence` test.
-pub fn test_sequence(_: &Call<'_>, args: Vec<Value>) -> R {
+pub fn test_sequence(call: &Call<'_>, args: Vec<Value>) -> R {
     Ok(Value::Bool(
-        sequence_value(&arg(&args, 0))?.is_some_and(|a| a.is_list()),
+        sequence_value(call.env, &arg(&args, 0))?.is_some_and(|a| a.is_list()),
     ))
 }
 
 /// The `mapping` test.
-pub fn test_mapping(_: &Call<'_>, args: Vec<Value>) -> R {
+pub fn test_mapping(call: &Call<'_>, args: Vec<Value>) -> R {
     let mut value = arg(&args, 0);
     if let Value::Object(o) = &value {
         if let Some(a) = o.downcast_ref::<ArrayObject>() {
             value = Value::Array(a.storage().clone());
         } else if o.instance_of("Traversable") {
-            value = to_array(&value, true)?;
+            value = to_array(call.env, &value, true)?;
         }
     }
     Ok(Value::Bool(match &value {
@@ -482,9 +495,9 @@ pub fn test_mapping(_: &Call<'_>, args: Vec<Value>) -> R {
 // filters
 
 /// The `default` filter.
-pub fn default(_: &Call<'_>, args: Vec<Value>) -> R {
+pub fn default(call: &Call<'_>, args: Vec<Value>) -> R {
     let value = arg(&args, 0);
-    if test_empty_value(&value)? {
+    if test_empty_value(call.env, &value)? {
         return Ok(arg_or(&args, 1, Value::String(PhpString::default())));
     }
     Ok(value)
@@ -1116,12 +1129,15 @@ pub fn spaceless(_: &Call<'_>, args: Vec<Value>) -> R {
 }
 
 /// The `join` filter.
-pub fn join(_: &Call<'_>, args: Vec<Value>) -> R {
+pub fn join(call: &Call<'_>, args: Vec<Value>) -> R {
     let mut value = arg(&args, 0);
     if !is_iterable_value(&value) {
         value = Value::Array(object::to_array(&value));
     }
-    let values: Vec<Value> = array_of(&value, false)?.values().cloned().collect();
+    let values: Vec<Value> = array_of(call.env, &value, false)?
+        .values()
+        .cloned()
+        .collect();
     let glue = string_of(&arg_or(&args, 1, Value::from("")))?;
     let and = arg(&args, 2);
     if values.is_empty() {
@@ -1243,12 +1259,12 @@ pub fn split(call: &Call<'_>, args: Vec<Value>) -> R {
 }
 
 /// The `merge` filter.
-pub fn merge(_: &Call<'_>, args: Vec<Value>) -> R {
-    Ok(Value::Array(merge_arrays(&args)?))
+pub fn merge(call: &Call<'_>, args: Vec<Value>) -> R {
+    Ok(Value::Array(merge_arrays(call.env, &args)?))
 }
 
 /// `CoreExtension::merge(...$arrays)`.
-pub fn merge_arrays(arrays: &[Value]) -> R<PhpArray> {
+pub fn merge_arrays(env: &Environment, arrays: &[Value]) -> R<PhpArray> {
     let mut result = PhpArray::new();
     for (n, array) in arrays.iter().enumerate() {
         if !is_iterable_value(array) {
@@ -1258,7 +1274,7 @@ pub fn merge_arrays(arrays: &[Value]) -> R<PhpArray> {
                 n + 1
             )));
         }
-        for (key, value) in array_of(array, true)?.iter() {
+        for (key, value) in array_of(env, array, true)?.iter() {
             match key {
                 Key::Int(_) => {
                     let _ = result.push(value.clone());
@@ -1271,7 +1287,7 @@ pub fn merge_arrays(arrays: &[Value]) -> R<PhpArray> {
 }
 
 /// The `replace` filter.
-pub fn replace(_: &Call<'_>, args: Vec<Value>) -> R {
+pub fn replace(call: &Call<'_>, args: Vec<Value>) -> R {
     let from = arg(&args, 1);
     if !is_iterable_value(&from) {
         return Err(runtime(format!(
@@ -1280,7 +1296,7 @@ pub fn replace(_: &Call<'_>, args: Vec<Value>) -> R {
         )));
     }
     let s = string_or_empty(&arg(&args, 0))?;
-    let pairs: Vec<(Vec<u8>, Vec<u8>)> = array_of(&from, true)?
+    let pairs: Vec<(Vec<u8>, Vec<u8>)> = array_of(call.env, &from, true)?
         .iter()
         .map(|(k, v)| Ok((k.bytes().into_owned(), string_of(v)?)))
         .collect::<R<_>>()?;
@@ -1351,6 +1367,7 @@ fn array_slice(
 
 /// `slice($charset, $item, $start, $length, $preserveKeys)`.
 pub fn slice_value(
+    env: &Environment,
     charset: &[u8],
     item: &Value,
     start: i64,
@@ -1360,11 +1377,16 @@ pub fn slice_value(
     let mut item = item.clone();
     if is_traversable(&item) {
         if start >= 0 && length.is_none_or(|l| l >= 0) {
-            let pairs = traverse(&item)?;
-            let from = usize::try_from(start).unwrap_or(usize::MAX);
+            // `iterator_to_array(new \LimitIterator($item, $start, $length ?? -1), $preserveKeys)`,
+            // `[]` for its `\OutOfBoundsException`
+            let keys = if preserve_keys {
+                Keys::With
+            } else {
+                Keys::Without
+            };
+            let pairs = iteration::limit(env, &item, start, length, keys)?.unwrap_or_default();
             let mut out = PhpArray::new();
-            let take = length.map_or(usize::MAX, |l| usize::try_from(l).unwrap_or(0));
-            for (k, v) in pairs.into_iter().skip(from).take(take) {
+            for (k, v) in pairs {
                 if preserve_keys {
                     out.insert(key_of(&k)?, v);
                 } else {
@@ -1373,7 +1395,7 @@ pub fn slice_value(
             }
             return Ok(Value::Array(out));
         }
-        item = Value::Array(iterator_to_array(&item, preserve_keys)?);
+        item = Value::Array(iterator_to_array(env, &item, preserve_keys)?);
     }
     if let Value::Array(a) = &item {
         return Ok(Value::Array(array_slice(a, start, length, preserve_keys)));
@@ -1388,6 +1410,7 @@ pub fn slice_value(
 pub fn slice(call: &Call<'_>, args: Vec<Value>) -> R {
     let length = arg(&args, 2);
     slice_value(
+        call.env,
         &call.charset(),
         &arg(&args, 0),
         ops::to_int(&arg(&args, 1)),
@@ -1411,6 +1434,7 @@ fn first_of(elements: Value) -> Value {
 /// The `first` filter.
 pub fn first(call: &Call<'_>, args: Vec<Value>) -> R {
     Ok(first_of(slice_value(
+        call.env,
         &call.charset(),
         &arg(&args, 0),
         0,
@@ -1422,6 +1446,7 @@ pub fn first(call: &Call<'_>, args: Vec<Value>) -> R {
 /// The `last` filter.
 pub fn last(call: &Call<'_>, args: Vec<Value>) -> R {
     Ok(first_of(slice_value(
+        call.env,
         &call.charset(),
         &arg(&args, 0),
         -1,
@@ -1431,12 +1456,12 @@ pub fn last(call: &Call<'_>, args: Vec<Value>) -> R {
 }
 
 /// The `keys` filter.
-pub fn keys(_: &Call<'_>, args: Vec<Value>) -> R {
+pub fn keys(call: &Call<'_>, args: Vec<Value>) -> R {
     let value = arg(&args, 0);
     if is_traversable(&value) {
-        return Ok(Value::Array(PhpArray::list(
-            traverse(&value)?.into_iter().map(|(k, _)| k),
-        )));
+        return Ok(Value::Array(PhpArray::list(iteration::iterator_keys(
+            call.env, &value,
+        )?)));
     }
     match value {
         Value::Array(a) => Ok(Value::Array(PhpArray::list(a.keys().map(Key::to_value)))),
@@ -1474,12 +1499,12 @@ fn reverse_array(array: &PhpArray, preserve_keys: bool) -> PhpArray {
 }
 
 /// The `reverse` filter.
-pub fn reverse(_: &Call<'_>, args: Vec<Value>) -> R {
+pub fn reverse(call: &Call<'_>, args: Vec<Value>) -> R {
     let item = arg(&args, 0);
     let preserve_keys = arg(&args, 1).is_truthy();
     if is_traversable(&item) {
         return Ok(Value::Array(reverse_array(
-            &iterator_to_array(&item, true)?,
+            &iterator_to_array(call.env, &item, true)?,
             preserve_keys,
         )));
     }
@@ -1510,7 +1535,7 @@ fn shuffle_vec<T>(items: &mut [T]) {
 }
 
 /// The `shuffle` filter.
-pub fn shuffle(_: &Call<'_>, args: Vec<Value>) -> R {
+pub fn shuffle(call: &Call<'_>, args: Vec<Value>) -> R {
     let item = arg(&args, 0);
     if let Value::String(s) = &item {
         let mut chars = mb::split_into_characters(s.as_bytes(), "shuffle")?;
@@ -1518,7 +1543,10 @@ pub fn shuffle(_: &Call<'_>, args: Vec<Value>) -> R {
         return Ok(Value::String(PhpString::from(chars.concat())));
     }
     if is_iterable_value(&item) {
-        let mut values: Vec<Value> = array_of(&item, false)?.values().cloned().collect();
+        let mut values: Vec<Value> = array_of(call.env, &item, false)?
+            .values()
+            .cloned()
+            .collect();
         shuffle_vec(&mut values);
         return Ok(Value::Array(PhpArray::list(values)));
     }
@@ -1536,7 +1564,7 @@ pub fn length(call: &Call<'_>, args: Vec<Value>) -> R {
             if let Some(count) = o.php_count() {
                 count?
             } else if o.instance_of("Traversable") {
-                count_i64(traverse(&thing)?.len())
+                iteration::count(call.env, &thing)?
             } else if o.is_stringable() {
                 mb::mb_strlen(&string_of(&thing)?, charset)
             } else {
@@ -1580,7 +1608,7 @@ fn sort_pairs(env: &Environment, array: &PhpArray, arrow: Option<&Value>) -> R<P
 pub fn sort(call: &Call<'_>, args: Vec<Value>) -> R {
     let array = arg(&args, 0);
     let array = if is_traversable(&array) {
-        iterator_to_array(&array, true)?
+        iterator_to_array(call.env, &array, true)?
     } else if let Value::Array(a) = array {
         a
     } else {
@@ -1600,7 +1628,7 @@ pub fn sort(call: &Call<'_>, args: Vec<Value>) -> R {
 }
 
 /// The `batch` filter.
-pub fn batch(_: &Call<'_>, args: Vec<Value>) -> R {
+pub fn batch(call: &Call<'_>, args: Vec<Value>) -> R {
     let items = arg(&args, 0);
     if !is_iterable_value(&items) {
         return Err(runtime(format!(
@@ -1618,7 +1646,7 @@ pub fn batch(_: &Call<'_>, args: Vec<Value>) -> R {
         ));
     }
     let size_usize = usize::try_from(size).unwrap_or(usize::MAX);
-    let array = array_of(&items, preserve_keys)?;
+    let array = array_of(call.env, &items, preserve_keys)?;
     let mut result: Vec<PhpArray> = Vec::new();
     for (k, v) in array.iter() {
         if result.last().is_none_or(|c| c.len() >= size_usize) {
@@ -1654,7 +1682,7 @@ pub fn column(call: &Call<'_>, args: Vec<Value>) -> R {
             array.debug_type()
         )));
     }
-    let array = array_of(&array, true)?;
+    let array = array_of(call.env, &array, true)?;
     let name = arg(&args, 1);
     let index = arg(&args, 2);
     if super::sandbox::is_sandboxed(call.env, call.source()) {
@@ -1735,10 +1763,6 @@ fn check_arrow(
 }
 
 /// The `filter` filter.
-#[expect(
-    clippy::disallowed_types,
-    reason = "php-value's Object is Arc<dyn PhpObject>: PHP object handles are shared"
-)]
 pub fn filter(call: &Call<'_>, args: Vec<Value>) -> R {
     let array = arg(&args, 0);
     let arrow = arg(&args, 1);
@@ -1749,14 +1773,15 @@ pub fn filter(call: &Call<'_>, args: Vec<Value>) -> R {
         )));
     }
     check_arrow(call.env, call.source(), &arrow, "filter", "filter")?;
+    let Value::Array(items) = &array else {
+        // `new \CallbackFilterIterator(new \IteratorIterator($array), $arrow)`
+        return Ok(iteration::CallbackFilterIterator::object(array, arrow));
+    };
     let mut out = PhpArray::new();
-    for (k, v) in traverse(&array)? {
-        if super::call_arrow(call.env, &arrow, &[v.clone(), k.clone()])?.is_truthy() {
-            out.insert(key_of(&k)?, v);
+    for (k, v) in items.iter() {
+        if super::call_arrow(call.env, &arrow, &[v.clone(), k.to_value()])?.is_truthy() {
+            out.insert(k.clone(), v.clone());
         }
-    }
-    if is_traversable(&array) {
-        return Ok(Value::Object(Arc::new(ArrayIterator::new(out))));
     }
     Ok(Value::Array(out))
 }
@@ -1772,7 +1797,8 @@ pub fn find_filter(call: &Call<'_>, args: Vec<Value>) -> R {
         )));
     }
     check_arrow(call.env, call.source(), &arrow, "find", "filter")?;
-    for (k, v) in traverse(&array)? {
+    for pair in iteration::foreach(call.env, &array, Keys::With)? {
+        let (k, v) = pair?;
         if super::call_arrow(call.env, &arrow, &[v.clone(), k])?.is_truthy() {
             return Ok(v);
         }
@@ -1792,7 +1818,8 @@ pub fn map(call: &Call<'_>, args: Vec<Value>) -> R {
     }
     check_arrow(call.env, call.source(), &arrow, "map", "filter")?;
     let mut out = PhpArray::new();
-    for (k, v) in traverse(&array)? {
+    for pair in iteration::foreach(call.env, &array, Keys::With)? {
+        let (k, v) = pair?;
         let mapped = super::call_arrow(call.env, &arrow, &[v, k.clone()])?;
         out.insert(key_of(&k)?, mapped);
     }
@@ -1811,7 +1838,8 @@ pub fn reduce(call: &Call<'_>, args: Vec<Value>) -> R {
     }
     check_arrow(call.env, call.source(), &arrow, "reduce", "filter")?;
     let mut accumulator = arg(&args, 2);
-    for (k, v) in traverse(&array)? {
+    for pair in iteration::foreach(call.env, &array, Keys::With)? {
+        let (k, v) = pair?;
         accumulator = super::call_arrow(call.env, &arrow, &[accumulator, v, k])?;
     }
     Ok(accumulator)
@@ -1835,7 +1863,8 @@ pub fn array_some(
         )));
     }
     check_arrow(env, source, arrow, "has some", "operator")?;
-    for (k, v) in traverse(array)? {
+    for pair in iteration::foreach(env, array, Keys::With)? {
+        let (k, v) = pair?;
         if super::call_arrow(env, arrow, &[v, k])?.is_truthy() {
             return Ok(true);
         }
@@ -1861,7 +1890,8 @@ pub fn array_every(
         )));
     }
     check_arrow(env, source, arrow, "has every", "operator")?;
-    for (k, v) in traverse(array)? {
+    for pair in iteration::foreach(env, array, Keys::With)? {
+        let (k, v) = pair?;
         if !super::call_arrow(env, arrow, &[v, k])?.is_truthy() {
             return Ok(false);
         }
@@ -2007,6 +2037,14 @@ pub fn php_sprintf(format: &[u8], values: &[Value]) -> R<Vec<u8>> {
                     t = t.to_uppercase();
                 }
                 t.into_bytes()
+            }
+            b'g' | b'G' => {
+                let f = ops::to_float(value);
+                let mut s = numeric::format_g(f, precision, spec == b'G').into_bytes();
+                if plus && f >= 0.0 {
+                    s.insert(0, b'+');
+                }
+                s
             }
             b'x' => format!("{:x}", ops::to_int(value)).into_bytes(),
             b'X' => format!("{:X}", ops::to_int(value)).into_bytes(),
@@ -2227,7 +2265,7 @@ pub fn range(_: &Call<'_>, args: Vec<Value>) -> R {
 }
 
 /// The `cycle` function.
-pub fn cycle(_: &Call<'_>, args: Vec<Value>) -> R {
+pub fn cycle(call: &Call<'_>, args: Vec<Value>) -> R {
     let values = arg(&args, 0);
     let position = ops::to_int(&arg(&args, 1));
     let non_empty = || runtime("The \"cycle\" function expects a non-empty sequence.");
@@ -2259,7 +2297,7 @@ pub fn cycle(_: &Call<'_>, args: Vec<Value>) -> R {
                 ));
             }
             let mut list = PhpArray::new();
-            for (_, v) in traverse(&values)? {
+            for (_, v) in traverse(call.env, &values)? {
                 let _ = list.push(v);
             }
             list
@@ -2278,7 +2316,7 @@ pub fn cycle(_: &Call<'_>, args: Vec<Value>) -> R {
 }
 
 /// The `random` function.
-pub fn random(_: &Call<'_>, args: Vec<Value>) -> R {
+pub fn random(call: &Call<'_>, args: Vec<Value>) -> R {
     let values = arg(&args, 0);
     let max = arg(&args, 1);
     let rand_between = |min: i64, max: i64| -> R {
@@ -2323,7 +2361,7 @@ pub fn random(_: &Call<'_>, args: Vec<Value>) -> R {
         }
         other if !is_iterable_value(other) => Ok(other.clone()),
         other => {
-            let array = array_of(other, true)?;
+            let array = array_of(call.env, other, true)?;
             if array.is_empty() {
                 return Err(runtime(
                     "The \"random\" function cannot pick from an empty sequence or mapping.",
@@ -2400,7 +2438,7 @@ pub fn enum_first(call: &Call<'_>, args: Vec<Value>) -> R {
 #[allow(clippy::match_same_arms)] // a table of names
 fn builtin_constant(name: &[u8]) -> Option<Value> {
     Some(match name {
-        b"PHP_EOL" => Value::from("\n"),
+        b"PHP_EOL" => Value::from(PHP_EOL),
         b"PHP_INT_MAX" => Value::Int(i64::MAX),
         b"PHP_INT_MIN" => Value::Int(i64::MIN),
         b"PHP_INT_SIZE" => Value::Int(8),
@@ -2497,7 +2535,10 @@ pub fn include_template(
         }
     };
     if with_context {
-        variables = merge_arrays(&[Value::Array(context.clone()), Value::Array(variables)])?;
+        variables = merge_arrays(
+            env,
+            &[Value::Array(context.clone()), Value::Array(variables)],
+        )?;
     }
     let names = match template {
         Value::Array(a) => a.clone(),
@@ -2679,7 +2720,7 @@ pub fn get_attribute(
     if let (Some(checker), Value::Object(i)) = (checker, item)
         && sandbox::instance_of(&**i, "Stringable")
     {
-        checker.ensure_to_string_allowed(item.clone(), lineno, Some(source))?;
+        checker.ensure_to_string_allowed(env, item.clone(), lineno, Some(source))?;
     }
     // a SecurityNotAllowedPropertyError, kept while the methods are tried
     let mut property_error: Option<Error> = None;
@@ -2953,6 +2994,14 @@ mod tests {
             b"1 234,57".to_vec()
         );
         assert_eq!(number_format(0.0, 0, b".", b","), b"0".to_vec());
+    }
+
+    /// T051: `constant('PHP_EOL')` is the platform's end of line, as on
+    /// a PHP host (the Linux oracle gives `"\n"`).
+    #[test]
+    fn php_eol_is_the_platform_end_of_line() {
+        let expected = if cfg!(windows) { "\r\n" } else { "\n" };
+        assert_eq!(builtin_constant(b"PHP_EOL"), Some(Value::from(expected)));
     }
 
     #[test]

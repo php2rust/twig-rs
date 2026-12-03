@@ -1093,7 +1093,7 @@ impl<'a> Compiler<'a> {
                 let code = self.expr(&expr)?;
                 // `isGenerator()`: PrintNode compiles `yield from`
                 if expr.attr("is_generator").is_some_and(|a| a.is_truthy()) {
-                    self.line(&format!("rt::yield_from(out, &{code})?;"));
+                    self.line(&format!("rt::yield_from(env, out, &{code})?;"));
                 } else {
                     self.line(&format!("rt::echo(out, &{code})?;"));
                 }
@@ -1323,8 +1323,9 @@ impl<'a> Compiler<'a> {
         if with_loop {
             self.line("rt::loop_start(&mut context, &__seq)?;");
         }
-        self.line("for (__k, __v) in rt::iterate(&__seq)? {");
+        self.line("for __pair in rt::iterate(env, &__seq)? {");
         self.indent();
+        self.line("let (__k, __v) = __pair?;");
         self.line(&format!(
             "rt::set(&mut context, {}, __k);",
             byte_lit(&key_name)
@@ -1376,10 +1377,12 @@ impl<'a> Compiler<'a> {
                 let code = self.expr(&variables)?;
                 if only {
                     format!(
-                        "rt::array_arg(rt::core::to_array(&{code}, true)?, \"Twig\\\\Template::yield()\")?"
+                        "rt::array_arg(rt::core::to_array(env, &{code}, true)?, \"Twig\\\\Template::yield()\")?"
                     )
                 } else {
-                    format!("rt::core::merge_arrays(&[rt::Value::Array(context.clone()), {code}])?")
+                    format!(
+                        "rt::core::merge_arrays(env, &[rt::Value::Array(context.clone()), {code}])?"
+                    )
                 }
             }
         })
@@ -1437,7 +1440,9 @@ impl<'a> Compiler<'a> {
                 "    return Err(rt::runtime_error(b\"Variables passed to the \\\"with\\\" tag must be a mapping.\".to_vec(), {line}, this));"
             ));
             self.line("}");
-            self.line("let __vars = rt::array_arg(rt::core::to_array(&__vars, true)?, \"with\")?;");
+            self.line(
+                "let __vars = rt::array_arg(rt::core::to_array(env, &__vars, true)?, \"with\")?;",
+            );
             if node.attr_true("only") {
                 self.line("context = rt::PhpArray::new();");
             }
@@ -1636,7 +1641,7 @@ impl<'a> Compiler<'a> {
                     }
                 }
                 format!(
-                    "{{ let __s = {right}; rt::destructure_sequence(&mut context, &[{}], __s)? }}",
+                    "{{ let __s = {right}; rt::destructure_sequence(env, &mut context, &[{}], __s)? }}",
                     names.join(", ")
                 )
             }
@@ -1779,7 +1784,7 @@ impl<'a> Compiler<'a> {
                 let left = self.expr(&node.get_node("left")?)?;
                 let right = self.expr(&node.get_node("right")?)?;
                 let not = if class == C::NotInBinary { "!" } else { "" };
-                format!("rt::Value::Bool({not}rt::core::in_filter(&{left}, &{right})?)")
+                format!("rt::Value::Bool({not}rt::core::in_filter(env, &{left}, &{right})?)")
             }
             C::MatchesBinary => {
                 let right = self.expr(&node.get_node("right")?)?;
@@ -1944,7 +1949,7 @@ impl<'a> Compiler<'a> {
             }
             if value.is(NodeClass::SpreadUnary) {
                 let inner = self.expr(&value.get_node("node")?)?;
-                let _ = write!(code, ".spread(&{inner})?");
+                let _ = write!(code, ".spread(env, &{inner})?");
                 continue;
             }
             let value_code = self.expr(&value)?;
@@ -2264,7 +2269,7 @@ impl<'a> Compiler<'a> {
                     for (_, value) in argument.key_value_pairs() {
                         if value.is(NodeClass::SpreadUnary) {
                             let code = self.expr(&value.get_node("node")?)?;
-                            pushes.push(format!("__a.extend(rt::spread_values(&{code})?);"));
+                            pushes.push(format!("__a.extend(rt::spread_values(env, &{code})?);"));
                         } else {
                             let code = self.expr(&value)?;
                             pushes.push(format!("__a.push({code});"));
@@ -2273,7 +2278,7 @@ impl<'a> Compiler<'a> {
                 } else if argument.is(NodeClass::SpreadUnary) {
                     // `...$expr` in the PHP call
                     let code = self.expr(&argument.get_node("node")?)?;
-                    pushes.push(format!("__a.extend(rt::spread_values(&{code})?);"));
+                    pushes.push(format!("__a.extend(rt::spread_values(env, &{code})?);"));
                 } else {
                     let code = self.expr(&argument)?;
                     pushes.push(format!("__a.push({code});"));

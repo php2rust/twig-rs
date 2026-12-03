@@ -13,6 +13,7 @@
 pub mod core;
 pub mod debug;
 pub mod escaper;
+pub mod iteration;
 pub mod sandbox;
 pub mod sandbox_bridge;
 pub mod string;
@@ -27,6 +28,7 @@ pub use std::rc::Rc;
 )]
 use std::sync::Arc;
 
+use php_value::iteration::Keys;
 pub use php_value::{Key, PhpArray, PhpString, Value, ops};
 use php_value::{compare, object, string as php_string};
 
@@ -176,19 +178,20 @@ pub fn echo(out: &mut Vec<u8>, value: &Value) -> R<()> {
 /// `yield from $value;` of a `PrintNode` whose expression is a generator
 /// (`is_generator`): each value the array or `\Traversable` holds is
 /// echoed, as `display()` echoes each chunk.
-pub fn yield_from(out: &mut Vec<u8>, value: &Value) -> R<()> {
-    let chunks = match value {
-        Value::Array(_) => iterate(value)?,
-        Value::Object(o) if let Some(pairs) = o.traverse() => pairs?,
-        _ => {
-            return Err(Error::exception(
-                "Error",
-                "Can use \"yield from\" only with arrays and Traversables",
-            ));
-        }
+pub fn yield_from(env: &Environment, out: &mut Vec<u8>, value: &Value) -> R<()> {
+    let traversable = match value {
+        Value::Array(_) => true,
+        Value::Object(o) => o.instance_of("Traversable") || o.traverse().is_some(),
+        _ => false,
     };
-    for (_, chunk) in chunks {
-        echo(out, &chunk)?;
+    if !traversable {
+        return Err(Error::exception(
+            "Error",
+            "Can use \"yield from\" only with arrays and Traversables",
+        ));
+    }
+    for pair in iteration::foreach(env, value, Keys::With)? {
+        echo(out, &pair?.1)?;
     }
     Ok(())
 }
@@ -319,8 +322,8 @@ impl ArrayBuilder {
     }
 
     /// `...$value`: int keys are renumbered, string keys kept.
-    pub fn spread(mut self, value: &Value) -> R<Self> {
-        for (key, item) in spread_pairs(value)? {
+    pub fn spread(mut self, env: &Environment, value: &Value) -> R<Self> {
+        for (key, item) in spread_pairs(env, value)? {
             match key {
                 Value::String(_) => {
                     self = self.key(&key, item)?;
@@ -344,39 +347,33 @@ impl ArrayBuilder {
     }
 }
 
-fn spread_pairs(value: &Value) -> R<Vec<(Value, Value)>> {
-    match value {
-        Value::Array(a) => Ok(a.iter().map(|(k, v)| (k.to_value(), v.clone())).collect()),
-        Value::Object(o) => match o.traverse() {
-            Some(pairs) => Ok(pairs?),
-            None => Err(Error::exception(
-                "Error",
-                "Only arrays and Traversables can be unpacked",
-            )),
-        },
-        _ => Err(Error::exception(
+fn spread_pairs(env: &Environment, value: &Value) -> R<Vec<(Value, Value)>> {
+    let traversable = match value {
+        Value::Array(_) => true,
+        Value::Object(o) => o.instance_of("Traversable") || o.traverse().is_some(),
+        _ => false,
+    };
+    if !traversable {
+        return Err(Error::exception(
             "Error",
             "Only arrays and Traversables can be unpacked",
-        )),
+        ));
     }
+    iteration::pairs(env, value)
 }
 
 /// `...$value` in the arguments of a call: the values in order.
-pub fn spread_values(value: &Value) -> R<Vec<Value>> {
-    Ok(spread_pairs(value)?.into_iter().map(|(_, v)| v).collect())
+pub fn spread_values(env: &Environment, value: &Value) -> R<Vec<Value>> {
+    Ok(spread_pairs(env, value)?
+        .into_iter()
+        .map(|(_, v)| v)
+        .collect())
 }
 
-/// `foreach ($seq as $key => $value)`: the pairs, read before the loop
-/// runs (PHP iterates a copy of an array).
-pub fn iterate(seq: &Value) -> R<Vec<(Value, Value)>> {
-    match seq {
-        Value::Array(a) => Ok(a.iter().map(|(k, v)| (k.to_value(), v.clone())).collect()),
-        Value::Object(o) => match o.traverse() {
-            Some(pairs) => Ok(pairs?),
-            None => Ok(Vec::new()),
-        },
-        _ => Ok(Vec::new()),
-    }
+/// `foreach ($seq as $key => $value)`, one turn at a time (an array is
+/// copied first, as PHP iterates a copy).
+pub fn iterate<'a>(env: &'a Environment, seq: &Value) -> R<iteration::Foreach<'a>> {
+    iteration::foreach(env, seq, Keys::With)
 }
 
 /// The start of a `for` loop with the `loop` variable: `$context['loop']`
@@ -599,18 +596,31 @@ pub fn runtime_error(message: Vec<u8>, line: i64, template: &Template) -> Error 
 /// `[$context['a'], $context['b']] = array_pad($v, 2, null)` for an array,
 /// or `CoreExtension::destructureSequence()` for a `\Traversable`. The
 /// value of the expression is the padded array or the sequence.
-pub fn destructure_sequence(context: &mut Context, names: &[Option<&[u8]>], value: Value) -> R {
+pub fn destructure_sequence(
+    env: &Environment,
+    context: &mut Context,
+    names: &[Option<&[u8]>],
+    value: Value,
+) -> R {
     match &value {
         Value::Object(o) if o.instance_of("Traversable") => {
-            if names.is_empty() {
-                return Ok(value);
-            }
-            let values = iterate(&value)?;
-            for (i, name) in names.iter().enumerate() {
-                if let Some(name) = name {
-                    let v = values.get(i).map_or(Value::Null, |(_, v)| v.clone());
-                    set(context, name, v);
+            // `foreach ($sequence as $value)`, stopping at the last name;
+            // the names left get null
+            let mut assigned = 0;
+            if !names.is_empty() {
+                for pair in iteration::foreach(env, &value, Keys::Without)? {
+                    let (_, item) = pair?;
+                    if let Some(Some(name)) = names.get(assigned) {
+                        set(context, name, item);
+                    }
+                    assigned += 1;
+                    if assigned == names.len() {
+                        break;
+                    }
                 }
+            }
+            for name in names.iter().skip(assigned).flatten() {
+                set(context, name, Value::Null);
             }
             Ok(value)
         }
