@@ -741,7 +741,7 @@ tests/TemplateWrapperTest.php	TemplateWrapperTest::testRenderBlock	ported	crates
 tests/TemplateWrapperTest.php	TemplateWrapperTest::testStreamBlockIncludesGlobals	pending	
 tests/TemplateWrapperTest.php	TemplateWrapperTest::testUnwrapCanBeCalledWithoutArguments	n/a: checks the deprecation for unwrap() without its environment argument; the Rust unwrap_template() always takes it	
 tests/TemplateWrapperTest.php	TemplateWrapperTest::testUnwrapChecksTheEnvironment	ported	crates/php2rust-twig-integration/tests/template_wrapper_test.rs::testUnwrapChecksTheEnvironment
-tests/Test/DataProviderCompatibilityTest.php	DataProviderCompatibilityTest::testDataProviderAttributesReferenceStaticMethods	pending	
+tests/Test/DataProviderCompatibilityTest.php	DataProviderCompatibilityTest::testDataProviderAttributesReferenceStaticMethods	n/a: checks with PHP reflection that the data providers of the PHP IntegrationTestCase and NodeTestCase classes are static; the Rust tests have no data-provider methods	
 tests/TokenParser/BlockTokenParserTest.php	BlockTokenParserTest::testDocumentation	ported	crates/php2rust-twig/tests/block_token_parser_test.rs::testDocumentation
 tests/TokenParser/BlockTokenParserTest.php	BlockTokenParserTest::testDocumentationCommentRequiresALineBreak	ported	crates/php2rust-twig/tests/block_token_parser_test.rs::testDocumentationCommentRequiresALineBreak
 tests/TokenParser/BlockTokenParserTest.php	BlockTokenParserTest::testDocumentationDoesNotCrossSpecialConstructs	ported	crates/php2rust-twig/tests/block_token_parser_test.rs::testDocumentationDoesNotCrossSpecialConstructs
@@ -776,4 +776,4 @@ tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::te
 tests/Util/CallableArgumentsExtractorTest.php	CallableArgumentsExtractorTest::testResolveArgumentsWithMissingValueForOptionalArgument	ported	crates/php2rust-twig/tests/callable_arguments_extractor_test.rs::testResolveArgumentsWithMissingValueForOptionalArgument
 tests/Util/CallableParametersTest.php	CallableParametersTest::testIsStringCoercionSafe	pending	
 tests/Util/CallableParametersTest.php	CallableParametersTest::testIsStringCoercionSafeDoesNotAutoloadUnknownClasses	pending	
-tests/Util/DeprecationCollectorTest.php	DeprecationCollectorTest::testCollect	pending	
+tests/Util/DeprecationCollectorTest.php	DeprecationCollectorTest::testCollect	ported	crates/php2rust-twig/tests/deprecation_collector_test.rs::testCollect

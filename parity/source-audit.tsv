@@ -35,8 +35,8 @@ src/Node/NodeCaptureInterface.php	reviewed_with_findings	Rust interface enum con
 src/Node/NodeOutputInterface.php	reviewed_with_findings	Rust interface enum consumed by correctness visitor; compare implementers
 src/Node/Expression/Variable/AssignTemplateVariable.php	reviewed_with_findings	Class metadata exists; compare deprecated constructor behavior
 src/Node/Expression/Variable/TemplateVariable.php	reviewed_with_findings	Class metadata exists; compare subclass-specific constructor deprecation
-src/Util/DeprecationCollector.php	reviewed_with_findings	Public directory and iterable parsing deprecation collector not found
-src/Util/TemplateDirIterator.php	reviewed_with_findings	Public template-directory iterator not found
+src/Util/DeprecationCollector.php	reviewed_with_findings	Ported in PR #54 (util/deprecation_collector.rs); collect() is tested upstream, collectDir() is not
+src/Util/TemplateDirIterator.php	reviewed_with_findings	Ported in PR #54 as collectDir()'s file reading (util/deprecation_collector.rs)
 src/Test/NodeTestCase.php	reviewed_with_findings	Upstream PHP compile assertion helper has no direct Rust counterpart
 src/TwigCallableInterface.php	reviewed_with_findings	Compare custom implementations and callable metadata to concrete Rust type
 src/Extension/ProfilerExtension.php	reviewed_with_findings	Profile stack and enter/leave instrumentation not found

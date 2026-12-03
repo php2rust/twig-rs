@@ -15,6 +15,7 @@ mod block_token_parser_test;
 mod callable_arguments_extractor_test;
 mod callable_parameters;
 mod correctness_test;
+mod deprecation_collector_test;
 mod escape_test;
 mod escaper_runtime_test;
 mod expression_parser_test;
