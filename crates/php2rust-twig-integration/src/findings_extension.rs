@@ -12,13 +12,15 @@
 //! node classes a template cannot spell: in a template whose name starts
 //! with `legacy_conditional`, each print `X` becomes
 //! `ConditionalExpression(X, X, 'no')` (PHP's Elvis form); with
-//! `legacy_null_coalesce`, `NullCoalesceExpression(X, 'fallback')`. The
-//! build script includes this file too.
+//! `legacy_null_coalesce`, `NullCoalesceExpression(X, 'fallback')`; with
+//! `late_escape`, the escape filter of
+//! `NodeVisitor/EscaperTest::testEscapeFilterAddedByALaterVisitorStillEscapes`.
+//! The build script includes this file too.
 //!
 //! Upstream: none
 
 use twig::extension::Extension;
-use twig::node::expression::{conditional_expression, constant, null_coalesce_expression};
+use twig::node::expression::{conditional_expression, constant, filter, null_coalesce_expression};
 use twig::node::statement::print;
 use twig::node_visitor::NodeVisitor;
 use twig::util::callable_arguments::Parameter;
@@ -268,7 +270,7 @@ impl NodeVisitor for LegacyNodesVisitor {
         Ok(node)
     }
 
-    fn leave_node(&mut self, node: Node, _env: &Environment) -> Result<Option<Node>, Error> {
+    fn leave_node(&mut self, node: Node, env: &Environment) -> Result<Option<Node>, Error> {
         if !node.is(NodeClass::PrintNode) {
             return Ok(Some(node));
         }
@@ -279,6 +281,16 @@ impl NodeVisitor for LegacyNodesVisitor {
             // PrintTest's case 4: a method call that yields
             expr.set_attr("is_generator", true);
             return Ok(Some(node));
+        }
+        if name.starts_with("late_escape") {
+            // new PrintNode(new $class($node->getNode('expr'), $filter,
+            //     new Nodes([new ConstantExpression('html', 1)]), 1), 1)
+            let escape = env
+                .filter(b"escape")?
+                .ok_or_else(|| Error::logic("Call to a member function getNodeClass() on null"))?;
+            let class = escape.get_node_class();
+            let arguments = Node::list(vec![constant("html", 1)], 0);
+            return Ok(Some(print(filter(class, expr, escape, arguments, 1)?, 1)));
         }
         let wrapped = if name.starts_with("legacy_conditional") {
             conditional_expression(expr.clone(), expr, constant("no", line), line)

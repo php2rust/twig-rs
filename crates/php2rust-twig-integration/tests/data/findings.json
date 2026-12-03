@@ -1210,6 +1210,33 @@
         },
         "string_loader_include": {
             "index": "something"
+        },
+        "escaper_fetch_1": {
+            "index": "",
+            "embedded": ""
+        },
+        "escaper_fetch_2": {
+            "index": "",
+            "embedded": ""
+        },
+        "escaper_fetch_3": {
+            "index": "",
+            "embedded": ""
+        },
+        "escaper_fetch_4": {
+            "index": "",
+            "embedded": ""
+        },
+        "escaper_fetch_5": {
+            "index": "",
+            "embedded": ""
+        },
+        "escaper_fetch_6": {
+            "index": "",
+            "embedded": ""
+        },
+        "late_escape": {
+            "late_escape_index": "&lt;br&gt;"
         }
     }
 }

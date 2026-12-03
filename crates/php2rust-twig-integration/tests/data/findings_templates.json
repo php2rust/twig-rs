@@ -989,5 +989,55 @@
   "templates": {
    "index": "{{ include(template_from_string('something')) }}"
   }
+ },
+ {
+  "name": "escaper_fetch_1",
+  "autoescape": "html",
+  "templates": {
+   "index": "{{ foo }}",
+   "embedded": "{% block content %}{% endblock %}"
+  }
+ },
+ {
+  "name": "escaper_fetch_2",
+  "autoescape": "html",
+  "templates": {
+   "index": "{{ foo|raw }}",
+   "embedded": "{% block content %}{% endblock %}"
+  }
+ },
+ {
+  "name": "escaper_fetch_3",
+  "templates": {
+   "index": "{{ foo }}{# not autoescaped #}",
+   "embedded": "{% block content %}{% endblock %}"
+  }
+ },
+ {
+  "name": "escaper_fetch_4",
+  "templates": {
+   "index": "{{ foo|e }}",
+   "embedded": "{% block content %}{% endblock %}"
+  }
+ },
+ {
+  "name": "escaper_fetch_5",
+  "templates": {
+   "index": "{% autoescape \"html\" %}{{ foo }}{% endautoescape %}",
+   "embedded": "{% block content %}{% endblock %}"
+  }
+ },
+ {
+  "name": "escaper_fetch_6",
+  "templates": {
+   "index": "{% embed \"embedded\" %}{% block content %}{{ foo|e }}{% endblock %}{% endembed %}",
+   "embedded": "{% block content %}{% endblock %}"
+  }
+ },
+ {
+  "name": "late_escape",
+  "templates": {
+   "late_escape_index": "{{ \"<br>\" }}"
+  }
  }
 ]

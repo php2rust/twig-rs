@@ -203,11 +203,11 @@ tests/Extension/CoreTest.php	CoreTest::testSandboxedIncludeWithPreloadedTemplate
 tests/Extension/CoreTest.php	CoreTest::testSliceFilter	ported	crates/php2rust-twig-integration/tests/core_test.rs::testSliceFilter
 tests/Extension/CoreTest.php	CoreTest::testTwigFirst	ported	crates/php2rust-twig-integration/tests/core_test.rs::testTwigFirst
 tests/Extension/CoreTest.php	CoreTest::testTwigLast	ported	crates/php2rust-twig-integration/tests/core_test.rs::testTwigLast
-tests/Extension/EscaperTest.php	EscaperTest::testCustomEscaper	pending	
-tests/Extension/EscaperTest.php	EscaperTest::testCustomEscaperWithoutCallingSetEscaperRuntime	pending	
-tests/Extension/EscaperTest.php	EscaperTest::testCustomEscapersOnMultipleEnvs	pending	
-tests/Extension/EscaperTest.php	EscaperTest::testLastModified	pending	
-tests/Extension/EscaperTest.php	EscaperTest::testSafeClassesUseCustomRuntimeLoader	pending	
+tests/Extension/EscaperTest.php	EscaperTest::testCustomEscaper	n/a: the deprecated (3.10) EscaperExtension facade, setEscaper() with a callable that takes the environment, excluded by T037; the EscaperRuntime methods it forwards to are ported and tested in EscaperRuntimeTest	
+tests/Extension/EscaperTest.php	EscaperTest::testCustomEscaperWithoutCallingSetEscaperRuntime	n/a: the deprecated (3.10) EscaperExtension facade, setEscaper() with a callable that takes the environment, excluded by T037; the EscaperRuntime methods it forwards to are ported and tested in EscaperRuntimeTest	
+tests/Extension/EscaperTest.php	EscaperTest::testCustomEscapersOnMultipleEnvs	n/a: the deprecated (3.10) EscaperExtension facade, setEscaper() with a callable that takes the environment, excluded by T037; the EscaperRuntime methods it forwards to are ported and tested in EscaperRuntimeTest	
+tests/Extension/EscaperTest.php	EscaperTest::testLastModified	n/a: getLastModified() is the PHP cache freshness check (T031: cache excluded)	
+tests/Extension/EscaperTest.php	EscaperTest::testSafeClassesUseCustomRuntimeLoader	n/a: the deprecated (3.10) EscaperExtension::addSafeClass() facade, excluded by T037; EscaperRuntime::addSafeClass() is ported and tested in EscaperRuntimeTest	
 tests/Extension/LegacyDebugFunctionsTest.php	LegacyDebugFunctionsTest::testDump	n/a: T037 (DECISIONS.md): the deprecated twig_* function facades are not ported	
 tests/Extension/LegacyStringLoaderFunctionsTest.php	LegacyStringLoaderFunctionsTest::testTemplateFromString	n/a: T037 (DECISIONS.md): the deprecated twig_* function facades are not ported	
 tests/Extension/SandboxBridgeExtensionTest.php	SandboxBridgeExtensionTest::testEscapesOutputForAnotherStrategy	ported	crates/php2rust-twig-integration/tests/sandbox_bridge_extension_test.rs::testEscapesOutputForAnotherStrategy
@@ -572,8 +572,8 @@ tests/Node/TypesTest.php	TypesTest::testConstructor	ported	crates/php2rust-twig-
 tests/NodeVisitor/CorrectnessTest.php	CorrectnessTest::testFilterBodyNodes	ported	crates/php2rust-twig/tests/correctness_test.rs::testFilterBodyNodes
 tests/NodeVisitor/CorrectnessTest.php	CorrectnessTest::testFilterBodyNodesThrowsException	ported	crates/php2rust-twig/tests/correctness_test.rs::testFilterBodyNodesThrowsException
 tests/NodeVisitor/CorrectnessTest.php	CorrectnessTest::testFilterBodyNodesWithBOM	ported	crates/php2rust-twig/tests/correctness_test.rs::testFilterBodyNodesWithBOM
-tests/NodeVisitor/EscaperTest.php	EscaperTest::testEscapeFilterAddedByALaterVisitorStillEscapes	pending	
-tests/NodeVisitor/EscaperTest.php	EscaperTest::testTemplatesFetchTheEscaperOnlyWhenTheyEscape	pending	
+tests/NodeVisitor/EscaperTest.php	EscaperTest::testEscapeFilterAddedByALaterVisitorStillEscapes	ported	crates/php2rust-twig-integration/tests/escaper_node_visitor_test.rs::testEscapeFilterAddedByALaterVisitorStillEscapes
+tests/NodeVisitor/EscaperTest.php	EscaperTest::testTemplatesFetchTheEscaperOnlyWhenTheyEscape	ported	crates/php2rust-twig-integration/tests/escaper_node_visitor_test.rs::testTemplatesFetchTheEscaperOnlyWhenTheyEscape
 tests/NodeVisitor/OptimizerTest.php	OptimizerTest::testConstructor	ported	crates/php2rust-twig/tests/optimizer_test.rs::testConstructor
 tests/NodeVisitor/OptimizerTest.php	OptimizerTest::testForLoopOptimizer	ported	crates/php2rust-twig/tests/optimizer_test.rs::testForLoopOptimizer
 tests/NodeVisitor/OptimizerTest.php	OptimizerTest::testForVarOptimizer	ported	crates/php2rust-twig/tests/optimizer_test.rs::testForVarOptimizer
