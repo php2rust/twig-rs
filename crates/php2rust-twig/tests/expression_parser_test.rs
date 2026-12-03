@@ -5,11 +5,13 @@
 //! [`crate::php_equals::assert_php_equals`], with the expected node given
 //! the parsed source, as upstream's `setSourceContext()` does.
 //!
-//! Not here (pending, they need the compiler or the runtime):
-//! testSequenceCompilationError, testObjectDestructuringEvaluatesRightHandExpressionOnce,
+//! The `testCompiledCodeForDynamic*` tests check the compiled Rust call in
+//! place of PHP's `getCallable()(...)` call.
+//!
+//! Not here (pending, they need the runtime):
+//! testObjectDestructuringEvaluatesRightHandExpressionOnce,
 //! testNullSafeOperator, testInvalidNullSafeOperatorShortCircuiting,
-//! testCompiledCodeForDynamicTest, testCompiledCodeForDynamicFunction,
-//! testCompiledCodeForDynamicFilter, testBindingPower.
+//! testBindingPower.
 //!
 //! Not ported: testNotReadyFunctionWithNoConstructor, testNotReadyFilterWithNoConstructor,
 //! testNotReadyTestWithNoConstructor, testNotReadyFunction, testNotReadyFilter,
@@ -31,6 +33,7 @@ use twig::error::{Error, ErrorKind};
 use twig::expression_parser::{ExpressionParser, ExpressionParserType, ParserKind};
 use twig::extension::Extension;
 use twig::node::{Attr, Node, NodeClass, expression};
+use twig::util::callable_arguments::Parameter;
 use twig::{Environment, Source, TwigCallable};
 
 use crate::php_equals::assert_php_equals;
@@ -475,5 +478,98 @@ fn testLiteralIsNotRegisteredAsOperator() {
         parsers
             .by_name(ExpressionParserType::Infix, b"literal")
             .is_none()
+    );
+}
+
+/// The extension of the `testCompiledCodeFor*` tests: the dynamic
+/// callable `*_foo_*_bar` with the closure's parameters `($foo, $bar, $a)`.
+struct DynamicExtension(TwigCallable);
+
+impl DynamicExtension {
+    fn of(&self, kind: &str) -> Vec<TwigCallable> {
+        if self.0.callable_type().as_str() == kind {
+            vec![self.0.clone()]
+        } else {
+            Vec::new()
+        }
+    }
+}
+
+impl Extension for DynamicExtension {
+    fn name(&self) -> &'static str {
+        "DynamicExtension"
+    }
+
+    fn filters(&self) -> Vec<TwigCallable> {
+        self.of("filter")
+    }
+
+    fn functions(&self) -> Vec<TwigCallable> {
+        self.of("function")
+    }
+
+    fn tests(&self) -> Vec<TwigCallable> {
+        self.of("test")
+    }
+}
+
+/// `$env->compile($env->parse($env->tokenize(...)))` of `template`, with
+/// `callable` defined as a Rust function.
+fn compiled_dynamic(callable: TwigCallable, template: &str) -> String {
+    let callable = callable.rust(
+        "::app::foo_bar",
+        vec![
+            Parameter::required("foo"),
+            Parameter::required("bar"),
+            Parameter::required("a"),
+        ],
+    );
+    let env = env_with_options(-1, vec![Rc::new(DynamicExtension(callable))]);
+    env.compile_source(Source::new(template, "index")).unwrap()
+}
+
+/// PHP's `getCallable()("foo", "bar", "a")`: the Rust call passes the
+/// dynamic name parts, then the argument, to the callable.
+const DYNAMIC_CALL: &str = "__a.push(rt::s(b\"foo\")); __a.push(rt::s(b\"bar\")); __a.push(rt::s(b\"a\")); ::app::foo_bar(";
+
+#[test]
+fn testCompiledCodeForDynamicTest() {
+    let code = compiled_dynamic(
+        TwigCallable::test("*_foo_*_bar", Some("{closure}")),
+        "{{ \"a\" is foo_foo_bar_bar }}",
+    );
+    assert!(code.contains(DYNAMIC_CALL), "{code}");
+}
+
+#[test]
+fn testCompiledCodeForDynamicFunction() {
+    let code = compiled_dynamic(
+        TwigCallable::function("*_foo_*_bar", Some("{closure}")),
+        "{{ foo_foo_bar_bar(\"a\") }}",
+    );
+    assert!(code.contains(DYNAMIC_CALL), "{code}");
+}
+
+#[test]
+fn testCompiledCodeForDynamicFilter() {
+    let code = compiled_dynamic(
+        TwigCallable::filter("*_foo_*_bar", Some("{closure}")),
+        "{{ \"a\"|foo_foo_bar_bar }}",
+    );
+    assert!(code.contains(DYNAMIC_CALL), "{code}");
+}
+
+#[test]
+fn testSequenceCompilationError() {
+    let env = env();
+
+    let error = env
+        .compile_source(Source::new("{{ [1,,2] }}", "index"))
+        .unwrap_err();
+    assert_eq!(error.kind(), ErrorKind::Syntax);
+    let message = String::from_utf8_lossy(error.message()).into_owned();
+    assert!(
+        message.contains("Empty array elements are only allowed in destructuring assignments"),
+        "{message}"
     );
 }
