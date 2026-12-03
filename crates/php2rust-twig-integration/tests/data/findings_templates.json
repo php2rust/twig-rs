@@ -847,5 +847,17 @@
   "templates": {
    "FilterTest/missing_named": "{{ 0|replace(to: 'foo') }}"
   }
+ },
+ {
+  "name": "core_include_content",
+  "templates": {
+   "included": "content"
+  }
+ },
+ {
+  "name": "core_include_empty",
+  "templates": {
+   "included": ""
+  }
  }
 ]

@@ -180,29 +180,29 @@ tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testLastModif
 tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testMultipleRegistrations	pending	
 tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testTest	pending	
 tests/Extension/AttributeExtensionTest.php	AttributeExtensionTest::testTestRequireOneArgument	pending	
-tests/Extension/CoreTest.php	CoreTest::testArrayKeysFilter	pending	
-tests/Extension/CoreTest.php	CoreTest::testCompare	pending	
-tests/Extension/CoreTest.php	CoreTest::testCompareNAN	pending	
-tests/Extension/CoreTest.php	CoreTest::testCycleFunction	pending	
-tests/Extension/CoreTest.php	CoreTest::testCycleFunctionThrowRuntimeError	pending	
-tests/Extension/CoreTest.php	CoreTest::testCycleWithArrayAccessAndTraversableButNotCountable	pending	
-tests/Extension/CoreTest.php	CoreTest::testInFilter	pending	
-tests/Extension/CoreTest.php	CoreTest::testIncludeReturnsAnEmptyStringForEmptyContent	pending	
-tests/Extension/CoreTest.php	CoreTest::testIncludeReturnsAnEmptyStringForIgnoredMissingTemplate	pending	
-tests/Extension/CoreTest.php	CoreTest::testIncludeReturnsMarkupForRenderedContent	pending	
-tests/Extension/CoreTest.php	CoreTest::testLastModified	pending	
-tests/Extension/CoreTest.php	CoreTest::testRandomFunction	pending	
-tests/Extension/CoreTest.php	CoreTest::testRandomFunctionOfEmptyArrayThrowsException	pending	
+tests/Extension/CoreTest.php	CoreTest::testArrayKeysFilter	ported	crates/php2rust-twig-integration/tests/core_test.rs::testArrayKeysFilter
+tests/Extension/CoreTest.php	CoreTest::testCompare	ported	crates/php2rust-twig-integration/tests/core_test.rs::testCompare
+tests/Extension/CoreTest.php	CoreTest::testCompareNAN	ported	crates/php2rust-twig-integration/tests/core_test.rs::testCompareNAN
+tests/Extension/CoreTest.php	CoreTest::testCycleFunction	ported	crates/php2rust-twig-integration/tests/core_test.rs::testCycleFunction
+tests/Extension/CoreTest.php	CoreTest::testCycleFunctionThrowRuntimeError	ported	crates/php2rust-twig-integration/tests/core_test.rs::testCycleFunctionThrowRuntimeError
+tests/Extension/CoreTest.php	CoreTest::testCycleWithArrayAccessAndTraversableButNotCountable	ported	crates/php2rust-twig-integration/tests/core_test.rs::testCycleWithArrayAccessAndTraversableButNotCountable
+tests/Extension/CoreTest.php	CoreTest::testInFilter	ported	crates/php2rust-twig-integration/tests/core_test.rs::testInFilter
+tests/Extension/CoreTest.php	CoreTest::testIncludeReturnsAnEmptyStringForEmptyContent	ported	crates/php2rust-twig-integration/tests/core_test.rs::testIncludeReturnsAnEmptyStringForEmptyContent
+tests/Extension/CoreTest.php	CoreTest::testIncludeReturnsAnEmptyStringForIgnoredMissingTemplate	ported	crates/php2rust-twig-integration/tests/core_test.rs::testIncludeReturnsAnEmptyStringForIgnoredMissingTemplate
+tests/Extension/CoreTest.php	CoreTest::testIncludeReturnsMarkupForRenderedContent	ported	crates/php2rust-twig-integration/tests/core_test.rs::testIncludeReturnsMarkupForRenderedContent
+tests/Extension/CoreTest.php	CoreTest::testLastModified	n/a: getLastModified() feeds the template cache freshness check; there is no template cache (T031, DECISIONS.md)	
+tests/Extension/CoreTest.php	CoreTest::testRandomFunction	ported	crates/php2rust-twig-integration/tests/core_test.rs::testRandomFunction
+tests/Extension/CoreTest.php	CoreTest::testRandomFunctionOfEmptyArrayThrowsException	ported	crates/php2rust-twig-integration/tests/core_test.rs::testRandomFunctionOfEmptyArrayThrowsException
 tests/Extension/CoreTest.php	CoreTest::testRandomFunctionOnNonUTF8String	pending	
-tests/Extension/CoreTest.php	CoreTest::testRandomFunctionReturnsAsIs	pending	
-tests/Extension/CoreTest.php	CoreTest::testRandomFunctionWithoutParameter	pending	
+tests/Extension/CoreTest.php	CoreTest::testRandomFunctionReturnsAsIs	ported	crates/php2rust-twig-integration/tests/core_test.rs::testRandomFunctionReturnsAsIs
+tests/Extension/CoreTest.php	CoreTest::testRandomFunctionWithoutParameter	ported	crates/php2rust-twig-integration/tests/core_test.rs::testRandomFunctionWithoutParameter
 tests/Extension/CoreTest.php	CoreTest::testReverseFilterOnNonUTF8String	pending	
 tests/Extension/CoreTest.php	CoreTest::testSandboxedInclude	ported	crates/php2rust-twig-integration/tests/core_test.rs::testSandboxedInclude
 tests/Extension/CoreTest.php	CoreTest::testSandboxedIncludeResultStaysEscapedWhenAssigned	ported	crates/php2rust-twig-integration/tests/core_test.rs::testSandboxedIncludeResultStaysEscapedWhenAssigned
 tests/Extension/CoreTest.php	CoreTest::testSandboxedIncludeWithPreloadedTemplate	ported	crates/php2rust-twig-integration/tests/core_test.rs::testSandboxedIncludeWithPreloadedTemplate
-tests/Extension/CoreTest.php	CoreTest::testSliceFilter	pending	
-tests/Extension/CoreTest.php	CoreTest::testTwigFirst	pending	
-tests/Extension/CoreTest.php	CoreTest::testTwigLast	pending	
+tests/Extension/CoreTest.php	CoreTest::testSliceFilter	ported	crates/php2rust-twig-integration/tests/core_test.rs::testSliceFilter
+tests/Extension/CoreTest.php	CoreTest::testTwigFirst	ported	crates/php2rust-twig-integration/tests/core_test.rs::testTwigFirst
+tests/Extension/CoreTest.php	CoreTest::testTwigLast	ported	crates/php2rust-twig-integration/tests/core_test.rs::testTwigLast
 tests/Extension/EscaperTest.php	EscaperTest::testCustomEscaper	pending	
 tests/Extension/EscaperTest.php	EscaperTest::testCustomEscaperWithoutCallingSetEscaperRuntime	pending	
 tests/Extension/EscaperTest.php	EscaperTest::testCustomEscapersOnMultipleEnvs	pending	
