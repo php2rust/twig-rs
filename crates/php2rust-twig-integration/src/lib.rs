@@ -13,3 +13,4 @@ pub mod legacy_sandbox;
 pub mod legacy_sandbox_extension;
 pub mod sandbox;
 pub mod sandbox_extension;
+pub mod template_classes;

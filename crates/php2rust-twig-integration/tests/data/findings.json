@@ -153,6 +153,25 @@
         },
         "template_print": {
             "index": "foo\n\nbar"
+        },
+        "template_attribute_exceptions": {
+            "string_key": "Twig\\Error\\RuntimeError: Variable \"string\" does not exist in \"string_key\" at line 1.",
+            "null_key": "Twig\\Error\\RuntimeError: Impossible to access a key (\"a\") on a null variable in \"null_key\" at line 1.",
+            "empty_array_key": "Twig\\Error\\RuntimeError: Variable \"empty_array\" does not exist in \"empty_array_key\" at line 1.",
+            "array_key": "Twig\\Error\\RuntimeError: Variable \"array\" does not exist in \"array_key\" at line 1.",
+            "array_access_key": "Twig\\Error\\RuntimeError: Variable \"array_access\" does not exist in \"array_access_key\" at line 1.",
+            "string_attribute": "Twig\\Error\\RuntimeError: Variable \"string\" does not exist in \"string_attribute\" at line 1.",
+            "string_method": "Twig\\Error\\RuntimeError: Variable \"string\" does not exist in \"string_method\" at line 1.",
+            "null_attribute": "Twig\\Error\\RuntimeError: Impossible to access an attribute (\"a\") on a null variable in \"null_attribute\" at line 1.",
+            "null_method": "Twig\\Error\\RuntimeError: Impossible to invoke a method (\"a\") on a null variable in \"null_method\" at line 1.",
+            "array_method": "Twig\\Error\\RuntimeError: Variable \"array\" does not exist in \"array_method\" at line 1.",
+            "empty_array_attribute": "Twig\\Error\\RuntimeError: Variable \"empty_array\" does not exist in \"empty_array_attribute\" at line 1.",
+            "array_attribute": "Twig\\Error\\RuntimeError: Variable \"array\" does not exist in \"array_attribute\" at line 1.",
+            "array_negative_attribute": "Twig\\Error\\RuntimeError: Variable \"array\" does not exist in \"array_negative_attribute\" at line 1.",
+            "array_access_attribute": "Twig\\Error\\RuntimeError: Variable \"array_access\" does not exist in \"array_access_attribute\" at line 1.",
+            "macro_missing_method": "Twig\\Error\\RuntimeError: Variable \"array_access\" does not exist in \"macro_missing_method\" at line 1.",
+            "magic_exception_attribute": "Twig\\Error\\RuntimeError: Variable \"magic_exception\" does not exist in \"magic_exception_attribute\" at line 1.",
+            "object_key": "Twig\\Error\\RuntimeError: Variable \"object\" does not exist in \"object_key\" at line 1."
         }
     }
 }

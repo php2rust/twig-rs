@@ -709,15 +709,15 @@ tests/TemplateTest.php	TemplateTest::testArrayWithStringableKeyIsConsistentAcros
 tests/TemplateTest.php	TemplateTest::testDisplayBlockWithUndefinedBlock	ported	crates/php2rust-twig-integration/tests/template_test.rs::testDisplayBlockWithUndefinedBlock
 tests/TemplateTest.php	TemplateTest::testDisplayBlockWithUndefinedParentBlock	ported	crates/php2rust-twig-integration/tests/template_test.rs::testDisplayBlockWithUndefinedParentBlock
 tests/TemplateTest.php	TemplateTest::testDisplayBlocksAcceptTemplateOnlyAsBlocks	n/a: a Rust Blocks entry holds a template by type, so a non-template block cannot be built	
-tests/TemplateTest.php	TemplateTest::testGetAttribute	pending	
-tests/TemplateTest.php	TemplateTest::testGetAttributeCallExceptions	pending	
-tests/TemplateTest.php	TemplateTest::testGetAttributeDefined	pending	
-tests/TemplateTest.php	TemplateTest::testGetAttributeDefinedStrict	pending	
-tests/TemplateTest.php	TemplateTest::testGetAttributeExceptions	pending	
-tests/TemplateTest.php	TemplateTest::testGetAttributeOnArrayWithConfusableKey	pending	
-tests/TemplateTest.php	TemplateTest::testGetAttributeStrict	pending	
-tests/TemplateTest.php	TemplateTest::testGetAttributeWithSandbox	pending	
-tests/TemplateTest.php	TemplateTest::testGetIsMethods	pending	
+tests/TemplateTest.php	TemplateTest::testGetAttribute	ported	crates/php2rust-twig-integration/tests/template_attribute_test.rs::testGetAttribute
+tests/TemplateTest.php	TemplateTest::testGetAttributeCallExceptions	ported	crates/php2rust-twig-integration/tests/template_attribute_test.rs::testGetAttributeCallExceptions
+tests/TemplateTest.php	TemplateTest::testGetAttributeDefined	ported	crates/php2rust-twig-integration/tests/template_attribute_test.rs::testGetAttributeDefined
+tests/TemplateTest.php	TemplateTest::testGetAttributeDefinedStrict	ported	crates/php2rust-twig-integration/tests/template_attribute_test.rs::testGetAttributeDefinedStrict
+tests/TemplateTest.php	TemplateTest::testGetAttributeExceptions	ported	crates/php2rust-twig-integration/tests/template_attribute_test.rs::testGetAttributeExceptions
+tests/TemplateTest.php	TemplateTest::testGetAttributeOnArrayWithConfusableKey	ported	crates/php2rust-twig-integration/tests/template_attribute_test.rs::testGetAttributeOnArrayWithConfusableKey
+tests/TemplateTest.php	TemplateTest::testGetAttributeStrict	ported	crates/php2rust-twig-integration/tests/template_attribute_test.rs::testGetAttributeStrict
+tests/TemplateTest.php	TemplateTest::testGetAttributeWithSandbox	ported	crates/php2rust-twig-integration/tests/template_attribute_test.rs::testGetAttributeWithSandbox
+tests/TemplateTest.php	TemplateTest::testGetIsMethods	ported	crates/php2rust-twig-integration/tests/template_attribute_test.rs::testGetIsMethods
 tests/TemplateTest.php	TemplateTest::testHasFixedParentOnlyReportsLineagesThatCanNoLongerMove	ported	crates/php2rust-twig-integration/tests/template_test.rs::testHasFixedParentOnlyReportsLineagesThatCanNoLongerMove
 tests/TemplateTest.php	TemplateTest::testInternalArrayAccessWithStringableKeyIsCheckedBySandbox	pending	
 tests/TemplateTest.php	TemplateTest::testNullCoalesceWithImportedMacro	ported	crates/php2rust-twig-integration/tests/template_test.rs::testNullCoalesceWithImportedMacro

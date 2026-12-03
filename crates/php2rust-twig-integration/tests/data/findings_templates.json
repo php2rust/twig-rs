@@ -245,5 +245,29 @@
   "templates": {
    "index": "foo\n{{ value }}\nbar"
   }
+ },
+ {
+  "name": "template_attribute_exceptions",
+  "autoescape": "html",
+  "strict_variables": true,
+  "templates": {
+   "string_key": "{{ string[\"a\"] }}",
+   "null_key": "{{ null[\"a\"] }}",
+   "empty_array_key": "{{ empty_array[\"a\"] }}",
+   "array_key": "{{ array[\"a\"] }}",
+   "array_access_key": "{{ array_access[\"a\"] }}",
+   "string_attribute": "{{ string.a }}",
+   "string_method": "{{ string.a() }}",
+   "null_attribute": "{{ null.a }}",
+   "null_method": "{{ null.a() }}",
+   "array_method": "{{ array.a() }}",
+   "empty_array_attribute": "{{ empty_array.a }}",
+   "array_attribute": "{{ array.a }}",
+   "array_negative_attribute": "{{ array.(-10) }}",
+   "array_access_attribute": "{{ array_access.a }}",
+   "macro_missing_method": "{% from _self import foo %}{% macro foo(obj) %}{{ obj.missing_method() }}{% endmacro %}{{ foo(array_access) }}",
+   "magic_exception_attribute": "{{ magic_exception.test }}",
+   "object_key": "{{ object[\"a\"] }}"
+  }
  }
 ]
