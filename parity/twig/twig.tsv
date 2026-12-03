@@ -87,8 +87,8 @@ tests/CallMacroTest.php	CallMacroTest::testRenderingABlockOnItsOwnReportsMacrosI
 tests/CallMacroTest.php	CallMacroTest::testRenderingABlockOnItsOwnUsesMacrosImportedInTheBlock	ported	crates/php2rust-twig-integration/tests/call_macro_test.rs::testRenderingABlockOnItsOwnUsesMacrosImportedInTheBlock
 tests/CompilerTest.php	CompilerTest::testReprNumericValueWithLocale	n/a: PHP float formatting under setlocale(); the compiler writes a float as its bits (f64::from_bits), with no locale	
 tests/CompilerTest.php	CompilerTest::testStringEncodesSingleQuotesAsHexEscape	n/a: PHP source escaping; the compiler writes Rust byte string literals (byte_lit), whose escaping RustInjectionTest checks (T006)	
-tests/ContainerRuntimeLoaderTest.php	ContainerRuntimeLoaderTest::testLoad	pending	
-tests/ContainerRuntimeLoaderTest.php	ContainerRuntimeLoaderTest::testLoadUnknownRuntimeReturnsNull	pending	
+tests/ContainerRuntimeLoaderTest.php	ContainerRuntimeLoaderTest::testLoad	ported	crates/php2rust-twig/tests/container_runtime_loader_test.rs::testLoad
+tests/ContainerRuntimeLoaderTest.php	ContainerRuntimeLoaderTest::testLoadUnknownRuntimeReturnsNull	ported	crates/php2rust-twig/tests/container_runtime_loader_test.rs::testLoadUnknownRuntimeReturnsNull
 tests/CustomExtensionTest.php	CustomExtensionTest::testGetInvalidOperators	n/a: T037 (DECISIONS.md): the deprecated getOperators() table is not ported; operators are registered as typed expression parsers	
 tests/DeprecatedCallableInfoTest.php	DeprecatedCallableInfoTest::testTriggerDeprecation	ported	crates/php2rust-twig/tests/deprecated_callable_info_test.rs::testTriggerDeprecation
 tests/DeprecatedCallableInfoTest.php	DeprecatedCallableInfoTest::testTriggerDeprecationWithoutFileOrLine	ported	crates/php2rust-twig/tests/deprecated_callable_info_test.rs::testTriggerDeprecationWithoutFileOrLine
@@ -378,8 +378,8 @@ tests/Extension/SandboxTest.php	SandboxTest::testStrictSandboxStillAllowsExplici
 tests/Extension/SandboxTest.php	SandboxTest::testTestArgumentsMapAfterTheTestedValueParameter	ported	crates/php2rust-twig-integration/tests/legacy_sandbox_test.rs::testTestArgumentsMapAfterTheTestedValueParameter
 tests/Extension/SandboxTest.php	SandboxTest::testUnsafePhpParamTypesStillWrap	ported	crates/php2rust-twig-integration/tests/legacy_sandbox_test.rs::testUnsafePhpParamTypesStillWrap
 tests/Extension/StringLoaderExtensionTest.php	StringLoaderExtensionTest::testIncludeWithTemplateStringAndNoSandbox	ported	crates/php2rust-twig-integration/tests/string_loader_extension_test.rs::testIncludeWithTemplateStringAndNoSandbox
-tests/FactoryRuntimeLoaderTest.php	FactoryRuntimeLoaderTest::testLoad	pending	
-tests/FactoryRuntimeLoaderTest.php	FactoryRuntimeLoaderTest::testLoadReturnsNullForUnmappedRuntime	pending	
+tests/FactoryRuntimeLoaderTest.php	FactoryRuntimeLoaderTest::testLoad	ported	crates/php2rust-twig/tests/factory_runtime_loader_test.rs::testLoad
+tests/FactoryRuntimeLoaderTest.php	FactoryRuntimeLoaderTest::testLoadReturnsNullForUnmappedRuntime	ported	crates/php2rust-twig/tests/factory_runtime_loader_test.rs::testLoadReturnsNullForUnmappedRuntime
 tests/FileExtensionEscapingStrategyTest.php	FileExtensionEscapingStrategyTest::testGuess	ported	crates/php2rust-twig/tests/file_extension_escaping_strategy_test.rs::testGuess
 tests/IntegrationTest.php	IntegrationTest::testIntegration	ported	crates/php2rust-twig-integration/tests/integration.rs::testIntegration
 tests/IntegrationTest.php	IntegrationTest::testLegacyIntegration	ported	crates/php2rust-twig-integration/tests/integration.rs::testIntegration

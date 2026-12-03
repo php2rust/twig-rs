@@ -175,6 +175,7 @@ dependencies = [
  "php2rust-regex",
  "php2rust-symfony-deprecation-contracts",
  "php2rust-value",
+ "psr-container",
  "serde_json",
  "twox-hash",
 ]
@@ -221,6 +222,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
 dependencies = [
  "unicode-ident",
+]
+
+[[package]]
+name = "psr-container"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/php-fig--container-rs?rev=8e7039d31a0a8ce9295390665121f313a2b88201#8e7039d31a0a8ce9295390665121f313a2b88201"
+dependencies = [
+ "php2rust-value",
 ]
 
 [[package]]

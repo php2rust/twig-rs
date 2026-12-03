@@ -49,7 +49,7 @@ weaker than it looks, **A** API or compatibility boundary.
 | T023 | E | Vacuous assertions inherited from upstream (`testForVarOptimizer`, `testIfSandBoxIsDisabledAfterSyntaxError`, syntax-error update test) | Initial test comparisons; Escaper runtime test review | fixed in PR #21 |
 | T030 | A | No `BlockChain` | Initial unmapped source review; Block chain test review | fixed in PR #24 |
 | T031 | A | No filesystem/chain loader, cache contracts, freshness or runtime source mutation | Cache, loader and profile test review | fixed (PRs #62-#64): loaders ported, compiled templates found through them; cache n/a |
-| T032 | A | No runtime loader (factory/container), no attribute-based extension discovery, no `StagingExtension` rules | Initial unmapped source review | decided (DECISIONS.md): metadata at conversion time; Phase 6. Runtime loaders (factory) done in PR #34; container loader and discovery remain |
+| T032 | A | No runtime loader (factory/container), no attribute-based extension discovery, no `StagingExtension` rules | Initial unmapped source review | decided (DECISIONS.md): metadata at conversion time; Phase 6. Runtime loaders done (factory PR #34, container PR #65); attribute discovery remains |
 | T033 | A | No `render_sandboxed` / sandbox bridge / output-strategy safety | Initial unmapped source review | fixed in PR #34 |
 | T034 | A | No profiler | Initial unmapped source review | decided (DECISIONS.md): with the web profiler |
 | T035 | A | `template_from_string` / `createTemplate` only for strings known at build time | Mapped source comparison | decided (DECISIONS.md): build-time only |
@@ -151,7 +151,7 @@ Implement what Phase 3 decided for T031, T032 and T034 (`DECISIONS.md`),
 with their 25 loader, 8 attribute-extension, 4 runtime-loader and 16
 profiler tests. The 25 cache tests are `n/a` (T031).
 
-Progress: PR #62 ports `LoaderInterface`, `ArrayLoader` and `ChainLoader` with 13 tests. PR #63 ports `FilesystemLoader` (9 tests, 1 n/a). PR #64 adds `CompiledLoader` (compiled templates found through a source loader's cache key) and ports the 6 tests that render through a `FilesystemLoader`; all 25 loader tests are done (24 ported, 1 n/a).
+Progress: PR #62 ports `LoaderInterface`, `ArrayLoader` and `ChainLoader` with 13 tests. PR #63 ports `FilesystemLoader` (9 tests, 1 n/a). PR #64 adds `CompiledLoader` (compiled templates found through a source loader's cache key) and ports the 6 tests that render through a `FilesystemLoader`; all 25 loader tests are done (24 ported, 1 n/a). PR #65 ports `ContainerRuntimeLoader` and the 4 runtime-loader tests.
 
 ### Phase 7: extra packages
 
