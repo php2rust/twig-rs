@@ -1,0 +1,15 @@
+upstream method	declaration	source comparison	status
+__construct	src/TemplateWrapper.php:29	Rust stores a name/index/environment ID instead of the PHP Template handle; TemplateWrapper::of drops an embedded template index.	source_api_reviewed_runtime_followup
+stream	src/TemplateWrapper.php:38	No streaming wrapper API; Rust returns buffered bytes.	source_api_reviewed_runtime_followup
+streamBlock	src/TemplateWrapper.php:46	No streaming block wrapper API; Rust render_block merges globals and buffers.	source_api_reviewed_runtime_followup
+render	src/TemplateWrapper.php:51	Rust render unwraps under an explicit environment and returns a byte buffer.	source_api_reviewed_runtime_followup
+display	src/TemplateWrapper.php:56	No wrapper display/echo API; Rust render buffers.	source_api_reviewed_runtime_followup
+hasBlock	src/TemplateWrapper.php:63	Rust has_block merges environment globals then unwraps and delegates.	source_api_reviewed_runtime_followup
+getBlockNames	src/TemplateWrapper.php:71	Rust block_names merges environment globals then unwraps and delegates.	source_api_reviewed_runtime_followup
+renderBlock	src/TemplateWrapper.php:76	Rust render_block merges environment globals then unwraps and buffers.	source_api_reviewed_runtime_followup
+displayBlock	src/TemplateWrapper.php:81	No wrapper displayBlock/echo API; Rust render_block buffers.	source_api_reviewed_runtime_followup
+getSourceContext	src/TemplateWrapper.php:89	No same-shaped source-context method on Rust wrapper; callers can unwrap under an environment.	source_api_reviewed_runtime_followup
+getTemplateName	src/TemplateWrapper.php:94	Rust name returns stored name bytes.	source_api_reviewed_runtime_followup
+getDefaultEscapeStrategy	src/TemplateWrapper.php:108	No same-shaped strategy method on Rust wrapper; underlying Template has default_escape_strategy.	source_api_reviewed_runtime_followup
+isOwnedBy	src/TemplateWrapper.php:116	Rust compares stored environment ID; PHP also checks the wrapped template owner.	source_api_reviewed_runtime_followup
+unwrap	src/TemplateWrapper.php:124	Rust unwrap_template requires an explicit environment and checks ownership; PHP no-argument legacy path warns.	source_api_reviewed_runtime_followup
