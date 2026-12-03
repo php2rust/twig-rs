@@ -36,7 +36,7 @@ weaker than it looks, **A** API or compatibility boundary.
 | T010 | B | `starts with` / `ends with` evaluate the right operand even when PHP short-circuits on a non-string left operand | Mapped source comparison | fixed in PR #13 |
 | T011 | B | Legacy `ConditionalExpression` whose test and true arm are the same node evaluates it twice (PHP Elvis evaluates once) | Mapped source comparison | fixed in PR #13 |
 | T012 | B | Legacy `NullCoalesceExpression` evaluates `expr2` directly; an undefined strict lookup can error before the fallback | Mapped source comparison | fixed in PR #13 |
-| T013 | B | Errors have no `previous`; `guess_line` drops the wrapped exception | Mapped source comparison | open |
+| T013 | B | Errors have no `previous`; `guess_line` drops the wrapped exception | Mapped source comparison | fixed in PR #14 |
 | T014 | B | `macros` node constructor accepts arbitrary children (PHP rejects them) | Mapped source comparison | open |
 | T015 | B | `Environment::add_global` has no freeze after load and no `resetGlobals` | Environment test review | open |
 | T016 | B | Optimizer visitor and `OptimizerExtension` can be built without `check_mode` | Mapped source comparison | open |
