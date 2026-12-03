@@ -15,5 +15,11 @@
    "legacy_null_coalesce_defined": "{{ name }}",
    "legacy_null_coalesce_null": "{{ nothing }}"
   }
+ },
+ {
+  "name": "ownership",
+  "templates": {
+   "index": "a"
+  }
  }
 ]

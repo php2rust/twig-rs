@@ -8,6 +8,10 @@
         "custom(<br>)",
         "&lt;br&gt;"
     ],
+    "T040": [
+        "Twig\\Error\\RuntimeError: A \"Twig\\TemplateWrapper\" can only be used with the \"Twig\\Environment\" that created it.",
+        "index"
+    ],
     "renders": {
         "evaluation_order": {
             "starts_with_non_string": "n",
@@ -21,6 +25,9 @@
             "legacy_null_coalesce_variable": "fallback",
             "legacy_null_coalesce_defined": "x",
             "legacy_null_coalesce_null": "fallback"
+        },
+        "ownership": {
+            "index": "a"
         }
     }
 }

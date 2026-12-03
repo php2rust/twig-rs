@@ -7,11 +7,17 @@
 //! Upstream: none
 
 use std::rc::Rc;
+#[expect(
+    clippy::disallowed_types,
+    reason = "PHP object handles are shared (php-value's Value::Object)"
+)]
+use std::sync::Arc;
 
 use php_value::PhpArray;
 use php_value::value::Value;
 use serde_json::Value as Json;
 use twig::loader::{CompiledArrayLoader, CompiledEntry};
+use twig::template::TemplateWrapper;
 use twig::{Autoescape, Environment, EnvironmentOptions, Error};
 use twig_integration::findings::reset_calls;
 use twig_integration::findings_extension::FindingsExtension;
@@ -108,4 +114,41 @@ fn findings_templates_render_as_in_php() {
         }
     }
     assert!(differences.is_empty(), "{}", differences.join("\n"));
+}
+
+/// A wrapper as a PHP object value.
+#[expect(
+    clippy::disallowed_types,
+    reason = "PHP object handles are shared (php-value's Value::Object)"
+)]
+fn wrapper_value(wrapper: TemplateWrapper) -> Value {
+    Value::Object(Arc::new(wrapper))
+}
+
+/// T040: `resolveTemplate()` with a wrapper loads it, and `load()` checks
+/// that this environment made it.
+#[test]
+fn resolve_template_checks_the_wrapper_owner() {
+    let set = sets()
+        .into_iter()
+        .find(|s| s["name"] == "ownership")
+        .expect("the ownership set");
+    let a = environment(&set);
+    let b = environment(&set);
+    let resolve = |env: &Environment| {
+        let mut names = PhpArray::new();
+        names
+            .push(wrapper_value(a.load(b"index")?))
+            .expect("a free index");
+        env.resolve_template(&names)
+            .map(|wrapper| wrapper.name().to_vec())
+    };
+    let outcomes = vec![outcome(resolve(&b)), outcome(resolve(&a))];
+    let expected: Vec<String> = recorded()["T040"]
+        .as_array()
+        .expect("T040")
+        .iter()
+        .map(|o| o.as_str().expect("an outcome").to_owned())
+        .collect();
+    assert_eq!(outcomes, expected);
 }
