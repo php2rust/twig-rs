@@ -4,9 +4,10 @@
 //! [`twig_integration::findings_extension`]; real Twig renders the same
 //! sets (`tests/data/findings.json`). Names and assertions are PHPUnit's.
 //!
-//! Not here: `testStreamBlockIncludesGlobals` (no `streamBlock()`,
-//! decision T019) and `testUnwrapCanBeCalledWithoutArguments` (the Rust
-//! `unwrap_template()` always takes the environment).
+//! There is no `streamBlock()` (decision T019):
+//! `testStreamBlockIncludesGlobals` collects the chunks of
+//! `display_block()` instead. Not here: `testUnwrapCanBeCalledWithoutArguments`
+//! (the Rust `unwrap_template()` always takes the environment).
 //!
 //! Upstream: twig/twig tests/TemplateWrapperTest.php
 
@@ -227,6 +228,21 @@ fn testRenderBlock() {
             .unwrap(),
         b"FOOBAR"
     );
+}
+
+#[test]
+fn testStreamBlockIncludesGlobals() {
+    let twig = env("wrapper_stream_block");
+    twig.add_global("layout", Value::from("layout")).unwrap();
+    twig.add_global("bar", Value::from("BAR")).unwrap();
+
+    let mut streamed = Vec::new();
+    twig.load(b"index")
+        .unwrap()
+        .display_block(&twig, b"foo", ctx(&[("foo", "FOO")]), &mut streamed)
+        .unwrap();
+
+    assert_eq!(streamed, b"FOOBAR");
 }
 
 #[test]

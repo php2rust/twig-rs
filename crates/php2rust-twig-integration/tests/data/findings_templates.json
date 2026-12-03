@@ -945,5 +945,49 @@
   "templates": {
    "index": "foo\n{{ fail() }}"
   }
+ },
+ {
+  "name": "block_docs_whitespace_1",
+  "templates": {
+   "index": "A \n{##- The main content #}\n{% block content %}B{% endblock %}"
+  }
+ },
+ {
+  "name": "block_docs_whitespace_2",
+  "templates": {
+   "index": "A \n  {##~ The main content #}\n{% block content %}B{% endblock %}"
+  }
+ },
+ {
+  "name": "block_docs_whitespace_3",
+  "templates": {
+   "index": "A{## The main content -##}\n  {% block content %}B{% endblock %}"
+  }
+ },
+ {
+  "name": "block_docs_whitespace_4",
+  "templates": {
+   "index": "A{## The main content ~##}  \n{% block content %}B{% endblock %}"
+  }
+ },
+ {
+  "name": "block_docs_shortcut",
+  "templates": {
+   "index": "{% block title docs=\"The page title\" %}"
+  }
+ },
+ {
+  "name": "wrapper_stream_block",
+  "templates": {
+   "index": "{% extends layout %}",
+   "layout": "{% block foo %}{{ foo }}{{ bar }}{% endblock %}"
+  }
+ },
+ {
+  "name": "string_loader_include",
+  "string_loader": true,
+  "templates": {
+   "index": "{{ include(template_from_string('something')) }}"
+  }
  }
 ]

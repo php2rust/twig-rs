@@ -259,6 +259,9 @@ fn set_extensions(set: &Json, kind: Kind) -> Vec<Rc<dyn Extension>> {
         Kind::Findings => vec![Rc::new(findings_extension::FindingsExtension)],
         Kind::BlockChain => Vec::new(),
     };
+    if set["string_loader"].as_bool().unwrap_or(false) {
+        extensions.push(Rc::new(StringLoaderExtension));
+    }
     if set["sandbox_bridge"].is_string() {
         extensions.push(Rc::new(SandboxBridgeExtension));
     }
