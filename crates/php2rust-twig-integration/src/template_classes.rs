@@ -156,6 +156,33 @@ impl PhpObject for TemplateMagicPropertyObject {
     }
 }
 
+/// `Twig\Tests\TemplateMagicPropertyObjectWithException`: `__isset()`
+/// throws.
+#[derive(Debug, Clone, Default)]
+pub struct TemplateMagicPropertyObjectWithException;
+
+impl PhpObject for TemplateMagicPropertyObjectWithException {
+    fn class(&self) -> &'static str {
+        "Twig\\Tests\\TemplateMagicPropertyObjectWithException"
+    }
+
+    fn properties(&self) -> PhpArray {
+        PhpArray::new()
+    }
+
+    fn methods(&self) -> Vec<String> {
+        methods(&["__isset"])
+    }
+
+    fn try_property(&self, _name: &[u8]) -> Result<Option<Value>, Thrown> {
+        Err(Thrown::new(
+            "Exception",
+            PhpString::from(b"Hey! Don't try to isset me!".to_vec()),
+            0,
+        ))
+    }
+}
+
 /// The public properties of `Twig\Tests\TemplatePropertyObject`.
 fn property_object_properties() -> PhpArray {
     array(&[

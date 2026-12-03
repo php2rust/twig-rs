@@ -2795,7 +2795,7 @@ pub fn get_attribute(
         property_error = Some(e);
     }
     if kind != METHOD_CALL && property_error.is_none() {
-        if let Some(value) = o.property(&item) {
+        if let Some(value) = o.try_property(&item)? {
             if is_defined_test {
                 return Ok(Value::Bool(true));
             }

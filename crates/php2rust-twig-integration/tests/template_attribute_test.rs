@@ -24,9 +24,9 @@ use twig::{Environment, EnvironmentOptions, Error, ErrorKind, Source};
 use twig_integration::template_classes::{
     TemplateArrayAccess, TemplateArrayAccessObject, TemplateGetIsMethods,
     TemplateMagicMethodExceptionObject, TemplateMagicMethodObject, TemplateMagicPropertyObject,
-    TemplateMethodAndPropObject, TemplateMethodObject, TemplatePropertyObject,
-    TemplatePropertyObjectAndArrayAccess, TemplatePropertyObjectAndIterator,
-    TemplatePropertyObjectDefinedWithUndefinedValue,
+    TemplateMagicPropertyObjectWithException, TemplateMethodAndPropObject, TemplateMethodObject,
+    TemplatePropertyObject, TemplatePropertyObjectAndArrayAccess,
+    TemplatePropertyObjectAndIterator, TemplatePropertyObjectDefinedWithUndefinedValue,
 };
 
 use crate::findings_test::{environment, sets};
@@ -541,9 +541,7 @@ fn testGetAttributeWithSandbox() {
 
 /// `getAttributeExceptions`. The templates are the `template_attribute_*`
 /// set (strict variables), each named after its data set: the message's
-/// `%s` is that name, where upstream names each template `index`. Not
-/// here: the `magic_exception` data set (T061: a `php_value` property read
-/// cannot throw, so `__isset()` throwing has no equivalent).
+/// `%s` is that name, where upstream names each template `index`.
 #[test]
 fn testGetAttributeExceptions() {
     let set = sets()
@@ -558,6 +556,10 @@ fn testGetAttributeExceptions() {
         ("array", Value::Array(array(&[("foo", s("foo"))]))),
         ("array_access", object(TemplateArrayAccessObject::default())),
         ("object", StdClass::object(PhpArray::new())),
+        (
+            "magic_exception",
+            object(TemplateMagicPropertyObjectWithException),
+        ),
     ]);
 
     for (name, message) in [
@@ -620,6 +622,10 @@ fn testGetAttributeExceptions() {
         (
             "macro_missing_method",
             r#"Neither the property "missing_method" nor one of the methods "missing_method()", "getmissing_method()", "ismissing_method()", "hasmissing_method()" or "__call()" exist and have public access in class "Twig\Tests\TemplateArrayAccessObject" in "%s" at line 1."#,
+        ),
+        (
+            "magic_exception_attribute",
+            r#"An exception has been thrown during the rendering of a template ("Hey! Don't try to isset me!") in "%s" at line 1."#,
         ),
         (
             "object_key",
