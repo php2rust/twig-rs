@@ -10,8 +10,8 @@ pinned upstream test) as the reference.
 
 | Area | State |
 | --- | --- |
-| Core test methods (`parity/twig/twig.tsv`) | 778: 271 ported (35 with audit findings), 482 pending, 25 n/a |
-| Core source files | 282: 223 mapped, 59 pending (`parity/source-audit.tsv`) |
+| Core test methods (`parity/twig/twig.tsv`) | 778: 275 ported, 438 pending, 65 n/a (40 by the Phase 3 decisions) |
+| Core source files | 282: 223 mapped, 48 pending, 11 n/a by the Phase 3 decisions (`parity/source-audit.tsv`) |
 | Integration fixtures | 490 recorded: 476 pass, 13 skipped, 1 pending |
 | Extra packages | No crate yet; 44 pending test methods, 76 fixture files inventoried |
 
@@ -42,19 +42,19 @@ weaker than it looks, **A** API or compatibility boundary.
 | T016 | B | Optimizer visitor and `OptimizerExtension` can be built without `check_mode` | Mapped source comparison | open |
 | T017 | B | Root-node removal by a visitor keeps the old root (PHP cannot) | Mapped source comparison | open |
 | T018 | B | File-extension escaping uses Linux basename rules on every platform | Mapped source comparison | open |
-| T019 | B | `flush` emits nothing; display/stream APIs absent; output is one byte buffer | Mapped source comparison | open |
+| T019 | B | `flush` emits nothing; display/stream APIs absent; output is one byte buffer | Mapped source comparison | decided (DECISIONS.md): buffered until HTTP needs streaming |
 | T020 | E | Integration harness: a pending ID passes on any failure (including a panic), missing pending IDs pass, compile-error path does not compare recorded deprecations (4 fixtures affected) | Integration harness observations | fixed in PR #18 |
 | T021 | E | Recorder stores PHP's observed result and does not check it against fixture `--EXPECT--`/`--EXCEPTION--`; invalid fixtures are skipped silently | Integration harness observations | fixed in PR #19 |
 | T022 | E | Ported tests that substitute assertions (node representations for object equality, parse for render, buffered for streamed render, containment for exact deprecation sequences) | Further test and exclusion review | open |
 | T023 | E | Vacuous assertions inherited from upstream (`testForVarOptimizer`, `testIfSandBoxIsDisabledAfterSyntaxError`, syntax-error update test) | Initial test comparisons; Escaper runtime test review | fixed in PR #21 |
 | T030 | A | No `BlockChain` | Initial unmapped source review; Block chain test review | open |
-| T031 | A | No filesystem/chain loader, cache contracts, freshness or runtime source mutation | Cache, loader and profile test review | open |
-| T032 | A | No runtime loader (factory/container), no attribute-based extension discovery, no `StagingExtension` rules | Initial unmapped source review | open |
+| T031 | A | No filesystem/chain loader, cache contracts, freshness or runtime source mutation | Cache, loader and profile test review | decided (DECISIONS.md): cache n/a; loaders Phase 6 |
+| T032 | A | No runtime loader (factory/container), no attribute-based extension discovery, no `StagingExtension` rules | Initial unmapped source review | decided (DECISIONS.md): metadata at conversion time; Phase 6 |
 | T033 | A | No `render_sandboxed` / sandbox bridge / output-strategy safety | Initial unmapped source review | open |
-| T034 | A | No profiler | Initial unmapped source review | open |
-| T035 | A | `template_from_string` / `createTemplate` only for strings known at build time | Mapped source comparison | open |
-| T036 | A | Non-UTF-8 charsets not converted (escaper, `mb_strlen`, random/reverse) | Escaper runtime test review | open |
-| T037 | A | Closed enums for nodes, parsers, tokens and callables: no custom subclasses, reflection or legacy facades | Expression parser registry source review | open |
+| T034 | A | No profiler | Initial unmapped source review | decided (DECISIONS.md): with the web profiler |
+| T035 | A | `template_from_string` / `createTemplate` only for strings known at build time | Mapped source comparison | decided (DECISIONS.md): build-time only |
+| T036 | A | Non-UTF-8 charsets not converted (escaper, `mb_strlen`, random/reverse) | Escaper runtime test review | decided (DECISIONS.md): UTF-8 until needed |
+| T037 | A | Closed enums for nodes, parsers, tokens and callables: no custom subclasses, reflection or legacy facades | Expression parser registry source review | decided (DECISIONS.md): excluded |
 | T038 | B | Callable argument extractor: when two named arguments normalize to the same key, `original_names` keeps the first spelling (PHP keeps the last); a variadic key or deprecation message can differ | Callable argument extractor | open |
 | T039 | B | `ExtensionSet` accepts repeated extension names; PHP rejects duplicate extension classes and additions after initialization | Extension registry and escaper runtime | open |
 | T040 | B | `Environment::resolve_template` returns a wrapper from another environment without the ownership check PHP `load` does (downstream `unwrap_template` still checks) | Environment lifecycle | fixed in PR #17 |
@@ -101,21 +101,23 @@ show the behavior.
 3. T022, T023: replace substituted or vacuous assertions with non-vacuous ones where Rust can express them; record the remaining ones as known limits in the ledger.
 4. T058: correct the stale runtime comments so they stop reading as evidence of absence.
 
-### Phase 3: boundary decisions (Daniel decides, once)
+### Phase 3: boundary decisions (decided 2026-12-03)
 
 Decide for each item whether the port supports it, emulates it at build
 time, or excludes it. Excluded items become `n/a` rows with the reason,
-so they stop counting as pending.
+so they stop counting as pending. Daniel accepted every proposal on
+2026-12-03; `DECISIONS.md` records each decision, its ledger
+consequences and the other options for a future refactor.
 
-| Item | Proposal |
-| --- | --- |
-| T035 runtime string templates | Keep build-time only (decided 26 Nov); revisit when an application needs it |
-| T037 custom node/parser subclasses, reflection, legacy facades | Exclude; extension authors register typed Rust items |
-| T032 attribute discovery | Generate the metadata at conversion time |
-| T031 filesystem loader and cache | Support a build-time resolver with the same path-confinement and missing-template rules; exclude PHP bytecode cache |
-| T036 non-UTF-8 charsets | Support through an existing encoding crate (for example `encoding_rs`) if an application needs it; else exclude |
-| T019 streaming/flush | Support a streaming render API if Symfony's HTTP layer needs it |
-| T034 profiler | Port when the Symfony web profiler is ported |
+| Item | Proposal | Status |
+| --- | --- | --- |
+| T035 runtime string templates | Keep build-time only (decided 26 Nov); revisit when an application needs it | decided |
+| T037 custom node/parser subclasses, reflection, legacy facades | Exclude; extension authors register typed Rust items | decided |
+| T032 attribute discovery | Generate the metadata at conversion time | decided |
+| T031 filesystem loader and cache | Support a build-time resolver with the same path-confinement and missing-template rules; exclude PHP bytecode cache | decided |
+| T036 non-UTF-8 charsets | Support through an existing encoding crate (for example `encoding_rs`) if an application needs it; else exclude | decided |
+| T019 streaming/flush | Support a streaming render API if Symfony's HTTP layer needs it | decided |
+| T034 profiler | Port when the Symfony web profiler is ported | decided |
 
 ### Phase 4: core template execution
 
@@ -134,10 +136,11 @@ behavior checks; do not copy PHP expected source (the 136 provider cases
 and their proposed checks are in `parity/node-compile-cases.tsv`). Fix
 T016, T017, T018, T038, T039, T041 and T054 here.
 
-### Phase 6: loaders, cache, runtime loader, profiler
+### Phase 6: loaders, runtime loader, profiler
 
-Implement what Phase 3 decided for T031, T032 and T034, with their 25
-cache, 25 loader, 16 profiler and runtime-loader tests.
+Implement what Phase 3 decided for T031, T032 and T034 (`DECISIONS.md`),
+with their 25 loader, 8 attribute-extension, 4 runtime-loader and 16
+profiler tests. The 25 cache tests are `n/a` (T031).
 
 ### Phase 7: extra packages
 
