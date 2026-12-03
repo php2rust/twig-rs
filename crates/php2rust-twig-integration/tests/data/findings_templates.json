@@ -490,5 +490,23 @@
    "em\"\\x": "[{% block c %}{% endblock %}]",
    "c/*x*/*/ /*": "comment"
   }
+ },
+ {
+  "name": "charset_empty",
+  "autoescape": "html",
+  "charset": "",
+  "templates": {
+   "escape": "{{ [\"<é>\"]|first }}"
+  }
+ },
+ {
+  "name": "charset_lower_utf8",
+  "autoescape": "html",
+  "charset": "utf8",
+  "templates": {
+   "escape": "{{ [\"<é>\"]|first }}",
+   "upper": "{{ \"é\"|upper }}",
+   "length": "{{ \"é\"|length }}"
+  }
  }
 ]

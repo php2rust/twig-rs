@@ -19,10 +19,11 @@ use twig::extension::Extension;
 use twig::node_visitor::NodeVisitor;
 use twig::token_parser::TokenParser;
 use twig::{
-    Environment, Error, ErrorKind, Node, NodeClass, Parser, Token, TokenType, TwigCallable,
+    Environment, EnvironmentOptions, Error, ErrorKind, Node, NodeClass, Parser, Token, TokenType,
+    TwigCallable,
 };
 
-use crate::findings_test::{environment, environment_with, sets};
+use crate::findings_test::{environment, environment_with, recorded, sets};
 
 fn twig(extensions: Vec<Rc<dyn Extension>>) -> Environment {
     environment_with(&set("environment_globals"), extensions)
@@ -447,5 +448,31 @@ fn testAddRuntimeLoader() {
             expected,
             "{name}"
         );
+    }
+}
+
+/// T055: `setCharset()` upper-cases the name, gives `UTF8` as `UTF-8` and
+/// keeps an empty charset, both from the constructor's `charset` option
+/// and from a later call (recorded from PHP).
+#[test]
+fn charset_is_normalized_as_in_php() {
+    for case in recorded()["charsets"]
+        .as_array()
+        .expect("the charset cases")
+    {
+        let given = case[0].as_str().unwrap().as_bytes();
+        let twig = Environment::with_options(
+            Vec::new(),
+            EnvironmentOptions {
+                charset: given.to_vec(),
+                ..EnvironmentOptions::default()
+            },
+        )
+        .unwrap();
+        assert_eq!(&*twig.charset(), case[1].as_str().unwrap().as_bytes());
+
+        let twig = Environment::new(Vec::new()).unwrap();
+        twig.set_charset(given);
+        assert_eq!(&*twig.charset(), case[2].as_str().unwrap().as_bytes());
     }
 }

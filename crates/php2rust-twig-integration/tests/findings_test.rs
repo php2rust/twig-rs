@@ -87,6 +87,9 @@ pub fn environment_with(set: &Json, extensions: Vec<Rc<dyn Extension>>) -> Envir
         },
         strict_variables: set["strict_variables"].as_bool().unwrap_or(false),
         debug: set["debug"].as_bool().unwrap_or(false),
+        charset: set["charset"]
+            .as_str()
+            .map_or_else(|| b"UTF-8".to_vec(), |c| c.as_bytes().to_vec()),
         ..EnvironmentOptions::default()
     };
     let mut all: Vec<Rc<dyn Extension>> = vec![Rc::new(FindingsExtension)];

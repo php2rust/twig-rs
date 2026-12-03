@@ -212,6 +212,16 @@ final class FindingsExtension extends AbstractExtension
 }
 
 set_error_handler(static fn (int $type) => \E_USER_DEPRECATED === $type);
+// T055: getCharset() after the constructor's setCharset() and after a
+// later setCharset()
+$out['charsets'] = [];
+foreach (['utf8', 'Utf8', 'utf-8', 'iso-8859-1', '', 'UTF8 '] as $charset) {
+    $twig = new Environment(new ArrayLoader([]), ['charset' => $charset]);
+    $set = new Environment(new ArrayLoader([]));
+    $set->setCharset($charset);
+    $out['charsets'][] = [$charset, $twig->getCharset(), $set->getCharset()];
+}
+
 $sets = json_decode(file_get_contents('/work/crates/php2rust-twig-integration/tests/data/findings_templates.json'), true, 512, JSON_THROW_ON_ERROR);
 foreach ($sets as $set) {
     $twig = new Environment(new ArrayLoader($set['templates']), [
@@ -220,6 +230,7 @@ foreach ($sets as $set) {
             : $set['autoescape'] ?? false,
         'strict_variables' => $set['strict_variables'] ?? false,
         'debug' => $set['debug'] ?? false,
+        'charset' => $set['charset'] ?? 'UTF-8',
     ]);
     $twig->addExtension(new FindingsExtension());
     if ($set['sandbox'] ?? false) {

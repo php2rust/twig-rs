@@ -818,14 +818,14 @@ pub fn title_case(call: &Call<'_>, args: Vec<Value>) -> R {
     let s = string_or_empty(&arg(&args, 0))?;
     Ok(Value::String(PhpString::from(mb::mb_title_case(
         &s,
-        call.charset(),
+        &call.charset(),
     ))))
 }
 
 /// The `capitalize` filter.
 pub fn capitalize(call: &Call<'_>, args: Vec<Value>) -> R {
     let s = string_or_empty(&arg(&args, 0))?;
-    let charset = call.charset();
+    let charset: &[u8] = &call.charset();
     let mut out = mb::mb_strtoupper(&mb::mb_substr(&s, 0, Some(1), charset), charset);
     out.extend(mb::mb_strtolower(
         &mb::mb_substr(&s, 1, None, charset),
@@ -839,7 +839,7 @@ pub fn upper(call: &Call<'_>, args: Vec<Value>) -> R {
     let s = string_or_empty(&arg(&args, 0))?;
     Ok(Value::String(PhpString::from(mb::mb_strtoupper(
         &s,
-        call.charset(),
+        &call.charset(),
     ))))
 }
 
@@ -848,7 +848,7 @@ pub fn lower(call: &Call<'_>, args: Vec<Value>) -> R {
     let s = string_or_empty(&arg(&args, 0))?;
     Ok(Value::String(PhpString::from(mb::mb_strtolower(
         &s,
-        call.charset(),
+        &call.charset(),
     ))))
 }
 
@@ -1198,7 +1198,7 @@ pub fn split(call: &Call<'_>, args: Vec<Value>) -> R {
     if limit <= 1 {
         return Ok(list(mb::split_into_characters(&value, "split")?));
     }
-    let charset = call.charset();
+    let charset: &[u8] = &call.charset();
     let length = mb::mb_strlen(&value, charset);
     if length < limit {
         return Ok(list(vec![value]));
@@ -1358,7 +1358,7 @@ pub fn slice_value(
 pub fn slice(call: &Call<'_>, args: Vec<Value>) -> R {
     let length = arg(&args, 2);
     slice_value(
-        call.charset(),
+        &call.charset(),
         &arg(&args, 0),
         ops::to_int(&arg(&args, 1)),
         if length.is_null() {
@@ -1381,7 +1381,7 @@ fn first_of(elements: Value) -> Value {
 /// The `first` filter.
 pub fn first(call: &Call<'_>, args: Vec<Value>) -> R {
     Ok(first_of(slice_value(
-        call.charset(),
+        &call.charset(),
         &arg(&args, 0),
         0,
         Some(1),
@@ -1392,7 +1392,7 @@ pub fn first(call: &Call<'_>, args: Vec<Value>) -> R {
 /// The `last` filter.
 pub fn last(call: &Call<'_>, args: Vec<Value>) -> R {
     Ok(first_of(slice_value(
-        call.charset(),
+        &call.charset(),
         &arg(&args, 0),
         -1,
         Some(1),
@@ -1491,7 +1491,7 @@ pub fn shuffle(_: &Call<'_>, args: Vec<Value>) -> R {
 /// The `length` filter.
 pub fn length(call: &Call<'_>, args: Vec<Value>) -> R {
     let thing = arg(&args, 0);
-    let charset = call.charset();
+    let charset: &[u8] = &call.charset();
     Ok(Value::Int(match &thing {
         Value::Null => 0,
         Value::Array(a) => count_i64(a.len()),
