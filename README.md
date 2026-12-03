@@ -71,8 +71,10 @@ When the change is merged there, update `rev` in the root `Cargo.toml`.
 The small Twig extra packages (`twig/intl-extra`, `twig/string-extra`,
 `twig/markdown-extra`, `twig/html-extra`, `twig/cssinliner-extra` and the
 others) live under Twig's upstream `extra/` directory and can go into this
-repository as crates named from the PHP package. None is ported yet;
-`parity/packages.tsv` lists them.
+repository as crates named from the PHP package: `php2rust-twig-markdown-extra`,
+`php2rust-twig-html-extra` and `php2rust-twig-string-extra` are ported
+(each crate's README lists its contract and known differences);
+`parity/packages.tsv` lists the others.
 
 ## Checks
 
