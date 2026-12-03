@@ -20,8 +20,10 @@ use std::sync::Arc;
 use php_value::{PhpArray, PhpObject, Value};
 
 use super::{SecurityPolicyInterface, SourcePolicyInterface, instance_of};
+use crate::environment::Environment;
 use crate::error::{Error, ErrorKind};
 use crate::runtime::core::iterator_to_array;
+use crate::runtime::iteration;
 use crate::source::Source;
 
 /// `SecurityChecker`.
@@ -200,11 +202,12 @@ impl SecurityChecker {
     )]
     pub fn ensure_to_string_allowed(
         &self,
+        env: &Environment,
         value: Value,
         lineno: i64,
         source: Option<&Arc<Source>>,
     ) -> Result<Value, Error> {
-        self.do_ensure_to_string_allowed(value, lineno, source, &mut Vec::new())
+        self.do_ensure_to_string_allowed(env, value, lineno, source, &mut Vec::new())
     }
 
     /// `ensureSpreadAllowed($obj, $lineno, $source)`: a spread operand
@@ -215,6 +218,7 @@ impl SecurityChecker {
     )]
     pub fn ensure_spread_allowed(
         &self,
+        env: &Environment,
         value: Value,
         lineno: i64,
         source: Option<&Arc<Source>>,
@@ -223,12 +227,12 @@ impl SecurityChecker {
         let array = match &value {
             Value::Object(o) if o.traverse().is_some() => {
                 seen.push(address(o));
-                iterator_to_array(&value, true)?
+                iterator_to_array(env, &value, true)?
             }
             Value::Array(a) => a.clone(),
             _ => return Ok(value),
         };
-        self.ensure_to_string_allowed_for_array(&array, lineno, source, &mut seen)?;
+        self.ensure_to_string_allowed_for_array(env, &array, lineno, source, &mut seen)?;
         Ok(Value::Array(array))
     }
 
@@ -238,13 +242,14 @@ impl SecurityChecker {
     )]
     fn do_ensure_to_string_allowed(
         &self,
+        env: &Environment,
         value: Value,
         lineno: i64,
         source: Option<&Arc<Source>>,
         seen: &mut Seen,
     ) -> Result<Value, Error> {
         if let Value::Array(array) = &value {
-            self.ensure_to_string_allowed_for_array(array, lineno, source, seen)?;
+            self.ensure_to_string_allowed_for_array(env, array, lineno, source, seen)?;
             return Ok(value);
         }
         if !self.is_sandboxed(source.map(AsRef::as_ref)) {
@@ -266,13 +271,13 @@ impl SecurityChecker {
         }
         seen.push(address(object));
         if instance_of(&**object, "IteratorAggregate") {
-            for (_, element) in object.traverse().unwrap_or(Ok(Vec::new()))? {
-                self.do_ensure_to_string_allowed(element, lineno, source, seen)?;
+            for (_, element) in iteration::pairs(env, &value)? {
+                self.do_ensure_to_string_allowed(env, element, lineno, source, seen)?;
             }
             return Ok(value);
         }
-        let array = iterator_to_array(&value, true)?;
-        self.ensure_to_string_allowed_for_array(&array, lineno, source, seen)?;
+        let array = iterator_to_array(env, &value, true)?;
+        self.ensure_to_string_allowed_for_array(env, &array, lineno, source, seen)?;
         if instance_of(&**object, "Stringable") {
             return Ok(value);
         }
@@ -285,6 +290,7 @@ impl SecurityChecker {
     )]
     fn ensure_to_string_allowed_for_array(
         &self,
+        env: &Environment,
         array: &PhpArray,
         lineno: i64,
         source: Option<&Arc<Source>>,
@@ -296,10 +302,10 @@ impl SecurityChecker {
             }
             match element {
                 Value::Array(inner) => {
-                    self.ensure_to_string_allowed_for_array(inner, lineno, source, seen)?;
+                    self.ensure_to_string_allowed_for_array(env, inner, lineno, source, seen)?;
                 }
                 _ => {
-                    self.do_ensure_to_string_allowed(element.clone(), lineno, source, seen)?;
+                    self.do_ensure_to_string_allowed(env, element.clone(), lineno, source, seen)?;
                 }
             }
         }

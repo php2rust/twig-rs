@@ -135,7 +135,7 @@ pub fn ensure_to_string_allowed(
     line: i64,
     source: &Arc<Source>,
 ) -> R {
-    checker(env)?.ensure_to_string_allowed(value, line, Some(source))
+    checker(env)?.ensure_to_string_allowed(env, value, line, Some(source))
 }
 
 /// `CheckToStringNode` of a spread operand:
@@ -150,5 +150,5 @@ pub fn ensure_spread_allowed(
     line: i64,
     source: &Arc<Source>,
 ) -> R {
-    checker(env)?.ensure_spread_allowed(value, line, Some(source))
+    checker(env)?.ensure_spread_allowed(env, value, line, Some(source))
 }

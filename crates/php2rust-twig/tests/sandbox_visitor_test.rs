@@ -60,7 +60,7 @@ fn testGeneratorExpression() {
     let compiled = Compiler::new(&env).compile(&node).unwrap();
     let foo = Compiler::new(&env).expr(&printed).unwrap();
     assert!(
-        compiled.contains(&format!("rt::yield_from(out, &{foo})?;")),
+        compiled.contains(&format!("rt::yield_from(env, out, &{foo})?;")),
         "{compiled}"
     );
     assert!(!compiled.contains("rt::echo("), "{compiled}");
@@ -93,12 +93,13 @@ fn yield_from_echoes_each_chunk() {
     chunks.insert("b", Value::from("c"));
     chunks.push(Value::Float(1.5)).unwrap();
     chunks.push(Value::Bool(true)).unwrap();
+    let env = twig::Environment::new(Vec::new()).unwrap();
     let mut out = Vec::new();
-    yield_from(&mut out, &Value::Array(chunks)).unwrap();
+    yield_from(&env, &mut out, &Value::Array(chunks)).unwrap();
     assert_eq!(out, b"ac1.51");
 
     for value in [Value::Null, Value::from("abc"), Value::Int(3)] {
-        let error = yield_from(&mut Vec::new(), &value).unwrap_err();
+        let error = yield_from(&env, &mut Vec::new(), &value).unwrap_err();
         assert_eq!(error.class(), "Error");
         assert_eq!(
             error.message(),

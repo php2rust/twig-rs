@@ -540,5 +540,66 @@
   "templates": {
    "t": "{{ \"2020-01-01 00:00\"|date(\"e\") }}"
   }
+ },
+ {
+  "name": "lazy_iterators",
+  "templates": {
+   "for_loop": "{% set it = log_iterator() %}{% for k, v in it %}{{ log_body(it, k ~ v) }}{% endfor %}{{ iterator_log(it) }}",
+   "filter_for": "{% set it = log_iterator() %}{% for k, v in it|filter(v => v != 'y') %}{{ log_body(it, k ~ v) }}{% endfor %}{{ iterator_log(it) }}",
+   "filter_unused": "{% set it = log_iterator() %}{% set f = it|filter(v => v != 'y') %}|{{ iterator_log(it) }}",
+   "filter_join": "{% set it = log_iterator() %}{{ it|filter(v => v != 'y')|join(',') }}|{{ iterator_log(it) }}",
+   "filter_keys": "{% set it = log_iterator() %}{{ it|filter((v, k) => k != 'a')|keys|join(',') }}|{{ iterator_log(it) }}",
+   "filter_length": "{% set it = log_iterator() %}{{ it|filter(v => v != 'y')|length }}|{{ iterator_log(it) }}",
+   "filter_first": "{% set it = log_iterator() %}{{ it|filter(v => v != 'x')|first }}|{{ iterator_log(it) }}",
+   "filter_twice": "{% set it = log_iterator() %}{% for k, v in it|filter(v => v != 'y')|filter(v => v != 'z') %}{{ log_body(it, k ~ v) }}{% endfor %}{{ iterator_log(it) }}",
+   "filter_empty": "{% set it = log_iterator() %}{% for v in it|filter(v => false) %}{{ v }}{% else %}none{% endfor %}|{{ iterator_log(it) }}",
+   "slice_one": "{% set it = log_iterator() %}{{ it|slice(1, 1)|join(',') }}|{{ iterator_log(it) }}",
+   "slice_rest": "{% set it = log_iterator() %}{{ it|slice(0)|join(',') }}|{{ iterator_log(it) }}",
+   "slice_keys": "{% set it = log_iterator() %}{{ it|slice(2, null, true)|keys|join(',') }}|{{ iterator_log(it) }}",
+   "slice_beyond": "{% set it = log_iterator() %}{{ it|slice(5, 2)|join(',') }}|{{ iterator_log(it) }}",
+   "slice_zero_length": "{% set it = log_iterator() %}{{ it|slice(1, 0)|join(',') }}|{{ iterator_log(it) }}",
+   "slice_negative": "{% set it = log_iterator() %}{{ it|slice(-2)|join(',') }}|{{ iterator_log(it) }}",
+   "slice_filter": "{% set it = log_iterator() %}{{ it|filter(v => v != 'x')|slice(1, 1)|join(',') }}|{{ iterator_log(it) }}",
+   "first": "{% set it = log_iterator() %}{{ it|first }}|{{ iterator_log(it) }}",
+   "destructure_two": "{% set it = log_iterator() %}{% do [a, b] = it %}{{ a }}{{ b }}|{{ iterator_log(it) }}",
+   "destructure_six": "{% set it = log_iterator() %}{% do [a, , c, d, e, f] = it %}{{ a }}{{ c }}{{ d }}{{ e is null ? 'null' }}{{ f is null ? 'null' }}|{{ iterator_log(it) }}",
+   "infinite_filter_slice": "{% set it = log_iterator(true) %}{{ it|filter(v => v is odd)|slice(0, 3)|join(',') }}|{{ iterator_log(it) }}",
+   "infinite_slice": "{% set it = log_iterator(true) %}{{ it|slice(2, 2)|join(',') }}|{{ iterator_log(it) }}",
+   "infinite_first": "{% set it = log_iterator(true) %}{{ it|first }}|{{ iterator_log(it) }}",
+   "infinite_destructure": "{% set it = log_iterator(true) %}{% do [a, b] = it %}{{ a }}{{ b }}|{{ iterator_log(it) }}",
+   "destructure_value": "{% set it = log_iterator() %}{{ ([a] = it) is same as(it) ? 'same' }}{{ a }}|{{ iterator_log(it) }}",
+   "keys_direct": "{% set it = log_iterator() %}{{ it|keys|join(',') }}|{{ iterator_log(it) }}",
+   "length_direct": "{% set it = log_iterator() %}{{ it|length }}|{{ iterator_log(it) }}",
+   "empty_direct": "{% set it = log_iterator() %}{{ it is empty ? 'e' : 'n' }}|{{ iterator_log(it) }}",
+   "join_direct": "{% set it = log_iterator() %}{{ it|join(',') }}|{{ iterator_log(it) }}",
+   "in_stop": "{% set it = log_iterator() %}{{ 'y' in it ? 'in' }}|{{ iterator_log(it) }}",
+   "has_some": "{% set it = log_iterator() %}{{ it has some v => v == 'y' ? 'some' }}|{{ iterator_log(it) }}",
+   "has_every": "{% set it = log_iterator() %}{{ it has every v => v != 'y' ? 'every' : 'not' }}|{{ iterator_log(it) }}",
+   "find": "{% set it = log_iterator() %}{{ it|find(v => v == 'y') }}|{{ iterator_log(it) }}",
+   "map": "{% set it = log_iterator() %}{{ it|map(v => v|upper)|join }}|{{ iterator_log(it) }}",
+   "reduce": "{% set it = log_iterator() %}{{ it|reduce((c, v) => c ~ v, '') }}|{{ iterator_log(it) }}",
+   "spread": "{% set it = log_iterator() %}{{ [...it]|join }}|{{ iterator_log(it) }}",
+   "filter_twice_traversed": "{% set it = log_iterator() %}{% set f = it|filter(v => v != 'y') %}{{ f|join }}{{ f|join }}|{{ iterator_log(it) }}",
+   "infinite_find": "{% set it = log_iterator(true) %}{{ it|find(v => v > 2) }}|{{ iterator_log(it) }}",
+   "infinite_in": "{% set it = log_iterator(true) %}{{ 3 in it ? 'in' }}|{{ iterator_log(it) }}",
+   "infinite_has_some": "{% set it = log_iterator(true) %}{{ it has some v => v > 1 ? 'some' }}|{{ iterator_log(it) }}"
+  }
+ },
+ {
+  "name": "sprintf_g",
+  "templates": {
+   "g": "{{ '%g'|format(1.25) }}",
+   "g_upper": "{{ '%G'|format(0.000012345) }}",
+   "g_precision": "{{ '%.3g'|format(1234.5678) }}",
+   "g_zero_precision": "{{ '%.0g'|format(1234.5678) }}",
+   "g_width": "{{ '[%10.4g]'|format(3.14159265) }}",
+   "g_left": "{{ '[%-10g]'|format(-2.5) }}",
+   "g_plus": "{{ '%+g|%+g'|format(2.5, -2.5) }}",
+   "g_zero_pad": "{{ '[%010g]'|format(-1.5) }}",
+   "g_big": "{{ '%g|%G'|format(1e20, 1e20) }}",
+   "g_int": "{{ '%g'|format(1000000) }}",
+   "g_string": "{{ '%g'|format('12.5') }}",
+   "g_zero": "{{ '%g'|format(0) }}"
+  }
  }
 ]
