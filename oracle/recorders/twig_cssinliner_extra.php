@@ -118,6 +118,9 @@ $templates = [
     ['{{ "<!DOCTYPE html><html><body><p>x</p></body></html>"|raw|inline_css("p { color: red }") }}', []],
     ['{{ "<style>p { color: red }</style><p>x</p>"|raw|inline_css("p { margin: 0 }") }}', []],
     ['{% set x = "<p>x</p>"|raw|inline_css("p { color: red }") %}{{ x }}', []],
+    // CSS bytes that are not UTF-8 reach the style attribute as they are.
+    ['{{ "<p>x</p>"|raw|inline_css(css) }}', ['css' => "p { font-family: \xE9t\xE9 }"]],
+    ['{{ "<p>x</p>"|raw|inline_css(css) }}', ['css' => "p { content: \"\xFF\xC3\" }"]],
 ];
 foreach ($templates as [$template, $data]) {
     $record = ['template' => base64_encode($template), 'data' => typed($data)];

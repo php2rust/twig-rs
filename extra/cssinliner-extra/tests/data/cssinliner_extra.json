@@ -304,6 +304,44 @@
                 []
             ],
             "output": "Jmx0OyFET0NUWVBFIGh0bWwgUFVCTElDICZxdW90Oy0vL1czQy8vRFREIEhUTUwgNC4wIFRyYW5zaXRpb25hbC8vRU4mcXVvdDsgJnF1b3Q7aHR0cDovL3d3dy53My5vcmcvVFIvUkVDLWh0bWw0MC9sb29zZS5kdGQmcXVvdDsmZ3Q7CiZsdDtodG1sJmd0OyZsdDtib2R5Jmd0OyZsdDtwIHN0eWxlPSZxdW90O2NvbG9yOiByZWQ7JnF1b3Q7Jmd0O3gmbHQ7L3AmZ3Q7Jmx0Oy9ib2R5Jmd0OyZsdDsvaHRtbCZndDs="
+        },
+        {
+            "template": "e3sgIjxwPng8L3A+InxyYXd8aW5saW5lX2Nzcyhjc3MpIH19",
+            "data": [
+                "a",
+                [
+                    [
+                        [
+                            "s",
+                            "Y3Nz"
+                        ],
+                        [
+                            "s",
+                            "cCB7IGZvbnQtZmFtaWx5OiDpdOkgfQ=="
+                        ]
+                    ]
+                ]
+            ],
+            "output": "PCFET0NUWVBFIGh0bWwgUFVCTElDICItLy9XM0MvL0RURCBIVE1MIDQuMCBUcmFuc2l0aW9uYWwvL0VOIiAiaHR0cDovL3d3dy53My5vcmcvVFIvUkVDLWh0bWw0MC9sb29zZS5kdGQiPgo8aHRtbD48Ym9keT48cCBzdHlsZT0iZm9udC1mYW1pbHk6IOl06TsiPng8L3A+PC9ib2R5PjwvaHRtbD4="
+        },
+        {
+            "template": "e3sgIjxwPng8L3A+InxyYXd8aW5saW5lX2Nzcyhjc3MpIH19",
+            "data": [
+                "a",
+                [
+                    [
+                        [
+                            "s",
+                            "Y3Nz"
+                        ],
+                        [
+                            "s",
+                            "cCB7IGNvbnRlbnQ6ICL/wyIgfQ=="
+                        ]
+                    ]
+                ]
+            ],
+            "output": "PCFET0NUWVBFIGh0bWwgUFVCTElDICItLy9XM0MvL0RURCBIVE1MIDQuMCBUcmFuc2l0aW9uYWwvL0VOIiAiaHR0cDovL3d3dy53My5vcmcvVFIvUkVDLWh0bWw0MC9sb29zZS5kdGQiPgo8aHRtbD48Ym9keT48cCBzdHlsZT0iY29udGVudDogJ//DJzsiPng8L3A+PC9ib2R5PjwvaHRtbD4="
         }
     ],
     "fixtures": [
