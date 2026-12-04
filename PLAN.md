@@ -192,9 +192,12 @@ For intl-extra, `ext/intl` (php2rust-ext-intl) ports PHP's
 ICU's style patterns, day periods, quarters and GMT formats recorded per
 locale from PHP on ICU 78.3 (`oracle/icu78.Dockerfile`); every recorded
 case it formats is equal (about 58,000), and what it refuses is listed in
-its README. Next: intl-extra's `format_date`, `format_time` and
-`format_datetime` on it, then `NumberFormatter` on `icu_decimal` and
-`icu_experimental` (spellout, ordinal, duration and scientific refused).
+its README. `php2rust-twig-intl-extra` ports intl-extra's `format_datetime`,
+`format_date` and `format_time` on it (`format_date_ICU72.test` and 55
+edge-case templates recorded on ICU 78.3); its name filters and
+functions wait for the display-names decision, and its number filters
+for `NumberFormatter` on `icu_decimal` and `icu_experimental` (spellout,
+ordinal, duration and scientific refused), which is next.
 
 ### Phase 8: close out
 

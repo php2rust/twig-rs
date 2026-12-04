@@ -26,6 +26,11 @@ extra/inky-extra/tests/legacy_functions_test.rs	twig/inky-extra	extra/inky-extra
 extra/inky-extra/tests/pinky_test.rs	lorenzo/pinky	tests/ComponentsTest.php	1.1.0
 extra/inky-extra/tests/pinky_test.rs	lorenzo/pinky	tests/GridTest.php	1.1.0
 extra/inky-extra/tests/pinky_test.rs	lorenzo/pinky	tests/EncodingTest.php	1.1.0
+extra/intl-extra/src/callables.rs	twig/intl-extra	IntlExtension.php	211c603b3f7d5a8f6c6543a02fe9f82c09b18025
+extra/intl-extra/src/extension.rs	twig/intl-extra	IntlExtension.php	211c603b3f7d5a8f6c6543a02fe9f82c09b18025
+extra/intl-extra/src/runtime.rs	twig/intl-extra	IntlExtension.php	211c603b3f7d5a8f6c6543a02fe9f82c09b18025
+extra/intl-extra/tests/integration_test.rs	twig/intl-extra	Tests/IntegrationTest.php	211c603b3f7d5a8f6c6543a02fe9f82c09b18025
+extra/intl-extra/tests/intl_extension_test.rs	twig/intl-extra	Tests/IntlExtensionTest.php	211c603b3f7d5a8f6c6543a02fe9f82c09b18025
 extra/markdown-extra/src/extension.rs	twig/markdown-extra	MarkdownExtension.php	8a8e3c28ed17b03ed4965b2e265a018d61f00ba5
 extra/markdown-extra/src/functions.rs	twig/markdown-extra	Resources/functions.php	8a8e3c28ed17b03ed4965b2e265a018d61f00ba5
 extra/markdown-extra/src/html_to_markdown/dom.rs	league/html-to-markdown	src/HtmlConverter.php	0b4066eede55c48f38bcee4fb8f0aa85654390fd
