@@ -12,6 +12,8 @@
 // - "fixtures": every case of Tests/Fixtures/*.test whose --CONDITION--
 //   holds on ICU 78.3 and PHP 8.4, run as Twig\Test\IntegrationTestCase
 //   runs it with the extensions of Tests/IntegrationTest.php;
+// - "prototypes": templates rendered with IntlExtension's date and
+//   number formatter prototypes (IntlExtensionTest and edge cases);
 // - "skipped": the fixtures whose --CONDITION-- does not hold.
 //
 // As phpunit.xml.dist and the fixtures' expectations have it: the
@@ -54,7 +56,7 @@ function error(\Throwable $e): string
 }
 
 $problems = [];
-$out = ['icu' => INTL_ICU_VERSION, 'locale' => Locale::getDefault(), 'templates' => [], 'fixtures' => [], 'skipped' => []];
+$out = ['icu' => INTL_ICU_VERSION, 'locale' => Locale::getDefault(), 'templates' => [], 'prototypes' => [], 'fixtures' => [], 'skipped' => []];
 
 $d = "'2019-08-07 23:39:12'";
 $templates = [];
@@ -172,6 +174,219 @@ foreach ($templates as $template) {
         $record['error'] = error($e);
     }
     $out['templates'][] = $record;
+}
+
+// "prototypes": IntlExtension($dateFormatterPrototype,
+// $numberFormatterPrototype), the cases of IntlExtensionTest's prototype
+// tests ("test": the test's name) and edge cases. A case gives the prototypes ("date", "number"),
+// the CoreExtension time zone ("core_timezone") and steps: a template
+// rendered with that extension, after "set_calendar" on the date
+// prototype when the step has one. A date prototype lists in "false" the
+// getters its anonymous subclass makes return false; a calendar is a
+// type or an IntlCalendar ("tz", "locale", "first_day", "min_days").
+// IntlExtensionTest calls the methods with DateTime objects; the
+// templates give the same dates as strings, which convertDate() turns
+// into the same DateTime.
+function calendar(array $s): \IntlCalendar
+{
+    $c = \IntlCalendar::createInstance($s['tz'], $s['locale']);
+    if (isset($s['first_day'])) {
+        $c->setFirstDayOfWeek($s['first_day']);
+    }
+    if (isset($s['min_days'])) {
+        $c->setMinimalDaysInFirstWeek($s['min_days']);
+    }
+
+    return $c;
+}
+
+function date_prototype(array $s): \IntlDateFormatter
+{
+    $calendar = $s['calendar'] ?? null;
+    if (\is_array($calendar)) {
+        $calendar = calendar($calendar);
+    }
+    $args = [$s['locale'], $s['date'], $s['time'], $s['tz'], $calendar, $s['pattern'] ?? null];
+    if (empty($s['false'])) {
+        return new \IntlDateFormatter(...$args);
+    }
+    $f = new class(...$args) extends \IntlDateFormatter {
+        public array $false = [];
+
+        public function getCalendar(): int|false
+        {
+            return \in_array('getCalendar', $this->false, true) ? false : parent::getCalendar();
+        }
+
+        public function getCalendarObject(): \IntlCalendar|false|null
+        {
+            return \in_array('getCalendarObject', $this->false, true) ? false : parent::getCalendarObject();
+        }
+
+        public function getDateType(): int|false
+        {
+            return \in_array('getDateType', $this->false, true) ? false : parent::getDateType();
+        }
+
+        public function getTimeType(): int|false
+        {
+            return \in_array('getTimeType', $this->false, true) ? false : parent::getTimeType();
+        }
+    };
+    $f->false = $s['false'];
+
+    return $f;
+}
+
+function number_prototype(array $s): \NumberFormatter
+{
+    $f = new \NumberFormatter($s['locale'], $s['style']);
+    foreach ($s['attrs'] ?? [] as [$attribute, $value]) {
+        $f->setAttribute($attribute, $value);
+    }
+    foreach ($s['text'] ?? [] as [$attribute, $value]) {
+        $f->setTextAttribute($attribute, $value);
+    }
+    foreach ($s['symbols'] ?? [] as [$symbol, $value]) {
+        $f->setSymbol($symbol, $value);
+    }
+
+    return $f;
+}
+
+$D = \IntlDateFormatter::class;
+$N = \NumberFormatter::class;
+$fr = ['locale' => 'fr', 'date' => $D::FULL, 'time' => $D::FULL, 'tz' => 'Europe/Paris'];
+$frNumber = ['locale' => 'fr', 'style' => $N::DECIMAL, 'text' => [[$N::POSITIVE_PREFIX, '++']], 'attrs' => [[$N::FRACTION_DIGITS, 1]]];
+$nl = ['locale' => 'nl_NL', 'date' => $D::MEDIUM, 'time' => $D::MEDIUM, 'tz' => 'Europe/Amsterdam'];
+$d20 = "'2020-02-20T13:37:00+00:00'";
+$d22 = "'2020-02-20T22:22:00+00:00'";
+$d00 = "'2020-02-20T00:00:00+00:00'";
+$d19 = "'2019-08-07T23:39:12+00:00'";
+$yyyy = "pattern='yyyy', timezone='UTC'";
+$gregorian2021 = ['tz' => 'UTC', 'locale' => 'en_US@calendar=gregorian'];
+$cases = [
+    // testFormatterWithoutProto
+    ['test' => 'testFormatterWithoutProto', 'steps' => ["{{ '12.3456'|format_number }}", "{{ $d20|format_datetime }}"]],
+    // testFormatterWithoutProtoFallsBackToCoreExtensionTimezone
+    ['test' => 'testFormatterWithoutProtoFallsBackToCoreExtensionTimezone', 'core_timezone' => 'EET', 'steps' => ["{{ $d20|format_datetime }}"]],
+    // testFormatterWithoutProtoSkipTimezoneConverter
+    ['test' => 'testFormatterWithoutProtoSkipTimezoneConverter', 'core_timezone' => 'EET', 'steps' => ["{{ $d20|format_datetime('medium', 'medium', '', false) }}"]],
+    // testFormatterProto
+    ['test' => 'testFormatterProto', 'date' => $fr, 'number' => $frNumber, 'steps' => ["{{ '12.3456'|format_number }}", "{{ $d20|format_datetime }}"]],
+    // testFormatterOverridenProto
+    ['test' => 'testFormatterOverridenProto', 'date' => $fr, 'number' => $frNumber, 'steps' => [
+        "{{ '12.3456'|format_number({}, 'spellout', 'default', 'en_US') }}",
+        "{{ $d20|format_datetime('short', 'short', 'yyyy-MM-dd HH:mm:ss', 'UTC', 'gregorian', 'en_US') }}",
+    ]],
+    // testFormatterProtoDoesNotOverrideExplicitFormats
+    ['test' => 'testFormatterProtoDoesNotOverrideExplicitFormats', 'date' => $nl, 'steps' => ["{{ $d22|format_date }}", "{{ $d22|format_time }}", "{{ $d22|format_datetime('full', 'none') }}"]],
+    // testFormatterCalendarPrecedence
+    ['test' => 'testFormatterCalendarPrecedence', 'date' => ['locale' => 'th_TH', 'date' => $D::NONE, 'time' => $D::NONE, 'tz' => 'UTC', 'calendar' => $D::GREGORIAN], 'steps' => ["{{ $d00|format_date($yyyy, calendar='traditional', locale='th_TH') }}"]],
+    ['test' => 'testFormatterCalendarPrecedence', 'date' => ['locale' => 'th_TH', 'date' => $D::NONE, 'time' => $D::NONE, 'tz' => 'UTC', 'calendar' => $D::TRADITIONAL], 'steps' => ["{{ $d00|format_date($yyyy, calendar='gregorian', locale='th_TH') }}"]],
+    ['test' => 'testFormatterCalendarPrecedence', 'date' => ['locale' => 'th_TH', 'date' => $D::NONE, 'time' => $D::NONE, 'tz' => 'UTC', 'calendar' => $D::TRADITIONAL], 'steps' => ["{{ $d00|format_date($yyyy, locale='th_TH') }}"]],
+    ['test' => 'testFormatterCalendarPrecedence', 'date' => ['locale' => 'en_US', 'date' => $D::NONE, 'time' => $D::NONE, 'tz' => 'UTC', 'calendar' => ['tz' => 'UTC', 'locale' => 'en_US@calendar=hebrew']], 'steps' => ["{{ $d00|format_date($yyyy, locale='en_US') }}"]],
+    ['test' => 'testFormatterCalendarPrecedence', 'date' => ['locale' => 'th_TH', 'date' => $D::NONE, 'time' => $D::NONE, 'tz' => 'UTC', 'false' => ['getCalendar', 'getCalendarObject']], 'steps' => ["{{ $d00|format_date($yyyy, locale='th_TH') }}"]],
+    ['test' => 'testFormatterCalendarPrecedence', 'steps' => ["{{ $d00|format_date($yyyy, locale='th_TH') }}"]],
+    // testFormatterObjectCalendarChangesAreApplied
+    ['test' => 'testFormatterObjectCalendarChangesAreApplied', 'date' => ['locale' => 'en_US', 'date' => $D::NONE, 'time' => $D::NONE, 'tz' => 'UTC', 'calendar' => $gregorian2021 + ['first_day' => \IntlCalendar::DOW_MONDAY, 'min_days' => 4]], 'steps' => [
+        "{{ '2021-01-01T00:00:00+00:00'|format_date(pattern='Y-ww', timezone='UTC', locale='en_US') }}",
+        ['set_calendar' => $gregorian2021 + ['first_day' => \IntlCalendar::DOW_SUNDAY, 'min_days' => 1], 'template' => "{{ '2021-01-01T00:00:00+00:00'|format_date(pattern='Y-ww', timezone='UTC', locale='en_US') }}"],
+    ]],
+    // testFormatterProtoFormatFailuresFallBackToMedium
+    ['test' => 'testFormatterProtoFormatFailuresFallBackToMedium', 'date' => ['locale' => 'en_US', 'date' => $D::FULL, 'time' => $D::FULL, 'tz' => 'UTC', 'false' => ['getDateType', 'getTimeType']], 'steps' => [
+        "{{ $d00|format_date(timezone='UTC', locale='en_US') }}",
+        "{{ $d00|format_time(timezone='UTC', locale='en_US') }}",
+        "{{ $d00|format_datetime(timezone='UTC', locale='en_US') }}",
+    ]],
+    // testFormatterProtoWithCustomPatternIsUsedByDefault
+    ['test' => 'testFormatterProtoWithCustomPatternIsUsedByDefault', 'date' => $nl + ['calendar' => $D::GREGORIAN, 'pattern' => 'yyyy-MM-dd'], 'steps' => [
+        "{{ $d22|format_datetime }}", "{{ $d22|format_date('medium') }}", "{{ $d22|format_date }}", "{{ $d22|format_time }}",
+    ]],
+    // testFormatterProtoPatternDoesNotOverrideAnExplicitLocale
+    ['test' => 'testFormatterProtoPatternDoesNotOverrideAnExplicitLocale', 'date' => ['locale' => 'fr_FR', 'date' => $D::LONG, 'time' => $D::SHORT, 'tz' => 'UTC', 'calendar' => $D::GREGORIAN], 'steps' => ["{{ $d19|format_datetime(timezone='UTC', locale='en_US') }}", "{{ $d19|format_datetime(timezone='UTC') }}"]],
+    ['test' => 'testFormatterProtoPatternDoesNotOverrideAnExplicitLocale', 'date' => ['locale' => 'fr_FR', 'date' => $D::LONG, 'time' => $D::SHORT, 'tz' => 'UTC', 'calendar' => $D::GREGORIAN, 'pattern' => 'yyyy-MM-dd'], 'steps' => ["{{ $d19|format_datetime(timezone='UTC', locale='en_US') }}"]],
+    ['test' => 'testFormatterProtoPatternDoesNotOverrideAnExplicitLocale', 'date' => ['locale' => 'ja_JP@calendar=japanese', 'date' => $D::LONG, 'time' => $D::SHORT, 'tz' => 'UTC', 'calendar' => $D::TRADITIONAL], 'steps' => ["{{ $d19|format_datetime(timezone='UTC', locale='en_US') }}"]],
+    // testFormatterProtoWithoutDateAndTimeStylesKeepsItsLocale
+    ['test' => 'testFormatterProtoWithoutDateAndTimeStylesKeepsItsLocale', 'date' => ['locale' => 'fr_FR', 'date' => $D::NONE, 'time' => $D::NONE, 'tz' => 'UTC', 'calendar' => $D::GREGORIAN, 'pattern' => 'yyyy-MM-dd'], 'steps' => ["{{ $d19|format_datetime(timezone='UTC') }}"]],
+    ['test' => 'testFormatterProtoWithoutDateAndTimeStylesKeepsItsLocale', 'date' => ['locale' => 'fr_FR', 'date' => $D::NONE, 'time' => $D::NONE, 'tz' => 'UTC', 'calendar' => $D::GREGORIAN, 'pattern' => 'EEEE d MMMM y'], 'steps' => ["{{ $d19|format_datetime(timezone='UTC') }}"]],
+
+    // date edge cases: a pattern equal to the derived one, the actual
+    // locale, NONE/NONE without a pattern, the prototype's zone, a
+    // calendar object, a Gregorian prototype of a Buddhist locale
+    ['date' => ['locale' => 'fr_FR', 'date' => $D::LONG, 'time' => $D::SHORT, 'tz' => 'UTC', 'calendar' => $D::GREGORIAN, 'pattern' => (new \IntlDateFormatter('fr', $D::LONG, $D::SHORT))->getPattern()], 'steps' => ["{{ $d19|format_datetime(locale='en_US') }}", "{{ $d19|format_datetime }}", "{{ $d19|format_date }}"]],
+    ['date' => ['locale' => 'de_CH', 'date' => $D::SHORT, 'time' => $D::NONE, 'tz' => 'America/New_York'], 'steps' => ["{{ $d19|format_datetime }}", "{{ $d19|format_datetime(timezone=false) }}", "{{ $d19|format_time('full') }}", "{{ $d19|format_date('none') }}"]],
+    ['date' => ['locale' => 'fr_FR', 'date' => $D::NONE, 'time' => $D::NONE, 'tz' => 'UTC'], 'steps' => ["{{ $d19|format_datetime }}", "{{ $d19|format_date }}", "{{ $d19|format_datetime(pattern='EEEE') }}"]],
+    ['date' => ['locale' => 'de_DE', 'date' => $D::FULL, 'time' => $D::NONE, 'tz' => 'UTC', 'calendar' => ['tz' => 'Asia/Tokyo', 'locale' => 'de_DE', 'first_day' => \IntlCalendar::DOW_SATURDAY]], 'steps' => [
+        "{{ $d19|format_datetime }}", "{{ $d19|format_datetime(pattern='w Y') }}", "{{ $d19|format_date('short', locale='en_US') }}", "{{ $d19|format_datetime(calendar='gregorian', pattern='w Y') }}",
+    ]],
+    ['date' => ['locale' => 'th_TH', 'date' => $D::LONG, 'time' => $D::NONE, 'tz' => 'UTC', 'calendar' => $D::GREGORIAN], 'steps' => ["{{ $d19|format_datetime }}", "{{ $d19|format_datetime(locale='en_US') }}", "{{ $d19|format_date('medium') }}"]],
+    ['date' => ['locale' => 'en_US', 'date' => $D::SHORT, 'time' => $D::SHORT, 'tz' => 'UTC', 'calendar' => $D::TRADITIONAL], 'steps' => ["{{ $d19|format_datetime }}", "{{ $d19|format_datetime(locale='fr') }}", "{{ $d19|format_datetime(calendar='gregorian') }}"]],
+    ['date' => ['locale' => 'en_US', 'date' => $D::MEDIUM, 'time' => $D::NONE, 'tz' => 'UTC', 'calendar' => $D::GREGORIAN, 'pattern' => "'Q'Q yyyy"], 'steps' => [
+        "{{ $d19|format_datetime }}",
+        ['set_calendar' => $D::TRADITIONAL, 'template' => "{{ $d19|format_datetime }}"],
+        ['set_calendar' => 5, 'template' => "{{ $d19|format_datetime }}"],
+        ['set_calendar' => ['tz' => 'Asia/Tokyo', 'locale' => 'en_GB'], 'template' => "{{ $d19|format_datetime }}|{{ $d19|format_date('short') }}"],
+    ]],
+
+    // the CoreExtension time zone, a zone ID (EET is an abbreviation)
+    ['core_timezone' => 'Europe/Helsinki', 'date' => $nl, 'steps' => ["{{ $d20|format_datetime }}", "{{ $d20|format_datetime(timezone=false) }}", "{{ $d20|format_datetime('full', 'full') }}"]],
+
+    // number edge cases: a decimal prototype's attributes, affixes and
+    // symbols on the other styles and locales; currency, percent and
+    // padding prototypes
+    ['number' => $frNumber, 'steps' => [
+        "{{ (-1234.5678)|format_number }}|{{ 1234.5678|format_number(locale='en_US') }}|{{ 1234.5678|format_number({fraction_digit: 3}) }}|{{ 1234.5678|format_number({max_fraction_digit: 3}) }}",
+        "{{ 1234.5|format_currency('EUR') }}|{{ (-1234.5)|format_currency('USD', locale='de') }}|{{ 1234.5|format_number(style='currency') }}|{{ 0.256|format_percent_number }}",
+        "{{ 1234.5|format_scientific_number }}",
+        "{{ 2.25|format_number({rounding_mode: 'floor'}) }}|{{ 2.25|format_number({rounding_mode: 'up', fraction_digit: 0}) }}|{{ 5|format_number({format_width: 8}) }}|{{ 1234.5|format_number({grouping_used: false}) }}|{{ 12|format_number(type='int64') }}",
+    ]],
+    ['number' => ['locale' => 'de_DE', 'style' => $N::CURRENCY, 'attrs' => [[$N::ROUNDING_MODE, $N::ROUND_FLOOR], [$N::GROUPING_USED, 0]], 'text' => [[$N::CURRENCY_CODE, 'USD']], 'symbols' => [[$N::CURRENCY_SYMBOL, 'EUR!'], [$N::DECIMAL_SEPARATOR_SYMBOL, '_']]], 'steps' => [
+        "{{ 1234.567|format_currency('EUR') }}|{{ 1234.567|format_currency('USD') }}|{{ 1234.567|format_number }}|{{ (-1234.567)|format_number(style='currency') }}|{{ 1234.567|format_currency('JPY', locale='en_US') }}",
+        "{{ 1234.567|format_number({rounding_mode: 'halfup'}) }}|{{ 0.5|format_percent_number }}|{{ 1234.567|format_currency_number }}",
+    ]],
+    ['number' => ['locale' => 'en_US', 'style' => $N::PERCENT, 'attrs' => [[$N::MULTIPLIER, 1000], [$N::SIGNIFICANT_DIGITS_USED, 1], [$N::MAX_SIGNIFICANT_DIGITS, 3]], 'symbols' => [[$N::PERCENT_SYMBOL, 'pc'], [$N::MINUS_SIGN_SYMBOL, '~']]], 'steps' => [
+        "{{ 0.12345|format_number }}|{{ 0.12345|format_percent_number }}|{{ (-12.345)|format_number(locale='fr') }}|{{ 0.12345|format_number({significant_digits_used: false}) }}|{{ 0.12345|format_number({multiplier: 1}) }}",
+    ]],
+    ['number' => ['locale' => 'en_US', 'style' => $N::DECIMAL, 'attrs' => [[$N::FORMAT_WIDTH, 10], [$N::PADDING_POSITION, $N::PAD_AFTER_PREFIX], [$N::MIN_INTEGER_DIGITS, 3], [$N::ROUNDING_INCREMENT, 0.25]], 'text' => [[$N::PADDING_CHARACTER, '*'], [$N::NEGATIVE_PREFIX, '(' ], [$N::NEGATIVE_SUFFIX, ')'], [$N::POSITIVE_SUFFIX, ' +']]], 'steps' => [
+        "{{ 3.14|format_number }}|{{ (-3.14)|format_number }}|{{ 3.14|format_number({padding_position: 'before_suffix'}) }}|{{ 3.14|format_currency('EUR') }}|{{ 3.14|format_number({rounding_increment: 0}) }}",
+    ]],
+    ['number' => ['locale' => 'ar_EG', 'style' => $N::DECIMAL], 'steps' => [
+        "{{ 1234.5|format_number }}|{{ 1234.5|format_number(locale='en_US') }}|{{ (-1234.5)|format_currency('EGP', locale='en_US') }}|{{ 0.5|format_percent_number(locale='de') }}",
+    ]],
+    ['number' => ['locale' => 'en_US', 'style' => $N::DECIMAL, 'attrs' => [[$N::MAX_FRACTION_DIGITS, 1]]], 'steps' => [
+        "{% for i in 1..3 %}{{ 1.2345|format_number }} {{ 1.2345|format_number({fraction_digit: i}) }} {% endfor %}",
+    ]],
+];
+
+foreach ($cases as $case) {
+    $date = isset($case['date']) ? date_prototype($case['date']) : null;
+    $number = isset($case['number']) ? number_prototype($case['number']) : null;
+    $twig = new Environment(new ArrayLoader([]), ['cache' => false, 'strict_variables' => true]);
+    $twig->addGlobal('global', 'global');
+    $twig->addExtension(new IntlExtension($date, $number));
+    if (isset($case['core_timezone'])) {
+        $twig->getExtension(\Twig\Extension\CoreExtension::class)->setTimezone($case['core_timezone']);
+    }
+    $record = $case;
+    $record['steps'] = [];
+    foreach ($case['steps'] as $i => $step) {
+        $step = \is_string($step) ? ['template' => $step] : $step;
+        $row = ['template' => base64_encode($step['template'])];
+        if (\array_key_exists('set_calendar', $step)) {
+            $row['set_calendar'] = $step['set_calendar'];
+            $set = \is_array($step['set_calendar']) ? calendar($step['set_calendar']) : $step['set_calendar'];
+            $row['set_calendar_result'] = $date->setCalendar($set);
+        }
+        $twig->setLoader(new ArrayLoader(['index.twig' => $step['template']]));
+        try {
+            $row['output'] = base64_encode($twig->load('index.twig')->render([]));
+        } catch (\Throwable $e) {
+            $row['error'] = error($e);
+        }
+        $record['steps'][] = $row;
+    }
+    $out['prototypes'][] = $record;
 }
 
 // Tests/IntegrationTest.php: IntegrationTestCase over Tests/Fixtures.

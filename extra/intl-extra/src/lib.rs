@@ -11,4 +11,4 @@ pub mod extension;
 pub mod php;
 pub mod runtime;
 
-pub use extension::IntlExtension;
+pub use extension::{DateFormatterPrototype, IntlExtension};

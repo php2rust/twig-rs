@@ -14,13 +14,15 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use php_date::object as date_object;
-use php_ext_intl::{Error as IntlError, IntlDateFormatter, Number, NumberFormatter};
+use php_ext_intl::{
+    Error as IntlError, IntlCalendar, IntlDateFormatter, Number, NumberFormatter, VALID_LOCALE,
+};
 use php_value::numeric::{self, Number as Numeric};
 use php_value::{Key, PhpArray, PhpString, Thrown, Value, json};
 use twig::Error;
 use twig::runtime::{Call, R, core};
 
-use crate::extension::{EXTENSION, IntlExtension};
+use crate::extension::{DateFormatterPrototype, EXTENSION, IntlExtension};
 use crate::php::{self, type_error};
 
 const CLASS: &str = "Twig\\Extra\\Intl\\IntlExtension";
@@ -122,6 +124,58 @@ const NUMBER_PADDING_ATTRIBUTES: [(&str, i32); 4] = [
     ("after_prefix", NumberFormatter::PAD_AFTER_PREFIX),
     ("before_suffix", NumberFormatter::PAD_BEFORE_SUFFIX),
     ("after_suffix", NumberFormatter::PAD_AFTER_SUFFIX),
+];
+
+/// `NUMBER_TEXT_ATTRIBUTES`.
+const NUMBER_TEXT_ATTRIBUTES: [(&str, i32); 8] = [
+    ("positive_prefix", NumberFormatter::POSITIVE_PREFIX),
+    ("positive_suffix", NumberFormatter::POSITIVE_SUFFIX),
+    ("negative_prefix", NumberFormatter::NEGATIVE_PREFIX),
+    ("negative_suffix", NumberFormatter::NEGATIVE_SUFFIX),
+    ("padding_character", NumberFormatter::PADDING_CHARACTER),
+    ("currency_code", NumberFormatter::CURRENCY_CODE),
+    ("default_ruleset", NumberFormatter::DEFAULT_RULESET),
+    ("public_rulesets", NumberFormatter::PUBLIC_RULESETS),
+];
+
+/// `NUMBER_SYMBOLS`.
+const NUMBER_SYMBOLS: [(&str, i32); 18] = [
+    (
+        "decimal_separator",
+        NumberFormatter::DECIMAL_SEPARATOR_SYMBOL,
+    ),
+    (
+        "grouping_separator",
+        NumberFormatter::GROUPING_SEPARATOR_SYMBOL,
+    ),
+    (
+        "pattern_separator",
+        NumberFormatter::PATTERN_SEPARATOR_SYMBOL,
+    ),
+    ("percent", NumberFormatter::PERCENT_SYMBOL),
+    ("zero_digit", NumberFormatter::ZERO_DIGIT_SYMBOL),
+    ("digit", NumberFormatter::DIGIT_SYMBOL),
+    ("minus_sign", NumberFormatter::MINUS_SIGN_SYMBOL),
+    ("plus_sign", NumberFormatter::PLUS_SIGN_SYMBOL),
+    ("currency", NumberFormatter::CURRENCY_SYMBOL),
+    ("intl_currency", NumberFormatter::INTL_CURRENCY_SYMBOL),
+    (
+        "monetary_separator",
+        NumberFormatter::MONETARY_SEPARATOR_SYMBOL,
+    ),
+    ("exponential", NumberFormatter::EXPONENTIAL_SYMBOL),
+    ("permill", NumberFormatter::PERMILL_SYMBOL),
+    ("pad_escape", NumberFormatter::PAD_ESCAPE_SYMBOL),
+    ("infinity", NumberFormatter::INFINITY_SYMBOL),
+    ("nan", NumberFormatter::NAN_SYMBOL),
+    (
+        "significant_digit",
+        NumberFormatter::SIGNIFICANT_DIGIT_SYMBOL,
+    ),
+    (
+        "monetary_grouping_separator",
+        NumberFormatter::MONETARY_GROUPING_SEPARATOR_SYMBOL,
+    ),
 ];
 
 fn argument(arguments: &[Value], i: usize) -> Value {
@@ -239,61 +293,96 @@ fn format(call: &Call<'_>, date: &Value, f: Formats) -> R {
     }
 }
 
+/// A format type given by name: `None` when not given.
+fn format_type(
+    names: &[(&str, i32)],
+    name: Option<&str>,
+    what: &str,
+) -> Result<Option<i32>, Error> {
+    let Some(name) = name else {
+        return Ok(None);
+    };
+    match names.iter().find(|(k, _)| *k == name) {
+        Some((_, v)) => Ok(Some(*v)),
+        None => Err(Error::runtime(
+            format!(
+                "The {what} format \"{name}\" does not exist, known formats are: \"{}\".",
+                known(names)
+            ),
+            -1,
+            None,
+        )),
+    }
+}
+
+/// The calendar of a date formatter: a type or an `IntlCalendar`.
+enum DateCalendar {
+    Type(i32),
+    Object(IntlCalendar),
+}
+
 /// `createDateFormatter($locale, $dateFormat, $timeFormat, $pattern,
-/// $timezone, $calendar)`, without a prototype: the formatter from the
-/// extension's cache.
+/// $timezone, $calendar)`: the formatter from the extension's cache, or,
+/// for a prototype's calendar object, a new one. `zone` is the converted
+/// date's, which `formatDateTime()` always gives, so the prototype's zone
+/// is never used.
 fn create_date_formatter(
     call: &Call<'_>,
     f: Formats,
     zone: &str,
 ) -> Result<Rc<IntlDateFormatter>, Error> {
-    let lookup = |names: &[(&str, i32)], name: &Option<String>| {
-        name.as_ref()
-            .map(|n| names.iter().find(|(k, _)| k == n).map(|(_, v)| *v))
-    };
-    let date_type = match lookup(&DATE_FORMATS, &f.date_format) {
-        Some(None) => {
-            return Err(Error::runtime(
-                format!(
-                    "The date format \"{}\" does not exist, known formats are: \"{}\".",
-                    f.date_format.unwrap_or_default(),
-                    known(&DATE_FORMATS)
-                ),
-                -1,
-                None,
-            ));
-        }
-        Some(Some(v)) => v,
-        None => IntlDateFormatter::MEDIUM,
-    };
-    let time_type = match lookup(&TIME_FORMATS, &f.time_format) {
-        Some(None) => {
-            return Err(Error::runtime(
-                format!(
-                    "The time format \"{}\" does not exist, known formats are: \"{}\".",
-                    f.time_format.unwrap_or_default(),
-                    known(&TIME_FORMATS)
-                ),
-                -1,
-                None,
-            ));
-        }
-        Some(Some(v)) => v,
-        None => IntlDateFormatter::MEDIUM,
-    };
-    let locale = match f.locale {
-        Some(l) => l,
-        None => php_intl::Locale::get_default(),
-    };
-    let calendar = match f.calendar.as_deref() {
-        None | Some("gregorian") => IntlDateFormatter::GREGORIAN,
-        Some(_) => IntlDateFormatter::TRADITIONAL,
-    };
-    let key = format!(
-        "{locale}|{date_type}|{time_type}|{zone}|{calendar}|{}",
-        f.pattern
-    );
+    let date_format = format_type(&DATE_FORMATS, f.date_format.as_deref(), "date")?;
+    let time_format = format_type(&TIME_FORMATS, f.time_format.as_deref(), "time")?;
     with_extension(call, |extension| {
+        let prototype = extension.date_prototype();
+        let locale = match f.locale {
+            Some(l) => l,
+            None => prototype
+                .and_then(prototype_locale)
+                .unwrap_or_else(php_intl::Locale::get_default),
+        };
+        let mut calendar = f.calendar.as_deref().map(|c| {
+            DateCalendar::Type(if c == "gregorian" {
+                IntlDateFormatter::GREGORIAN
+            } else {
+                IntlDateFormatter::TRADITIONAL
+            })
+        });
+        let mut date_type = date_format;
+        let mut time_type = time_format;
+        let mut pattern = f.pattern;
+        if let Some(prototype) = prototype {
+            date_type = date_type.or_else(|| prototype.get_date_type());
+            time_type = time_type.or_else(|| prototype.get_time_type());
+            if calendar.is_none() {
+                calendar = match prototype.get_calendar() {
+                    Some(c) => Some(DateCalendar::Type(c)),
+                    None => prototype.get_calendar_object().map(DateCalendar::Object),
+                };
+            }
+            // The prototype's pattern only when nothing else was given.
+            if pattern.is_empty() && date_format.is_none() && time_format.is_none() {
+                pattern = prototype_pattern(extension, prototype)?;
+            }
+        }
+        let date_type = date_type.unwrap_or(IntlDateFormatter::MEDIUM);
+        let time_type = time_type.unwrap_or(IntlDateFormatter::MEDIUM);
+        let calendar = match calendar.unwrap_or(DateCalendar::Type(IntlDateFormatter::GREGORIAN)) {
+            DateCalendar::Object(object) => {
+                return IntlDateFormatter::new_with_calendar(
+                    Some(&locale),
+                    date_type,
+                    time_type,
+                    Some(zone),
+                    object,
+                    Some(&pattern),
+                )
+                .map(Rc::new)
+                .map_err(intl_error);
+            }
+            DateCalendar::Type(c) => c,
+        };
+        let key = format!("{locale}|{date_type}|{time_type}|{zone}|{calendar}|{pattern}");
         extension.date_formatter(&key, || {
             IntlDateFormatter::new(
                 Some(&locale),
@@ -301,11 +390,68 @@ fn create_date_formatter(
                 time_type,
                 Some(zone),
                 Some(calendar),
-                Some(&f.pattern),
+                Some(&pattern),
             )
             .map_err(intl_error)
         })
     })
+}
+
+/// `prototypeLocale()`: the prototype's locale; ICU reports `root` for
+/// one with the date and time types `NONE`, so then the locale of its
+/// calendar (`Locale::VALID_LOCALE`).
+fn prototype_locale(prototype: &dyn DateFormatterPrototype) -> Option<String> {
+    let usable = |l: &str| !l.is_empty() && l != "root";
+    if let Some(locale) = prototype.get_locale()
+        && usable(&locale)
+    {
+        return Some(locale);
+    }
+    let calendar = prototype.get_calendar_object()?;
+    let locale = calendar.get_locale(VALID_LOCALE).ok()?;
+    usable(locale).then(|| locale.to_owned())
+}
+
+/// `prototypePattern()`: the prototype's pattern, `""` when it is the one
+/// ICU derives from its locale and types.
+fn prototype_pattern(
+    extension: &IntlExtension,
+    prototype: &dyn DateFormatterPrototype,
+) -> Result<String, Error> {
+    let Some(pattern) = prototype.get_pattern().filter(|p| !p.is_empty()) else {
+        return Ok(String::new());
+    };
+    extension.prototype_pattern(&pattern, || {
+        Ok(
+            if derived_prototype_pattern(prototype)?.as_deref() == Some(&*pattern) {
+                String::new()
+            } else {
+                pattern.clone()
+            },
+        )
+    })
+}
+
+/// `derivedPrototypePattern()`: the pattern ICU gives a formatter of the
+/// prototype's locale (with its calendar type as the `calendar` keyword,
+/// for a calendar type) and types.
+fn derived_prototype_pattern(
+    prototype: &dyn DateFormatterPrototype,
+) -> Result<Option<String>, Error> {
+    let (Some(date_type), Some(time_type)) = (prototype.get_date_type(), prototype.get_time_type())
+    else {
+        return Ok(None);
+    };
+    let mut locale = prototype_locale(prototype).unwrap_or_else(php_intl::Locale::get_default);
+    if let Some(calendar) = prototype.get_calendar_object()
+        && prototype.get_calendar().is_some()
+    {
+        locale.push_str("@calendar=");
+        locale.push_str(calendar.get_type());
+    }
+    let formatter = IntlDateFormatter::new(Some(&locale), date_type, time_type, None, None, None)
+        .map_err(intl_error)?;
+    Ok(Some(formatter.get_pattern().to_owned()))
 }
 
 /// Runs `f` with the environment's `IntlExtension`.
@@ -470,9 +616,10 @@ fn named(names: &[(&str, i32)], what: &str, known_what: &str, value: &Value) -> 
     ))
 }
 
-/// `createNumberFormatter($locale, $style, $attrs)`, without a
-/// prototype: the formatter from the extension's cache, with the
-/// attributes set.
+/// `createNumberFormatter($locale, $style, $attrs)`: the formatter from
+/// the extension's cache, with the attributes set, and, with a
+/// prototype, the attributes not given, the text attributes and the
+/// symbols of the prototype.
 fn create_number_formatter(
     call: &Call<'_>,
     locale: Option<String>,
@@ -490,12 +637,32 @@ fn create_number_formatter(
         ));
     };
     let locale = locale.unwrap_or_else(php_intl::Locale::get_default);
+    let mut text_attrs = PhpArray::new();
+    let mut symbols = PhpArray::new();
+    with_extension(call, |extension| {
+        if let Some(prototype) = extension.number_prototype() {
+            from_prototype(
+                &prototype.borrow(),
+                &mut attrs,
+                &mut text_attrs,
+                &mut symbols,
+            )?;
+        }
+        Ok(())
+    })?;
     attrs.ksort();
-    let json = json::encode(&Value::Array(attrs.clone()), 0, 512)
-        .ok()
-        .and_then(|e| e.json)
-        .unwrap_or_default();
-    let key = format!("{locale}|{style}|{json}|[]|[]");
+    let json = |a: &PhpArray| {
+        json::encode(&Value::Array(a.clone()), 0, 512)
+            .ok()
+            .and_then(|e| e.json)
+            .unwrap_or_default()
+    };
+    let key = format!(
+        "{locale}|{style}|{}|{}|{}",
+        json(&attrs),
+        json(&text_attrs),
+        json(&symbols)
+    );
     let formatter = with_extension(call, |extension| {
         extension.number_formatter(&key, || {
             NumberFormatter::new(Some(&locale), style_value).map_err(intl_error)
@@ -536,7 +703,90 @@ fn create_number_formatter(
             .set_attribute(attribute, value)
             .map_err(intl_error)?;
     }
+    // A `false` text attribute (the rule sets of a prototype without
+    // them) is set as "", which fails as it does in PHP.
+    for (name, value) in text_attrs.iter() {
+        if let Some(&(_, attribute)) = NUMBER_TEXT_ATTRIBUTES.iter().find(|(n, _)| key_is(name, n))
+        {
+            let value = php::string(value).unwrap_or_default();
+            formatter
+                .borrow_mut()
+                .set_text_attribute(attribute, &text(&value));
+        }
+    }
+    for (name, value) in symbols.iter() {
+        if let Some(&(_, symbol)) = NUMBER_SYMBOLS.iter().find(|(n, _)| key_is(name, n)) {
+            let value = php::string(value).unwrap_or_default();
+            formatter
+                .borrow_mut()
+                .set_symbol(symbol, &text(&value))
+                .map_err(intl_error)?;
+        }
+    }
     Ok(formatter)
+}
+
+/// Whether an array key is this name.
+fn key_is(key: &Key, name: &str) -> bool {
+    matches!(key, Key::Str(s) if s.as_bytes() == name.as_bytes())
+}
+
+/// What `createNumberFormatter()` takes from the prototype: the
+/// attributes `$attrs` does not set (`isset()`), the rounding mode and
+/// padding position by name, `false` for ICU's `-1`; every text attribute
+/// and symbol.
+fn from_prototype(
+    prototype: &NumberFormatter,
+    attrs: &mut PhpArray,
+    text_attrs: &mut PhpArray,
+    symbols: &mut PhpArray,
+) -> Result<(), Error> {
+    for (name, attribute) in NUMBER_ATTRIBUTES {
+        let key = Key::Str(PhpString::from(name));
+        if attrs.get(&key).is_some_and(|v| !matches!(v, Value::Null)) {
+            continue;
+        }
+        let value = prototype.get_attribute(attribute);
+        let value = match name {
+            // `array_flip(self::NUMBER_*_ATTRIBUTES)[$value]`: null for a
+            // value without a name.
+            "rounding_mode" | "padding_position" => {
+                let names: &[(&str, i32)] = if name == "rounding_mode" {
+                    &NUMBER_ROUNDING_ATTRIBUTES
+                } else {
+                    &NUMBER_PADDING_ATTRIBUTES
+                };
+                let v = match value {
+                    Some(Number::Int(i)) => i,
+                    #[expect(clippy::cast_possible_truncation, reason = "PHP's float key")]
+                    Some(Number::Float(f)) => f as i64,
+                    None => 0,
+                };
+                names
+                    .iter()
+                    .find(|(_, c)| i64::from(*c) == v)
+                    .map_or(Value::Null, |(n, _)| Value::from(*n))
+            }
+            _ => match value {
+                Some(Number::Int(i)) => Value::Int(i),
+                Some(Number::Float(f)) => Value::Float(f),
+                None => Value::Bool(false),
+            },
+        };
+        attrs.insert(key, value);
+    }
+    let text_or_false = |v: Option<String>| v.map_or(Value::Bool(false), Value::from);
+    for (name, attribute) in NUMBER_TEXT_ATTRIBUTES {
+        let value = prototype
+            .get_text_attribute(attribute)
+            .map_err(intl_error)?;
+        text_attrs.insert(Key::Str(PhpString::from(name)), text_or_false(value));
+    }
+    for (name, symbol) in NUMBER_SYMBOLS {
+        let value = prototype.get_symbol(symbol).map_err(intl_error)?;
+        symbols.insert(Key::Str(PhpString::from(name)), text_or_false(value));
+    }
+    Ok(())
 }
 
 /// The `format_currency` filter: `formatCurrency($amount, $currency,
