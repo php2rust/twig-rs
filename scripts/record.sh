@@ -9,6 +9,7 @@
 #   scripts/record.sh twig-findings            tests/integration/tests/data/findings.json (Twig's behavior in the scenarios of the PLAN.md findings)
 #   scripts/record.sh twig-markdown-extra      extra/markdown-extra/tests/data/markdown_extra.json (league/html-to-markdown's HtmlConverterTest, MarkdownExtension::htmlToMarkdown() and the markdown-extra fixtures)
 #   scripts/record.sh twig-html-extra          extra/html-extra/tests/data/html_extra.json (the html-extra test providers, edge-case templates and fixtures)
+#   scripts/record.sh twig-intl-extra          extra/intl-extra/tests/data/intl_extra.json (edge-case templates of the date filters and the intl-extra fixtures, on ICU 78.3)
 #   scripts/record.sh twig-string-extra        extra/string-extra/tests/data/string_extra.json (the string classes' methods, edge-case templates and the string-extra fixtures)
 #   scripts/record.sh twig-inky-extra          extra/inky-extra/tests/data/inky_extra.json (lorenzo/pinky's tests, edge-case inputs and templates, and the inky-extra fixtures)
 #   scripts/record.sh dom-html                 ext/dom/tests/data/load_html.json (DOMDocument::loadHTML() then saveHTML() on libxml2 2.9.14, for ext/dom)
@@ -59,6 +60,7 @@ twig_callable_parameters() { record "$twig/callable_parameters.json" twig_callab
 twig_findings() { record "$integration/findings.json" twig_findings.php; }
 twig_markdown_extra() { record extra/markdown-extra/tests/data/markdown_extra.json twig_markdown_extra.php; }
 twig_html_extra() { record extra/html-extra/tests/data/html_extra.json twig_html_extra.php; }
+twig_intl_extra() { docker compose -f oracle/compose.yaml build php-icu78 >&2 && service=php-icu78 record extra/intl-extra/tests/data/intl_extra.json twig_intl_extra.php; }
 twig_string_extra() { record extra/string-extra/tests/data/string_extra.json twig_string_extra.php; }
 twig_inky_extra() { record extra/inky-extra/tests/data/inky_extra.json twig_inky_extra.php; }
 dom_html() { record ext/dom/tests/data/load_html.json dom_html.php; }
@@ -78,11 +80,12 @@ case "${1:-}" in
     twig-findings) twig_findings ;;
     twig-markdown-extra) twig_markdown_extra ;;
     twig-html-extra) twig_html_extra ;;
+    twig-intl-extra) twig_intl_extra ;;
     twig-string-extra) twig_string_extra ;;
     twig-inky-extra) twig_inky_extra ;;
     dom-html) dom_html ;;
     iconv) php_iconv ;;
     intl-date) intl_date ;;
-    all) twig_lexer; twig_parser; twig_integration; twig_callable_parameters; twig_findings; twig_markdown_extra; twig_html_extra; twig_string_extra; twig_inky_extra; dom_html; php_iconv; intl_date ;;
-    *) echo "usage: scripts/record.sh twig-lexer|twig-parser|twig-integration|twig-callable-parameters|twig-findings|twig-markdown-extra|twig-html-extra|twig-string-extra|twig-inky-extra|dom-html|iconv|intl-date|all" >&2; exit 2 ;;
+    all) twig_lexer; twig_parser; twig_integration; twig_callable_parameters; twig_findings; twig_markdown_extra; twig_html_extra; twig_string_extra; twig_intl_extra; twig_inky_extra; dom_html; php_iconv; intl_date ;;
+    *) echo "usage: scripts/record.sh twig-lexer|twig-parser|twig-integration|twig-callable-parameters|twig-findings|twig-markdown-extra|twig-html-extra|twig-string-extra|twig-intl-extra|twig-inky-extra|dom-html|iconv|intl-date|all" >&2; exit 2 ;;
 esac
