@@ -82,6 +82,11 @@ pub enum NodeClass {
     RenderSandboxedFunction,
     GetAttrExpression,
     InlinePrint,
+    /// An expression node class of an extension (`CacheNode` of
+    /// cache-extra): its PHP class is the node's `class` attribute, and
+    /// the extension named by its `extension` attribute compiles it
+    /// ([`crate::extension::Extension::compile_node`]).
+    ExtensionExpression,
     ListExpression,
     MacroReferenceExpression,
     MethodCallExpression,
@@ -234,6 +239,7 @@ impl NodeClass {
             }
             Self::GetAttrExpression => "Twig\\Node\\Expression\\GetAttrExpression",
             Self::InlinePrint => "Twig\\Node\\Expression\\InlinePrint",
+            Self::ExtensionExpression => "Twig\\Node\\Expression\\AbstractExpression",
             Self::ListExpression => "Twig\\Node\\Expression\\ListExpression",
             Self::MacroReferenceExpression => "Twig\\Node\\Expression\\MacroReferenceExpression",
             Self::MethodCallExpression => "Twig\\Node\\Expression\\MethodCallExpression",
@@ -379,6 +385,7 @@ impl NodeClass {
             Self::RenderSandboxedFunction => Some(Self::FunctionExpression),
             Self::GetAttrExpression => Some(Self::AbstractExpression),
             Self::InlinePrint => Some(Self::AbstractExpression),
+            Self::ExtensionExpression => Some(Self::AbstractExpression),
             Self::ListExpression => Some(Self::AbstractExpression),
             Self::MacroReferenceExpression => Some(Self::AbstractExpression),
             Self::MethodCallExpression => Some(Self::AbstractExpression),

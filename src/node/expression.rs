@@ -526,6 +526,28 @@ fn default_filter(
     ))
 }
 
+/// An expression node of an extension's class (`new CacheNode(...)`):
+/// `extension` names the extension that compiles it
+/// ([`crate::extension::Extension::compile_node`]), `class` is the node's
+/// PHP class.
+#[must_use]
+pub fn extension_expression(
+    extension: &str,
+    class: &str,
+    nodes: Vec<(&str, Node)>,
+    lineno: i64,
+) -> Node {
+    Node::new(
+        NodeClass::ExtensionExpression,
+        named(nodes),
+        vec![
+            ("extension", Attr::from(extension)),
+            ("class", Attr::from(class)),
+        ],
+        lineno,
+    )
+}
+
 /// `new RawFilter($node)`: the `raw` filter with no arguments.
 #[must_use]
 pub fn raw_filter(node: Node) -> Node {

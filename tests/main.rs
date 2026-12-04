@@ -24,6 +24,7 @@ mod deprecation_collector_test;
 mod escape_test;
 mod escaper_runtime_test;
 mod expression_parser_test;
+mod extension_node_test;
 mod factory_runtime_loader_test;
 mod file_extension_escaping_strategy_test;
 mod filesystem_loader_test;

@@ -1516,6 +1516,12 @@ impl<'a> Compiler<'a> {
         Ok(())
     }
 
+    /// `subcompile()` of a `CaptureNode` (or a body captured like one)
+    /// as an expression, for [`crate::extension::Extension::compile_node`].
+    pub fn capture(&mut self, body: &Node) -> R {
+        self.capture_expr(body, false)
+    }
+
     /// A `CaptureNode` (or a body captured like one) as an expression.
     fn capture_expr(&mut self, body: &Node, raw: bool) -> R {
         let body = if body.is(NodeClass::CaptureNode) {
@@ -1943,6 +1949,15 @@ impl<'a> Compiler<'a> {
             ),
             C::CaptureNode => self.capture_expr(node, false)?,
             C::EmptyExpression => "rt::Value::Null".to_owned(),
+            C::ExtensionExpression => {
+                self.expression_debug_info(node);
+                let name = node
+                    .attr("extension")
+                    .and_then(|a| a.to_php_string())
+                    .unwrap_or_default();
+                let extension = self.env.extension(&String::from_utf8_lossy(&name))?;
+                extension.compile_node(self, node)?
+            }
             C::InlinePrint => {
                 let inner = self.expr(&node.get_node("node")?)?;
                 format!("{{ rt::echo(out, &{inner})?; rt::Value::Null }}")
