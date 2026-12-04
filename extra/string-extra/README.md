@@ -12,13 +12,11 @@ affiliated with or endorsed by Twig or Symfony.
 
 | PHP library | Rust | Why |
 |---|---|---|
-| symfony/string `UnicodeString`, `CodePointString`, `ByteString` and the English, French and Spanish inflectors | `php2rust-symfony-string` from [php2rust/symfony-console-rs](https://github.com/php2rust/symfony-console-rs), the port of the same classes | the port of the upstream dependency, tested there against PHP (its README); the Rust string crates (unicode-segmentation, heck, convert_case, Inflector) each have their own rules, not symfony/string's |
+| symfony/string `UnicodeString`, `CodePointString`, `ByteString` and the English, French and Spanish inflectors | `symfony-string` from [php2rust/symfony--symfony-rs](https://github.com/php2rust/symfony--symfony-rs) (`crates/string`), the port of the same classes | the port of the upstream dependency, tested there against PHP (its README); the Rust string crates (unicode-segmentation, heck, convert_case, Inflector) each have their own rules, not symfony/string's |
 
-symfony-console-rs pins an older revision of php2rust/compatibility-tools
-under the repository's former name (`compatibility-tools-rs`); the root
-`Cargo.toml` patches it to this workspace's revision, so one `Value` type
-and one regex engine are built. symfony-string's own 251 tests pass
-against that revision.
+symfony-string comes from the same symfony-rs revision as the other
+symfony crates here, which pins the same compatibility-tools revision as
+this workspace, so one `Value` type and one regex engine are built.
 
 ## Contract
 

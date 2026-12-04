@@ -173,7 +173,7 @@ templates recorded from PHP, 1 known MIME-type difference) with
 symfony-rs's symfony-mime for `data_uri`.
 `php2rust-twig-string-extra` ports string-extra (IntegrationTest's 8
 fixtures and 137 edge-case templates recorded from PHP) with the
-symfony-string port of php2rust/symfony-console-rs. `slug`, `ascii()` and
+symfony-string port of php2rust/symfony--symfony-rs. `slug`, `ascii()` and
 the `locale*()` methods throw: they need ICU's transliterators and locale
 case mappings. Follow-up: an `AsciiSlugger` (and those methods) on ICU4X
 (`icu_casemap`, and the transliterators of `icu_experimental` once they

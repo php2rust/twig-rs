@@ -82,9 +82,8 @@ php-iconv = { package = "php2rust-iconv", path = "ext/iconv" }
 symfony-deprecation-contracts = { package = "php2rust-symfony-deprecation-contracts", git = "https://github.com/php2rust/symfony--symfony-rs", rev = "2c27a30958ca76a999ff9f690e10813815515ec4" }
 # symfony/mime (`MimeTypes`), for html-extra's `data_uri` filter.
 symfony-mime = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "2c27a30958ca76a999ff9f690e10813815515ec4" }
-# symfony/string (`UnicodeString`, the inflectors), for string-extra; the
-# port lives in php2rust/symfony-console-rs.
-symfony-string = { package = "php2rust-symfony-string", git = "https://github.com/php2rust/symfony-console-rs", rev = "88a1b23eb4d85c5b12cd25b94586e1fbcaed7a82" }
+# symfony/string (`UnicodeString`, the inflectors), for string-extra.
+symfony-string = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "2c27a30958ca76a999ff9f690e10813815515ec4" }
 # psr/container (PSR-11), for `ContainerRuntimeLoader`.
 psr-container = { git = "https://github.com/php2rust/php-fig--container-rs", rev = "2e57bdb05804762c1952ae48d599895b3939a6e0" }
 
@@ -221,11 +220,3 @@ debug = "line-tables-only"
 
 [profile.test]
 debug = "line-tables-only"
-
-# symfony-string (php2rust/symfony-console-rs) pins an older revision of
-# the same compatibility-tools crates under the repository's former name:
-# build it against this workspace's, so their `Value`s are one type and
-# one regex engine is compiled.
-[patch."https://github.com/php2rust/compatibility-tools-rs"]
-php2rust-value = { git = "https://github.com/php2rust/compatibility-tools", rev = "27c43aa41360132db7a8d5778a6a184dc23d7226" }
-php2rust-regex = { git = "https://github.com/php2rust/compatibility-tools", rev = "27c43aa41360132db7a8d5778a6a184dc23d7226" }
