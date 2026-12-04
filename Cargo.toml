@@ -47,6 +47,7 @@ members = [
     ".",
     "tests/integration",
     "extra/cache-extra",
+    "extra/cssinliner-extra",
     "extra/html-extra",
     "extra/inky-extra",
     "extra/intl-extra",
@@ -62,6 +63,7 @@ default-members = [
     ".",
     "tests/integration",
     "extra/cache-extra",
+    "extra/cssinliner-extra",
     "extra/html-extra",
     "extra/inky-extra",
     "extra/intl-extra",
@@ -87,6 +89,10 @@ php-intl = { package = "php2rust-intl", git = "https://github.com/php2rust/compa
 # and IntlDateFormatter (ext/intl),
 # in this repository: their only users are the packages here.
 php-dom-html = { package = "php2rust-dom-html", path = "ext/dom" }
+# tijsverkoyen/css-to-inline-styles, for cssinliner-extra. It loads HTML with
+# this repository's ext/dom by git rev (TEMPORARY, until the parser moves to
+# php2rust-compatibility-tools), so the build has that crate twice for now.
+php2rust-css-to-inline-styles = { git = "https://github.com/php2rust/tijsverkoyen--CssToInlineStyles-rs", rev = "75fa60b43ef79d0568014274e87e3de8c907ba49" }
 php-iconv = { package = "php2rust-iconv", path = "ext/iconv" }
 php-ext-intl = { package = "php2rust-ext-intl", path = "ext/intl" }
 # symfony/deprecation-contracts (`trigger_deprecation()`). One git source
