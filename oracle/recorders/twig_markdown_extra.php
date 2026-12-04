@@ -1,5 +1,5 @@
 <?php
-// twig/markdown-extra vectors (crates/php2rust-twig-markdown-extra/tests/data/markdown_extra.json):
+// twig/markdown-extra vectors (extra/markdown-extra/tests/data/markdown_extra.json):
 //
 // - "converter": every assertHtmlGivesMarkdown() call of
 //   league/html-to-markdown's tests/HtmlConverterTest.php (the library
@@ -16,7 +16,7 @@
 //   typed tree, and the trimmed output or the exception.
 //
 // Strings are base64.
-// Output: crates/php2rust-twig-markdown-extra/tests/data/markdown_extra.json
+// Output: extra/markdown-extra/tests/data/markdown_extra.json
 // (scripts/record.sh twig-markdown-extra).
 
 namespace {

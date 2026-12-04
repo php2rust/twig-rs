@@ -22,12 +22,12 @@ php-value = { workspace = true }
 symfony-deprecation-contracts = { workspace = true }
 # MimeTypes, which data_uri guesses with (libmagic rules in safe Rust).
 symfony-mime = { workspace = true }
-twig = { package = "php2rust-twig", path = "../php2rust-twig" }
+twig = { package = "php2rust-twig", path = "../.." }
 
 [build-dependencies]
 php-value = { workspace = true }
 serde_json = "1.0.154"
-twig = { package = "php2rust-twig", path = "../php2rust-twig" }
+twig = { package = "php2rust-twig", path = "../.." }
 
 [dev-dependencies]
 serde_json = "1.0.154"

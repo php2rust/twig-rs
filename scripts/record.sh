@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # Record test vectors from real PHP and twig/twig (the oracle in oracle/,
-# Docker) into the crates' tests/data/.
+# Docker) into the packages' tests/data/.
 #
-#   scripts/record.sh twig-lexer               crates/php2rust-twig/tests/data/lexer.json (Twig\Lexer on the upstream fixtures and lexer_extra.json)
-#   scripts/record.sh twig-parser              crates/php2rust-twig/tests/data/parser.json, parser_visitors.json and parser_sandbox.json (parser trees without and with the node visitors, and with the sandbox visitor)
-#   scripts/record.sh twig-integration         crates/php2rust-twig-integration/tests/data/integration.json (the integration fixtures run by real Twig)
-#   scripts/record.sh twig-callable-parameters crates/php2rust-twig/tests/data/callable_parameters.json (the sandbox's view of the core callables' parameters)
-#   scripts/record.sh twig-findings            crates/php2rust-twig-integration/tests/data/findings.json (Twig's behavior in the scenarios of the PLAN.md findings)
-#   scripts/record.sh twig-markdown-extra      crates/php2rust-twig-markdown-extra/tests/data/markdown_extra.json (league/html-to-markdown's HtmlConverterTest, MarkdownExtension::htmlToMarkdown() and the markdown-extra fixtures)
-#   scripts/record.sh twig-html-extra          crates/php2rust-twig-html-extra/tests/data/html_extra.json (the html-extra test providers, edge-case templates and fixtures)
-#   scripts/record.sh twig-string-extra        crates/php2rust-twig-string-extra/tests/data/string_extra.json (the string classes' methods, edge-case templates and the string-extra fixtures)
-#   scripts/record.sh twig-inky-extra          crates/php2rust-twig-inky-extra/tests/data/inky_extra.json (lorenzo/pinky's tests, edge-case inputs and templates, and the inky-extra fixtures)
+#   scripts/record.sh twig-lexer               tests/data/lexer.json (Twig\Lexer on the upstream fixtures and lexer_extra.json)
+#   scripts/record.sh twig-parser              tests/data/parser.json, parser_visitors.json and parser_sandbox.json (parser trees without and with the node visitors, and with the sandbox visitor)
+#   scripts/record.sh twig-integration         tests/integration/tests/data/integration.json (the integration fixtures run by real Twig)
+#   scripts/record.sh twig-callable-parameters tests/data/callable_parameters.json (the sandbox's view of the core callables' parameters)
+#   scripts/record.sh twig-findings            tests/integration/tests/data/findings.json (Twig's behavior in the scenarios of the PLAN.md findings)
+#   scripts/record.sh twig-markdown-extra      extra/markdown-extra/tests/data/markdown_extra.json (league/html-to-markdown's HtmlConverterTest, MarkdownExtension::htmlToMarkdown() and the markdown-extra fixtures)
+#   scripts/record.sh twig-html-extra          extra/html-extra/tests/data/html_extra.json (the html-extra test providers, edge-case templates and fixtures)
+#   scripts/record.sh twig-string-extra        extra/string-extra/tests/data/string_extra.json (the string classes' methods, edge-case templates and the string-extra fixtures)
+#   scripts/record.sh twig-inky-extra          extra/inky-extra/tests/data/inky_extra.json (lorenzo/pinky's tests, edge-case inputs and templates, and the inky-extra fixtures)
 #   scripts/record.sh all
 #
 # Run scripts/fetch-upstream.sh first: the recorders load twig/twig and
@@ -42,8 +42,8 @@ record() {
     echo "written to $out"
 }
 
-twig=crates/php2rust-twig/tests/data
-integration=crates/php2rust-twig-integration/tests/data
+twig=tests/data
+integration=tests/integration/tests/data
 
 twig_lexer() { record "$twig/lexer.json" twig_lexer.php; }
 twig_parser() {
@@ -54,10 +54,10 @@ twig_parser() {
 twig_integration() { record "$integration/integration.json" twig_integration.php; }
 twig_callable_parameters() { record "$twig/callable_parameters.json" twig_callable_parameters.php; }
 twig_findings() { record "$integration/findings.json" twig_findings.php; }
-twig_markdown_extra() { record crates/php2rust-twig-markdown-extra/tests/data/markdown_extra.json twig_markdown_extra.php; }
-twig_html_extra() { record crates/php2rust-twig-html-extra/tests/data/html_extra.json twig_html_extra.php; }
-twig_string_extra() { record crates/php2rust-twig-string-extra/tests/data/string_extra.json twig_string_extra.php; }
-twig_inky_extra() { record crates/php2rust-twig-inky-extra/tests/data/inky_extra.json twig_inky_extra.php; }
+twig_markdown_extra() { record extra/markdown-extra/tests/data/markdown_extra.json twig_markdown_extra.php; }
+twig_html_extra() { record extra/html-extra/tests/data/html_extra.json twig_html_extra.php; }
+twig_string_extra() { record extra/string-extra/tests/data/string_extra.json twig_string_extra.php; }
+twig_inky_extra() { record extra/inky-extra/tests/data/inky_extra.json twig_inky_extra.php; }
 
 case "${1:-}" in
     twig-lexer) twig_lexer ;;

@@ -1,7 +1,7 @@
 # php2rust-twig-html-extra
 
 A port of `twig/html-extra` v3.29.0 (`71476119`, as installed by
-symfony/demo) for the [php2rust-twig](../php2rust-twig) compiler and
+symfony/demo) for the [php2rust-twig](../..) compiler and
 runtime (library name `twig_html_extra`). twig/html-extra is copyright
 (c) Fabien Potencier, MIT ([LICENSE](LICENSE)). Unofficial, not
 affiliated with or endorsed by Twig or Symfony.

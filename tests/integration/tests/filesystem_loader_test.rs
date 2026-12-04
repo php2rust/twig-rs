@@ -25,10 +25,7 @@ mod compiled {
 }
 
 /// twig/twig's `tests/` directory (`__DIR__.'/..'` of a loader test).
-pub const TESTS: &str = concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/../php2rust-twig/tests/data/twig/tests"
-);
+pub const TESTS: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../data/twig/tests");
 
 /// The compiled templates of the sets `names`.
 pub fn compiled(names: &[&str]) -> Vec<CompiledEntry> {

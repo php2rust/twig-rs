@@ -1,5 +1,5 @@
 <?php
-// twig/html-extra vectors (crates/php2rust-twig-html-extra/tests/data/html_extra.json):
+// twig/html-extra vectors (extra/html-extra/tests/data/html_extra.json):
 //
 // - "cva", "cva_additional": the cases of Tests/CvaTest.php's
 //   recipeProvider() and provideAdditionalClassesCases(), with what
@@ -22,7 +22,7 @@
 // keys, ["e", class, case, value] for an enum case and ["o", class,
 // properties] for an object (every property, private ones included, in
 // declaration order). Strings are base64. Errors are "Class: message".
-// Output: crates/php2rust-twig-html-extra/tests/data/html_extra.json
+// Output: extra/html-extra/tests/data/html_extra.json
 // (scripts/record.sh twig-html-extra).
 
 namespace {

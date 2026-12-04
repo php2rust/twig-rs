@@ -3,7 +3,7 @@
 A port of `twig/markdown-extra` (`8a8e3c28`, as installed by symfony/demo)
 and of the library behind its `html_to_markdown` filter,
 `league/html-to-markdown` 5.1.1 (`0b4066ee`), for the
-[php2rust-twig](../php2rust-twig) compiler and runtime (library name
+[php2rust-twig](../..) compiler and runtime (library name
 `twig_markdown_extra`). twig/markdown-extra is copyright (c) 2019-present
 Fabien Potencier ([LICENSE-markdown-extra](LICENSE-markdown-extra));
 league/html-to-markdown is copyright (c) 2015 Colin O'Dell, originally by

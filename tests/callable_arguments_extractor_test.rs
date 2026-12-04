@@ -416,10 +416,8 @@ fn testResolveArgumentsWithMissingParameterForArbitraryArgumentsOnObject() {
 /// (`T038` in the integration crate's findings.json).
 #[test]
 fn variadic_arguments_keep_the_last_spelling_of_a_name() {
-    let recorded: Json = serde_json::from_str(include_str!(
-        "../../php2rust-twig-integration/tests/data/findings.json"
-    ))
-    .unwrap();
+    let recorded: Json =
+        serde_json::from_str(include_str!("integration/tests/data/findings.json")).unwrap();
     let cases = recorded["T038"].as_array().unwrap();
     assert_eq!(cases.len(), 2);
     for case in cases {

@@ -231,10 +231,7 @@ fn block_chain_sets() {
 }
 
 /// The fixtures of the loader tests: twig/twig's `tests/` directory.
-const FIXTURES: &str = concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/../php2rust-twig/tests/data/twig/tests"
-);
+const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../data/twig/tests");
 
 /// The templates of the tests that load templates with a
 /// `FilesystemLoader`, compiled as a build step would compile an

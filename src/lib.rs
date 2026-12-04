@@ -3,7 +3,7 @@
 //! the compiled Rust templates call (PLAN.md, "M4: Twig").
 //!
 //! Twig source copyright (c) 2009-present by the Twig Team; distributed
-//! under the BSD-3-Clause licence (LICENSE-Twig).
+//! under the BSD-3-Clause licence (LICENSE).
 //!
 //! Upstream: none
 

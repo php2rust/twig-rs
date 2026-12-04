@@ -1,6 +1,6 @@
 <?php
 // Real Twig's behavior in the scenarios of the PLAN.md findings that
-// Phase 1 fixes (crates/php2rust-twig-integration/tests/data/findings.json,
+// Phase 1 fixes (tests/integration/tests/data/findings.json,
 // scripts/record.sh twig-findings): for each finding ID, the outcome of
 // each step, as the output text or "Class: message" of the error; and
 // under "renders", the outcome of each template of
@@ -546,7 +546,7 @@ function findings_value(mixed $v): mixed
     return array_map(findings_value(...), $v);
 }
 
-$sets = json_decode(file_get_contents('/work/crates/php2rust-twig-integration/tests/data/findings_templates.json'), true, 512, JSON_THROW_ON_ERROR);
+$sets = json_decode(file_get_contents('/work/tests/integration/tests/data/findings_templates.json'), true, 512, JSON_THROW_ON_ERROR);
 foreach ($sets as $set) {
     $twig = new Environment(new ArrayLoader($set['templates']), [
         'autoescape' => 'template_name' === ($set['autoescape'] ?? false)
