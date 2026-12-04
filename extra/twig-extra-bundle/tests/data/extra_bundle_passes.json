@@ -1,0 +1,1477 @@
+{
+    "classes": [
+        [
+            "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter",
+            true
+        ],
+        [
+            "Symfony\\Component\\Cache\\Adapter\\RedisTagAwareAdapter",
+            true
+        ],
+        [
+            "Symfony\\Component\\Cache\\Adapter\\FilesystemTagAwareAdapter",
+            true
+        ],
+        [
+            "Symfony\\Component\\Cache\\Adapter\\FilesystemAdapter",
+            false
+        ],
+        [
+            "Symfony\\Component\\Cache\\Adapter\\ArrayAdapter",
+            false
+        ],
+        [
+            "Symfony\\Component\\Cache\\Adapter\\RedisAdapter",
+            false
+        ]
+    ],
+    "scenarios": [
+        {
+            "name": "suggestor_debug",
+            "pass": "MissingExtensionSuggestorPass",
+            "parameters": {
+                "array": [
+                    [
+                        "kernel.debug",
+                        true
+                    ]
+                ]
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        "twig",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Twig\\Environment"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "definitions": [
+                {
+                    "id": "service_container",
+                    "class": "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "twig",
+                    "class": "Twig\\Environment",
+                    "parent": null,
+                    "calls": {
+                        "array": [
+                            [
+                                0,
+                                {
+                                    "array": [
+                                        [
+                                            0,
+                                            "registerUndefinedFilterCallback"
+                                        ],
+                                        [
+                                            1,
+                                            {
+                                                "array": [
+                                                    [
+                                                        0,
+                                                        {
+                                                            "array": [
+                                                                [
+                                                                    0,
+                                                                    {
+                                                                        "ref": "twig.missing_extension_suggestor"
+                                                                    }
+                                                                ],
+                                                                [
+                                                                    1,
+                                                                    "suggestFilter"
+                                                                ]
+                                                            ]
+                                                        }
+                                                    ]
+                                                ]
+                                            }
+                                        ]
+                                    ]
+                                }
+                            ],
+                            [
+                                1,
+                                {
+                                    "array": [
+                                        [
+                                            0,
+                                            "registerUndefinedFunctionCallback"
+                                        ],
+                                        [
+                                            1,
+                                            {
+                                                "array": [
+                                                    [
+                                                        0,
+                                                        {
+                                                            "array": [
+                                                                [
+                                                                    0,
+                                                                    {
+                                                                        "ref": "twig.missing_extension_suggestor"
+                                                                    }
+                                                                ],
+                                                                [
+                                                                    1,
+                                                                    "suggestFunction"
+                                                                ]
+                                                            ]
+                                                        }
+                                                    ]
+                                                ]
+                                            }
+                                        ]
+                                    ]
+                                }
+                            ],
+                            [
+                                2,
+                                {
+                                    "array": [
+                                        [
+                                            0,
+                                            "registerUndefinedTokenParserCallback"
+                                        ],
+                                        [
+                                            1,
+                                            {
+                                                "array": [
+                                                    [
+                                                        0,
+                                                        {
+                                                            "array": [
+                                                                [
+                                                                    0,
+                                                                    {
+                                                                        "ref": "twig.missing_extension_suggestor"
+                                                                    }
+                                                                ],
+                                                                [
+                                                                    1,
+                                                                    "suggestTag"
+                                                                ]
+                                                            ]
+                                                        }
+                                                    ]
+                                                ]
+                                            }
+                                        ]
+                                    ]
+                                }
+                            ]
+                        ]
+                    }
+                }
+            ],
+            "aliases": []
+        },
+        {
+            "name": "suggestor_debug_string",
+            "pass": "MissingExtensionSuggestorPass",
+            "parameters": {
+                "array": [
+                    [
+                        "kernel.debug",
+                        "1"
+                    ]
+                ]
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        "twig",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Twig\\Environment"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "definitions": [
+                {
+                    "id": "service_container",
+                    "class": "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "twig",
+                    "class": "Twig\\Environment",
+                    "parent": null,
+                    "calls": {
+                        "array": [
+                            [
+                                0,
+                                {
+                                    "array": [
+                                        [
+                                            0,
+                                            "registerUndefinedFilterCallback"
+                                        ],
+                                        [
+                                            1,
+                                            {
+                                                "array": [
+                                                    [
+                                                        0,
+                                                        {
+                                                            "array": [
+                                                                [
+                                                                    0,
+                                                                    {
+                                                                        "ref": "twig.missing_extension_suggestor"
+                                                                    }
+                                                                ],
+                                                                [
+                                                                    1,
+                                                                    "suggestFilter"
+                                                                ]
+                                                            ]
+                                                        }
+                                                    ]
+                                                ]
+                                            }
+                                        ]
+                                    ]
+                                }
+                            ],
+                            [
+                                1,
+                                {
+                                    "array": [
+                                        [
+                                            0,
+                                            "registerUndefinedFunctionCallback"
+                                        ],
+                                        [
+                                            1,
+                                            {
+                                                "array": [
+                                                    [
+                                                        0,
+                                                        {
+                                                            "array": [
+                                                                [
+                                                                    0,
+                                                                    {
+                                                                        "ref": "twig.missing_extension_suggestor"
+                                                                    }
+                                                                ],
+                                                                [
+                                                                    1,
+                                                                    "suggestFunction"
+                                                                ]
+                                                            ]
+                                                        }
+                                                    ]
+                                                ]
+                                            }
+                                        ]
+                                    ]
+                                }
+                            ],
+                            [
+                                2,
+                                {
+                                    "array": [
+                                        [
+                                            0,
+                                            "registerUndefinedTokenParserCallback"
+                                        ],
+                                        [
+                                            1,
+                                            {
+                                                "array": [
+                                                    [
+                                                        0,
+                                                        {
+                                                            "array": [
+                                                                [
+                                                                    0,
+                                                                    {
+                                                                        "ref": "twig.missing_extension_suggestor"
+                                                                    }
+                                                                ],
+                                                                [
+                                                                    1,
+                                                                    "suggestTag"
+                                                                ]
+                                                            ]
+                                                        }
+                                                    ]
+                                                ]
+                                            }
+                                        ]
+                                    ]
+                                }
+                            ]
+                        ]
+                    }
+                }
+            ],
+            "aliases": []
+        },
+        {
+            "name": "suggestor_no_debug",
+            "pass": "MissingExtensionSuggestorPass",
+            "parameters": {
+                "array": [
+                    [
+                        "kernel.debug",
+                        false
+                    ]
+                ]
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        "twig",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Twig\\Environment"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "definitions": [
+                {
+                    "id": "service_container",
+                    "class": "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "twig",
+                    "class": "Twig\\Environment",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                }
+            ],
+            "aliases": []
+        },
+        {
+            "name": "suggestor_no_twig",
+            "pass": "MissingExtensionSuggestorPass",
+            "parameters": {
+                "array": [
+                    [
+                        "kernel.debug",
+                        true
+                    ]
+                ]
+            },
+            "definitions_in": {
+                "array": []
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "error": "Symfony\\Component\\DependencyInjection\\Exception\\ServiceNotFoundException: You have requested a non-existent service \"twig\"."
+        },
+        {
+            "name": "suggestor_twig_alias",
+            "pass": "MissingExtensionSuggestorPass",
+            "parameters": {
+                "array": [
+                    [
+                        "kernel.debug",
+                        true
+                    ]
+                ]
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        "twig.env",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Twig\\Environment"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": [
+                    [
+                        "twig",
+                        "twig.env"
+                    ]
+                ]
+            },
+            "error": "Symfony\\Component\\DependencyInjection\\Exception\\ServiceNotFoundException: You have requested a non-existent service \"twig\"."
+        },
+        {
+            "name": "suggestor_no_parameter",
+            "pass": "MissingExtensionSuggestorPass",
+            "parameters": {
+                "array": []
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        "twig",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Twig\\Environment"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "error": "Symfony\\Component\\DependencyInjection\\Exception\\ParameterNotFoundException: You have requested a non-existent parameter \"kernel.debug\"."
+        },
+        {
+            "name": "pool_nothing",
+            "pass": "TwigCachePoolPass",
+            "parameters": {
+                "array": []
+            },
+            "definitions_in": {
+                "array": []
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "definitions": [
+                {
+                    "id": "service_container",
+                    "class": "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                }
+            ],
+            "aliases": []
+        },
+        {
+            "name": "pool_no_inner",
+            "pass": "TwigCachePoolPass",
+            "parameters": {
+                "array": []
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        "twig.cache",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "definitions": [
+                {
+                    "id": "service_container",
+                    "class": "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "twig.cache",
+                    "class": "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                }
+            ],
+            "aliases": []
+        },
+        {
+            "name": "pool_no_twig_cache",
+            "pass": "TwigCachePoolPass",
+            "parameters": {
+                "array": []
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        ".twig.cache.inner",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\RedisTagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "definitions": [
+                {
+                    "id": ".twig.cache.inner",
+                    "class": "Symfony\\Component\\Cache\\Adapter\\RedisTagAwareAdapter",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "service_container",
+                    "class": "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                }
+            ],
+            "aliases": []
+        },
+        {
+            "name": "pool_inner_tag_aware",
+            "pass": "TwigCachePoolPass",
+            "parameters": {
+                "array": []
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        "twig.cache",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        ".twig.cache.inner",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\RedisTagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "definitions": [
+                {
+                    "id": ".twig.cache.inner",
+                    "class": "Symfony\\Component\\Cache\\Adapter\\RedisTagAwareAdapter",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "service_container",
+                    "class": "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                }
+            ],
+            "aliases": [
+                {
+                    "id": "twig.cache",
+                    "target": ".twig.cache.inner",
+                    "public": false
+                }
+            ]
+        },
+        {
+            "name": "pool_inner_not_tag_aware",
+            "pass": "TwigCachePoolPass",
+            "parameters": {
+                "array": []
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        "twig.cache",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        ".twig.cache.inner",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\FilesystemAdapter"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "definitions": [
+                {
+                    "id": ".twig.cache.inner",
+                    "class": "Symfony\\Component\\Cache\\Adapter\\FilesystemAdapter",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "service_container",
+                    "class": "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "twig.cache",
+                    "class": "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                }
+            ],
+            "aliases": []
+        },
+        {
+            "name": "pool_parent_tag_aware",
+            "pass": "TwigCachePoolPass",
+            "parameters": {
+                "array": []
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        "twig.cache",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        ".twig.cache.inner",
+                        {
+                            "array": [
+                                [
+                                    "parent",
+                                    "cache.app"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        "cache.app",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\FilesystemTagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "definitions": [
+                {
+                    "id": ".twig.cache.inner",
+                    "class": null,
+                    "parent": "cache.app",
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "cache.app",
+                    "class": "Symfony\\Component\\Cache\\Adapter\\FilesystemTagAwareAdapter",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "service_container",
+                    "class": "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                }
+            ],
+            "aliases": [
+                {
+                    "id": "twig.cache",
+                    "target": ".twig.cache.inner",
+                    "public": false
+                }
+            ]
+        },
+        {
+            "name": "pool_parent_not_tag_aware",
+            "pass": "TwigCachePoolPass",
+            "parameters": {
+                "array": []
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        "twig.cache",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        ".twig.cache.inner",
+                        {
+                            "array": [
+                                [
+                                    "parent",
+                                    "cache.app"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        "cache.app",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\FilesystemAdapter"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "definitions": [
+                {
+                    "id": ".twig.cache.inner",
+                    "class": null,
+                    "parent": "cache.app",
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "cache.app",
+                    "class": "Symfony\\Component\\Cache\\Adapter\\FilesystemAdapter",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "service_container",
+                    "class": "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "twig.cache",
+                    "class": "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                }
+            ],
+            "aliases": []
+        },
+        {
+            "name": "pool_parent_chain",
+            "pass": "TwigCachePoolPass",
+            "parameters": {
+                "array": []
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        "twig.cache",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        ".twig.cache.inner",
+                        {
+                            "array": [
+                                [
+                                    "parent",
+                                    "cache.app"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        "cache.app",
+                        {
+                            "array": [
+                                [
+                                    "parent",
+                                    "cache.adapter.redis_tag_aware"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        "cache.adapter.redis_tag_aware",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\RedisTagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "definitions": [
+                {
+                    "id": ".twig.cache.inner",
+                    "class": null,
+                    "parent": "cache.app",
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "cache.adapter.redis_tag_aware",
+                    "class": "Symfony\\Component\\Cache\\Adapter\\RedisTagAwareAdapter",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "cache.app",
+                    "class": null,
+                    "parent": "cache.adapter.redis_tag_aware",
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "service_container",
+                    "class": "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                }
+            ],
+            "aliases": [
+                {
+                    "id": "twig.cache",
+                    "target": ".twig.cache.inner",
+                    "public": false
+                }
+            ]
+        },
+        {
+            "name": "pool_parent_alias",
+            "pass": "TwigCachePoolPass",
+            "parameters": {
+                "array": []
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        "twig.cache",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        ".twig.cache.inner",
+                        {
+                            "array": [
+                                [
+                                    "parent",
+                                    "cache.app"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        "cache.adapter",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": [
+                    [
+                        "cache.app",
+                        "cache.adapter"
+                    ]
+                ]
+            },
+            "definitions": [
+                {
+                    "id": ".twig.cache.inner",
+                    "class": null,
+                    "parent": "cache.app",
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "cache.adapter",
+                    "class": "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "service_container",
+                    "class": "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                }
+            ],
+            "aliases": [
+                {
+                    "id": "cache.app",
+                    "target": "cache.adapter",
+                    "public": false
+                },
+                {
+                    "id": "twig.cache",
+                    "target": ".twig.cache.inner",
+                    "public": false
+                }
+            ]
+        },
+        {
+            "name": "pool_parent_missing",
+            "pass": "TwigCachePoolPass",
+            "parameters": {
+                "array": []
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        "twig.cache",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        ".twig.cache.inner",
+                        {
+                            "array": [
+                                [
+                                    "parent",
+                                    "cache.app"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "definitions": [
+                {
+                    "id": ".twig.cache.inner",
+                    "class": null,
+                    "parent": "cache.app",
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "service_container",
+                    "class": "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "twig.cache",
+                    "class": "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                }
+            ],
+            "aliases": []
+        },
+        {
+            "name": "pool_parent_chain_missing",
+            "pass": "TwigCachePoolPass",
+            "parameters": {
+                "array": []
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        "twig.cache",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        ".twig.cache.inner",
+                        {
+                            "array": [
+                                [
+                                    "parent",
+                                    "cache.app"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        "cache.app",
+                        {
+                            "array": [
+                                [
+                                    "parent",
+                                    "cache.nope"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "definitions": [
+                {
+                    "id": ".twig.cache.inner",
+                    "class": null,
+                    "parent": "cache.app",
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "cache.app",
+                    "class": null,
+                    "parent": "cache.nope",
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "service_container",
+                    "class": "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "twig.cache",
+                    "class": "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                }
+            ],
+            "aliases": []
+        },
+        {
+            "name": "pool_no_class",
+            "pass": "TwigCachePoolPass",
+            "parameters": {
+                "array": []
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        "twig.cache",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        ".twig.cache.inner",
+                        {
+                            "array": []
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "definitions": [
+                {
+                    "id": ".twig.cache.inner",
+                    "class": null,
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "service_container",
+                    "class": "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "twig.cache",
+                    "class": "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                }
+            ],
+            "aliases": []
+        },
+        {
+            "name": "pool_parent_class_wins",
+            "pass": "TwigCachePoolPass",
+            "parameters": {
+                "array": []
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        "twig.cache",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        ".twig.cache.inner",
+                        {
+                            "array": [
+                                [
+                                    "parent",
+                                    "cache.app"
+                                ],
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\ArrayAdapter"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        "cache.app",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\RedisTagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "definitions": [
+                {
+                    "id": ".twig.cache.inner",
+                    "class": "Symfony\\Component\\Cache\\Adapter\\ArrayAdapter",
+                    "parent": "cache.app",
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "cache.app",
+                    "class": "Symfony\\Component\\Cache\\Adapter\\RedisTagAwareAdapter",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "service_container",
+                    "class": "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "twig.cache",
+                    "class": "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                }
+            ],
+            "aliases": []
+        },
+        {
+            "name": "pool_unknown_class",
+            "pass": "TwigCachePoolPass",
+            "parameters": {
+                "array": []
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        "twig.cache",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        ".twig.cache.inner",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "App\\Cache\\NoSuchAdapter"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "definitions": [
+                {
+                    "id": ".twig.cache.inner",
+                    "class": "App\\Cache\\NoSuchAdapter",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "service_container",
+                    "class": "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "twig.cache",
+                    "class": "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                }
+            ],
+            "aliases": []
+        },
+        {
+            "name": "pool_parameter_class",
+            "pass": "TwigCachePoolPass",
+            "parameters": {
+                "array": [
+                    [
+                        "adapter.class",
+                        "Symfony\\Component\\Cache\\Adapter\\RedisTagAwareAdapter"
+                    ]
+                ]
+            },
+            "definitions_in": {
+                "array": [
+                    [
+                        "twig.cache",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter"
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        ".twig.cache.inner",
+                        {
+                            "array": [
+                                [
+                                    "class",
+                                    "%adapter.class%"
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "aliases_in": {
+                "array": []
+            },
+            "definitions": [
+                {
+                    "id": ".twig.cache.inner",
+                    "class": "%adapter.class%",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "service_container",
+                    "class": "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                },
+                {
+                    "id": "twig.cache",
+                    "class": "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter",
+                    "parent": null,
+                    "calls": {
+                        "array": []
+                    }
+                }
+            ],
+            "aliases": []
+        }
+    ]
+}

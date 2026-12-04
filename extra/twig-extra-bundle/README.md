@@ -14,6 +14,8 @@ endorsed by Twig or Symfony.
 | `MissingExtensionSuggestor`: `suggestFilter()`, `suggestFunction()` and `suggestTag()` throw upstream's `SyntaxError` for a listed name and give `false` otherwise; as the undefined-filter, -function and -tag callbacks of an environment, the error carries the template name as PHP's does | `MissingExtensionSuggestor.php` | 25 templates compiled with the callbacks registered (`compileSource()`), recorded from PHP 8.4.27 (`tests/data/extra_bundle.json`, `oracle/recorders/twig_extra_bundle.php`, `scripts/record.sh twig-extra-bundle`): all equal |
 | `Configuration`: the `twig_extra` tree (each package's node can be disabled when its extension class exists, else enabled; the `commonmark` options with their defaults and checks); `class_exists()` asks the container's `ClassRegistry` | `DependencyInjection/Configuration.php` | the config 17 scenarios process to, or their exception, recorded from PHP (`tests/data/extra_bundle_di.json`, `oracle/recorders/twig_extra_bundle_di.php`, `scripts/record.sh twig-extra-bundle-di`): all equal |
 | `TwigExtraExtension`: alias `twig_extra`; loads `suggestor.php` when `kernel.debug` is set, the file of each enabled package, and, for markdown with `CommonMarkConverter` installed, `markdown_league.php` with the `commonmark` options as the converter factory's `$config` | `DependencyInjection/TwigExtraExtension.php` | TwigExtraExtensionTest (1); the definitions (class, parent, public, tags, arguments, factory) and aliases of a compiled container in the same 17 scenarios (installed packages, league/commonmark or not, debug, merged configs, disabled packages, errors), recorded from PHP: all equal |
+| `MissingExtensionSuggestorPass`: with `kernel.debug` set, the `twig` definition calls `registerUndefinedFilterCallback`, `registerUndefinedFunctionCallback` and `registerUndefinedTokenParserCallback` with `[twig.missing_extension_suggestor, suggest…]` | `DependencyInjection/Compiler/MissingExtensionSuggestorPass.php` | 6 containers (debug on, off, as a string; no `twig`, `twig` an alias; no parameter) processed, recorded from PHP (`tests/data/extra_bundle_passes.json`, `oracle/recorders/twig_extra_bundle_passes.php`, `scripts/record.sh twig-extra-bundle-passes`): all equal |
+| `TwigCachePoolPass`: when `.twig.cache.inner`'s class, found through its parents (definitions or aliases), is a `TagAwareAdapterInterface`, `twig.cache` becomes an alias of it; `is_a()` asks the container's class registry | `DependencyInjection/Compiler/TwigCachePoolPass.php` | 15 containers (no services, tag-aware or not, by class or parent chain, parent missing, no class, unknown or parameter class) processed, recorded from PHP: all equal |
 | The service definitions of `Resources/config/*.php` (cache, cssinliner, html, inky, intl, markdown, markdown_league, string, suggestor), as Rust ports registered on the `PhpFileLoader` | `Resources/config/*.php` | the same scenarios |
 
 ExtensionsTest checks the catalog against the five extra packages this
@@ -36,9 +38,8 @@ upstream skips a package that is not installed.
 
 ## Not ported
 
-`TwigExtraBundle`, the `MissingExtensionSuggestorPass` and
-`TwigCachePoolPass` compiler passes and `LeagueCommonMarkConverterFactory`.
-The bundle class needs symfony/http-kernel's `Bundle` (not yet ported in
+`TwigExtraBundle` (whose `build()` adds the two compiler passes) and
+`LeagueCommonMarkConverterFactory`. The bundle class needs symfony/http-kernel's `Bundle` (not yet ported in
 php2rust/symfony--symfony-rs), and TwigCachePoolPassTest and IntegrationTest
 boot a kernel with symfony/framework-bundle and symfony/twig-bundle. Their
 rows are `pending` in `parity/twig/extra-bundle.tsv` and

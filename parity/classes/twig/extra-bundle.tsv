@@ -1,6 +1,6 @@
 # twig/extra-bundle at aaa2993e19293a99240c4c61aa461d743b0dd569: upstream file	classes	code lines	status	rust files
-DependencyInjection/Compiler/MissingExtensionSuggestorPass.php	MissingExtensionSuggestorPass MissingExtensionSuggestorPass	37	pending	
-DependencyInjection/Compiler/TwigCachePoolPass.php	TwigCachePoolPass	29	pending	
+DependencyInjection/Compiler/MissingExtensionSuggestorPass.php	MissingExtensionSuggestorPass MissingExtensionSuggestorPass	37	ported	extra/twig-extra-bundle/src/dependency_injection/compiler/missing_extension_suggestor_pass.rs
+DependencyInjection/Compiler/TwigCachePoolPass.php	TwigCachePoolPass	29	ported	extra/twig-extra-bundle/src/dependency_injection/compiler/twig_cache_pool_pass.rs
 DependencyInjection/Configuration.php	Configuration	79	ported	extra/twig-extra-bundle/src/dependency_injection/configuration.rs
 DependencyInjection/TwigExtraExtension.php	TwigExtraExtensionTrait TwigExtraExtensionTrait TwigExtraExtension	50	ported	extra/twig-extra-bundle/src/dependency_injection/twig_extra_extension.rs
 Extensions.php	Extensions	113	ported	extra/twig-extra-bundle/src/extensions.rs

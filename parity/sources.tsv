@@ -59,6 +59,8 @@ extra/string-extra/src/string_object.rs	symfony/string	AbstractString.php	6c6110
 extra/string-extra/src/string_object.rs	symfony/string	CodePointString.php	6c6110979c0150393bbb336170e286d51ab4d76c
 extra/string-extra/src/string_object.rs	symfony/string	ByteString.php	6c6110979c0150393bbb336170e286d51ab4d76c
 extra/string-extra/tests/integration_test.rs	twig/string-extra	extra/string-extra/Tests/IntegrationTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+extra/twig-extra-bundle/src/dependency_injection/compiler/missing_extension_suggestor_pass.rs	twig/extra-bundle	DependencyInjection/Compiler/MissingExtensionSuggestorPass.php	aaa2993e19293a99240c4c61aa461d743b0dd569
+extra/twig-extra-bundle/src/dependency_injection/compiler/twig_cache_pool_pass.rs	twig/extra-bundle	DependencyInjection/Compiler/TwigCachePoolPass.php	aaa2993e19293a99240c4c61aa461d743b0dd569
 extra/twig-extra-bundle/src/dependency_injection/configuration.rs	twig/extra-bundle	DependencyInjection/Configuration.php	aaa2993e19293a99240c4c61aa461d743b0dd569
 extra/twig-extra-bundle/src/dependency_injection/resources.rs	twig/extra-bundle	Resources/config/cache.php	aaa2993e19293a99240c4c61aa461d743b0dd569
 extra/twig-extra-bundle/src/dependency_injection/resources.rs	twig/extra-bundle	Resources/config/cssinliner.php	aaa2993e19293a99240c4c61aa461d743b0dd569
