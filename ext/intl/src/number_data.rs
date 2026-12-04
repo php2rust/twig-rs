@@ -1,6 +1,7 @@
 //! ICU 78.3's number data per locale (`data/number_formats.tsv`,
 //! `data/number_currencies.tsv`, `data/currency_digits.tsv`, written by
-//! `scripts/intl_number_data.py` from the recorded answers).
+//! `scripts/intl_number_data.py` from the recorded answers, and
+//! `data/number_approximately.tsv`, by `scripts/intl_approximately.py`).
 //!
 //! Upstream: none (PHP's ext/intl)
 
@@ -44,6 +45,17 @@ fn digits() -> &'static HashMap<&'static str, u8> {
     })
 }
 
+/// The approximately signs that are not `~`, by locale.
+fn approximately() -> &'static HashMap<&'static str, &'static str> {
+    static TABLE: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
+    TABLE.get_or_init(|| {
+        include_str!("../data/number_approximately.tsv")
+            .lines()
+            .filter_map(|line| line.split_once('\t'))
+            .collect()
+    })
+}
+
 /// A locale's number data.
 #[derive(Debug, Clone)]
 pub struct Locale {
@@ -55,6 +67,8 @@ pub struct Locale {
     pub symbols: [&'static str; SYMBOLS],
     /// The currency of its region (`XXX` without one).
     pub currency: &'static str,
+    /// The approximately sign: what `~` in a prefix or suffix writes.
+    pub approximately: &'static str,
     currencies: Vec<&'static str>,
     formats: Vec<&'static str>,
 }
@@ -72,6 +86,7 @@ impl Locale {
             patterns,
             symbols,
             currency: values.next()?,
+            approximately: approximately().get(id).copied().unwrap_or("~"),
             currencies,
             formats,
         })

@@ -22,6 +22,8 @@ pub enum Token {
     Minus,
     /// `+`: the plus sign.
     Plus,
+    /// `~`: the approximately sign.
+    Approximately,
     /// `¤`, `¤¤`, ...: the currency symbol, ISO code, plural name.
     Currency(usize),
 }
@@ -59,20 +61,6 @@ pub struct Pattern {
     /// The prefix and suffix of the negative subpattern, if there is one.
     pub negative: Option<(Vec<Token>, Vec<Token>)>,
     pub properties: Properties,
-}
-
-impl Pattern {
-    /// Whether the affixes have a currency sign (the number is then an
-    /// amount of money).
-    pub fn has_currency(&self) -> bool {
-        let currency = |tokens: &[Token]| tokens.iter().any(|t| matches!(t, Token::Currency(_)));
-        currency(&self.positive_prefix)
-            || currency(&self.positive_suffix)
-            || self
-                .negative
-                .as_ref()
-                .is_some_and(|(p, s)| currency(p) || currency(s))
-    }
 }
 
 /// What one subpattern has.
@@ -170,6 +158,10 @@ impl Parser<'_> {
                 '+' => {
                     self.chars.next();
                     tokens.push(Token::Plus);
+                }
+                '~' => {
+                    self.chars.next();
+                    tokens.push(Token::Approximately);
                 }
                 c => {
                     self.chars.next();

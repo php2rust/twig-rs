@@ -106,6 +106,8 @@ pub struct Resolved {
     pub(crate) names: Vec<&'static str>,
     /// The `@numbers=` keyword, if any.
     pub(crate) numbers: Option<String>,
+    /// Whether the locale string has `@calendar=gregorian`.
+    pub(crate) gregorian_keyword: bool,
 }
 
 /// The locales (and the locales under them) whose names, day periods or
@@ -229,6 +231,22 @@ const ICU4X_GAPS: &[&str] = &[
     "zgh",
 ];
 
+/// The actual locale of a locale ICU ships, as `getLocale()` reports it
+/// (`data/date_actual.tsv`: the ones that are not the locale itself).
+pub fn actual(id: &'static str) -> &'static str {
+    static TABLE: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
+    TABLE
+        .get_or_init(|| {
+            include_str!("../data/date_actual.tsv")
+                .lines()
+                .filter_map(|line| line.split_once('\t'))
+                .collect()
+        })
+        .get(id)
+        .copied()
+        .unwrap_or(id)
+}
+
 fn available(key: &str) -> Option<&'static str> {
     table().rows.get_key_value(key).map(|(k, _)| *k)
 }
@@ -350,9 +368,12 @@ pub fn resolve(locale: &str, invalid: impl Fn() -> Error) -> Result<Resolved, Er
     }
     let (id, keywords) = locate(locale, &invalid)?;
     let mut numbers = None;
+    let mut gregorian_keyword = false;
     for (key, value) in keywords {
         if key == "numbers" {
             numbers = Some(value.to_ascii_lowercase());
+        } else if key == "calendar" && value.eq_ignore_ascii_case("gregorian") {
+            gregorian_keyword = true;
         } else {
             return Err(Error::Unsupported(format!(
                 "the locale keyword \"{key}\" (ICU changes the patterns for it)"
@@ -376,5 +397,6 @@ pub fn resolve(locale: &str, invalid: impl Fn() -> Error) -> Result<Resolved, Er
         gmt,
         names,
         numbers,
+        gregorian_keyword,
     })
 }

@@ -399,6 +399,805 @@
             "output": "MSAyIDMgNCA1IDYgNyA4IDkgMTAgMTEgMTIgMTMgMTQgMTUgMTYgMTcgMTggMTkgMjAgMjEgMjIgMjMgMjQgMjUgMjYgMjcgMjggMjkgMzAgMzEgMzIgMzMgMzQgMzUgMzYgMzcgMzggMzkgNDAgNDEgNDIgNDMgNDQgNDUgNDYgNDcgNDggNDkgNTAgNTEgNTIgNTMgNTQgNTUgNTYgNTcgNTggNTkgNjAgNjEgNjIgNjMgNjQgNjUgNjYgNjcgNjggNjkgNzAgNzEgNzIgNzMgNzQgNzUgNzYgNzcgNzggNzkgODAgODEgODIgODMgODQgODUgODYgODcgODggODkgOTAgOTEgOTIgOTMgOTQgOTUgOTYgOTcgOTggOTkgMTAwIDEwMSAxMDIgMTAzIDEwNCAxMDUgMTA2IDEwNyAxMDggMTA5IDExMCAxMTEgMTEyIDExMyAxMTQgMTE1IDExNiAxMTcgMTE4IDExOSAxMjAgMTIxIDEyMiAxMjMgMTI0IDEyNSAxMjYgMTI3IDEyOCAxMjkgMTMwIDEzMSAxMzIgMTMzIDEzNCAxMzUgMTM2IDEzNyAxMzggMTM5IDE0MCAxNDEgMTQyIDE0MyAxNDQgMTQ1IDE0NiAxNDcgMTQ4IDE0OSAxNTAgMTUxIDE1MiAxNTMgMTU0IDE1NSAxNTYgMTU3IDE1OCAxNTkgMTYwIDE2MSAxNjIgMTYzIDE2NCAxNjUgMTY2IDE2NyAxNjggMTY5IDE3MCAxNzEgMTcyIDE3MyAxNzQgMTc1IDE3NiAxNzcgMTc4IDE3OSAxODAgMTgxIDE4MiAxODMgMTg0IDE4NSAxODYgMTg3IDE4OCAxODkgMTkwIDE5MSAxOTIgMTkzIDE5NCAxOTUgMTk2IDE5NyAxOTggMTk5IDIwMCAyMDEgMjAyIDIwMyAyMDQgMjA1IDIwNiAyMDcgMjA4IDIwOSAyMTAgMjExIDIxMiAyMTMgMjE0IDIxNSAyMTYgMjE3IDIxOCAyMTkgMjIwIDIyMSAyMjIgMjIzIDIyNCAyMjUgMjI2IDIyNyAyMjggMjI5IDIzMCAyMzEgMjMyIDIzMyAyMzQgMjM1IDIzNiAyMzcgMjM4IDIzOSAyNDAgMjQxIDI0MiAyNDMgMjQ0IDI0NSAyNDYgMjQ3IDI0OCAyNDkgMjUwIA=="
         }
     ],
+    "prototypes": [
+        {
+            "test": "testFormatterWithoutProto",
+            "steps": [
+                {
+                    "template": "e3sgJzEyLjM0NTYnfGZvcm1hdF9udW1iZXIgfX0=",
+                    "output": "MTIuMzQ2"
+                },
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMTM6Mzc6MDArMDA6MDAnfGZvcm1hdF9kYXRldGltZSB9fQ==",
+                    "output": "RmViIDIwLCAyMDIwLCAxOjM3OjAw4oCvUE0="
+                }
+            ]
+        },
+        {
+            "test": "testFormatterWithoutProtoFallsBackToCoreExtensionTimezone",
+            "core_timezone": "EET",
+            "steps": [
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMTM6Mzc6MDArMDA6MDAnfGZvcm1hdF9kYXRldGltZSB9fQ==",
+                    "output": "RmViIDIwLCAyMDIwLCAzOjM3OjAw4oCvUE0="
+                }
+            ]
+        },
+        {
+            "test": "testFormatterWithoutProtoSkipTimezoneConverter",
+            "core_timezone": "EET",
+            "steps": [
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMTM6Mzc6MDArMDA6MDAnfGZvcm1hdF9kYXRldGltZSgnbWVkaXVtJywgJ21lZGl1bScsICcnLCBmYWxzZSkgfX0=",
+                    "output": "RmViIDIwLCAyMDIwLCAxOjM3OjAw4oCvUE0="
+                }
+            ]
+        },
+        {
+            "test": "testFormatterProto",
+            "date": {
+                "locale": "fr",
+                "date": 0,
+                "time": 0,
+                "tz": "Europe/Paris"
+            },
+            "number": {
+                "locale": "fr",
+                "style": 1,
+                "text": [
+                    [
+                        0,
+                        "++"
+                    ]
+                ],
+                "attrs": [
+                    [
+                        8,
+                        1
+                    ]
+                ]
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzEyLjM0NTYnfGZvcm1hdF9udW1iZXIgfX0=",
+                    "output": "KysxMiwz"
+                },
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMTM6Mzc6MDArMDA6MDAnfGZvcm1hdF9kYXRldGltZSB9fQ==",
+                    "output": "amV1ZGkgMjAgZsOpdnJpZXIgMjAyMCDDoCAxMzozNzowMCB0ZW1wcyB1bml2ZXJzZWwgY29vcmRvbm7DqQ=="
+                }
+            ]
+        },
+        {
+            "test": "testFormatterOverridenProto",
+            "date": {
+                "locale": "fr",
+                "date": 0,
+                "time": 0,
+                "tz": "Europe/Paris"
+            },
+            "number": {
+                "locale": "fr",
+                "style": 1,
+                "text": [
+                    [
+                        0,
+                        "++"
+                    ]
+                ],
+                "attrs": [
+                    [
+                        8,
+                        1
+                    ]
+                ]
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzEyLjM0NTYnfGZvcm1hdF9udW1iZXIoe30sICdzcGVsbG91dCcsICdkZWZhdWx0JywgJ2VuX1VTJykgfX0=",
+                    "output": "dHdlbHZlIHBvaW50IHRocmVl"
+                },
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMTM6Mzc6MDArMDA6MDAnfGZvcm1hdF9kYXRldGltZSgnc2hvcnQnLCAnc2hvcnQnLCAneXl5eS1NTS1kZCBISDptbTpzcycsICdVVEMnLCAnZ3JlZ29yaWFuJywgJ2VuX1VTJykgfX0=",
+                    "output": "MjAyMC0wMi0yMCAxMzozNzowMA=="
+                }
+            ]
+        },
+        {
+            "test": "testFormatterProtoDoesNotOverrideExplicitFormats",
+            "date": {
+                "locale": "nl_NL",
+                "date": 2,
+                "time": 2,
+                "tz": "Europe/Amsterdam"
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMjI6MjI6MDArMDA6MDAnfGZvcm1hdF9kYXRlIH19",
+                    "output": "MjAgZmViIDIwMjA="
+                },
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMjI6MjI6MDArMDA6MDAnfGZvcm1hdF90aW1lIH19",
+                    "output": "MjI6MjI6MDA="
+                },
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMjI6MjI6MDArMDA6MDAnfGZvcm1hdF9kYXRldGltZSgnZnVsbCcsICdub25lJykgfX0=",
+                    "output": "ZG9uZGVyZGFnIDIwIGZlYnJ1YXJpIDIwMjA="
+                }
+            ]
+        },
+        {
+            "test": "testFormatterCalendarPrecedence",
+            "date": {
+                "locale": "th_TH",
+                "date": -1,
+                "time": -1,
+                "tz": "UTC",
+                "calendar": 1
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMDA6MDA6MDArMDA6MDAnfGZvcm1hdF9kYXRlKHBhdHRlcm49J3l5eXknLCB0aW1lem9uZT0nVVRDJywgY2FsZW5kYXI9J3RyYWRpdGlvbmFsJywgbG9jYWxlPSd0aF9USCcpIH19",
+                    "output": "MjU2Mw=="
+                }
+            ]
+        },
+        {
+            "test": "testFormatterCalendarPrecedence",
+            "date": {
+                "locale": "th_TH",
+                "date": -1,
+                "time": -1,
+                "tz": "UTC",
+                "calendar": 0
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMDA6MDA6MDArMDA6MDAnfGZvcm1hdF9kYXRlKHBhdHRlcm49J3l5eXknLCB0aW1lem9uZT0nVVRDJywgY2FsZW5kYXI9J2dyZWdvcmlhbicsIGxvY2FsZT0ndGhfVEgnKSB9fQ==",
+                    "output": "MjAyMA=="
+                }
+            ]
+        },
+        {
+            "test": "testFormatterCalendarPrecedence",
+            "date": {
+                "locale": "th_TH",
+                "date": -1,
+                "time": -1,
+                "tz": "UTC",
+                "calendar": 0
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMDA6MDA6MDArMDA6MDAnfGZvcm1hdF9kYXRlKHBhdHRlcm49J3l5eXknLCB0aW1lem9uZT0nVVRDJywgbG9jYWxlPSd0aF9USCcpIH19",
+                    "output": "MjU2Mw=="
+                }
+            ]
+        },
+        {
+            "test": "testFormatterCalendarPrecedence",
+            "date": {
+                "locale": "en_US",
+                "date": -1,
+                "time": -1,
+                "tz": "UTC",
+                "calendar": {
+                    "tz": "UTC",
+                    "locale": "en_US@calendar=hebrew"
+                }
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMDA6MDA6MDArMDA6MDAnfGZvcm1hdF9kYXRlKHBhdHRlcm49J3l5eXknLCB0aW1lem9uZT0nVVRDJywgbG9jYWxlPSdlbl9VUycpIH19",
+                    "output": "NTc4MA=="
+                }
+            ]
+        },
+        {
+            "test": "testFormatterCalendarPrecedence",
+            "date": {
+                "locale": "th_TH",
+                "date": -1,
+                "time": -1,
+                "tz": "UTC",
+                "false": [
+                    "getCalendar",
+                    "getCalendarObject"
+                ]
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMDA6MDA6MDArMDA6MDAnfGZvcm1hdF9kYXRlKHBhdHRlcm49J3l5eXknLCB0aW1lem9uZT0nVVRDJywgbG9jYWxlPSd0aF9USCcpIH19",
+                    "output": "MjAyMA=="
+                }
+            ]
+        },
+        {
+            "test": "testFormatterCalendarPrecedence",
+            "steps": [
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMDA6MDA6MDArMDA6MDAnfGZvcm1hdF9kYXRlKHBhdHRlcm49J3l5eXknLCB0aW1lem9uZT0nVVRDJywgbG9jYWxlPSd0aF9USCcpIH19",
+                    "output": "MjAyMA=="
+                }
+            ]
+        },
+        {
+            "test": "testFormatterObjectCalendarChangesAreApplied",
+            "date": {
+                "locale": "en_US",
+                "date": -1,
+                "time": -1,
+                "tz": "UTC",
+                "calendar": {
+                    "tz": "UTC",
+                    "locale": "en_US@calendar=gregorian",
+                    "first_day": 2,
+                    "min_days": 4
+                }
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMjEtMDEtMDFUMDA6MDA6MDArMDA6MDAnfGZvcm1hdF9kYXRlKHBhdHRlcm49J1ktd3cnLCB0aW1lem9uZT0nVVRDJywgbG9jYWxlPSdlbl9VUycpIH19",
+                    "output": "MjAyMC01Mw=="
+                },
+                {
+                    "template": "e3sgJzIwMjEtMDEtMDFUMDA6MDA6MDArMDA6MDAnfGZvcm1hdF9kYXRlKHBhdHRlcm49J1ktd3cnLCB0aW1lem9uZT0nVVRDJywgbG9jYWxlPSdlbl9VUycpIH19",
+                    "set_calendar": {
+                        "tz": "UTC",
+                        "locale": "en_US@calendar=gregorian",
+                        "first_day": 1,
+                        "min_days": 1
+                    },
+                    "set_calendar_result": true,
+                    "output": "MjAyMS0wMQ=="
+                }
+            ]
+        },
+        {
+            "test": "testFormatterProtoFormatFailuresFallBackToMedium",
+            "date": {
+                "locale": "en_US",
+                "date": 0,
+                "time": 0,
+                "tz": "UTC",
+                "false": [
+                    "getDateType",
+                    "getTimeType"
+                ]
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMDA6MDA6MDArMDA6MDAnfGZvcm1hdF9kYXRlKHRpbWV6b25lPSdVVEMnLCBsb2NhbGU9J2VuX1VTJykgfX0=",
+                    "output": "RmViIDIwLCAyMDIw"
+                },
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMDA6MDA6MDArMDA6MDAnfGZvcm1hdF90aW1lKHRpbWV6b25lPSdVVEMnLCBsb2NhbGU9J2VuX1VTJykgfX0=",
+                    "output": "MTI6MDA6MDDigK9BTQ=="
+                },
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMDA6MDA6MDArMDA6MDAnfGZvcm1hdF9kYXRldGltZSh0aW1lem9uZT0nVVRDJywgbG9jYWxlPSdlbl9VUycpIH19",
+                    "output": "VGh1cnNkYXksIEZlYnJ1YXJ5IDIwLCAyMDIwIGF0IDEyOjAwOjAw4oCvQU0gQ29vcmRpbmF0ZWQgVW5pdmVyc2FsIFRpbWU="
+                }
+            ]
+        },
+        {
+            "test": "testFormatterProtoWithCustomPatternIsUsedByDefault",
+            "date": {
+                "locale": "nl_NL",
+                "date": 2,
+                "time": 2,
+                "tz": "Europe/Amsterdam",
+                "calendar": 1,
+                "pattern": "yyyy-MM-dd"
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMjI6MjI6MDArMDA6MDAnfGZvcm1hdF9kYXRldGltZSB9fQ==",
+                    "output": "MjAyMC0wMi0yMA=="
+                },
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMjI6MjI6MDArMDA6MDAnfGZvcm1hdF9kYXRlKCdtZWRpdW0nKSB9fQ==",
+                    "output": "MjAgZmViIDIwMjA="
+                },
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMjI6MjI6MDArMDA6MDAnfGZvcm1hdF9kYXRlIH19",
+                    "output": "MjAgZmViIDIwMjA="
+                },
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMjI6MjI6MDArMDA6MDAnfGZvcm1hdF90aW1lIH19",
+                    "output": "MjI6MjI6MDA="
+                }
+            ]
+        },
+        {
+            "test": "testFormatterProtoPatternDoesNotOverrideAnExplicitLocale",
+            "date": {
+                "locale": "fr_FR",
+                "date": 1,
+                "time": 3,
+                "tz": "UTC",
+                "calendar": 1
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZSh0aW1lem9uZT0nVVRDJywgbG9jYWxlPSdlbl9VUycpIH19",
+                    "output": "QXVndXN0IDcsIDIwMTkgYXQgMTE6MznigK9QTQ=="
+                },
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZSh0aW1lem9uZT0nVVRDJykgfX0=",
+                    "output": "NyBhb8O7dCAyMDE5IMOgIDIzOjM5"
+                }
+            ]
+        },
+        {
+            "test": "testFormatterProtoPatternDoesNotOverrideAnExplicitLocale",
+            "date": {
+                "locale": "fr_FR",
+                "date": 1,
+                "time": 3,
+                "tz": "UTC",
+                "calendar": 1,
+                "pattern": "yyyy-MM-dd"
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZSh0aW1lem9uZT0nVVRDJywgbG9jYWxlPSdlbl9VUycpIH19",
+                    "output": "MjAxOS0wOC0wNw=="
+                }
+            ]
+        },
+        {
+            "test": "testFormatterProtoPatternDoesNotOverrideAnExplicitLocale",
+            "date": {
+                "locale": "ja_JP@calendar=japanese",
+                "date": 1,
+                "time": 3,
+                "tz": "UTC",
+                "calendar": 0
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZSh0aW1lem9uZT0nVVRDJywgbG9jYWxlPSdlbl9VUycpIH19",
+                    "output": "QXVndXN0IDcsIDIwMTkgYXQgMTE6MznigK9QTQ=="
+                }
+            ]
+        },
+        {
+            "test": "testFormatterProtoWithoutDateAndTimeStylesKeepsItsLocale",
+            "date": {
+                "locale": "fr_FR",
+                "date": -1,
+                "time": -1,
+                "tz": "UTC",
+                "calendar": 1,
+                "pattern": "yyyy-MM-dd"
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZSh0aW1lem9uZT0nVVRDJykgfX0=",
+                    "output": "MjAxOS0wOC0wNw=="
+                }
+            ]
+        },
+        {
+            "test": "testFormatterProtoWithoutDateAndTimeStylesKeepsItsLocale",
+            "date": {
+                "locale": "fr_FR",
+                "date": -1,
+                "time": -1,
+                "tz": "UTC",
+                "calendar": 1,
+                "pattern": "EEEE d MMMM y"
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZSh0aW1lem9uZT0nVVRDJykgfX0=",
+                    "output": "bWVyY3JlZGkgNyBhb8O7dCAyMDE5"
+                }
+            ]
+        },
+        {
+            "date": {
+                "locale": "fr_FR",
+                "date": 1,
+                "time": 3,
+                "tz": "UTC",
+                "calendar": 1,
+                "pattern": "d MMMM y '\u00e0' HH:mm"
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZShsb2NhbGU9J2VuX1VTJykgfX0=",
+                    "output": "QXVndXN0IDcsIDIwMTkgYXQgMTE6MznigK9QTQ=="
+                },
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZSB9fQ==",
+                    "output": "NyBhb8O7dCAyMDE5IMOgIDIzOjM5"
+                },
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRlIH19",
+                    "output": "NyBhb8O7dCAyMDE5"
+                }
+            ]
+        },
+        {
+            "date": {
+                "locale": "de_CH",
+                "date": 3,
+                "time": -1,
+                "tz": "America/New_York"
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZSB9fQ==",
+                    "output": "MDcuMDguMTk="
+                },
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZSh0aW1lem9uZT1mYWxzZSkgfX0=",
+                    "output": "MDcuMDguMTk="
+                },
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF90aW1lKCdmdWxsJykgfX0=",
+                    "output": "MjM6Mzk6MTIgS29vcmRpbmllcnRlIFdlbHR6ZWl0"
+                },
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRlKCdub25lJykgfX0=",
+                    "output": "MjAxOTA4MDcgMTE6MzkgUE0="
+                }
+            ]
+        },
+        {
+            "date": {
+                "locale": "fr_FR",
+                "date": -1,
+                "time": -1,
+                "tz": "UTC"
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZSB9fQ==",
+                    "output": "MjAxOTA4MDcgMTE6MzkgUE0="
+                },
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRlIH19",
+                    "output": "MjAxOTA4MDcgMTE6MzkgUE0="
+                },
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZShwYXR0ZXJuPSdFRUVFJykgfX0=",
+                    "output": "bWVyY3JlZGk="
+                }
+            ]
+        },
+        {
+            "date": {
+                "locale": "de_DE",
+                "date": 0,
+                "time": -1,
+                "tz": "UTC",
+                "calendar": {
+                    "tz": "Asia/Tokyo",
+                    "locale": "de_DE",
+                    "first_day": 7
+                }
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZSB9fQ==",
+                    "output": "TWl0dHdvY2gsIDcuIEF1Z3VzdCAyMDE5"
+                },
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZShwYXR0ZXJuPSd3IFknKSB9fQ==",
+                    "output": "MzIgMjAxOQ=="
+                },
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRlKCdzaG9ydCcsIGxvY2FsZT0nZW5fVVMnKSB9fQ==",
+                    "output": "OC83LzE5"
+                },
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZShjYWxlbmRhcj0nZ3JlZ29yaWFuJywgcGF0dGVybj0ndyBZJykgfX0=",
+                    "output": "MzIgMjAxOQ=="
+                }
+            ]
+        },
+        {
+            "date": {
+                "locale": "th_TH",
+                "date": 1,
+                "time": -1,
+                "tz": "UTC",
+                "calendar": 1
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZSB9fQ==",
+                    "output": "NyDguKrguLTguIfguKvguLLguITguKEgMjAxOQ=="
+                },
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZShsb2NhbGU9J2VuX1VTJykgfX0=",
+                    "output": "NyBBdWd1c3QgMjAxOQ=="
+                },
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRlKCdtZWRpdW0nKSB9fQ==",
+                    "output": "NyDguKou4LiELiAyMDE5"
+                }
+            ]
+        },
+        {
+            "date": {
+                "locale": "en_US",
+                "date": 3,
+                "time": 3,
+                "tz": "UTC",
+                "calendar": 0
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZSB9fQ==",
+                    "output": "OC83LzE5LCAxMTozOeKAr1BN"
+                },
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZShsb2NhbGU9J2ZyJykgfX0=",
+                    "output": "MDcvMDgvMjAxOSAyMzozOQ=="
+                },
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZShjYWxlbmRhcj0nZ3JlZ29yaWFuJykgfX0=",
+                    "output": "OC83LzE5LCAxMTozOeKAr1BN"
+                }
+            ]
+        },
+        {
+            "date": {
+                "locale": "en_US",
+                "date": 2,
+                "time": -1,
+                "tz": "UTC",
+                "calendar": 1,
+                "pattern": "'Q'Q yyyy"
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZSB9fQ==",
+                    "output": "UTMgMjAxOQ=="
+                },
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZSB9fQ==",
+                    "set_calendar": 0,
+                    "set_calendar_result": true,
+                    "output": "UTMgMjAxOQ=="
+                },
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZSB9fQ==",
+                    "set_calendar": 5,
+                    "set_calendar_result": false,
+                    "output": "UTMgMjAxOQ=="
+                },
+                {
+                    "template": "e3sgJzIwMTktMDgtMDdUMjM6Mzk6MTIrMDA6MDAnfGZvcm1hdF9kYXRldGltZSB9fXx7eyAnMjAxOS0wOC0wN1QyMzozOToxMiswMDowMCd8Zm9ybWF0X2RhdGUoJ3Nob3J0JykgfX0=",
+                    "set_calendar": {
+                        "tz": "Asia/Tokyo",
+                        "locale": "en_GB"
+                    },
+                    "set_calendar_result": true,
+                    "output": "UTMgMjAxOXw4LzcvMTk="
+                }
+            ]
+        },
+        {
+            "core_timezone": "Europe/Helsinki",
+            "date": {
+                "locale": "nl_NL",
+                "date": 2,
+                "time": 2,
+                "tz": "Europe/Amsterdam"
+            },
+            "steps": [
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMTM6Mzc6MDArMDA6MDAnfGZvcm1hdF9kYXRldGltZSB9fQ==",
+                    "output": "MjAgZmViIDIwMjAsIDE1OjM3OjAw"
+                },
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMTM6Mzc6MDArMDA6MDAnfGZvcm1hdF9kYXRldGltZSh0aW1lem9uZT1mYWxzZSkgfX0=",
+                    "output": "MjAgZmViIDIwMjAsIDEzOjM3OjAw"
+                },
+                {
+                    "template": "e3sgJzIwMjAtMDItMjBUMTM6Mzc6MDArMDA6MDAnfGZvcm1hdF9kYXRldGltZSgnZnVsbCcsICdmdWxsJykgfX0=",
+                    "output": "ZG9uZGVyZGFnIDIwIGZlYnJ1YXJpIDIwMjAgb20gMTU6Mzc6MDAgT29zdC1FdXJvcGVzZSBzdGFuZGFhcmR0aWpk"
+                }
+            ]
+        },
+        {
+            "number": {
+                "locale": "fr",
+                "style": 1,
+                "text": [
+                    [
+                        0,
+                        "++"
+                    ]
+                ],
+                "attrs": [
+                    [
+                        8,
+                        1
+                    ]
+                ]
+            },
+            "steps": [
+                {
+                    "template": "e3sgKC0xMjM0LjU2NzgpfGZvcm1hdF9udW1iZXIgfX18e3sgMTIzNC41Njc4fGZvcm1hdF9udW1iZXIobG9jYWxlPSdlbl9VUycpIH19fHt7IDEyMzQuNTY3OHxmb3JtYXRfbnVtYmVyKHtmcmFjdGlvbl9kaWdpdDogM30pIH19fHt7IDEyMzQuNTY3OHxmb3JtYXRfbnVtYmVyKHttYXhfZnJhY3Rpb25fZGlnaXQ6IDN9KSB9fQ==",
+                    "output": "LTHigK8yMzQsNnwrKzHigK8yMzQsNnwrKzHigK8yMzQsNnwrKzHigK8yMzQsNTY4"
+                },
+                {
+                    "template": "e3sgMTIzNC41fGZvcm1hdF9jdXJyZW5jeSgnRVVSJykgfX18e3sgKC0xMjM0LjUpfGZvcm1hdF9jdXJyZW5jeSgnVVNEJywgbG9jYWxlPSdkZScpIH19fHt7IDEyMzQuNXxmb3JtYXRfbnVtYmVyKHN0eWxlPSdjdXJyZW5jeScpIH19fHt7IDAuMjU2fGZvcm1hdF9wZXJjZW50X251bWJlciB9fQ==",
+                    "output": "Kysx4oCvMjM0LDV8LTHigK8yMzQsNXwrKzHigK8yMzQsNXwrKzAsMw=="
+                },
+                {
+                    "template": "e3sgMTIzNC41fGZvcm1hdF9zY2llbnRpZmljX251bWJlciB9fQ==",
+                    "output": "KysxLDJFMw=="
+                },
+                {
+                    "template": "e3sgMi4yNXxmb3JtYXRfbnVtYmVyKHtyb3VuZGluZ19tb2RlOiAnZmxvb3InfSkgfX18e3sgMi4yNXxmb3JtYXRfbnVtYmVyKHtyb3VuZGluZ19tb2RlOiAndXAnLCBmcmFjdGlvbl9kaWdpdDogMH0pIH19fHt7IDV8Zm9ybWF0X251bWJlcih7Zm9ybWF0X3dpZHRoOiA4fSkgfX18e3sgMTIzNC41fGZvcm1hdF9udW1iZXIoe2dyb3VwaW5nX3VzZWQ6IGZhbHNlfSkgfX18e3sgMTJ8Zm9ybWF0X251bWJlcih0eXBlPSdpbnQ2NCcpIH19",
+                    "output": "KysyLDJ8KysyLDN8ICAgKys1LDB8KysxMjM0LDV8KysxMiww"
+                }
+            ]
+        },
+        {
+            "number": {
+                "locale": "de_DE",
+                "style": 2,
+                "attrs": [
+                    [
+                        11,
+                        1
+                    ],
+                    [
+                        1,
+                        0
+                    ]
+                ],
+                "text": [
+                    [
+                        5,
+                        "USD"
+                    ]
+                ],
+                "symbols": [
+                    [
+                        8,
+                        "EUR!"
+                    ],
+                    [
+                        0,
+                        "_"
+                    ]
+                ]
+            },
+            "steps": [
+                {
+                    "template": "e3sgMTIzNC41Njd8Zm9ybWF0X2N1cnJlbmN5KCdFVVInKSB9fXx7eyAxMjM0LjU2N3xmb3JtYXRfY3VycmVuY3koJ1VTRCcpIH19fHt7IDEyMzQuNTY3fGZvcm1hdF9udW1iZXIgfX18e3sgKC0xMjM0LjU2Nyl8Zm9ybWF0X251bWJlcihzdHlsZT0nY3VycmVuY3knKSB9fXx7eyAxMjM0LjU2N3xmb3JtYXRfY3VycmVuY3koJ0pQWScsIGxvY2FsZT0nZW5fVVMnKSB9fQ==",
+                    "output": "MTIzNCw1NsKgRVVSIXwxMjM0LDU2wqBFVVIhfDEyMzQsNTbCoEVVUiF8LTEyMzQsNTfCoEVVUiF8MTIzNCw1NsKgRVVSIQ=="
+                },
+                {
+                    "template": "e3sgMTIzNC41Njd8Zm9ybWF0X251bWJlcih7cm91bmRpbmdfbW9kZTogJ2hhbGZ1cCd9KSB9fXx7eyAwLjV8Zm9ybWF0X3BlcmNlbnRfbnVtYmVyIH19fHt7IDEyMzQuNTY3fGZvcm1hdF9jdXJyZW5jeV9udW1iZXIgfX0=",
+                    "output": "MTIzNCw1N8KgRVVSIXwwLDUwwqBFVVIhfDEyMzQsNTbCoEVVUiE="
+                }
+            ]
+        },
+        {
+            "number": {
+                "locale": "en_US",
+                "style": 3,
+                "attrs": [
+                    [
+                        9,
+                        1000
+                    ],
+                    [
+                        16,
+                        1
+                    ],
+                    [
+                        18,
+                        3
+                    ]
+                ],
+                "symbols": [
+                    [
+                        3,
+                        "pc"
+                    ],
+                    [
+                        6,
+                        "~"
+                    ]
+                ]
+            },
+            "steps": [
+                {
+                    "template": "e3sgMC4xMjM0NXxmb3JtYXRfbnVtYmVyIH19fHt7IDAuMTIzNDV8Zm9ybWF0X3BlcmNlbnRfbnVtYmVyIH19fHt7ICgtMTIuMzQ1KXxmb3JtYXRfbnVtYmVyKGxvY2FsZT0nZnInKSB9fXx7eyAwLjEyMzQ1fGZvcm1hdF9udW1iZXIoe3NpZ25pZmljYW50X2RpZ2l0c191c2VkOiBmYWxzZX0pIH19fHt7IDAuMTIzNDV8Zm9ybWF0X251bWJlcih7bXVsdGlwbGllcjogMX0pIH19",
+                    "output": "MTIzcGN8MTIzcGN84omDMTIsMzAwcGN8MTIzcGN8MC4xMjNwYw=="
+                }
+            ]
+        },
+        {
+            "number": {
+                "locale": "en_US",
+                "style": 1,
+                "attrs": [
+                    [
+                        13,
+                        10
+                    ],
+                    [
+                        14,
+                        1
+                    ],
+                    [
+                        4,
+                        3
+                    ],
+                    [
+                        12,
+                        0.25
+                    ]
+                ],
+                "text": [
+                    [
+                        4,
+                        "*"
+                    ],
+                    [
+                        2,
+                        "("
+                    ],
+                    [
+                        3,
+                        ")"
+                    ],
+                    [
+                        1,
+                        " +"
+                    ]
+                ]
+            },
+            "steps": [
+                {
+                    "template": "e3sgMy4xNHxmb3JtYXRfbnVtYmVyIH19fHt7ICgtMy4xNCl8Zm9ybWF0X251bWJlciB9fXx7eyAzLjE0fGZvcm1hdF9udW1iZXIoe3BhZGRpbmdfcG9zaXRpb246ICdiZWZvcmVfc3VmZml4J30pIH19fHt7IDMuMTR8Zm9ybWF0X2N1cnJlbmN5KCdFVVInKSB9fXx7eyAzLjE0fGZvcm1hdF9udW1iZXIoe3JvdW5kaW5nX2luY3JlbWVudDogMH0pIH19",
+                    "output": "KioqKiowMDMgK3woKioqKiowMDMpfDAwMyoqKioqICt8KioqKiowMDMgK3wqKioqKjAwMyAr"
+                }
+            ]
+        },
+        {
+            "number": {
+                "locale": "ar_EG",
+                "style": 1
+            },
+            "steps": [
+                {
+                    "template": "e3sgMTIzNC41fGZvcm1hdF9udW1iZXIgfX18e3sgMTIzNC41fGZvcm1hdF9udW1iZXIobG9jYWxlPSdlbl9VUycpIH19fHt7ICgtMTIzNC41KXxmb3JtYXRfY3VycmVuY3koJ0VHUCcsIGxvY2FsZT0nZW5fVVMnKSB9fXx7eyAwLjV8Zm9ybWF0X3BlcmNlbnRfbnVtYmVyKGxvY2FsZT0nZGUnKSB9fQ==",
+                    "output": "2aHZrNmi2aPZpNmr2aV82aHZrNmi2aPZpNmr2aV82Jwt2aHZrNmi2aPZpNmr2aV82aDZq9ml"
+                }
+            ]
+        },
+        {
+            "number": {
+                "locale": "en_US",
+                "style": 1,
+                "attrs": [
+                    [
+                        6,
+                        1
+                    ]
+                ]
+            },
+            "steps": [
+                {
+                    "template": "eyUgZm9yIGkgaW4gMS4uMyAlfXt7IDEuMjM0NXxmb3JtYXRfbnVtYmVyIH19IHt7IDEuMjM0NXxmb3JtYXRfbnVtYmVyKHtmcmFjdGlvbl9kaWdpdDogaX0pIH19IHslIGVuZGZvciAlfQ==",
+                    "output": "MS4yIDEuMiAxLjIgMS4yIDEuMiAxLjIg"
+                }
+            ]
+        }
+    ],
     "fixtures": [
         {
             "file": "country_name.test",

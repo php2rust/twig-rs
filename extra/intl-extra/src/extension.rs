@@ -4,11 +4,12 @@
 //! Upstream: twig/intl-extra IntlExtension.php
 
 use std::any::Any;
-use std::cell::RefCell;
-use std::collections::VecDeque;
+use std::cell::{Ref, RefCell};
+use std::collections::{HashMap, VecDeque};
+use std::fmt::Debug;
 use std::rc::Rc;
 
-use php_ext_intl::{IntlDateFormatter, NumberFormatter};
+use php_ext_intl::{IntlCalendar, IntlDateFormatter, NumberFormatter};
 use twig::TwigCallable;
 use twig::extension::Extension;
 
@@ -20,9 +21,54 @@ pub const EXTENSION: &str = "Twig\\Extra\\Intl\\IntlExtension";
 /// `MAX_CACHED_FORMATTERS`: the formatters kept, the oldest dropped first.
 pub const MAX_CACHED_FORMATTERS: usize = 100;
 
-/// `IntlExtension`. Upstream's constructor takes a date and a number
-/// formatter prototype, which this port does not have (README, "Known
-/// differences"): `new IntlExtension()`.
+/// The date formatter prototype: what `IntlExtension` reads from it.
+///
+/// `RefCell<IntlDateFormatter>` is one, with `IntlDateFormatter`'s
+/// getters; a type that overrides some of them is what PHP code gets with
+/// a subclass of `IntlDateFormatter` (`None` is PHP's `false`).
+pub trait DateFormatterPrototype: Debug {
+    /// The prototype.
+    fn formatter(&self) -> Ref<'_, IntlDateFormatter>;
+
+    /// `getLocale()`.
+    fn get_locale(&self) -> Option<String> {
+        Some(self.formatter().get_locale().to_owned())
+    }
+
+    /// `getDateType()`.
+    fn get_date_type(&self) -> Option<i32> {
+        Some(self.formatter().get_date_type())
+    }
+
+    /// `getTimeType()`.
+    fn get_time_type(&self) -> Option<i32> {
+        Some(self.formatter().get_time_type())
+    }
+
+    /// `getCalendar()`.
+    fn get_calendar(&self) -> Option<i32> {
+        self.formatter().get_calendar()
+    }
+
+    /// `getCalendarObject()`.
+    fn get_calendar_object(&self) -> Option<IntlCalendar> {
+        Some(self.formatter().get_calendar_object())
+    }
+
+    /// `getPattern()`.
+    fn get_pattern(&self) -> Option<String> {
+        Some(self.formatter().get_pattern().to_owned())
+    }
+}
+
+impl DateFormatterPrototype for RefCell<IntlDateFormatter> {
+    fn formatter(&self) -> Ref<'_, IntlDateFormatter> {
+        self.borrow()
+    }
+}
+
+/// `IntlExtension`: `new IntlExtension()`, or with formatter prototypes,
+/// [`IntlExtension::with_prototypes`].
 #[derive(Debug, Default)]
 pub struct IntlExtension {
     /// `$dateFormatters`: by `locale|dateType|timeType|zone|calendar|pattern`.
@@ -30,6 +76,13 @@ pub struct IntlExtension {
     /// `$numberFormatters`: by `locale|style|attrs|textAttrs|symbols`.
     /// Each call sets its attributes on the cached formatter again.
     number_formatters: RefCell<VecDeque<NumberEntry>>,
+    /// `$dateFormatterPrototype`.
+    date_prototype: Option<Rc<dyn DateFormatterPrototype>>,
+    /// `$numberFormatterPrototype`.
+    number_prototype: Option<Rc<RefCell<NumberFormatter>>>,
+    /// `$prototypePatterns`: the pattern to use for a prototype's pattern
+    /// (`""` for the one ICU derives).
+    prototype_patterns: RefCell<HashMap<String, String>>,
 }
 
 /// A cached number formatter and its key.
@@ -59,6 +112,54 @@ impl IntlExtension {
     #[must_use]
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// `new IntlExtension($dateFormatterPrototype,
+    /// $numberFormatterPrototype)`: the formatters take what the filters
+    /// are not given from the prototypes, read at each call (a prototype
+    /// changed later applies).
+    #[must_use]
+    pub fn with_prototypes(
+        date: Option<Rc<dyn DateFormatterPrototype>>,
+        number: Option<Rc<RefCell<NumberFormatter>>>,
+    ) -> Self {
+        Self {
+            date_prototype: date,
+            number_prototype: number,
+            ..Self::default()
+        }
+    }
+
+    /// The date formatter prototype.
+    #[must_use]
+    pub fn date_prototype(&self) -> Option<&dyn DateFormatterPrototype> {
+        self.date_prototype.as_deref()
+    }
+
+    /// The number formatter prototype.
+    #[must_use]
+    pub const fn number_prototype(&self) -> Option<&Rc<RefCell<NumberFormatter>>> {
+        self.number_prototype.as_ref()
+    }
+
+    /// `$this->prototypePatterns[$pattern] ??= make()`.
+    ///
+    /// # Errors
+    ///
+    /// What `make` returns.
+    pub fn prototype_pattern<E>(
+        &self,
+        pattern: &str,
+        make: impl FnOnce() -> Result<String, E>,
+    ) -> Result<String, E> {
+        if let Some(p) = self.prototype_patterns.borrow().get(pattern) {
+            return Ok(p.clone());
+        }
+        let p = make()?;
+        self.prototype_patterns
+            .borrow_mut()
+            .insert(pattern.to_owned(), p.clone());
+        Ok(p)
     }
 
     /// The cached formatter for a key, or a new one made by `make` and

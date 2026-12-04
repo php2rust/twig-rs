@@ -3,4 +3,5 @@
 //! Upstream: none
 
 mod date;
+mod getters;
 mod number;

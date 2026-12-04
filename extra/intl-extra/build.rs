@@ -3,9 +3,9 @@
 //! (`tests/data/intl_extra.json`, recorded by
 //! `oracle/recorders/twig_intl_extra.php`), in the environment
 //! `IntegrationTestCase` makes (`strict_variables`): `FIXTURES`, the
-//! templates of each case of the intl-extra fixtures, and `TEMPLATES`, the
-//! edge-case templates; each is the compiled set or why it did not
-//! compile.
+//! templates of each case of the intl-extra fixtures, `TEMPLATES`, the
+//! edge-case templates, and `PROTOTYPES`, the steps of the prototype
+//! cases; each is the compiled set or why it did not compile.
 //!
 //! Upstream: none
 
@@ -128,6 +128,14 @@ fn main() {
         .iter()
         .map(|record| vec![(b"index.twig".to_vec(), decode(&record["template"]))])
         .collect();
+    // Each step of each prototype case, in order.
+    let prototypes: Vec<Vec<(Vec<u8>, Vec<u8>)>> = records["prototypes"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|record| record["steps"].as_array().unwrap())
+        .map(|step| vec![(b"index.twig".to_vec(), decode(&step["template"]))])
+        .collect();
     let mut modules = String::new();
     let mut code = String::from(
         "/// The compiled templates of each fixture case, or why they did not compile.
@@ -143,6 +151,14 @@ pub static TEMPLATES: &[Result<&[::twig::loader::CompiledEntry], &[u8]>] = &[
 ",
     );
     code.push_str(&compile_all(&templates, "t", &mut modules));
+    code.push_str(
+        "];
+
+/// The compiled templates of each step of the prototype cases, in order.
+pub static PROTOTYPES: &[Result<&[::twig::loader::CompiledEntry], &[u8]>] = &[
+",
+    );
+    code.push_str(&compile_all(&prototypes, "p", &mut modules));
     code.push_str(
         "];
 ",

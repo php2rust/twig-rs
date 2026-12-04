@@ -1,4 +1,5 @@
-//! PHP's intl extension's `IntlDateFormatter` and `NumberFormatter`, on ICU4X 2.3 (CLDR 48, the
+//! PHP's intl extension's `IntlDateFormatter`, `NumberFormatter` and `IntlCalendar`, on ICU4X
+//! 2.3 (CLDR 48, the
 //! CLDR of ICU 78.3, which the recorded answers come from).
 //!
 //! The style patterns (`IntlDateFormatter::FULL` ... `SHORT`) are ICU's,
@@ -13,6 +14,7 @@
 //!
 //! Upstream: none (PHP's ext/intl)
 
+mod calendar;
 mod date_formatter;
 mod date_pattern;
 mod date_patterns;
@@ -22,6 +24,7 @@ mod number_formatter;
 mod number_pattern;
 mod week;
 
-pub use date_formatter::IntlDateFormatter;
+pub use calendar::{ACTUAL_LOCALE, IntlCalendar, VALID_LOCALE};
+pub use date_formatter::{Calendar, IntlDateFormatter};
 pub use error::Error;
 pub use number_formatter::{Number, NumberFormatter};

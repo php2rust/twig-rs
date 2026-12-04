@@ -154,6 +154,8 @@ pub struct Compiled {
     week: WeekRules,
     /// ICU's names ICU4X has none for (`date_patterns::NAMES`).
     extra: Vec<&'static str>,
+    /// The locale the names are of.
+    locale: icu_locale_core::Locale,
 }
 
 fn unsupported(field: char, count: usize) -> Error {
@@ -280,7 +282,18 @@ impl Compiled {
             digits,
             week,
             extra,
+            locale: locale.clone(),
         })
+    }
+
+    /// The locale the names are of.
+    pub(crate) const fn locale(&self) -> &icu_locale_core::Locale {
+        &self.locale
+    }
+
+    /// Formats the week fields with other rules (a new calendar).
+    pub(crate) const fn set_week(&mut self, week: WeekRules) {
+        self.week = week;
     }
 
     fn number(&self, value: i64, width: usize) -> String {
