@@ -23,7 +23,13 @@ Templates are compiled to Rust ahead of time; the runtime runs them.
 - No PHP source code (php-src) in this repository. twig/twig's source and
   tests (BSD-3-Clause) are the specification. PHP's own behaviour belongs
   in php2rust/compatibility-tools (php2rust-value and the other crates),
-  learned from the oracle.
+  learned from the oracle, when more than one repository's packages use
+  it; otherwise it stays here, in the package that uses it or, for
+  several packages of this repository, in a crate beside them (`ext/`).
+- Exception (the owner's decision, 3 December 2026): `ext/dom`
+  (php2rust-dom-html) is derived from libxml2 2.9.14's C sources (MIT,
+  `ext/dom/LICENSE-libxml2`); the libxml2 source itself is not committed.
+  No other crate takes code from libxml2 or another C library.
 - Copy behaviour, not style. Use upstream's message texts; never reword
   one. If PHP's behaviour cannot be kept, stop and ask the owner.
 - No `unsafe`. No `unwrap`/`expect` on anything from a template, a file or

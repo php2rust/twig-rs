@@ -16,7 +16,7 @@ PHP League.
 | PHP library | Rust | Why |
 |---|---|---|
 | league/commonmark (`CommonMarkConverter`, what `DefaultMarkdown` picks first) | [pulldown-cmark](https://crates.io/crates/pulldown-cmark) 0.13 with no extensions | CommonMark-compliant, as `CommonMarkConverter` with its default options is; comrak (AST-based, GFM-oriented) and markdown-rs (mdast) are also compliant but larger for a filter that needs only CommonMark to HTML |
-| league/html-to-markdown | ported here, on [php2rust-dom-html](https://github.com/php2rust/compatibility-tools/tree/main/crates/php2rust-dom-html) (libxml2 2.9.14's HTML parser) | the Rust HTML-to-Markdown crates (htmd, html2md, html-to-markdown-rs, h2m) each write their own Markdown dialect; none gives league's output, which the filter's users see. The converters are ported one by one over an arena DOM, built from the tree `DOMDocument::loadHTML()` makes (php2rust-dom-html, the parser PHP runs, in place of html5ever with libxml emulated on top) |
+| league/html-to-markdown | ported here, on [php2rust-dom-html](../../ext/dom) (`ext/dom`) (libxml2 2.9.14's HTML parser) | the Rust HTML-to-Markdown crates (htmd, html2md, html-to-markdown-rs, h2m) each write their own Markdown dialect; none gives league's output, which the filter's users see. The converters are ported one by one over an arena DOM, built from the tree `DOMDocument::loadHTML()` makes (php2rust-dom-html, the parser PHP runs, in place of html5ever with libxml emulated on top) |
 
 ## Contract
 

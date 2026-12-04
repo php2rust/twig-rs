@@ -6,7 +6,7 @@ and runtime (library name `twig_inky_extra`), with lorenzo/pinky 1.1.0, the
 Inky to HTML transform it calls. twig/inky-extra is copyright (c) Fabien
 Potencier, MIT ([LICENSE](LICENSE)); lorenzo/pinky is copyright (c) José
 Lorenzo Rodríguez, MIT ([LICENSE-pinky](LICENSE-pinky)); the HTML parser
-and serializer are php2rust-dom-html, in php2rust/compatibility-tools
+and serializer are php2rust-dom-html, in this repository's `ext/dom`
 (libxml2 2.9.14, MIT). Unofficial, not
 affiliated with or endorsed by Twig, Inky or libxml2.
 
@@ -21,7 +21,7 @@ writes entities, URI attributes and boolean attributes.
 
 | PHP library | Rust | Why |
 |---|---|---|
-| libxml2's HTML parser and serializer (`DOMDocument::loadHTML()`, `saveHTML()`) | [php2rust-dom-html](https://github.com/php2rust/compatibility-tools/tree/main/crates/php2rust-dom-html), libxml2 2.9.14's parser and serializer (written here first, moved to compatibility-tools for the other ports) | the Rust HTML parsers build a different tree: html5ever (scraper, kuchikiki) follows the WHATWG algorithm, not libxml's HTML 4 repairs; xmloxide's HTML mode (tried first) differs from libxml on implied elements and auto-closing; the libxml crate binds the C library, which needs `unsafe`; inky-core transforms Inky with its own rules and serializer, not pinky's stylesheets |
+| libxml2's HTML parser and serializer (`DOMDocument::loadHTML()`, `saveHTML()`) | [php2rust-dom-html](../../ext/dom) (`ext/dom`), libxml2 2.9.14's parser and serializer (written here first; markdown-extra uses it too) | the Rust HTML parsers build a different tree: html5ever (scraper, kuchikiki) follows the WHATWG algorithm, not libxml's HTML 4 repairs; xmloxide's HTML mode (tried first) differs from libxml on implied elements and auto-closing; the libxml crate binds the C library, which needs `unsafe`; inky-core transforms Inky with its own rules and serializer, not pinky's stylesheets |
 | libxslt with pinky's `inky.xsl` and `inky-center.xsl` | `src/pinky.rs`: each template as a Rust function over the tree, with XSLT's `position()`/`last()` over the selected nodes, attribute replacement in place and `xsl:strip-space` | the stylesheets are fixed; the Rust XSLT engines (xrust, xee) are XSLT 3 or incomplete and would still need libxml's tree |
 | mbstring `mb_encode_numericentity()` | `pinky::encode_numeric_entities()` | Rust's `utf8_chunks()` gives the same invalid sequences mbstring replaces with `?` |
 
