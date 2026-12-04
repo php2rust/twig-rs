@@ -3,7 +3,8 @@
 // recorded on PHP 8.4.27 with ICU 78.3 (scripts/record.sh twig-intl-extra,
 // the php-icu78 service):
 //
-// - "templates": the templates below (edge cases of format_datetime,
+// - "templates": the templates below (edge cases of format_datetime and
+//   the number filters,
 //   format_date and format_time: date inputs, styles, patterns, time
 //   zones, calendars, locales and errors), each rendered in its own
 //   environment as IntegrationTestCase makes it, with the output or the
@@ -102,7 +103,43 @@ $templates = array_merge($templates, [
     // IntlExtensionTest::testDateFormatterCacheIsBounded: 250 formatters
     "{% for i in 0..249 %}{{ $d|format_datetime('medium', 'medium', 'yyyy-MM-dd-'~i, 'UTC', 'gregorian', 'en_US') }} {% endfor %}",
     // escaping
-    "{{ $d|format_datetime(pattern=\"'<b>' yyyy '&amp;'\") }}|{% autoescape false %}{{ $d|format_datetime(pattern=\"'<b>'\") }}{% endautoescape %}",
+    "{{ $d|format_datetime(pattern=\"'<b>' yyyy '&amp;'\") }}|{% autoescape false %}{{ $d|format_datetime(pattern=\"'<b>'\") }}{% endautoescape %}",    // numbers: inputs, locales, styles, types
+    "{{ 12.345|format_number }}|{{ 12345.678|format_number }}|{{ -12.5|format_number }}|{{ 0|format_number }}|{{ 1234567|format_number }}",
+    "{{ '12.345'|format_number }}|{{ '1e3'|format_number }}|{{ '-0'|format_number }}|{{ true|format_number }}|{{ false|format_number }}|{{ ' 12'|format_number }}",
+    "{{ null|format_number }}",
+    "{{ '12abc'|format_number }}",
+    "{{ (1e308 * 10)|format_number }}|{{ (-1e308 * 10)|format_number }}|{{ (-1e308 * 10)|format_currency('EUR') }}",
+    "{{ 12.345|format_number(locale='de') }}|{{ 12345.678|format_number(locale='fr') }}|{{ 1234567.891|format_number(locale='hi') }}|{{ 1234567.891|format_number(locale='ar_EG') }}|{{ 1234567.891|format_number(locale='de_CH') }}|{{ 1234.5|format_number(locale='') }}",
+    "{{ 0.1234|format_number(style='percent') }}|{{ 0.1234|format_percent_number }}|{{ 0.1234|format_percent_number(locale='fr') }}|{{ 1234.5|format_number(style='currency') }}|{{ 1234.5|format_number(style='currency', locale='de_DE') }}|{{ 1234.5|format_currency_number(locale='ja_JP') }}|{{ 1234.5|format_currency_number(locale='fr') }}",
+    "{{ 1234.5|format_decimal_number }}|{{ 12.5|format_number(type='int32') }}|{{ 2147483648|format_number(type='int32') }}|{{ 12.9|format_number(type='int64') }}|{{ 9007199254740993|format_number(type='double') }}|{{ '7.9'|format_decimal_number(type='int64') }}",
+    // numbers: attributes
+    "{{ 3.14159|format_number({fraction_digit: 2}) }}|{{ 3.14159|format_number({max_fraction_digit: 1}) }}|{{ 3|format_number({min_fraction_digit: 2}) }}|{{ 1234567|format_number({grouping_used: false}) }}|{{ 1234567|format_number({grouping_size: 2, secondary_grouping_size: 3}) }}",
+    "{{ 2.5|format_number({rounding_mode: 'halfup', fraction_digit: 0}) }}|{{ 2.5|format_number({rounding_mode: 'halfeven', fraction_digit: 0}) }}|{{ -2.5|format_number({rounding_mode: 'floor', fraction_digit: 0}) }}|{{ 12.34|format_number({rounding_increment: 0.05}) }}|{{ 7|format_number({multiplier: 3}) }}",
+    "{{ 5|format_number({format_width: 6}) }}|{{ 5|format_number({format_width: 6, padding_position: 'after_suffix'}) }}|{{ 1234.5678|format_number({significant_digits_used: true}) }}|{{ 1234.5678|format_number({max_significant_digits_used: 3}) }}|{{ 1.5|format_number({min_significant_digits_used: 4}) }}",
+    "{{ 5|format_number({decimal_always_shown: true}) }}|{{ 1234.5|format_number({integer_digit: 2}) }}|{{ 5|format_number({min_integer_digit: 3}) }}|{{ 12345|format_number({max_integer_digit: 3}) }}|{{ 5|format_number({lenient_parse: true}) }}",
+    "{{ '0.12'|format_percent_number({fraction_digit: '1'}) }}|{{ 2.5|format_number({fraction_digit: 0.9}) }}|{{ 2.5|format_number({fraction_digit: true}) }}|{{ 2.5|format_number({fraction_digit: null}) }}",
+    "{{ 1|format_number({fraction_digit: 'x'}) }}",
+    "{{ 1|format_number({fraction_digit: [1]}) }}",
+    // numbers: currencies
+    "{{ 1000000|format_currency('EUR') }}|{{ 1000000|format_currency('EUR', locale='de') }}|{{ 12.345|format_currency('JPY') }}|{{ 12.345|format_currency('BHD', locale='ar') }}|{{ (-5)|format_currency('USD', locale='en_CH') }}|{{ 5|format_currency('chf') }}",
+    "{{ 12.345|format_currency('EUR', {rounding_mode: 'floor'}) }}|{{ 12.345|format_currency('EUR', {fraction_digit: 0}) }}|{{ 1234|format_currency('EUR', locale='pt_PT') }}|{{ 1234.5|format_currency('PTE', locale='pt_PT') }}|{{ 125000|format_currency('YEN') }}|{{ '12.5'|format_currency('EUR') }}",
+    "{{ 1|format_currency('') }}",
+    "{{ 1|format_currency('E1') }}",
+    "{{ 'abc'|format_currency('EUR') }}",
+    // numbers: errors
+    "{{ 1|format_number(style='huge') }}",
+    "{{ 1|format_number(type='huge') }}",
+    "{{ 1|format_number({huge: 1}) }}",
+    "{{ 1|format_number({rounding_mode: 'huge'}) }}",
+    "{{ 1|format_number({padding_position: 'huge'}) }}",
+    "{{ 1|format_number({rounding_mode: 4}) }}",
+    "{{ 1|format_number(locale='xx') }}",
+    "{{ 'abc'|format_number }}",
+    "{{ [1]|format_number }}",
+    "{{ 1|format_number(style='scientific') }}",
+    "{{ 12|format_spellout_number }}",
+    // IntlExtensionTest::testNumberFormatterCacheIsBounded: 250 formatters
+    "{% for i in 0..249 %}{{ 1|format_number({multiplier: i + 1}, 'decimal', 'default', 'en_US') }} {% endfor %}",
 ]);
 
 function environment(array $templates): Environment
