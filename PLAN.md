@@ -165,9 +165,11 @@ merge rules, bounded Intl formatter caches).
 
 Progress: `php2rust-twig-markdown-extra` ports markdown-extra (5 tests, 1 n/a)
 with `CommonMark` from pulldown-cmark, and league/html-to-markdown 5.1.1
-itself for `html_to_markdown` (HtmlConverterTest 33 of 34 with all 199
-recorded calls equal, CoerceTest 2; all 91 filter vectors), on
-php2rust-dom-html (compatibility-tools, libxml2 2.9.14's HTML parser).
+for `html_to_markdown` (all 91 filter vectors), ported here first and
+moved with its history to php2rust/thephpleague--html-to-markdown-rs
+(HtmlConverterTest 33 of 34 with all 199 recorded calls equal, CoerceTest
+2), on php2rust-dom-html (compatibility-tools, libxml2 2.9.14's HTML
+parser).
 `php2rust-twig-html-extra` ports html-extra (13 tests, 1 n/a; 113 edge-case
 templates recorded from PHP, 1 known MIME-type difference) with
 symfony-rs's symfony-mime for `data_uri`.
@@ -179,10 +181,11 @@ case mappings. Follow-up: an `AsciiSlugger` (and those methods) on ICU4X
 (`icu_casemap`, and the transliterators of `icu_experimental` once they
 cover `Any-Latin; Latin-ASCII`), in symfony-string, then enable `slug`
 here.
-`php2rust-twig-inky-extra` ports inky-extra (3 tests, 1 n/a) and
-lorenzo/pinky (38 tests; 199 edge inputs and 21 edge-case templates
-recorded from PHP), with pinky's stylesheets as Rust transforms over
-php2rust-dom-html. That crate, libxml2 2.9.14's HTML parser and
+`php2rust-twig-inky-extra` ports inky-extra (3 tests, 1 n/a; 21
+edge-case templates recorded from PHP) with lorenzo/pinky, ported here
+first (38 tests; 199 edge inputs), with pinky's stylesheets as Rust
+transforms over php2rust-dom-html, and moved with its history to
+php2rust/lorenzo--pinky-rs. That crate, libxml2 2.9.14's HTML parser and
 serializer, was written here, spent a short time in compatibility-tools
 (#25), was `ext/dom` beside the extras, and is now in compatibility-tools
 again (compatibility-tools#32, with byte attribute values in #33), since

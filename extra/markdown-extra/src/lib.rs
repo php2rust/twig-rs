@@ -7,9 +7,10 @@
 
 pub mod extension;
 pub mod functions;
-pub mod html_to_markdown;
 pub mod runtime;
 
 pub use extension::MarkdownExtension;
-pub use html_to_markdown::HtmlConverter;
+/// league/html-to-markdown, ported in php2rust/thephpleague--html-to-markdown-rs.
+pub use php2rust_html_to_markdown as html_to_markdown;
+pub use php2rust_html_to_markdown::HtmlConverter;
 pub use runtime::{DefaultMarkdown, LeagueMarkdown, MarkdownInterface, MarkdownRuntime};

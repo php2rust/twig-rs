@@ -5,7 +5,8 @@
 # PHP's documentation.
 symfony/deprecation-contracts	https://github.com/symfony/deprecation-contracts.git	f3202fa1b5097b0af062dc978b32ecf63404e31d
 # league/html-to-markdown 5.1.1, the HtmlConverter that twig/markdown-extra's
-# html_to_markdown filter uses (php2rust-twig-markdown-extra ports it).
+# html_to_markdown filter uses (the recorder loads it; ported in
+# php2rust/thephpleague--html-to-markdown-rs).
 league/html-to-markdown	https://github.com/thephpleague/html-to-markdown.git	0b4066eede55c48f38bcee4fb8f0aa85654390fd
 # symfony/mime v8.1.10, the MimeTypes that twig/html-extra's data_uri filter
 # guesses with (the recorder loads it; php2rust symfony-mime ports it).
@@ -22,7 +23,8 @@ symfony/string	https://github.com/symfony/string.git	6c6110979c0150393bbb336170e
 symfony/translation-contracts	https://github.com/symfony/translation-contracts.git	ccb206b98faccc511ebae8e5fad50f2dc0b30621
 # twig/inky-extra: extra/inky-extra of the twig/twig v3.30.0 monorepo, which
 # php2rust-twig-inky-extra ports, and lorenzo/pinky 1.1.0, the Inky to HTML
-# transform (two XSL stylesheets over DOMDocument) it calls.
+# transform (two XSL stylesheets over DOMDocument) it calls (the recorder
+# loads it; ported in php2rust/lorenzo--pinky-rs).
 twig/inky-extra	https://github.com/twigphp/Twig.git	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 lorenzo/pinky	https://github.com/lorenzo/pinky.git	1.1.0
 # symfony/intl v8.1.5 (data from ICU 78.3), the Countries, Currencies,

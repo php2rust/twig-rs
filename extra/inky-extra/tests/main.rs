@@ -13,7 +13,6 @@
 mod functional_test;
 mod integration_test;
 mod legacy_functions_test;
-mod pinky_test;
 
 use std::rc::Rc;
 

@@ -18,9 +18,7 @@ path = "tests/main.rs"
 name = "twig_markdown_extra"
 
 [dependencies]
-# DOMDocument::loadHTML() (libxml2 2.9.14).
-php-dom-html = { workspace = true }
-php-pcre = { workspace = true }
+php2rust-html-to-markdown = { workspace = true }
 php-value = { workspace = true }
 # CommonMark, in place of league/commonmark's CommonMarkConverter.
 pulldown-cmark = { version = "0.13.6", default-features = false, features = ["html"] }

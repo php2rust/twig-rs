@@ -21,7 +21,7 @@ use pulldown_cmark::{Options, Parser, html};
 use twig::Error;
 use twig::runtime::{Call, R, to_php_string};
 
-use crate::html_to_markdown::HtmlConverter;
+use crate::HtmlConverter;
 
 /// The class of [`MarkdownRuntime`], for the runtime loaders.
 pub const RUNTIME_CLASS: &str = "Twig\\Extra\\Markdown\\MarkdownRuntime";
@@ -216,6 +216,7 @@ pub fn html_to_markdown(body: &[u8], options: &PhpArray) -> Result<Vec<u8>, Erro
             .entry(key)
             .or_insert_with(|| HtmlConverter::new(&options))
             .convert(body)
+            .map_err(Error::from)
     })
 }
 

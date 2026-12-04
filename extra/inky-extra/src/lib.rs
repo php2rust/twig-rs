@@ -7,7 +7,8 @@
 pub mod callables;
 pub mod extension;
 pub mod functions;
-pub mod pinky;
 pub mod runtime;
 
 pub use extension::InkyExtension;
+/// lorenzo/pinky, ported in php2rust/lorenzo--pinky-rs.
+pub use php2rust_pinky as pinky;
