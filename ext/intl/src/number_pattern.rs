@@ -22,6 +22,8 @@ pub enum Token {
     Minus,
     /// `+`: the plus sign.
     Plus,
+    /// `~`: the approximately sign.
+    Approximately,
     /// `¤`, `¤¤`, ...: the currency symbol, ISO code, plural name.
     Currency(usize),
 }
@@ -156,6 +158,10 @@ impl Parser<'_> {
                 '+' => {
                     self.chars.next();
                     tokens.push(Token::Plus);
+                }
+                '~' => {
+                    self.chars.next();
+                    tokens.push(Token::Approximately);
                 }
                 c => {
                     self.chars.next();

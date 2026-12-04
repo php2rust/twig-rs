@@ -581,7 +581,9 @@ impl NumberFormatter {
     /// reports.
     fn precision(&self, currency: &Currency<'_>) -> (Precision, i32, i32, i32, i32) {
         let p = &self.pattern.properties;
-        let use_currency = self.has_currency();
+        // A currency set as text makes it an amount of money too
+        // (`NumberPropertyMapper`'s `useCurrency`).
+        let use_currency = self.has_currency() || self.currency.is_some();
         let (mut min_frac, mut max_frac) = (p.min_frac, p.max_frac);
         let explicit_frac = min_frac != -1 || max_frac != -1;
         let explicit_sig = p.min_sig != -1 || p.max_sig != -1;
@@ -666,8 +668,8 @@ impl NumberFormatter {
     }
 
     /// Formats a number: scale, round, digits, affixes, padding. An amount
-    /// (`formatCurrency()`) has the monetary separators whatever the
-    /// pattern.
+    /// (`formatCurrency()`), and a formatter with a currency code set, has
+    /// the monetary separators whatever the pattern.
     fn write(
         &self,
         number: Number,
@@ -675,7 +677,9 @@ impl NumberFormatter {
         amount: bool,
     ) -> Result<String, Error> {
         let p = &self.pattern.properties;
-        let use_currency = self.has_currency();
+        // A currency set as text makes it an amount of money too
+        // (`NumberPropertyMapper`'s `useCurrency`).
+        let use_currency = self.has_currency() || self.currency.is_some();
         let (negative, digits) = match number {
             Number::Float(f) if f.is_nan() => {
                 return self.decorate(false, self.symbol(symbol::NAN).to_owned(), currency);
@@ -904,8 +908,17 @@ impl NumberFormatter {
         out: &mut String,
     ) -> Result<Option<&'a str>, Error> {
         let tokens = match affix {
+            // ICU quotes the signs of a prefix or suffix set as text, but
+            // not `~` (`AffixUtils::escape()`): it is the approximately
+            // sign.
             Affix::Literal(text) => {
-                out.push_str(text);
+                for c in text.chars() {
+                    if c == '~' {
+                        out.push_str(self.data.approximately);
+                    } else {
+                        out.push(c);
+                    }
+                }
                 return Ok(None);
             }
             Affix::Pattern(tokens) => tokens,
@@ -918,6 +931,7 @@ impl NumberFormatter {
                 Token::Permill => out.push_str(self.symbol(symbol::PERMILL)),
                 Token::Minus => out.push_str(self.symbol(symbol::MINUS_SIGN)),
                 Token::Plus => out.push_str(self.symbol(symbol::PLUS_SIGN)),
+                Token::Approximately => out.push_str(self.data.approximately),
                 Token::Currency(1) => {
                     out.push_str(currency.symbol);
                     last = Some(currency.symbol);

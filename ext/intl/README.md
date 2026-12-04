@@ -32,7 +32,8 @@ How it works:
 `scripts/intl_date_patterns.py` writes the three tables from it.
 `scripts/record.sh intl-getters` records `tests/data/getters.json` (the
 getters and setters, `IntlCalendar`); `scripts/intl_date_actual.py`
-writes `data/date_actual.tsv` from it.
+writes `data/date_actual.tsv` from it, `scripts/intl_approximately.py`
+`data/number_approximately.tsv`.
 
 ## IntlDateFormatter
 
@@ -126,7 +127,7 @@ How it works:
 | `format($num, $type)` with `TYPE_DEFAULT`, `TYPE_INT32` (wraps), `TYPE_INT64`, `TYPE_DOUBLE`; `ValueError` for `TYPE_CURRENCY` | `types` |
 | `setAttribute()` with each attribute intl-extra sets: grouping, the integer, fraction and significant digits, the multiplier, the rounding mode and increment, the format width and padding position, the decimal separator always shown; its `true` or `false` | `attributes`: 19 attributes x 3 to 7 values x 3 styles x 5 locales x 8 numbers, all 8,280 equal |
 | `getAttribute()` of every attribute (0 to 20) after `setAttribute()`: the digits ICU formats with, the multiplier, the increment it rounds to (0 when it ignores one), PHP's `false` for ICU's -1 | getters.json `number`: 8 locales x 3 styles x 86 sequences, every getter and 10 formats, all 121,968 equal |
-| `getTextAttribute()` and `setTextAttribute()`: the prefixes and suffixes (as the pattern writes them, or the text set, written as it is), the padding character, the currency code (`XXX` but for the currency style; `""` is `XXX`, three characters uppercased, `false` otherwise); `false` for the rule sets | getters.json `text`: 4 locales x 3 styles x 8 attributes x 14 values and 5 sets of affixes, all 83,016 equal |
+| `getTextAttribute()` and `setTextAttribute()`: the prefixes and suffixes (as the pattern writes them, or the text set, written as it is but for `~`, the locale's approximately sign, which ICU does not quote), the padding character, the currency code (`XXX` but for the currency style; `""` is `XXX`, three characters uppercased, `false` otherwise; a currency code set makes the formatter write the monetary separators, as ICU's `useCurrency`); `false` for the rule sets | getters.json `text`: 4 locales x 3 styles x 8 attributes x 14 values and 5 sets of affixes, all 83,016 equal; getters.json `approximately`: `~` in a prefix in the 906 locales ICU ships, all equal; intl-extra's prototype recordings (a currency code set by a prototype) |
 | `getSymbol()` and `setSymbol()` of the 18 `*_SYMBOL`s: what each changes in `format()` and `formatCurrency()` (a zero digit that is a digit brings the nine after it, other text replaces the zero only; the currency symbols only for the formatter's own currency; `formatCurrency()` writes the monetary separators whatever the style) | getters.json `symbols`: 3 locales x 3 styles x 18 symbols x 10 values, all 95,580 equal |
 
 ### Differences

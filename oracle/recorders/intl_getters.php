@@ -27,7 +27,10 @@
 // - formatters: IntlDateFormatter with a calendar object, setCalendar(),
 //   their getters;
 // - gregorian_keyword: the locales whose style patterns differ with
-//   `@calendar=gregorian`, and getLocale() with the keyword.
+//   `@calendar=gregorian`, and getLocale() with the keyword;
+// - approximately: per locale ICU ships, what "~" in a positive prefix
+//   set as text and in a pattern formats to (ICU's approximately sign:
+//   AffixUtils::escape() does not quote it).
 //
 // Floats are written with their fraction (JSON_PRESERVE_ZERO_FRACTION);
 // false (a call failing) as false; an exception as {"throws": [class,
@@ -81,7 +84,7 @@ function outputs(NumberFormatter $f): array
     return $out;
 }
 
-$out = ['icu' => INTL_ICU_VERSION, 'numbers' => NUMBERS, 'number' => [], 'text' => [], 'symbols' => [], 'calendars' => [], 'calendar_setters' => [], 'weeks' => [], 'formatters' => [], 'gregorian_keyword' => []];
+$out = ['icu' => INTL_ICU_VERSION, 'numbers' => NUMBERS, 'number' => [], 'text' => [], 'symbols' => [], 'calendars' => [], 'calendar_setters' => [], 'weeks' => [], 'formatters' => [], 'gregorian_keyword' => [], 'approximately' => []];
 
 $styles = ['decimal' => NumberFormatter::DECIMAL, 'percent' => NumberFormatter::PERCENT, 'currency' => NumberFormatter::CURRENCY];
 $attributes = [
@@ -269,6 +272,15 @@ foreach (ResourceBundle::getLocales('') as $l) {
         }
     }
     $out['gregorian_keyword'][] = ['locale' => $l, 'keyword_locale' => $locale, 'differs' => $differs];
+}
+
+foreach (ResourceBundle::getLocales('') as $l) {
+    $f = new NumberFormatter($l, NumberFormatter::DECIMAL);
+    $f->setTextAttribute(NumberFormatter::POSITIVE_PREFIX, 'a~');
+    $literal = $f->format(1);
+    $f = new NumberFormatter($l, NumberFormatter::DECIMAL);
+    $f->setPattern("'a'~0");
+    $out['approximately'][] = ['locale' => $l, 'literal' => $literal, 'pattern' => $f->format(1)];
 }
 
 echo json_encode($out, JSON_PRESERVE_ZERO_FRACTION | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR), "\n";

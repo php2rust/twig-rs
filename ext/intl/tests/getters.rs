@@ -470,3 +470,22 @@ fn gregorian_keyword() {
     }
     t.done("gregorian_keyword");
 }
+
+/// What `~` in a prefix set as text formats to, in each locale ICU ships:
+/// its approximately sign (ICU does not quote it).
+#[test]
+fn approximately() {
+    let data = data();
+    let mut checked = 0;
+    for row in data["approximately"].as_array().unwrap() {
+        let locale = row["locale"].as_str().unwrap();
+        let mut f = NumberFormatter::new(Some(locale), NumberFormatter::DECIMAL).unwrap();
+        assert!(f.set_text_attribute(NumberFormatter::POSITIVE_PREFIX, "a~"));
+        let got = f
+            .format(Number::Int(1), NumberFormatter::TYPE_DEFAULT)
+            .unwrap();
+        assert_eq!(row["literal"].as_str(), got.as_deref(), "{locale}");
+        checked += 1;
+    }
+    assert_eq!(906, checked);
+}
