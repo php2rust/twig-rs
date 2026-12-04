@@ -3,12 +3,11 @@
 //!
 //! Upstream: twig/inky-extra extra/inky-extra/InkyExtension.php
 
-use php_dom_html as html;
 use php_value::{PhpString, Value};
 use twig::Error;
 use twig::runtime::{Call, R, to_php_string};
 
-use crate::pinky;
+use crate::pinky::{self, php_dom_html as html};
 
 /// `InkyExtension::inky($body)`: `Pinky\transformString($body)->saveHTML()`.
 ///

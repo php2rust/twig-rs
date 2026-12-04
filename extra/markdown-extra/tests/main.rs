@@ -10,10 +10,8 @@
     reason = "test code; a panic is a test failure"
 )]
 
-mod coerce_test;
 mod extension_test;
 mod functional_test;
-mod html_converter_test;
 mod integration_test;
 mod legacy_functions_test;
 

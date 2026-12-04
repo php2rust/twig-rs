@@ -81,9 +81,10 @@ php-value = { package = "php2rust-value", git = "https://github.com/php2rust/com
 php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", rev = "de8a1f2e478d2f7f24d404535b826650a0827d7f" }
 php-date = { package = "php2rust-date", git = "https://github.com/php2rust/compatibility-tools", rev = "de8a1f2e478d2f7f24d404535b826650a0827d7f" }
 php-intl = { package = "php2rust-intl", git = "https://github.com/php2rust/compatibility-tools", rev = "de8a1f2e478d2f7f24d404535b826650a0827d7f" }
-# PHP's ext-dom HTML parser and serializer (libxml2 2.9.14's), shared with
-# css-to-inline-styles.
-php-dom-html = { package = "php2rust-dom-html", git = "https://github.com/php2rust/compatibility-tools", rev = "de8a1f2e478d2f7f24d404535b826650a0827d7f" }
+# lorenzo/pinky (inky-extra) and league/html-to-markdown (markdown-extra),
+# each in its own repository; both on compatibility-tools' php2rust-dom-html.
+php2rust-pinky = { git = "https://github.com/php2rust/lorenzo--pinky-rs", rev = "aa4686ca97cd63a7b85ccc4be7ce2404101b9019" }
+php2rust-html-to-markdown = { git = "https://github.com/php2rust/thephpleague--html-to-markdown-rs", rev = "90ab61b581af6bd4d0751e8efce796fded1e18e5" }
 # tijsverkoyen/css-to-inline-styles, for cssinliner-extra.
 php2rust-css-to-inline-styles = { git = "https://github.com/php2rust/tijsverkoyen--CssToInlineStyles-rs", rev = "2211ae183d7775cfb64404951418a5e33b2295a6" }
 # iconv() (ext/iconv) and IntlDateFormatter (ext/intl), in this

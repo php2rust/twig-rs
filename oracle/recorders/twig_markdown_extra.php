@@ -1,12 +1,6 @@
 <?php
 // twig/markdown-extra vectors (extra/markdown-extra/tests/data/markdown_extra.json):
 //
-// - "converter": every assertHtmlGivesMarkdown() call of
-//   league/html-to-markdown's tests/HtmlConverterTest.php (the library
-//   that MarkdownExtension::htmlToMarkdown() uses), run on its pinned
-//   checkout: the HTML, the options, the converters the test adds, the
-//   expected Markdown and what HtmlConverter::convert() returned (or the
-//   exception as "Class: message");
 // - "extension": MarkdownExtension::htmlToMarkdown() on the inputs below
 //   (fragments and options the Twig filter gets), in order, in one PHP
 //   process (the extension caches one converter per options);
@@ -41,54 +35,6 @@ spl_autoload_register(function (string $class): void {
 require_once '/work/upstream/twig/twig/src/Resources/core.php';
 require_once '/work/upstream/twig/twig/src/Resources/escaper.php';
 require_once '/work/upstream/twig/markdown-extra/Resources/functions.php';
-}
-
-// PHPUnit's TestCase, as much of it as HtmlConverterTest uses.
-namespace PHPUnit\Framework {
-class TestCase
-{
-    public function assertSame($expected, $actual): void
-    {
-    }
-
-    public function assertEquals($expected, $actual): void
-    {
-    }
-}
-}
-
-namespace League\HTMLToMarkdown\Test {
-// HtmlConverterTest with its private helper made overridable.
-$source = file_get_contents('/work/upstream/league/html-to-markdown/tests/HtmlConverterTest.php');
-$source = str_replace(['private function assertHtmlGivesMarkdown', 'declare(strict_types=1);'], ['protected function assertHtmlGivesMarkdown', ''], $source);
-eval('?>'.$source);
-
-final class RecordingHtmlConverterTest extends HtmlConverterTest
-{
-    public array $records = [];
-    public string $test = '';
-
-    protected function assertHtmlGivesMarkdown(string $html, string $expectedMarkdown, array $options = [], array $converters = []): void
-    {
-        $record = [
-            'test' => $this->test,
-            'html' => base64_encode($html),
-            'options' => \typed($options),
-            'converters' => array_map(fn ($c) => $c::class, $converters),
-            'expected' => base64_encode($expectedMarkdown),
-        ];
-        try {
-            $markdown = new \League\HTMLToMarkdown\HtmlConverter($options);
-            foreach ($converters as $converter) {
-                $markdown->getEnvironment()->addConverter($converter);
-            }
-            $record['output'] = base64_encode($markdown->convert($html));
-        } catch (\Throwable $e) {
-            $record['error'] = base64_encode(sprintf('%s: %s', $e::class, $e->getMessage()));
-        }
-        $this->records[] = $record;
-    }
-}
 }
 
 namespace {
@@ -128,17 +74,7 @@ function typed($value)
     return ['o', get_debug_type($value)];
 }
 
-$out = ['converter' => [], 'extension' => [], 'fixtures' => []];
-
-// league/html-to-markdown's HtmlConverterTest
-$test = new League\HTMLToMarkdown\Test\RecordingHtmlConverterTest();
-foreach (get_class_methods($test) as $method) {
-    if (str_starts_with($method, 'test')) {
-        $test->test = $method;
-        $test->$method();
-    }
-}
-$out['converter'] = $test->records;
+$out = ['extension' => [], 'fixtures' => []];
 
 // MarkdownExtension::htmlToMarkdown(): the filter's defaults with the
 // HTML forms a template gives (fragments, whole documents) and the options

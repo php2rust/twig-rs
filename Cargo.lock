@@ -973,6 +973,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "php2rust-html-to-markdown"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/thephpleague--html-to-markdown-rs?rev=90ab61b581af6bd4d0751e8efce796fded1e18e5#90ab61b581af6bd4d0751e8efce796fded1e18e5"
+dependencies = [
+ "php2rust-dom-html",
+ "php2rust-regex",
+ "php2rust-value",
+]
+
+[[package]]
 name = "php2rust-iconv"
 version = "0.1.0"
 dependencies = [
@@ -988,6 +998,14 @@ dependencies = [
  "icu_collator",
  "icu_locale_core",
  "php2rust-value",
+]
+
+[[package]]
+name = "php2rust-pinky"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/lorenzo--pinky-rs?rev=aa4686ca97cd63a7b85ccc4be7ce2404101b9019#aa4686ca97cd63a7b85ccc4be7ce2404101b9019"
+dependencies = [
+ "php2rust-dom-html",
 ]
 
 [[package]]
@@ -1070,7 +1088,7 @@ dependencies = [
 name = "php2rust-twig-inky-extra"
 version = "0.1.0"
 dependencies = [
- "php2rust-dom-html",
+ "php2rust-pinky",
  "php2rust-symfony-deprecation-contracts",
  "php2rust-twig",
  "php2rust-value",
@@ -1106,7 +1124,7 @@ dependencies = [
 name = "php2rust-twig-markdown-extra"
 version = "0.1.0"
 dependencies = [
- "php2rust-dom-html",
+ "php2rust-html-to-markdown",
  "php2rust-regex",
  "php2rust-symfony-deprecation-contracts",
  "php2rust-twig",
