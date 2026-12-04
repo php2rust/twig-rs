@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 license = "MIT"
 publish = false
-description = "Port of twig/extra-bundle: the extra packages' catalog and the missing-extension suggestor"
+description = "Port of twig/extra-bundle: the extra packages' catalog, the missing-extension suggestor and the DI extension"
 # The tests build as one binary (tests/main.rs) instead of one per file:
 # one link and one set of build artifacts.
 autotests = false
@@ -18,9 +18,11 @@ name = "twig_extra_bundle"
 
 [dependencies]
 twig = { package = "php2rust-twig", path = "../.." }
+php-value = { workspace = true }
+symfony-config = { workspace = true }
+symfony-dependency-injection = { workspace = true }
 
 [dev-dependencies]
-php-value = { workspace = true }
 serde_json = "1.0.154"
 # ExtensionsTest loads every extra package the catalog lists that is
 # ported (twig/cache-extra and twig/cssinliner-extra are not: their cases
