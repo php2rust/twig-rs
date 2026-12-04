@@ -1,0 +1,35 @@
+//! PHP's coercive typing mode for the parameters of the ported methods.
+//!
+//! What a `string` parameter accepts, and the `TypeError` text, without
+//! the ", called in <file> on line <n>" part compiled templates have no
+//! counterpart for.
+//!
+//! Upstream: none
+
+use php_value::{Thrown, Value};
+
+/// `TypeError`: `{function}(): Argument #{position} (${name}) must be of
+/// type {ty}, {given} given`.
+pub fn type_error(function: &str, position: usize, name: &str, ty: &str, given: &Value) -> Thrown {
+    Thrown::new(
+        "TypeError",
+        format!(
+            "{function}(): Argument #{position} (${name}) must be of type {ty}, {} given",
+            given.debug_type()
+        ),
+        0,
+    )
+}
+
+/// A `string` parameter: strings, the other scalars converted, and
+/// `Stringable` objects; `None` for any other value (`null` too).
+pub fn string(value: &Value) -> Option<Vec<u8>> {
+    match value {
+        Value::String(s) => Some(s.as_bytes().to_vec()),
+        Value::Int(_) | Value::Float(_) | Value::Bool(_) => {
+            value.to_php_string().map(|s| s.as_bytes().to_vec())
+        }
+        Value::Object(o) => o.to_php_string().map(|s| s.as_bytes().to_vec()),
+        Value::Null | Value::Array(_) | Value::Resource(_) => None,
+    }
+}

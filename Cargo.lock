@@ -1022,6 +1022,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "php2rust-twig-intl-extra"
+version = "0.1.0"
+dependencies = [
+ "php2rust-date",
+ "php2rust-ext-intl",
+ "php2rust-intl",
+ "php2rust-twig",
+ "php2rust-value",
+ "serde_json",
+]
+
+[[package]]
 name = "php2rust-twig-markdown-extra"
 version = "0.1.0"
 dependencies = [
