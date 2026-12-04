@@ -30,8 +30,9 @@ the Twig Team or Symfony.
 
 Part of the php2rust project. The crates came from
 [symfony--symfony-rs](https://github.com/php2rust/symfony--symfony-rs), with their git
-history. PHP's own behaviour (values, arrays, dates, regex, iconv) comes
-from [php2rust/compatibility-tools](https://github.com/php2rust/compatibility-tools).
+history. PHP's own behaviour (values, arrays, dates, regex) comes
+from [php2rust/compatibility-tools](https://github.com/php2rust/compatibility-tools);
+the PHP extensions only this repository uses are in `ext/`.
 
 The layout follows twig/twig's repository: the core package at the root,
 the extra packages under `extra/`, each its own crate as upstream's are
@@ -45,6 +46,7 @@ their own Composer packages.
 | [`extra/inky-extra/`](extra/inky-extra) | php2rust-twig-inky-extra | twig/inky-extra, with lorenzo/pinky |
 | [`extra/markdown-extra/`](extra/markdown-extra) | php2rust-twig-markdown-extra | twig/markdown-extra, with league/html-to-markdown |
 | [`extra/string-extra/`](extra/string-extra) | php2rust-twig-string-extra | twig/string-extra |
+| [`ext/iconv/`](ext/iconv) | php2rust-iconv | PHP's `iconv()` as glibc converts, for a set of charsets; used by the core's `convert_encoding` |
 | [`ext/dom/`](ext/dom) | php2rust-dom-html | PHP's ext-dom `DOMDocument::loadHTML()`/`saveHTML()` (libxml2 2.9.14's HTML parser and serializer), which upstream takes from PHP; used by inky-extra and markdown-extra |
 
 **Status.** Work in progress: see the [contract table](#core-twigtwig), the
@@ -238,8 +240,9 @@ writes `tests/data/parser.json` (visitors off) and
 callables, for the sandbox's to-string checks).
 
 Dependencies: `php-pcre` (php2rust-regex) checks the `matches` regex as PHP's
-`preg_match()` does; `php-value`, `php-date` and `php-iconv` (workspace,
-from php2rust-compatibility-tools) for PHP's values, dates and `iconv()`;
+`preg_match()` does; `php-value` and `php-date` (workspace, from
+php2rust-compatibility-tools) for PHP's values and dates; `php-iconv`
+(php2rust-iconv, `ext/iconv`) for `iconv()`;
 `twox-hash` for `createTemplate()`'s `xxh128` names (as symfony-config and
 symfony-http-foundation use it); `symfony-deprecation-contracts`
 (from symfony-rs) for `trigger_deprecation()`.

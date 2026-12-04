@@ -12,6 +12,7 @@
 #   scripts/record.sh twig-string-extra        extra/string-extra/tests/data/string_extra.json (the string classes' methods, edge-case templates and the string-extra fixtures)
 #   scripts/record.sh twig-inky-extra          extra/inky-extra/tests/data/inky_extra.json (lorenzo/pinky's tests, edge-case inputs and templates, and the inky-extra fixtures)
 #   scripts/record.sh dom-html                 ext/dom/tests/data/load_html.json (DOMDocument::loadHTML() then saveHTML() on libxml2 2.9.14, for ext/dom)
+#   scripts/record.sh iconv                    ext/iconv/tests/data/iconv.json (iconv() between UTF-8 and the charsets of ext/iconv, glibc's iconv in the oracle)
 #   scripts/record.sh all
 #
 # Run scripts/fetch-upstream.sh first: the recorders load twig/twig and
@@ -60,6 +61,7 @@ twig_html_extra() { record extra/html-extra/tests/data/html_extra.json twig_html
 twig_string_extra() { record extra/string-extra/tests/data/string_extra.json twig_string_extra.php; }
 twig_inky_extra() { record extra/inky-extra/tests/data/inky_extra.json twig_inky_extra.php; }
 dom_html() { record ext/dom/tests/data/load_html.json dom_html.php; }
+php_iconv() { record ext/iconv/tests/data/iconv.json iconv.php; }
 
 case "${1:-}" in
     twig-lexer) twig_lexer ;;
@@ -72,6 +74,7 @@ case "${1:-}" in
     twig-string-extra) twig_string_extra ;;
     twig-inky-extra) twig_inky_extra ;;
     dom-html) dom_html ;;
-    all) twig_lexer; twig_parser; twig_integration; twig_callable_parameters; twig_findings; twig_markdown_extra; twig_html_extra; twig_string_extra; twig_inky_extra; dom_html ;;
-    *) echo "usage: scripts/record.sh twig-lexer|twig-parser|twig-integration|twig-callable-parameters|twig-findings|twig-markdown-extra|twig-html-extra|twig-string-extra|twig-inky-extra|dom-html|all" >&2; exit 2 ;;
+    iconv) php_iconv ;;
+    all) twig_lexer; twig_parser; twig_integration; twig_callable_parameters; twig_findings; twig_markdown_extra; twig_html_extra; twig_string_extra; twig_inky_extra; dom_html; php_iconv ;;
+    *) echo "usage: scripts/record.sh twig-lexer|twig-parser|twig-integration|twig-callable-parameters|twig-findings|twig-markdown-extra|twig-html-extra|twig-string-extra|twig-inky-extra|dom-html|iconv|all" >&2; exit 2 ;;
 esac
