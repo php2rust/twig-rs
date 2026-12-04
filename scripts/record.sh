@@ -14,6 +14,7 @@
 #   scripts/record.sh twig-inky-extra          extra/inky-extra/tests/data/inky_extra.json (lorenzo/pinky's tests, edge-case inputs and templates, and the inky-extra fixtures)
 #   scripts/record.sh dom-html                 ext/dom/tests/data/load_html.json (DOMDocument::loadHTML() then saveHTML() on libxml2 2.9.14, for ext/dom)
 #   scripts/record.sh iconv                    ext/iconv/tests/data/iconv.json (iconv() between UTF-8 and the charsets of ext/iconv, glibc's iconv in the oracle)
+#   scripts/record.sh intl-number              ext/intl/tests/data/number.json (NumberFormatter on ICU 78.3: every locale's patterns, symbols and currency symbols, a corpus, attributes, types, errors)
 #   scripts/record.sh intl-date                ext/intl/tests/data/date.json (IntlDateFormatter on ICU 78.3: every locale's style patterns, a pattern corpus, time zones, inputs, errors)
 #   scripts/record.sh all
 #
@@ -67,6 +68,11 @@ dom_html() { record ext/dom/tests/data/load_html.json dom_html.php; }
 php_iconv() { record ext/iconv/tests/data/iconv.json iconv.php; }
 # ext/intl's answers come from PHP on ICU 78.3 (oracle/icu78.Dockerfile),
 # the ICU whose CLDR (48) the ICU4X crates ship.
+intl_number() {
+    docker compose -f oracle/compose.yaml build php-icu78 >&2
+    service=php-icu78 record ext/intl/tests/data/number.json intl_number.php
+}
+
 intl_date() {
     docker compose -f oracle/compose.yaml build php-icu78 >&2
     service=php-icu78 record ext/intl/tests/data/date.json intl_date.php
@@ -86,6 +92,7 @@ case "${1:-}" in
     dom-html) dom_html ;;
     iconv) php_iconv ;;
     intl-date) intl_date ;;
-    all) twig_lexer; twig_parser; twig_integration; twig_callable_parameters; twig_findings; twig_markdown_extra; twig_html_extra; twig_string_extra; twig_intl_extra; twig_inky_extra; dom_html; php_iconv; intl_date ;;
-    *) echo "usage: scripts/record.sh twig-lexer|twig-parser|twig-integration|twig-callable-parameters|twig-findings|twig-markdown-extra|twig-html-extra|twig-string-extra|twig-intl-extra|twig-inky-extra|dom-html|iconv|intl-date|all" >&2; exit 2 ;;
+    intl-number) intl_number ;;
+    all) twig_lexer; twig_parser; twig_integration; twig_callable_parameters; twig_findings; twig_markdown_extra; twig_html_extra; twig_string_extra; twig_intl_extra; twig_inky_extra; dom_html; php_iconv; intl_date; intl_number ;;
+    *) echo "usage: scripts/record.sh twig-lexer|twig-parser|twig-integration|twig-callable-parameters|twig-findings|twig-markdown-extra|twig-html-extra|twig-string-extra|twig-intl-extra|twig-inky-extra|dom-html|iconv|intl-date|intl-number|all" >&2; exit 2 ;;
 esac
