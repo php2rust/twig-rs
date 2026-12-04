@@ -48,6 +48,7 @@ members = [
     "tests/integration",
     "extra/html-extra",
     "extra/inky-extra",
+    "extra/intl-extra",
     "extra/markdown-extra",
     "extra/string-extra",
     "ext/dom",
@@ -60,6 +61,7 @@ default-members = [
     "tests/integration",
     "extra/html-extra",
     "extra/inky-extra",
+    "extra/intl-extra",
     "extra/markdown-extra",
     "extra/string-extra",
     "ext/dom",
@@ -77,10 +79,12 @@ php-value = { package = "php2rust-value", git = "https://github.com/php2rust/com
 php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", rev = "152bb9d1ddbea3cc2223688fbbdd1a752adc9066" }
 php-date = { package = "php2rust-date", git = "https://github.com/php2rust/compatibility-tools", rev = "152bb9d1ddbea3cc2223688fbbdd1a752adc9066" }
 php-intl = { package = "php2rust-intl", git = "https://github.com/php2rust/compatibility-tools", rev = "152bb9d1ddbea3cc2223688fbbdd1a752adc9066" }
-# PHP's ext-dom HTML parser and serializer (ext/dom) and iconv() (ext/iconv),
+# PHP's ext-dom HTML parser and serializer (ext/dom), iconv() (ext/iconv)
+# and IntlDateFormatter (ext/intl),
 # in this repository: their only users are the packages here.
 php-dom-html = { package = "php2rust-dom-html", path = "ext/dom" }
 php-iconv = { package = "php2rust-iconv", path = "ext/iconv" }
+php-ext-intl = { package = "php2rust-ext-intl", path = "ext/intl" }
 # symfony/deprecation-contracts (`trigger_deprecation()`). One git source
 # for every port, so that one deprecation handler sees all of them.
 symfony-deprecation-contracts = { package = "php2rust-symfony-deprecation-contracts", git = "https://github.com/php2rust/symfony--symfony-rs", rev = "64442d1e24a46909f9b92dd7c4c6dae11e244469" }

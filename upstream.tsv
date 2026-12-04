@@ -25,3 +25,7 @@ symfony/translation-contracts	https://github.com/symfony/translation-contracts.g
 # transform (two XSL stylesheets over DOMDocument) it calls.
 twig/inky-extra	https://github.com/twigphp/Twig.git	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 lorenzo/pinky	https://github.com/lorenzo/pinky.git	1.1.0
+# symfony/intl v8.1.5 (data from ICU 78.3), the Countries, Currencies,
+# Languages, Locales, Scripts and Timezones of twig/intl-extra's name
+# filters and functions (the intl-extra recorder loads it).
+symfony/intl	https://github.com/symfony/intl.git	9a8ba3a0af4db32bf228ca841c319d5dc97f7d02

@@ -1,0 +1,41 @@
+# php2rust-twig-intl-extra
+
+A port of `twig/intl-extra` v3.30.0 (`211c603b`) for the
+[php2rust-twig](../..) compiler and runtime (library name
+`twig_intl_extra`). twig/intl-extra is copyright (c) Fabien Potencier, MIT
+([LICENSE](LICENSE)). Unofficial, not affiliated with or endorsed by Twig
+or Symfony.
+
+**Status.** The date filters (`format_datetime`, `format_date`,
+`format_time`) are ported. The name filters and functions wait for the
+choice of their data (symfony/intl's or ICU4X's); the number filters
+wait for `NumberFormatter`. Until then they throw (Known differences).
+
+## Backends
+
+| PHP library | Rust | Why |
+|---|---|---|
+| ext/intl `IntlDateFormatter` (ICU) | `php2rust-ext-intl` ([`ext/intl`](../../ext/intl)), on ICU4X 2.3 | ICU4X ships CLDR 48, the CLDR of ICU 78.3; ICU's own patterns and the names ICU4X lacks are recorded from PHP on ICU 78.3 (its README) |
+| `Locale::getDefault()` | php2rust-intl (php2rust/compatibility-tools) | shared with symfony-rs |
+| `CoreExtension::convertDate()` | php2rust-twig's core runtime (php2rust-date) | the same conversion the `date` filter uses |
+
+## Contract
+
+| Contract | Source | Evidence |
+|---|---|---|
+| `IntlExtension`: every filter and function of `getFilters()` and `getFunctions()`, with upstream's parameters (named arguments, defaults) | `IntlExtension.php` | the fixtures compile and render through them |
+| `format_datetime`, `format_date`, `format_time`: `convertDate()` of the date with `$timezone` (null: the core extension's zone; false: the date's own), the formatter in the date's zone (an offset zone as `GMT+hh:mm`), the date and time types (`medium` by default, `none` for the other half in `format_date` and `format_time`), `$pattern`, `$calendar` (`gregorian`, else the locale's), `$locale` (`Locale::getDefault()` by default), the unknown-format `RuntimeError`s with upstream's texts, the exceptions `IntlDateFormatter` throws, the `?string`/`string` parameter types | `formatDateTime()`, `formatDate()`, `formatTime()`, `createDateFormatter()` | `format_date_ICU72.test`; 55 edge-case templates recorded from PHP 8.4 on ICU 78.3 (`tests/data/intl_extra.json`, `oracle/recorders/twig_intl_extra.php`, `scripts/record.sh twig-intl-extra`): 52 equal, 1 refused, 1 known difference (below) |
+| The date formatter cache: at most 100 (`MAX_CACHED_FORMATTERS`), the oldest dropped first, keyed as upstream | `createDateFormatter()` | `testDateFormatterCacheIsBounded` |
+| `format_list` throws upstream's `RuntimeError` (PHP 8.4 has no `IntlListFormatter`) | `formatList()` | `format_list.test` |
+
+## Known differences from PHP
+
+| Area | PHP | This port | Why |
+|---|---|---|---|
+| `country_name`, `currency_name`, `currency_symbol`, `language_name`, `locale_name`, `timezone_name`, and the functions `country_timezones`, `language_names`, `script_names`, `country_names`, `locale_names`, `currency_names`, `timezone_names` | symfony/intl's data | throw a `RuntimeError` saying they are not available yet | waiting for the choice between symfony/intl's data and ICU4X's display names; 12 fixtures are refused |
+| `format_number`, `format_*_number`, `format_currency` | `NumberFormatter` | throw a `RuntimeError` saying they are not available yet | `NumberFormatter` on icu_decimal is next (PLAN.md); 2 fixtures are refused |
+| The `relative_*` date formats | ICU's "today", "yesterday" | refused (`RuntimeError`) | ext/intl does not have ICU's relative day names yet; `format_date_php8_ICU72.test` is refused |
+| What ext/intl refuses (some low-data locales, generic zone names `v`, non-Gregorian `traditional` calendars, dates before 1582) | formatted | a `RuntimeError` saying so | [ext/intl's README](../../ext/intl/README.md) |
+| The prototypes of `new IntlExtension($dateFormatterPrototype, $numberFormatterPrototype)` | used for the defaults | `new IntlExtension()` only | not ported yet (parity/twig/intl-extra.tsv) |
+| `GMT+03:00` as `$timezone` | a `DateTimeZone` | php2rust-date's "Unknown or bad timezone" | php2rust-date does not parse `GMT+hh:mm` names; one recorded template differs |
+| `TypeError` texts | name the PHP file and line of the call | without them | compiled templates have no PHP call site |
