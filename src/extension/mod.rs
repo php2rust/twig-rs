@@ -23,8 +23,10 @@ use std::collections::HashMap;
 use std::rc::Rc;
 
 use crate::callable::TwigCallable;
+use crate::compiler::Compiler;
 use crate::error::Error;
 use crate::expression_parser::{ExpressionParser, ExpressionParsers};
+use crate::node::Node;
 use crate::node_visitor::NodeVisitor;
 use crate::token_parser::TokenParser;
 
@@ -74,6 +76,26 @@ pub trait Extension {
     /// (`getExtension(SandboxExtension::class)`).
     fn sandbox(&self) -> Option<&sandbox::SandboxExtension> {
         None
+    }
+
+    /// `compile()` of an expression node class of the extension
+    /// ([`crate::node::expression::extension_expression`]): the Rust
+    /// expression of type `rt::Value` the node becomes. The code runs in
+    /// a compiled template method, with `env`, `this`, `context`,
+    /// `macros`, `blocks` and `__line` in scope (see
+    /// [`Compiler::expr`] and [`Compiler::capture`] for its children).
+    fn compile_node(&self, compiler: &mut Compiler<'_>, node: &Node) -> Result<String, Error> {
+        let _ = compiler;
+        Err(Error::logic(format!(
+            "The extension \"{}\" does not compile the node \"{}\".",
+            self.name(),
+            String::from_utf8_lossy(
+                &node
+                    .attr("class")
+                    .and_then(|a| a.to_php_string())
+                    .unwrap_or_default()
+            )
+        )))
     }
 
     /// The extension as its Rust type, for a callable on the extension
