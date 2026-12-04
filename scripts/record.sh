@@ -12,6 +12,7 @@
 #   scripts/record.sh twig-intl-extra          extra/intl-extra/tests/data/intl_extra.json (edge-case templates of the date filters and the intl-extra fixtures, on ICU 78.3)
 #   scripts/record.sh twig-string-extra        extra/string-extra/tests/data/string_extra.json (the string classes' methods, edge-case templates and the string-extra fixtures)
 #   scripts/record.sh twig-extra-bundle        extra/twig-extra-bundle/tests/data/extra_bundle.json (the Extensions catalog and the MissingExtensionSuggestor callbacks)
+#   scripts/record.sh twig-extra-bundle-di     extra/twig-extra-bundle/tests/data/extra_bundle_di.json (TwigExtraExtension's processed config and the services it loads, by installed packages and config)
 #   scripts/record.sh twig-inky-extra          extra/inky-extra/tests/data/inky_extra.json (lorenzo/pinky's tests, edge-case inputs and templates, and the inky-extra fixtures)
 #   scripts/record.sh twig-cache-extra         extra/cache-extra/tests/data/cache_extra.json (FunctionalTest's templates, edge-case templates and the cache-extra fixtures, over symfony/cache's ArrayAdapter)
 #   scripts/record.sh twig-cssinliner-extra    extra/cssinliner-extra/tests/data/cssinliner_extra.json (edge-case templates of the inline_css filter and the cssinliner-extra fixtures)
@@ -67,6 +68,7 @@ twig_html_extra() { record extra/html-extra/tests/data/html_extra.json twig_html
 twig_intl_extra() { docker compose -f oracle/compose.yaml build php-icu78 >&2 && service=php-icu78 record extra/intl-extra/tests/data/intl_extra.json twig_intl_extra.php; }
 twig_string_extra() { record extra/string-extra/tests/data/string_extra.json twig_string_extra.php; }
 twig_extra_bundle() { record extra/twig-extra-bundle/tests/data/extra_bundle.json twig_extra_bundle.php; }
+twig_extra_bundle_di() { record extra/twig-extra-bundle/tests/data/extra_bundle_di.json twig_extra_bundle_di.php; }
 twig_inky_extra() { record extra/inky-extra/tests/data/inky_extra.json twig_inky_extra.php; }
 twig_cssinliner_extra() { record extra/cssinliner-extra/tests/data/cssinliner_extra.json twig_cssinliner_extra.php; }
 twig_cache_extra() { record extra/cache-extra/tests/data/cache_extra.json twig_cache_extra.php; }
@@ -99,6 +101,7 @@ case "${1:-}" in
     twig-intl-extra) twig_intl_extra ;;
     twig-string-extra) twig_string_extra ;;
     twig-extra-bundle) twig_extra_bundle ;;
+    twig-extra-bundle-di) twig_extra_bundle_di ;;
     twig-inky-extra) twig_inky_extra ;;
     twig-cache-extra) twig_cache_extra ;;
     twig-cssinliner-extra) twig_cssinliner_extra ;;
@@ -106,6 +109,6 @@ case "${1:-}" in
     intl-date) intl_date ;;
     intl-number) intl_number ;;
     intl-getters) intl_getters ;;
-    all) twig_lexer; twig_parser; twig_integration; twig_callable_parameters; twig_findings; twig_markdown_extra; twig_html_extra; twig_string_extra; twig_extra_bundle; twig_intl_extra; twig_inky_extra; twig_cache_extra; twig_cssinliner_extra; php_iconv; intl_date; intl_number; intl_getters ;;
+    all) twig_lexer; twig_parser; twig_integration; twig_callable_parameters; twig_findings; twig_markdown_extra; twig_html_extra; twig_string_extra; twig_extra_bundle; twig_extra_bundle_di; twig_intl_extra; twig_inky_extra; twig_cache_extra; twig_cssinliner_extra; php_iconv; intl_date; intl_number; intl_getters ;;
     *) echo "usage: scripts/record.sh twig-lexer|twig-parser|twig-integration|twig-callable-parameters|twig-findings|twig-markdown-extra|twig-html-extra|twig-string-extra|twig-extra-bundle|twig-intl-extra|twig-inky-extra|twig-cache-extra|twig-cssinliner-extra|iconv|intl-date|intl-number|intl-getters|all" >&2; exit 2 ;;
 esac

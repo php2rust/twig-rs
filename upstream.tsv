@@ -55,3 +55,17 @@ symfony/polyfill-deepclone	https://github.com/symfony/polyfill-deepclone.git	822
 twig/cssinliner-extra	https://github.com/twigphp/Twig.git	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 tijsverkoyen/css-to-inline-styles	https://github.com/tijsverkoyen/CssToInlineStyles.git	f0292ccf0ec75843d65027214426b6b163b48b41
 symfony/css-selector	https://github.com/symfony/css-selector.git	08e2905152a39cf3fd1745d83f8c483e258887d9
+# The twig/extra-bundle DI recorder (TwigExtraExtension loading its
+# Resources/config files into a ContainerBuilder; php2rust/symfony--symfony-rs
+# ports the two Symfony packages): symfony/dependency-injection v8.1.10,
+# symfony/config v8.1.10 and psr/container 2.0.2, as symfony/demo f42980c
+# installs them, and league/commonmark 2.10.3 (its composer.lock), whose
+# CommonMarkConverter's existence makes the extension load
+# markdown_league.php, with league/config v1.2.0 and psr/event-dispatcher
+# 1.0.0, the interfaces class_exists() needs to load it.
+symfony/dependency-injection	https://github.com/symfony/dependency-injection.git	9b34cad844bcbc878a05056e3ffac5377e0e140a
+symfony/config	https://github.com/symfony/config.git	4a0e7dd1645b9213c71bf8bac205b7cdc30ce0ec
+psr/container	https://github.com/php-fig/container.git	c71ecc56dfe541dbd90c5360474fbc405f8d5963
+league/commonmark	https://github.com/thephpleague/commonmark.git	6efbd9c472b91db0a3350fcd601c8332c2382e1f
+league/config	https://github.com/thephpleague/config.git	754b3604fb2984c71f4af4a9cbe7b57f346ec1f3
+psr/event-dispatcher	https://github.com/php-fig/event-dispatcher.git	dbefd12671e8a14ec7f180cab83036ed26714bb0
