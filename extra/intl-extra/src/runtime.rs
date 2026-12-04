@@ -4,9 +4,9 @@
 //! `formatDateTime()`, `formatDate()` and `formatTime()` with
 //! `createDateFormatter()`, on `ext/intl`'s `IntlDateFormatter`;
 //! `formatCurrency()`, `formatNumber()` and `formatNumberStyle()` with
-//! `createNumberFormatter()`, on its `NumberFormatter`. The name filters
-//! and functions throw: they wait for symfony/intl's data (README, "Known
-//! differences"). `format_list` throws as it does on PHP 8.4.
+//! `createNumberFormatter()`, on its `NumberFormatter`; the name filters
+//! and functions on symfony/intl's data (the symfony-intl crate of
+//! symfony-rs). `format_list` throws as it does on PHP 8.4.
 //!
 //! Upstream: twig/intl-extra IntlExtension.php
 
@@ -678,41 +678,117 @@ pub fn format_list(_call: &Call<'_>, _arguments: Vec<Value>) -> R {
     ))
 }
 
-fn not_yet(kind: &str, name: &str, needs: &str) -> Error {
-    Error::runtime(
-        format!(
-            "The \"{name}\" {kind} is not available yet: it needs {needs}, which php2rust-twig-intl-extra does not port yet (README.md \"Known differences\")."
-        ),
-        -1,
-        None,
-    )
+/// What symfony/intl threw besides a `MissingResourceException`, as a
+/// `RuntimeError`: PHP's exception, or what symfony-intl refuses (the
+/// `en_US_POSIX` collation).
+fn intl_names_error(e: &symfony_intl::Error) -> Error {
+    let message = match e {
+        symfony_intl::Error::Unsupported(m) => format!("{m}: not supported by this port"),
+        e => e.message().to_owned(),
+    };
+    Error::runtime(message, -1, None)
 }
 
-macro_rules! not_yet {
-    ($($f:ident, $kind:literal, $name:literal, $needs:literal;)*) => {$(
-        #[doc = concat!("The `", $name, "` ", $kind, ": not available yet (README.md \"Known differences\").")]
+/// `getCountryName()` and the other name filters: `''` for `null`, the
+/// name in `$locale`, the code itself when symfony/intl has no name.
+fn name(
+    method: &str,
+    parameter: &str,
+    arguments: &[Value],
+    get: fn(&str, Option<&str>) -> Result<String, symfony_intl::Error>,
+) -> R {
+    let Some(code) = nullable_string(method, 1, parameter, &argument(arguments, 0))? else {
+        return Ok(Value::String(PhpString::from("")));
+    };
+    let locale = nullable_string(method, 2, "locale", &argument(arguments, 1))?;
+    match get(&code, locale.as_deref()) {
+        Ok(name) => Ok(Value::String(PhpString::from(name))),
+        Err(e) if e.is_missing_resource() => Ok(Value::String(PhpString::from(code))),
+        Err(e) => Err(intl_names_error(&e)),
+    }
+}
+
+/// `getLanguageNames()` and the other name functions: the names in
+/// `$locale`, `[]` when symfony/intl has none.
+fn names(
+    method: &str,
+    arguments: &[Value],
+    get: fn(Option<&str>) -> Result<PhpArray, symfony_intl::Error>,
+) -> R {
+    let locale = nullable_string(method, 1, "locale", &argument(arguments, 0))?;
+    match get(locale.as_deref()) {
+        Ok(names) => Ok(Value::Array(names)),
+        Err(e) if e.is_missing_resource() => Ok(Value::Array(PhpArray::new())),
+        Err(e) => Err(intl_names_error(&e)),
+    }
+}
+
+macro_rules! name_filters {
+    ($($f:ident, $name:literal, $method:literal, $parameter:literal, $get:path;)*) => {$(
+        #[doc = concat!("The `", $name, "` filter: `", $method, "()`.")]
         ///
         /// # Errors
         ///
-        /// Always.
-        pub fn $f(_call: &Call<'_>, _arguments: Vec<Value>) -> R {
-            Err(not_yet($kind, $name, $needs))
+        /// A `TypeError` for an argument that is not a string or `null`.
+        pub fn $f(_call: &Call<'_>, arguments: Vec<Value>) -> R {
+            name($method, $parameter, &arguments, $get)
         }
     )*};
 }
 
-not_yet! {
-    country_name, "filter", "country_name", "symfony/intl's region names";
-    currency_name, "filter", "currency_name", "symfony/intl's currency names";
-    currency_symbol, "filter", "currency_symbol", "symfony/intl's currency symbols";
-    language_name, "filter", "language_name", "symfony/intl's language names";
-    locale_name, "filter", "locale_name", "symfony/intl's locale names";
-    timezone_name, "filter", "timezone_name", "symfony/intl's time zone names";
-    country_timezones, "function", "country_timezones", "symfony/intl's time zones";
-    language_names, "function", "language_names", "symfony/intl's language names";
-    script_names, "function", "script_names", "symfony/intl's script names";
-    country_names, "function", "country_names", "symfony/intl's region names";
-    locale_names, "function", "locale_names", "symfony/intl's locale names";
-    currency_names, "function", "currency_names", "symfony/intl's currency names";
-    timezone_names, "function", "timezone_names", "symfony/intl's time zone names";
+name_filters! {
+    country_name, "country_name", "getCountryName", "country", symfony_intl::Countries::get_name;
+    currency_name, "currency_name", "getCurrencyName", "currency", symfony_intl::Currencies::get_name;
+    currency_symbol, "currency_symbol", "getCurrencySymbol", "currency", symfony_intl::Currencies::get_symbol;
+    language_name, "language_name", "getLanguageName", "language", symfony_intl::Languages::get_name;
+    locale_name, "locale_name", "getLocaleName", "data", symfony_intl::Locales::get_name;
+    timezone_name, "timezone_name", "getTimezoneName", "timezone", symfony_intl::Timezones::get_name;
+}
+
+macro_rules! name_functions {
+    ($($f:ident, $name:literal, $method:literal, $get:path;)*) => {$(
+        #[doc = concat!("The `", $name, "` function: `", $method, "()`.")]
+        ///
+        /// # Errors
+        ///
+        /// A `TypeError` for a locale that is not a string or `null`.
+        pub fn $f(_call: &Call<'_>, arguments: Vec<Value>) -> R {
+            names($method, &arguments, $get)
+        }
+    )*};
+}
+
+name_functions! {
+    language_names, "language_names", "getLanguageNames", symfony_intl::Languages::get_names;
+    script_names, "script_names", "getScriptNames", symfony_intl::Scripts::get_names;
+    country_names, "country_names", "getCountryNames", symfony_intl::Countries::get_names;
+    locale_names, "locale_names", "getLocaleNames", symfony_intl::Locales::get_names;
+    currency_names, "currency_names", "getCurrencyNames", symfony_intl::Currencies::get_names;
+    timezone_names, "timezone_names", "getTimezoneNames", symfony_intl::Timezones::get_names;
+}
+
+/// The `country_timezones` function: `getCountryTimezones()`, `[]` for a
+/// country symfony/intl does not know.
+///
+/// # Errors
+///
+/// A `TypeError` for a country that is not a string.
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "the signature compiled templates call"
+)]
+pub fn country_timezones(_call: &Call<'_>, arguments: Vec<Value>) -> R {
+    let country = string(
+        "getCountryTimezones",
+        1,
+        "country",
+        &argument(arguments.as_slice(), 0),
+    )?;
+    match symfony_intl::Timezones::for_country_code(&country) {
+        Ok(zones) => Ok(Value::Array(PhpArray::list(
+            zones.into_iter().map(|z| Value::String(PhpString::from(z))),
+        ))),
+        Err(e) if e.is_missing_resource() => Ok(Value::Array(PhpArray::new())),
+        Err(e) => Err(intl_names_error(&e)),
+    }
 }

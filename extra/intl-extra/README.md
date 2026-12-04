@@ -7,10 +7,9 @@ A port of `twig/intl-extra` v3.30.0 (`211c603b`) for the
 or Symfony.
 
 **Status.** The date filters (`format_datetime`, `format_date`,
-`format_time`) and the number filters (`format_number`,
-`format_*_number`, `format_currency`) are ported. The name filters and
-functions wait for the choice of their data (symfony/intl's or ICU4X's).
-Until then they throw (Known differences).
+`format_time`), the number filters (`format_number`, `format_*_number`,
+`format_currency`) and the name filters and functions (`country_name`,
+`country_names`, ...) are ported.
 
 ## Backends
 
@@ -19,6 +18,7 @@ Until then they throw (Known differences).
 | ext/intl `IntlDateFormatter` and `NumberFormatter` (ICU) | `php2rust-ext-intl` ([`ext/intl`](../../ext/intl)), on ICU4X 2.3 | ICU4X ships CLDR 48, the CLDR of ICU 78.3; ICU's own patterns and the names ICU4X lacks are recorded from PHP on ICU 78.3 (its README) |
 | `Locale::getDefault()` | php2rust-intl (php2rust/compatibility-tools) | shared with symfony-rs |
 | `CoreExtension::convertDate()` | php2rust-twig's core runtime (php2rust-date) | the same conversion the `date` filter uses |
+| symfony/intl `Countries`, `Currencies`, `Languages`, `Locales`, `Scripts`, `Timezones` | `symfony-intl` ([php2rust/symfony--symfony-rs](https://github.com/php2rust/symfony--symfony-rs)) | symfony/intl's own data, as upstream uses it |
 
 ## Contract
 
@@ -29,12 +29,14 @@ Until then they throw (Known differences).
 | `format_number`, `format_*_number`, `format_currency`: the types (`default`, `int32`, `int64`, `double`) and styles, the attributes by name (`rounding_mode` and `padding_position` by their names), sorted, set on the cached formatter on every call, `$locale` (`Locale::getDefault()` by default), the unknown type, style, attribute, mode and position `RuntimeError`s and "Unable to format the given number (as a currency)." with upstream's texts, PHP's `int\|float` and `float` coercion of the number and the attribute values (numeric strings, `bool`, `null`; a `TypeError` otherwise), the exceptions `NumberFormatter` throws | `formatCurrency()`, `formatNumber()`, `formatNumberStyle()`, `createNumberFormatter()` | `format_currency.test`; 32 edge-case templates (the same recording): 30 equal, 2 refused (below) |
 | The date and number formatter caches: at most 100 each (`MAX_CACHED_FORMATTERS`), the oldest dropped first, keyed as upstream (the number key with the attributes' `json_encode()`) | `createDateFormatter()`, `createNumberFormatter()` | `testDateFormatterCacheIsBounded`, `testNumberFormatterCacheIsBounded` |
 | `format_list` throws upstream's `RuntimeError` (PHP 8.4 has no `IntlListFormatter`) | `formatList()` | `format_list.test` |
+| `country_name`, `currency_name`, `currency_symbol`, `language_name`, `locale_name`, `timezone_name`: `''` for `null`, the name in `$locale` (`Locale::getDefault()` by default), the code itself when symfony/intl has no name; `country_timezones`, `language_names`, `script_names`, `country_names`, `locale_names`, `currency_names`, `timezone_names`: symfony/intl's lists, `[]` when it has none; the `?string`/`string` parameter types | `getCountryName()` ... `getTimezoneNames()` | the 12 name fixtures (`country_name.test` ...); 12 edge-case templates (the same recording): 11 equal, 1 refused (below) |
 
 ## Known differences from PHP
 
 | Area | PHP | This port | Why |
 |---|---|---|---|
-| `country_name`, `currency_name`, `currency_symbol`, `language_name`, `locale_name`, `timezone_name`, and the functions `country_timezones`, `language_names`, `script_names`, `country_names`, `locale_names`, `currency_names`, `timezone_names` | symfony/intl's data | throw a `RuntimeError` saying they are not available yet | waiting for the choice between symfony/intl's data and ICU4X's display names; 12 fixtures are refused |
+| The `*_names` functions with `en_US_POSIX` | the names in ICU's POSIX order | a `RuntimeError` saying so | php-intl's `Collator` does not provide the POSIX collation ([symfony-intl's README](https://github.com/php2rust/symfony--symfony-rs/blob/main/src/Symfony/Component/Intl/README.md)); 1 template is refused |
+| The order of names the collator calls equal in the `*_names` functions (`timezone_names`: "Argentina Time (Buenos Aires)" twice) | where PHP's `zend_sort()` leaves them | another order | symfony-intl's README, "Differences" |
 | The `scientific`, `spellout`, `ordinal` and `duration` styles (`format_scientific_number`, `format_spellout_number`, ...) | ICU's scientific notation and rule-based formats | a `RuntimeError` saying so | ext/intl's `NumberFormatter` writes the decimal, percent and currency styles only ([its README](../../ext/intl/README.md)); `format_number.test` (a spellout line) and 2 templates are refused |
 | The `relative_*` date formats | ICU's "today", "yesterday" | refused (`RuntimeError`) | ext/intl does not have ICU's relative day names yet; `format_date_php8_ICU72.test` is refused |
 | What ext/intl refuses (some low-data locales, generic zone names `v`, non-Gregorian `traditional` calendars, dates before 1582) | formatted | a `RuntimeError` saying so | [ext/intl's README](../../ext/intl/README.md) |

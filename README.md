@@ -44,7 +44,7 @@ their own Composer packages.
 | [`tests/integration/`](tests/integration) | php2rust-twig-integration | Test crate: upstream's integration fixtures and sandbox tests (`tests/IntegrationTest.php`, `tests/Fixtures/`), compiled by its build script |
 | [`extra/html-extra/`](extra/html-extra) | php2rust-twig-html-extra | twig/html-extra |
 | [`extra/inky-extra/`](extra/inky-extra) | php2rust-twig-inky-extra | twig/inky-extra, with lorenzo/pinky |
-| [`extra/intl-extra/`](extra/intl-extra) | php2rust-twig-intl-extra | twig/intl-extra (the date filters; README) |
+| [`extra/intl-extra/`](extra/intl-extra) | php2rust-twig-intl-extra | twig/intl-extra (the date, number and name filters; README) |
 | [`extra/markdown-extra/`](extra/markdown-extra) | php2rust-twig-markdown-extra | twig/markdown-extra, with league/html-to-markdown |
 | [`extra/string-extra/`](extra/string-extra) | php2rust-twig-string-extra | twig/string-extra |
 | [`ext/iconv/`](ext/iconv) | php2rust-iconv | PHP's `iconv()` as glibc converts, for a set of charsets; used by the core's `convert_encoding` |
