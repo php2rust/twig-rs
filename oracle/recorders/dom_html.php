@@ -10,7 +10,9 @@
 //            (twig/markdown-extra) does.
 //
 // Each load is saved with formatOutput true ("format") and false
-// ("plain"); an empty string records loadHTML()'s ValueError. libxml's
+// ("plain"); an empty string records loadHTML()'s ValueError. The
+// document element is also saved alone ("element", "element_plain"), and
+// the document without it ("without_element"). libxml's
 // parse errors are collected and dropped (libxml_use_internal_errors), as
 // both callers do. The inputs are hand-written cases, then the sources of
 // twig/inky-extra's and twig/markdown-extra's recordings; they travel as
@@ -473,6 +475,19 @@ function load(string $source): array
     $out['format'] = base64_encode((string) $doc->saveHTML());
     $doc->formatOutput = false;
     $out['plain'] = base64_encode((string) $doc->saveHTML());
+    // saveHTML($documentElement), then saveHTML() without it, as
+    // tijsverkoyen/css-to-inline-styles writes its result (null: no
+    // document element).
+    $element = $doc->documentElement;
+    if (null === $element) {
+        $out['element'] = null;
+        return $out;
+    }
+    $out['element_plain'] = base64_encode((string) $doc->saveHTML($element));
+    $doc->formatOutput = true;
+    $out['element'] = base64_encode((string) $doc->saveHTML($element));
+    $doc->removeChild($element);
+    $out['without_element'] = base64_encode((string) $doc->saveHTML());
     return $out;
 }
 

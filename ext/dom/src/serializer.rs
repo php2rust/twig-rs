@@ -57,6 +57,18 @@ pub fn serialize(doc: &Document, format: bool) -> Option<Vec<u8>> {
     Some(encode(&out, encoding))
 }
 
+/// `saveHTML($node)`: `htmlNodeDumpFormatOutput()` with no encoding.
+pub fn serialize_node(doc: &Document, node: NodeId, format: bool) -> Vec<u8> {
+    let mut out = String::new();
+    let mut writer = Writer {
+        doc,
+        format,
+        out: &mut out,
+    };
+    writer.node(node, doc.parent(node));
+    out.into_bytes()
+}
+
 /// `htmlGetMetaEncoding()`: the charset of the first
 /// `<meta http-equiv="Content-Type" content="...charset=...">` in the
 /// document's `<html>` and `<head>`.
