@@ -2,7 +2,7 @@
 Tests/DependencyInjection/Compiler/TwigCachePoolPassTest.php	TwigCachePoolPassTest::testThePoolIsDecoratedWhenTheAppAdapterIsNotTagAware	pending	
 Tests/DependencyInjection/Compiler/TwigCachePoolPassTest.php	TwigCachePoolPassTest::testThePoolIsNotDecoratedWhenTheAppAdapterIsTagAware	pending	
 Tests/DependencyInjection/TwigExtraExtensionTest.php	TwigExtraExtensionTest::testDefaultConfiguration	pending	
-Tests/ExtensionsTest.php	ExtensionsTest::testCatalogListsEveryDeclaredCallable	pending	
-Tests/ExtensionsTest.php	ExtensionsTest::testCatalogOnlyListsDeclaredCallables	pending	
-Tests/ExtensionsTest.php	ExtensionsTest::testCatalogUsesExtensionsFromCurrentCheckout	pending	
+Tests/ExtensionsTest.php	ExtensionsTest::testCatalogListsEveryDeclaredCallable	ported	extra/twig-extra-bundle/tests/extensions_test.rs::testCatalogListsEveryDeclaredCallable
+Tests/ExtensionsTest.php	ExtensionsTest::testCatalogOnlyListsDeclaredCallables	ported	extra/twig-extra-bundle/tests/extensions_test.rs::testCatalogOnlyListsDeclaredCallables
+Tests/ExtensionsTest.php	ExtensionsTest::testCatalogUsesExtensionsFromCurrentCheckout	n/a: PHP reflection (the file that declares an extension class); loadExtension() checks the class the catalog names	
 Tests/IntegrationTest.php	IntegrationTest::testCommonMarkRendering	pending	
