@@ -7,3 +7,12 @@ services:
     image: php2rust-twig-oracle:8.4.27
     volumes:
       - ..:/work:ro
+  # PHP 8.4.27 on ICU 78.3 (icu78.Dockerfile), for twig/intl-extra and
+  # ext/intl: the ICU symfony/intl's data comes from.
+  php-icu78:
+    build:
+      context: .
+      dockerfile: icu78.Dockerfile
+    image: php2rust-twig-oracle:8.4.27-icu78.3
+    volumes:
+      - ..:/work:ro
