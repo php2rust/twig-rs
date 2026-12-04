@@ -15,4 +15,4 @@ Tests/IntlExtensionTest.php	IntlExtensionTest::testFormatterProtoWithoutDateAndT
 Tests/IntlExtensionTest.php	IntlExtensionTest::testFormatterWithoutProto	pending	
 Tests/IntlExtensionTest.php	IntlExtensionTest::testFormatterWithoutProtoFallsBackToCoreExtensionTimezone	pending	
 Tests/IntlExtensionTest.php	IntlExtensionTest::testFormatterWithoutProtoSkipTimezoneConverter	pending	
-Tests/IntlExtensionTest.php	IntlExtensionTest::testNumberFormatterCacheIsBounded	pending	
+Tests/IntlExtensionTest.php	IntlExtensionTest::testNumberFormatterCacheIsBounded	ported	extra/intl-extra/tests/intl_extension_test.rs::testNumberFormatterCacheIsBounded	
