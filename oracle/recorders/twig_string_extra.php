@@ -1,5 +1,5 @@
 <?php
-// twig/string-extra vectors (crates/php2rust-twig-string-extra/tests/data/string_extra.json):
+// twig/string-extra vectors (extra/string-extra/tests/data/string_extra.json):
 //
 // - "classes": for UnicodeString, CodePointString and ByteString (what the
 //   `u` filter returns, and what its toCodePointString() and
@@ -15,7 +15,7 @@
 //   Tests/IntegrationTest.php.
 //
 // Strings are base64. Errors are "Class: message".
-// Output: crates/php2rust-twig-string-extra/tests/data/string_extra.json
+// Output: extra/string-extra/tests/data/string_extra.json
 // (scripts/record.sh twig-string-extra).
 
 namespace {

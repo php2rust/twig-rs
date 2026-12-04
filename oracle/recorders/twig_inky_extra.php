@@ -1,5 +1,5 @@
 <?php
-// twig/inky-extra vectors (crates/php2rust-twig-inky-extra/tests/data/inky_extra.json):
+// twig/inky-extra vectors (extra/inky-extra/tests/data/inky_extra.json):
 //
 // - "pinky": every document lorenzo/pinky's own tests transform
 //   (ComponentsTest and GridTest through assertSameDocuments(), EncodingTest
@@ -19,7 +19,7 @@
 //   Tests/IntegrationTest.php.
 //
 // Strings are base64. Errors are "Class: message".
-// Output: crates/php2rust-twig-inky-extra/tests/data/inky_extra.json
+// Output: extra/inky-extra/tests/data/inky_extra.json
 // (scripts/record.sh twig-inky-extra).
 
 namespace {

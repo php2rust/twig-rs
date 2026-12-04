@@ -1,5 +1,64 @@
+[package]
+name = "php2rust-twig"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-3-Clause"
+publish = false
+description = "Port of twig/twig: lexer, parser and runtime for a build-time Twig compiler"
+# The integration tests build as one binary (tests/main.rs) instead of one
+# per file: one link and one set of build artifacts.
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"
+
+[lib]
+# Compiled templates name the runtime `::twig::`.
+name = "twig"
+
+[dependencies]
+php-pcre = { workspace = true }
+php-date = { workspace = true }
+php-iconv = { workspace = true }
+twox-hash = { version = "2.1.5", default-features = false, features = ["xxhash3_128"] }
+php-value = { workspace = true }
+psr-container = { workspace = true }
+symfony-deprecation-contracts = { workspace = true }
+dunce = "1.0.5"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde_json = "1.0.154"
+
 [workspace]
-members = ["crates/php2rust-twig", "crates/php2rust-twig-integration", "crates/php2rust-twig-markdown-extra", "crates/php2rust-twig-html-extra", "crates/php2rust-twig-string-extra", "crates/php2rust-twig-inky-extra"]
+# The layout follows twig/twig's repository: the core package at the root
+# (src/, tests/), the extra packages under extra/<name>-extra/. The
+# integration fixtures are a separate test crate (tests/integration/),
+# because its build script compiles templates that call the core crate.
+# ext/dom is PHP's ext-dom HTML parser and serializer (libxml2 2.9.14),
+# which upstream gets from PHP and two extras here use.
+members = [
+    ".",
+    "tests/integration",
+    "extra/html-extra",
+    "extra/inky-extra",
+    "extra/markdown-extra",
+    "extra/string-extra",
+    "ext/dom",
+]
+# `cargo build`/`cargo test` at the root cover every member, as before.
+default-members = [
+    ".",
+    "tests/integration",
+    "extra/html-extra",
+    "extra/inky-extra",
+    "extra/markdown-extra",
+    "extra/string-extra",
+    "ext/dom",
+]
 resolver = "3"
 
 # PHP behaviour crates from php2rust/compatibility-tools, pinned to a
@@ -11,7 +70,9 @@ php-value = { package = "php2rust-value", git = "https://github.com/php2rust/com
 php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", rev = "27c43aa41360132db7a8d5778a6a184dc23d7226" }
 php-date = { package = "php2rust-date", git = "https://github.com/php2rust/compatibility-tools", rev = "27c43aa41360132db7a8d5778a6a184dc23d7226" }
 php-iconv = { package = "php2rust-iconv", git = "https://github.com/php2rust/compatibility-tools", rev = "27c43aa41360132db7a8d5778a6a184dc23d7226" }
-php-dom-html = { package = "php2rust-dom-html", git = "https://github.com/php2rust/compatibility-tools", rev = "27c43aa41360132db7a8d5778a6a184dc23d7226" }
+# PHP's ext-dom HTML parser and serializer, in this repository (ext/dom):
+# its only users are the extras here.
+php-dom-html = { package = "php2rust-dom-html", path = "ext/dom" }
 # symfony/deprecation-contracts (`trigger_deprecation()`). One git source
 # for every port, so that one deprecation handler sees all of them.
 symfony-deprecation-contracts = { package = "php2rust-symfony-deprecation-contracts", git = "https://github.com/php2rust/symfony--symfony-rs", rev = "2c27a30958ca76a999ff9f690e10813815515ec4" }

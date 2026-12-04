@@ -155,9 +155,10 @@ Progress: PR #62 ports `LoaderInterface`, `ArrayLoader` and `ChainLoader` with 1
 
 ### Phase 7: extra packages
 
-Crates in this repository (`php2rust-twig-<name>-extra`), in the order an
-application needs them: markdown, html, string, intl, then cache, CSS
-inliner, inky and the extra bundle. Port each package's tests and fixtures
+Crates in this repository's `extra/<name>-extra/`, as in upstream's
+`extra/` (`php2rust-twig-<name>-extra`), in the order an application
+needs them: markdown, html, string, intl, then cache, CSS inliner, inky
+and the extra bundle. Port each package's tests and fixtures
 with it; check the safety boundaries the audit lists (Markdown and CSS
 output stay unsafe in JavaScript context, HTML attribute escaping and
 merge rules, bounded Intl formatter caches).
@@ -166,7 +167,7 @@ Progress: `php2rust-twig-markdown-extra` ports markdown-extra (5 tests, 1 n/a)
 with `CommonMark` from pulldown-cmark, and league/html-to-markdown 5.1.1
 itself for `html_to_markdown` (HtmlConverterTest 33 of 34 with all 199
 recorded calls equal, CoerceTest 2; all 91 filter vectors), on
-compatibility-tools' php2rust-dom-html (libxml2 2.9.14's HTML parser).
+php2rust-dom-html (`ext/dom`, libxml2 2.9.14's HTML parser).
 `php2rust-twig-html-extra` ports html-extra (13 tests, 1 n/a; 113 edge-case
 templates recorded from PHP, 1 known MIME-type difference) with
 symfony-rs's symfony-mime for `data_uri`.
@@ -182,9 +183,10 @@ here.
 lorenzo/pinky (38 tests; 199 edge inputs and 21 edge-case templates
 recorded from PHP), with pinky's stylesheets as Rust transforms over
 php2rust-dom-html. That crate, libxml2 2.9.14's HTML parser and
-serializer, was written here and moved to compatibility-tools (#25) so
-markdown-extra's `html_to_markdown` and cssinliner-extra share the same
-`DOMDocument::loadHTML()`; markdown-extra now uses it.
+serializer, was written here, spent a short time in compatibility-tools
+(#25), and is now `ext/dom` beside the extras, so that markdown-extra's
+`html_to_markdown` (which uses it) and cssinliner-extra share the same
+`DOMDocument::loadHTML()`.
 
 ### Phase 8: close out
 

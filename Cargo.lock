@@ -567,7 +567,10 @@ dependencies = [
 [[package]]
 name = "php2rust-dom-html"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?rev=27c43aa41360132db7a8d5778a6a184dc23d7226#27c43aa41360132db7a8d5778a6a184dc23d7226"
+dependencies = [
+ "php2rust-value",
+ "serde_json",
+]
 
 [[package]]
 name = "php2rust-iconv"
