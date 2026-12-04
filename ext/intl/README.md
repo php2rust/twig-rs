@@ -7,7 +7,7 @@ recorded from PHP (`oracle/icu78.Dockerfile`, the compose service
 `php-icu78`); no PHP or ICU source code is used. BSD-3-Clause
 ([LICENSE](LICENSE)).
 
-It is in `ext/` beside `ext/dom` and `ext/iconv`, as PHP's intl extension:
+It is in `ext/` beside `ext/iconv`, as PHP's intl extension:
 only this repository uses it.
 
 How it works:

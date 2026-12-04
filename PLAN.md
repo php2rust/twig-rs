@@ -167,7 +167,7 @@ Progress: `php2rust-twig-markdown-extra` ports markdown-extra (5 tests, 1 n/a)
 with `CommonMark` from pulldown-cmark, and league/html-to-markdown 5.1.1
 itself for `html_to_markdown` (HtmlConverterTest 33 of 34 with all 199
 recorded calls equal, CoerceTest 2; all 91 filter vectors), on
-php2rust-dom-html (`ext/dom`, libxml2 2.9.14's HTML parser).
+php2rust-dom-html (compatibility-tools, libxml2 2.9.14's HTML parser).
 `php2rust-twig-html-extra` ports html-extra (13 tests, 1 n/a; 113 edge-case
 templates recorded from PHP, 1 known MIME-type difference) with
 symfony-rs's symfony-mime for `data_uri`.
@@ -184,9 +184,9 @@ lorenzo/pinky (38 tests; 199 edge inputs and 21 edge-case templates
 recorded from PHP), with pinky's stylesheets as Rust transforms over
 php2rust-dom-html. That crate, libxml2 2.9.14's HTML parser and
 serializer, was written here, spent a short time in compatibility-tools
-(#25), and is now `ext/dom` beside the extras, so that markdown-extra's
-`html_to_markdown` (which uses it) and cssinliner-extra share the same
-`DOMDocument::loadHTML()`.
+(#25), was `ext/dom` beside the extras, and is now in compatibility-tools
+again (compatibility-tools#32, with byte attribute values in #33), since
+css-to-inline-styles uses it too.
 For intl-extra, `ext/intl` (php2rust-ext-intl) ports PHP's
 `IntlDateFormatter` on ICU4X 2.3 (CLDR 48, the CLDR of ICU 78.3), with
 ICU's style patterns, day periods, quarters and GMT formats recorded per

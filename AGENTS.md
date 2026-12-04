@@ -26,12 +26,12 @@ Templates are compiled to Rust ahead of time; the runtime runs them.
   learned from the oracle, when more than one repository's packages use
   it; otherwise it stays here, in the package that uses it or, for
   several packages of this repository, in a crate beside them (`ext/`).
-- `ext/` holds such crates: `ext/dom` (php2rust-dom-html) and `ext/iconv`
-  (php2rust-iconv, from compatibility-tools with its history).
-- Exception (the owner's decision, 3 December 2026): `ext/dom`
-  (php2rust-dom-html) is derived from libxml2 2.9.14's C sources (MIT,
-  `ext/dom/LICENSE-libxml2`); the libxml2 source itself is not committed.
-  No other crate takes code from libxml2 or another C library.
+- `ext/` holds such crates: `ext/iconv` (php2rust-iconv, from
+  compatibility-tools with its history) and `ext/intl`. php2rust-dom-html
+  (libxml2 2.9.14's HTML parser and serializer, by the owner's exception
+  for libxml2 sources) moved to compatibility-tools on 4 December 2026,
+  since css-to-inline-styles uses it too; no crate here takes code from
+  libxml2 or another C library.
 - Copy behaviour, not style. Use upstream's message texts; never reword
   one. If PHP's behaviour cannot be kept, stop and ask the owner.
 - No `unsafe`. No `unwrap`/`expect` on anything from a template, a file or
