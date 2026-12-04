@@ -1,19 +1,19 @@
 # twig/extra-bundle at aaa2993e19293a99240c4c61aa461d743b0dd569: upstream file	classes	code lines	status	rust files
 DependencyInjection/Compiler/MissingExtensionSuggestorPass.php	MissingExtensionSuggestorPass MissingExtensionSuggestorPass	37	pending	
 DependencyInjection/Compiler/TwigCachePoolPass.php	TwigCachePoolPass	29	pending	
-DependencyInjection/Configuration.php	Configuration	79	pending	
-DependencyInjection/TwigExtraExtension.php	TwigExtraExtensionTrait TwigExtraExtensionTrait TwigExtraExtension	50	pending	
+DependencyInjection/Configuration.php	Configuration	79	ported	extra/twig-extra-bundle/src/dependency_injection/configuration.rs
+DependencyInjection/TwigExtraExtension.php	TwigExtraExtensionTrait TwigExtraExtensionTrait TwigExtraExtension	50	ported	extra/twig-extra-bundle/src/dependency_injection/twig_extra_extension.rs
 Extensions.php	Extensions	113	ported	extra/twig-extra-bundle/src/extensions.rs
 LeagueCommonMarkConverterFactory.php	LeagueCommonMarkConverterFactory	21	pending	
 MissingExtensionSuggestor.php	MissingExtensionSuggestor	26	ported	extra/twig-extra-bundle/src/missing_extension_suggestor.rs
-Resources/config/cache.php	-	29	pending	
-Resources/config/cssinliner.php	-	8	pending	
-Resources/config/html.php	-	8	pending	
-Resources/config/inky.php	-	8	pending	
-Resources/config/intl.php	-	8	pending	
-Resources/config/markdown.php	-	17	pending	
-Resources/config/markdown_league.php	-	16	pending	
-Resources/config/string.php	-	8	pending	
-Resources/config/suggestor.php	-	7	pending	
+Resources/config/cache.php	-	29	ported	extra/twig-extra-bundle/src/dependency_injection/resources.rs
+Resources/config/cssinliner.php	-	8	ported	extra/twig-extra-bundle/src/dependency_injection/resources.rs
+Resources/config/html.php	-	8	ported	extra/twig-extra-bundle/src/dependency_injection/resources.rs
+Resources/config/inky.php	-	8	ported	extra/twig-extra-bundle/src/dependency_injection/resources.rs
+Resources/config/intl.php	-	8	ported	extra/twig-extra-bundle/src/dependency_injection/resources.rs
+Resources/config/markdown.php	-	17	ported	extra/twig-extra-bundle/src/dependency_injection/resources.rs
+Resources/config/markdown_league.php	-	16	ported	extra/twig-extra-bundle/src/dependency_injection/resources.rs
+Resources/config/string.php	-	8	ported	extra/twig-extra-bundle/src/dependency_injection/resources.rs
+Resources/config/suggestor.php	-	7	ported	extra/twig-extra-bundle/src/dependency_injection/resources.rs
 TwigExtraBundle.php	TwigExtraBundle TwigExtraBundle	28	pending	
 phpunit-bootstrap.php	-	3	pending	

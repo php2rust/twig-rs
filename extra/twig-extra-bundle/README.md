@@ -1,6 +1,6 @@
 # php2rust-twig-extra-bundle
 
-A port of the framework-independent part of `twig/extra-bundle` v3.29.0
+A port of `twig/extra-bundle` v3.29.0
 (`aaa2993e`) for the [php2rust-twig](../..) compiler and runtime (library
 name `twig_extra_bundle`). twig/extra-bundle is copyright (c) Fabien
 Potencier, MIT ([LICENSE](LICENSE)). Unofficial, not affiliated with or
@@ -12,22 +12,36 @@ endorsed by Twig or Symfony.
 |---|---|---|
 | `Extensions`: the catalog of the seven Twig extra packages (name, class, short class name, Composer package, filters, functions, tags, in upstream's order); `getClasses()`; `getFilter()`, `getFunction()` and `getTag()` (the first package that lists the name, compared as bytes, else none) | `Extensions.php` | ExtensionsTest (2 ported, 1 n/a); `getClasses()` and the three lookups of every listed name and of names not listed, recorded from PHP |
 | `MissingExtensionSuggestor`: `suggestFilter()`, `suggestFunction()` and `suggestTag()` throw upstream's `SyntaxError` for a listed name and give `false` otherwise; as the undefined-filter, -function and -tag callbacks of an environment, the error carries the template name as PHP's does | `MissingExtensionSuggestor.php` | 25 templates compiled with the callbacks registered (`compileSource()`), recorded from PHP 8.4.27 (`tests/data/extra_bundle.json`, `oracle/recorders/twig_extra_bundle.php`, `scripts/record.sh twig-extra-bundle`): all equal |
+| `Configuration`: the `twig_extra` tree (each package's node can be disabled when its extension class exists, else enabled; the `commonmark` options with their defaults and checks); `class_exists()` asks the container's `ClassRegistry` | `DependencyInjection/Configuration.php` | the config 17 scenarios process to, or their exception, recorded from PHP (`tests/data/extra_bundle_di.json`, `oracle/recorders/twig_extra_bundle_di.php`, `scripts/record.sh twig-extra-bundle-di`): all equal |
+| `TwigExtraExtension`: alias `twig_extra`; loads `suggestor.php` when `kernel.debug` is set, the file of each enabled package, and, for markdown with `CommonMarkConverter` installed, `markdown_league.php` with the `commonmark` options as the converter factory's `$config` | `DependencyInjection/TwigExtraExtension.php` | TwigExtraExtensionTest (1); the definitions (class, parent, public, tags, arguments, factory) and aliases of a compiled container in the same 17 scenarios (installed packages, league/commonmark or not, debug, merged configs, disabled packages, errors), recorded from PHP: all equal |
+| The service definitions of `Resources/config/*.php` (cache, cssinliner, html, inky, intl, markdown, markdown_league, string, suggestor), as Rust ports registered on the `PhpFileLoader` | `Resources/config/*.php` | the same scenarios |
 
 ExtensionsTest checks the catalog against the five extra packages this
 repository ports (html, inky, intl, markdown, string). twig/cache-extra
 and twig/cssinliner-extra are not ported, so their cases are skipped, as
 upstream skips a package that is not installed.
 
+## Known differences
+
+- The `Resources/config/*.php` files cannot ship with the port (no PHP
+  source in this repository), so each is a Rust function registered on the
+  `PhpFileLoader` under the path upstream's locator gives it (this crate's
+  `Resources/config` directory), and `ResourcesLocator` finds those names
+  there. A container that tracks resources tracks their absence
+  (`FileExistenceResource`) where PHP tracks the files.
+- `class_exists()` (is an extra package, or league/commonmark, installed?)
+  asks the container's class registry: register the extension classes of
+  the packages an application uses, and `CommonMarkConverter` to get
+  `markdown_league.php`'s services.
+
 ## Not ported
 
-The bundle itself is not ported: `TwigExtraBundle`, `TwigExtraExtension`,
-`Configuration`, the `MissingExtensionSuggestorPass` and
-`TwigCachePoolPass` compiler passes, `LeagueCommonMarkConverterFactory` and
-the `Resources/config/*.php` service definitions. They are a Symfony
-bundle: they need symfony/framework-bundle and symfony/twig-bundle (not
-ported) and the bundle and DI extension classes of symfony/http-kernel and
-symfony/dependency-injection (pending in php2rust/symfony--symfony-rs).
-Their rows are `pending` in `parity/twig/extra-bundle.tsv` and
+`TwigExtraBundle`, the `MissingExtensionSuggestorPass` and
+`TwigCachePoolPass` compiler passes and `LeagueCommonMarkConverterFactory`.
+The bundle class needs symfony/http-kernel's `Bundle` (not yet ported in
+php2rust/symfony--symfony-rs), and TwigCachePoolPassTest and IntegrationTest
+boot a kernel with symfony/framework-bundle and symfony/twig-bundle. Their
+rows are `pending` in `parity/twig/extra-bundle.tsv` and
 `parity/classes/twig/extra-bundle.tsv`. Without the container, register
 the suggestor's callbacks on the environment yourself (the crate docs show
 how).

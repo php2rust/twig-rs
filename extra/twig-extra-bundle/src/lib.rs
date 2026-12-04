@@ -1,10 +1,10 @@
-//! Port of twig/extra-bundle's framework-independent classes: the catalog
-//! of the Twig extra packages ([`Extensions`]) and the
-//! [`MissingExtensionSuggestor`] whose callbacks name the package to
-//! install when a template uses one of their filters, functions or tags.
-//! The bundle itself (`TwigExtraBundle`, its DI extension, configuration
-//! and compiler passes) needs symfony/framework-bundle and
-//! symfony/twig-bundle, which are not ported (README).
+//! Port of twig/extra-bundle: the catalog of the Twig extra packages
+//! ([`Extensions`]), the [`MissingExtensionSuggestor`] whose callbacks
+//! name the package to install when a template uses one of their filters,
+//! functions or tags, and the DI extension that loads the enabled
+//! packages' services into a symfony-rs container
+//! ([`dependency_injection`]). The bundle class and its compiler passes
+//! are not ported yet (README).
 //!
 //! ```
 //! use twig::{Environment, Source};
@@ -31,6 +31,7 @@
 //!
 //! Upstream: none
 
+pub mod dependency_injection;
 mod extensions;
 mod missing_extension_suggestor;
 

@@ -1,7 +1,7 @@
 # twig/extra-bundle at aaa2993e19293a99240c4c61aa461d743b0dd569: upstream test	method	status	rust test
 Tests/DependencyInjection/Compiler/TwigCachePoolPassTest.php	TwigCachePoolPassTest::testThePoolIsDecoratedWhenTheAppAdapterIsNotTagAware	pending	
 Tests/DependencyInjection/Compiler/TwigCachePoolPassTest.php	TwigCachePoolPassTest::testThePoolIsNotDecoratedWhenTheAppAdapterIsTagAware	pending	
-Tests/DependencyInjection/TwigExtraExtensionTest.php	TwigExtraExtensionTest::testDefaultConfiguration	pending	
+Tests/DependencyInjection/TwigExtraExtensionTest.php	TwigExtraExtensionTest::testDefaultConfiguration	ported	extra/twig-extra-bundle/tests/twig_extra_extension_test.rs::testDefaultConfiguration
 Tests/ExtensionsTest.php	ExtensionsTest::testCatalogListsEveryDeclaredCallable	ported	extra/twig-extra-bundle/tests/extensions_test.rs::testCatalogListsEveryDeclaredCallable
 Tests/ExtensionsTest.php	ExtensionsTest::testCatalogOnlyListsDeclaredCallables	ported	extra/twig-extra-bundle/tests/extensions_test.rs::testCatalogOnlyListsDeclaredCallables
 Tests/ExtensionsTest.php	ExtensionsTest::testCatalogUsesExtensionsFromCurrentCheckout	n/a: PHP reflection (the file that declares an extension class); loadExtension() checks the class the catalog names	
