@@ -10,7 +10,7 @@
 //! the character ESC.
 //!
 //! Written from PHP 8.4.27's observed answers (`tests/data/iconv.json`,
-//! `oracle/recorders/php_iconv.php`, `scripts/record.sh iconv`). No PHP or
+//! `oracle/recorders/iconv.php`, `scripts/record.sh iconv`). No PHP or
 //! glibc source code is used. The rules seen there: conversion stops at
 //! the first character that cannot be read or written, and PHP returns
 //! `false` with an `E_NOTICE` ("Detected an illegal character in input

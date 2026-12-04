@@ -1,5 +1,5 @@
 //! `iconv()` against PHP 8.4.27's answers (glibc's iconv) recorded by
-//! `oracle/recorders/php_iconv.php` (`scripts/record.sh iconv`): UTF-8 to
+//! `oracle/recorders/iconv.php` (`scripts/record.sh iconv`): UTF-8 to
 //! each charset and back, and arbitrary bytes read as each charset. Calls
 //! with a charset this crate refuses must be refused, not answered.
 //!
