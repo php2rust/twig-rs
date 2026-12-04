@@ -42,6 +42,7 @@ their own Composer packages.
 |---|---|---|
 | `src/`, `tests/` | php2rust-twig | twig/twig: lexer, parser, node visitors, the Rust compiler, the runtime, the sandbox (library name `twig`); [contract below](#core-twigtwig) |
 | [`tests/integration/`](tests/integration) | php2rust-twig-integration | Test crate: upstream's integration fixtures and sandbox tests (`tests/IntegrationTest.php`, `tests/Fixtures/`), compiled by its build script |
+| [`extra/cache-extra/`](extra/cache-extra) | php2rust-twig-cache-extra | twig/cache-extra: the `cache` tag, over symfony-rs's symfony-cache |
 | [`extra/html-extra/`](extra/html-extra) | php2rust-twig-html-extra | twig/html-extra |
 | [`extra/inky-extra/`](extra/inky-extra) | php2rust-twig-inky-extra | twig/inky-extra, with lorenzo/pinky |
 | [`extra/intl-extra/`](extra/intl-extra) | php2rust-twig-intl-extra | twig/intl-extra (the date, number and name filters; README) |
@@ -85,8 +86,8 @@ The small Twig extra packages (`twig/intl-extra`, `twig/string-extra`,
 `twig/markdown-extra`, `twig/html-extra`, `twig/cssinliner-extra` and the
 others) live under Twig's upstream `extra/` directory and go into this
 repository's `extra/` as crates named from the PHP package: `php2rust-twig-markdown-extra`,
-`php2rust-twig-html-extra`, `php2rust-twig-string-extra` and
-`php2rust-twig-inky-extra` are ported, `php2rust-twig-intl-extra` and
+`php2rust-twig-html-extra`, `php2rust-twig-string-extra`,
+`php2rust-twig-inky-extra` and `php2rust-twig-cache-extra` are ported, `php2rust-twig-intl-extra` and
 `php2rust-twig-extra-bundle` (`extra/twig-extra-bundle`, as upstream lays
 it out) in part
 (each crate's README lists its contract and known differences);
