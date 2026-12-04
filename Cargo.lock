@@ -933,6 +933,7 @@ dependencies = [
  "icu_decimal",
  "icu_locale",
  "icu_locale_core",
+ "icu_properties",
  "icu_time",
  "jiff 1.0.3",
  "php2rust-date",
