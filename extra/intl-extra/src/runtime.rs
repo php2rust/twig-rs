@@ -2,18 +2,21 @@
 //! templates call for the extension's filters and functions.
 //!
 //! `formatDateTime()`, `formatDate()` and `formatTime()` with
-//! `createDateFormatter()`, on `ext/intl`'s `IntlDateFormatter`. The name
-//! filters and functions and the number formatters throw: they wait for
-//! symfony/intl's data and `NumberFormatter` (README, "Known
+//! `createDateFormatter()`, on `ext/intl`'s `IntlDateFormatter`;
+//! `formatCurrency()`, `formatNumber()` and `formatNumberStyle()` with
+//! `createNumberFormatter()`, on its `NumberFormatter`. The name filters
+//! and functions throw: they wait for symfony/intl's data (README, "Known
 //! differences"). `format_list` throws as it does on PHP 8.4.
 //!
 //! Upstream: twig/intl-extra IntlExtension.php
 
+use std::cell::RefCell;
 use std::rc::Rc;
 
 use php_date::object as date_object;
-use php_ext_intl::{Error as IntlError, IntlDateFormatter};
-use php_value::{PhpString, Value};
+use php_ext_intl::{Error as IntlError, IntlDateFormatter, Number, NumberFormatter};
+use php_value::numeric::{self, Number as Numeric};
+use php_value::{Key, PhpArray, PhpString, Thrown, Value, json};
 use twig::Error;
 use twig::runtime::{Call, R, core};
 
@@ -43,6 +46,82 @@ const TIME_FORMATS: [(&str, i32); 5] = [
     ("medium", IntlDateFormatter::MEDIUM),
     ("long", IntlDateFormatter::LONG),
     ("full", IntlDateFormatter::FULL),
+];
+
+/// `NUMBER_TYPES`.
+const NUMBER_TYPES: [(&str, i32); 4] = [
+    ("default", NumberFormatter::TYPE_DEFAULT),
+    ("int32", NumberFormatter::TYPE_INT32),
+    ("int64", NumberFormatter::TYPE_INT64),
+    ("double", NumberFormatter::TYPE_DOUBLE),
+];
+
+/// `NUMBER_STYLES`.
+const NUMBER_STYLES: [(&str, i32); 7] = [
+    ("decimal", NumberFormatter::DECIMAL),
+    ("currency", NumberFormatter::CURRENCY),
+    ("percent", NumberFormatter::PERCENT),
+    ("scientific", NumberFormatter::SCIENTIFIC),
+    ("spellout", NumberFormatter::SPELLOUT),
+    ("ordinal", NumberFormatter::ORDINAL),
+    ("duration", NumberFormatter::DURATION),
+];
+
+/// `NUMBER_ATTRIBUTES`.
+const NUMBER_ATTRIBUTES: [(&str, i32); 19] = [
+    ("grouping_used", NumberFormatter::GROUPING_USED),
+    (
+        "decimal_always_shown",
+        NumberFormatter::DECIMAL_ALWAYS_SHOWN,
+    ),
+    ("max_integer_digit", NumberFormatter::MAX_INTEGER_DIGITS),
+    ("min_integer_digit", NumberFormatter::MIN_INTEGER_DIGITS),
+    ("integer_digit", NumberFormatter::INTEGER_DIGITS),
+    ("max_fraction_digit", NumberFormatter::MAX_FRACTION_DIGITS),
+    ("min_fraction_digit", NumberFormatter::MIN_FRACTION_DIGITS),
+    ("fraction_digit", NumberFormatter::FRACTION_DIGITS),
+    ("multiplier", NumberFormatter::MULTIPLIER),
+    ("grouping_size", NumberFormatter::GROUPING_SIZE),
+    ("rounding_mode", NumberFormatter::ROUNDING_MODE),
+    ("rounding_increment", NumberFormatter::ROUNDING_INCREMENT),
+    ("format_width", NumberFormatter::FORMAT_WIDTH),
+    ("padding_position", NumberFormatter::PADDING_POSITION),
+    (
+        "secondary_grouping_size",
+        NumberFormatter::SECONDARY_GROUPING_SIZE,
+    ),
+    (
+        "significant_digits_used",
+        NumberFormatter::SIGNIFICANT_DIGITS_USED,
+    ),
+    (
+        "min_significant_digits_used",
+        NumberFormatter::MIN_SIGNIFICANT_DIGITS,
+    ),
+    (
+        "max_significant_digits_used",
+        NumberFormatter::MAX_SIGNIFICANT_DIGITS,
+    ),
+    ("lenient_parse", NumberFormatter::LENIENT_PARSE),
+];
+
+/// `NUMBER_ROUNDING_ATTRIBUTES`.
+const NUMBER_ROUNDING_ATTRIBUTES: [(&str, i32); 7] = [
+    ("ceiling", NumberFormatter::ROUND_CEILING),
+    ("floor", NumberFormatter::ROUND_FLOOR),
+    ("down", NumberFormatter::ROUND_DOWN),
+    ("up", NumberFormatter::ROUND_UP),
+    ("halfeven", NumberFormatter::ROUND_HALFEVEN),
+    ("halfdown", NumberFormatter::ROUND_HALFDOWN),
+    ("halfup", NumberFormatter::ROUND_HALFUP),
+];
+
+/// `NUMBER_PADDING_ATTRIBUTES`.
+const NUMBER_PADDING_ATTRIBUTES: [(&str, i32); 4] = [
+    ("before_prefix", NumberFormatter::PAD_BEFORE_PREFIX),
+    ("after_prefix", NumberFormatter::PAD_AFTER_PREFIX),
+    ("before_suffix", NumberFormatter::PAD_BEFORE_SUFFIX),
+    ("after_suffix", NumberFormatter::PAD_AFTER_SUFFIX),
 ];
 
 fn argument(arguments: &[Value], i: usize) -> Value {
@@ -214,6 +293,26 @@ fn create_date_formatter(
         "{locale}|{date_type}|{time_type}|{zone}|{calendar}|{}",
         f.pattern
     );
+    with_extension(call, |extension| {
+        extension.date_formatter(&key, || {
+            IntlDateFormatter::new(
+                Some(&locale),
+                date_type,
+                time_type,
+                Some(zone),
+                Some(calendar),
+                Some(&f.pattern),
+            )
+            .map_err(intl_error)
+        })
+    })
+}
+
+/// Runs `f` with the environment's `IntlExtension`.
+fn with_extension<T>(
+    call: &Call<'_>,
+    f: impl FnOnce(&IntlExtension) -> Result<T, Error>,
+) -> Result<T, Error> {
     let extension = call.env.extension(EXTENSION)?;
     let Some(extension) = extension
         .as_any()
@@ -225,17 +324,7 @@ fn create_date_formatter(
             None,
         ));
     };
-    extension.date_formatter(&key, || {
-        IntlDateFormatter::new(
-            Some(&locale),
-            date_type,
-            time_type,
-            Some(zone),
-            Some(calendar),
-            Some(&f.pattern),
-        )
-        .map_err(intl_error)
-    })
+    f(extension)
 }
 
 /// The `format_datetime` filter.
@@ -308,6 +397,273 @@ pub fn format_time(call: &Call<'_>, arguments: Vec<Value>) -> R {
     format(call, &argument(&arguments, 0), formats)
 }
 
+/// An `array` parameter.
+fn array(method: &str, position: usize, name: &str, value: &Value) -> Result<PhpArray, Error> {
+    match value {
+        Value::Array(a) => Ok(a.clone()),
+        other => Err(type_error(
+            &format!("{CLASS}::{method}"),
+            position,
+            name,
+            "array",
+            other,
+        )
+        .into()),
+    }
+}
+
+/// What an `int|float` (or, with `float`, a `float`) parameter of an
+/// internal function takes in coercive mode: ints and floats, `bool` and
+/// `null` (deprecated) as ints, numeric strings; a `TypeError` for
+/// anything else, leading-numeric strings too.
+fn int_or_float(
+    function: &str,
+    position: usize,
+    name: &str,
+    value: &Value,
+    float: bool,
+) -> Result<Number, Error> {
+    let number = match value {
+        Value::Int(i) => Some(Number::Int(*i)),
+        Value::Float(f) => Some(Number::Float(*f)),
+        Value::Bool(b) => Some(Number::Int(i64::from(*b))),
+        Value::Null => Some(Number::Int(0)),
+        Value::String(s) => numeric::numeric_value(s.as_bytes()).map(|n| match n {
+            Numeric::Int(i) => Number::Int(i),
+            Numeric::Float(f) => Number::Float(f),
+        }),
+        Value::Array(_) | Value::Object(_) | Value::Resource(_) => None,
+    };
+    let ty = if float { "float" } else { "int|float" };
+    number.ok_or_else(|| type_error(function, position, name, ty, value).into())
+}
+
+/// The value of an attribute named by `rounding_mode` or
+/// `padding_position`, `isset(self::NUMBER_*_ATTRIBUTES[$value])`.
+fn named(names: &[(&str, i32)], what: &str, known_what: &str, value: &Value) -> Result<i32, Error> {
+    let shown = match value {
+        Value::Array(_) | Value::Object(_) => {
+            return Err(Thrown::new(
+                "TypeError",
+                format!(
+                    "Cannot access offset of type {} in isset or empty",
+                    value.debug_type()
+                ),
+                0,
+            )
+            .into());
+        }
+        other => php::string(other).map_or_else(String::new, |s| text(&s)),
+    };
+    if let Value::String(_) = value
+        && let Some((_, v)) = names.iter().find(|(n, _)| *n == shown)
+    {
+        return Ok(*v);
+    }
+    Err(Error::runtime(
+        format!(
+            "The number formatter {what} \"{shown}\" does not exist, known {known_what} are: \"{}\".",
+            known(names)
+        ),
+        -1,
+        None,
+    ))
+}
+
+/// `createNumberFormatter($locale, $style, $attrs)`, without a
+/// prototype: the formatter from the extension's cache, with the
+/// attributes set.
+fn create_number_formatter(
+    call: &Call<'_>,
+    locale: Option<String>,
+    style: &str,
+    mut attrs: PhpArray,
+) -> Result<Rc<RefCell<NumberFormatter>>, Error> {
+    let Some(&(_, style_value)) = NUMBER_STYLES.iter().find(|(n, _)| *n == style) else {
+        return Err(Error::runtime(
+            format!(
+                "The style \"{style}\" does not exist, known styles are: \"{}\".",
+                known(&NUMBER_STYLES)
+            ),
+            -1,
+            None,
+        ));
+    };
+    let locale = locale.unwrap_or_else(php_intl::Locale::get_default);
+    attrs.ksort();
+    let json = json::encode(&Value::Array(attrs.clone()), 0, 512)
+        .ok()
+        .and_then(|e| e.json)
+        .unwrap_or_default();
+    let key = format!("{locale}|{style}|{json}|[]|[]");
+    let formatter = with_extension(call, |extension| {
+        extension.number_formatter(&key, || {
+            NumberFormatter::new(Some(&locale), style_value).map_err(intl_error)
+        })
+    })?;
+    for (name, value) in attrs.iter() {
+        let name = match name {
+            Key::Int(i) => i.to_string(),
+            Key::Str(s) => text(s.as_bytes()),
+        };
+        let Some(&(_, attribute)) = NUMBER_ATTRIBUTES.iter().find(|(n, _)| *n == name) else {
+            return Err(Error::runtime(
+                format!(
+                    "The number formatter attribute \"{name}\" does not exist, known attributes are: \"{}\".",
+                    known(&NUMBER_ATTRIBUTES)
+                ),
+                -1,
+                None,
+            ));
+        };
+        let value = match name.as_str() {
+            "rounding_mode" => Number::Int(i64::from(named(
+                &NUMBER_ROUNDING_ATTRIBUTES,
+                "rounding mode",
+                "modes",
+                value,
+            )?)),
+            "padding_position" => Number::Int(i64::from(named(
+                &NUMBER_PADDING_ATTRIBUTES,
+                "padding position",
+                "positions",
+                value,
+            )?)),
+            _ => int_or_float("NumberFormatter::setAttribute", 2, "value", value, false)?,
+        };
+        formatter
+            .borrow_mut()
+            .set_attribute(attribute, value)
+            .map_err(intl_error)?;
+    }
+    Ok(formatter)
+}
+
+/// The `format_currency` filter: `formatCurrency($amount, $currency,
+/// $attrs, $locale)`.
+///
+/// # Errors
+///
+/// A `TypeError` for an argument of the wrong type, the unknown style and
+/// attribute `RuntimeError`s, what `NumberFormatter` throws, and
+/// "Unable to format the given number as a currency." for a currency
+/// that is not three letters.
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "the signature compiled templates call"
+)]
+pub fn format_currency(call: &Call<'_>, arguments: Vec<Value>) -> R {
+    let m = "formatCurrency";
+    let currency = string(m, 2, "currency", &argument(&arguments, 1))?;
+    let attrs = array(m, 3, "attrs", &argument_or_array(&arguments, 2))?;
+    let locale = nullable_string(m, 4, "locale", &argument(&arguments, 3))?;
+    let formatter = create_number_formatter(call, locale, "currency", attrs)?;
+    let amount = match int_or_float(
+        "NumberFormatter::formatCurrency",
+        1,
+        "amount",
+        &argument(&arguments, 0),
+        true,
+    )? {
+        #[expect(clippy::cast_precision_loss, reason = "PHP's int to float coercion")]
+        Number::Int(i) => i as f64,
+        Number::Float(f) => f,
+    };
+    match formatter
+        .borrow()
+        .format_currency(amount, &currency)
+        .map_err(intl_error)?
+    {
+        Some(out) => Ok(Value::String(PhpString::from(out))),
+        None => Err(Error::runtime(
+            "Unable to format the given number as a currency.",
+            -1,
+            None,
+        )),
+    }
+}
+
+/// `formatNumber($number, $attrs, $style, $type, $locale)`.
+fn number(
+    call: &Call<'_>,
+    value: &Value,
+    attrs: PhpArray,
+    style: &str,
+    ty: &str,
+    locale: Option<String>,
+) -> R {
+    let Some(&(_, type_value)) = NUMBER_TYPES.iter().find(|(n, _)| *n == ty) else {
+        return Err(Error::runtime(
+            format!(
+                "The type \"{ty}\" does not exist, known types are: \"{}\".",
+                known(&NUMBER_TYPES)
+            ),
+            -1,
+            None,
+        ));
+    };
+    let formatter = create_number_formatter(call, locale, style, attrs)?;
+    let number = int_or_float("NumberFormatter::format", 1, "num", value, false)?;
+    match formatter
+        .borrow()
+        .format(number, type_value)
+        .map_err(intl_error)?
+    {
+        Some(out) => Ok(Value::String(PhpString::from(out))),
+        None => Err(Error::runtime(
+            "Unable to format the given number.",
+            -1,
+            None,
+        )),
+    }
+}
+
+/// The `format_number` filter.
+///
+/// # Errors
+///
+/// A `TypeError` for an argument of the wrong type, the unknown type,
+/// style and attribute `RuntimeError`s, what `NumberFormatter` throws.
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "the signature compiled templates call"
+)]
+pub fn format_number(call: &Call<'_>, arguments: Vec<Value>) -> R {
+    let m = "formatNumber";
+    let attrs = array(m, 2, "attrs", &argument_or_array(&arguments, 1))?;
+    let style = string(m, 3, "style", &argument_or(&arguments, 2, "decimal"))?;
+    let ty = string(m, 4, "type", &argument_or(&arguments, 3, "default"))?;
+    let locale = nullable_string(m, 5, "locale", &argument(&arguments, 4))?;
+    number(call, &argument(&arguments, 0), attrs, &style, &ty, locale)
+}
+
+/// The `format_*_number` filters: `formatNumberStyle($style, $number,
+/// $attrs, $type, $locale)`.
+///
+/// # Errors
+///
+/// As [`format_number`].
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "the signature compiled templates call"
+)]
+pub fn format_number_style(call: &Call<'_>, arguments: Vec<Value>) -> R {
+    let m = "formatNumberStyle";
+    let style = string(m, 1, "style", &argument(&arguments, 0))?;
+    let attrs = array(m, 3, "attrs", &argument_or_array(&arguments, 2))?;
+    let ty = string(m, 4, "type", &argument_or(&arguments, 3, "default"))?;
+    let locale = nullable_string(m, 5, "locale", &argument(&arguments, 4))?;
+    number(call, &argument(&arguments, 1), attrs, &style, &ty, locale)
+}
+
+/// An `array $attrs = []` argument.
+fn argument_or_array(arguments: &[Value], i: usize) -> Value {
+    arguments
+        .get(i)
+        .cloned()
+        .unwrap_or_else(|| Value::Array(PhpArray::new()))
+}
+
 /// The `format_list` filter: PHP 8.4 has no `IntlListFormatter`, and
 /// upstream throws.
 ///
@@ -352,9 +708,6 @@ not_yet! {
     language_name, "filter", "language_name", "symfony/intl's language names";
     locale_name, "filter", "locale_name", "symfony/intl's locale names";
     timezone_name, "filter", "timezone_name", "symfony/intl's time zone names";
-    format_currency, "filter", "format_currency", "NumberFormatter";
-    format_number, "filter", "format_number", "NumberFormatter";
-    format_number_style, "filter", "format_*_number", "NumberFormatter";
     country_timezones, "function", "country_timezones", "symfony/intl's time zones";
     language_names, "function", "language_names", "symfony/intl's language names";
     script_names, "function", "script_names", "symfony/intl's script names";

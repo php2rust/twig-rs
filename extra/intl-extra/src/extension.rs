@@ -1,5 +1,5 @@
-//! Port of `IntlExtension`: its callables and its bounded cache of date
-//! formatters.
+//! Port of `IntlExtension`: its callables and its bounded caches of date
+//! and number formatters.
 //!
 //! Upstream: twig/intl-extra IntlExtension.php
 
@@ -8,7 +8,7 @@ use std::cell::RefCell;
 use std::collections::VecDeque;
 use std::rc::Rc;
 
-use php_ext_intl::IntlDateFormatter;
+use php_ext_intl::{IntlDateFormatter, NumberFormatter};
 use twig::TwigCallable;
 use twig::extension::Extension;
 
@@ -27,6 +27,31 @@ pub const MAX_CACHED_FORMATTERS: usize = 100;
 pub struct IntlExtension {
     /// `$dateFormatters`: by `locale|dateType|timeType|zone|calendar|pattern`.
     date_formatters: RefCell<VecDeque<(String, Rc<IntlDateFormatter>)>>,
+    /// `$numberFormatters`: by `locale|style|attrs|textAttrs|symbols`.
+    /// Each call sets its attributes on the cached formatter again.
+    number_formatters: RefCell<VecDeque<NumberEntry>>,
+}
+
+/// A cached number formatter and its key.
+type NumberEntry = (String, Rc<RefCell<NumberFormatter>>);
+
+/// The cached value for a key, or a new one made by `make` and cached (the
+/// oldest dropped once there are [`MAX_CACHED_FORMATTERS`]).
+fn cached<T, E>(
+    cache: &RefCell<VecDeque<(String, Rc<T>)>>,
+    key: &str,
+    make: impl FnOnce() -> Result<T, E>,
+) -> Result<Rc<T>, E> {
+    if let Some((_, f)) = cache.borrow().iter().find(|(k, _)| k == key) {
+        return Ok(Rc::clone(f));
+    }
+    let formatter = Rc::new(make()?);
+    let mut cache = cache.borrow_mut();
+    if cache.len() >= MAX_CACHED_FORMATTERS {
+        cache.pop_front();
+    }
+    cache.push_back((key.to_owned(), Rc::clone(&formatter)));
+    Ok(formatter)
 }
 
 impl IntlExtension {
@@ -48,16 +73,27 @@ impl IntlExtension {
         key: &str,
         make: impl FnOnce() -> Result<IntlDateFormatter, E>,
     ) -> Result<Rc<IntlDateFormatter>, E> {
-        if let Some((_, f)) = self.date_formatters.borrow().iter().find(|(k, _)| k == key) {
-            return Ok(Rc::clone(f));
-        }
-        let formatter = Rc::new(make()?);
-        let mut cache = self.date_formatters.borrow_mut();
-        if cache.len() >= MAX_CACHED_FORMATTERS {
-            cache.pop_front();
-        }
-        cache.push_back((key.to_owned(), Rc::clone(&formatter)));
-        Ok(formatter)
+        cached(&self.date_formatters, key, make)
+    }
+
+    /// The cached number formatter for a key, or a new one made by `make`
+    /// and cached, as [`Self::date_formatter`].
+    ///
+    /// # Errors
+    ///
+    /// What `make` returns.
+    pub fn number_formatter<E>(
+        &self,
+        key: &str,
+        make: impl FnOnce() -> Result<NumberFormatter, E>,
+    ) -> Result<Rc<RefCell<NumberFormatter>>, E> {
+        cached(&self.number_formatters, key, || make().map(RefCell::new))
+    }
+
+    /// The number of cached number formatters.
+    #[must_use]
+    pub fn cached_number_formatters(&self) -> usize {
+        self.number_formatters.borrow().len()
     }
 
     /// The number of cached date formatters.
