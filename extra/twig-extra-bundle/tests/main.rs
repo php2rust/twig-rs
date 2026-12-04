@@ -12,4 +12,5 @@
 mod extensions_test;
 mod recorded;
 mod recorded_di;
+mod recorded_passes;
 mod twig_extra_extension_test;

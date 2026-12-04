@@ -1,11 +1,13 @@
 //! The bundle's dependency injection part.
 //!
 //! The `twig_extra` config tree ([`Configuration`]), the extension that
-//! loads the enabled packages' services ([`TwigExtraExtension`]) and the
-//! ports of its `Resources/config` files.
+//! loads the enabled packages' services ([`TwigExtraExtension`]), the
+//! ports of its `Resources/config` files and the compiler passes
+//! ([`compiler`]).
 //!
 //! Upstream: none
 
+pub mod compiler;
 mod configuration;
 mod resources;
 mod twig_extra_extension;
