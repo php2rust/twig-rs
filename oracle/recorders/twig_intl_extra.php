@@ -138,6 +138,19 @@ $templates = array_merge($templates, [
     "{{ [1]|format_number }}",
     "{{ 1|format_number(style='scientific') }}",
     "{{ 12|format_spellout_number }}",
+    // names (symfony/intl's data)
+    "{{ 'DE'|country_name }}|{{ 'DE'|country_name('de') }}|{{ 'ZZ'|country_name }}|{{ null|country_name }}|{{ 'de'|country_name }}|{{ 'NO'|country_name('nb') }}|{{ 'DE'|country_name('xx') }}|{{ 'DE'|country_name('') }}|{{ 12|country_name }}",
+    "{{ 'EUR'|currency_name }}|{{ 'EUR'|currency_name('de') }}|{{ 'XYZ'|currency_name }}|{{ null|currency_name }}|{{ 'EUR'|currency_symbol }}|{{ 'USD'|currency_symbol('fr_CA') }}|{{ 'XYZ'|currency_symbol }}|{{ null|currency_symbol }}",
+    "{{ 'en'|language_name }}|{{ 'en_AU'|language_name }}|{{ 'fr'|language_name('de') }}|{{ 'xx'|language_name }}|{{ null|language_name }}|{{ 'fr_CA'|locale_name }}|{{ 'zh_Hant_TW'|locale_name('de') }}|{{ 'xx_YY'|locale_name }}|{{ null|locale_name }}",
+    "{{ 'Europe/Paris'|timezone_name }}|{{ 'Europe/Paris'|timezone_name('fr') }}|{{ 'Mars/Base'|timezone_name }}|{{ 'US/Pacific'|timezone_name }}|{{ null|timezone_name }}",
+    "{{ country_timezones('FR')|join(',') }}|{{ country_timezones('DE')|join(',') }}|{{ country_timezones('ZZ')|length }}|{{ country_timezones('fr')|length }}",
+    "{{ language_names('de')|length }}|{{ script_names('de')|length }}|{{ country_names('de')|length }}|{{ locale_names('de')|length }}|{{ currency_names('de')|length }}|{{ timezone_names('de')|length }}",
+    "{{ country_names('de')|slice(0, 5)|join(',') }}|{{ country_names('xx')|slice(0, 3)|keys|join(',') }}|{{ script_names()|slice(0, 3)|keys|join(',') }}|{{ currency_names('ja')|slice(0, 3)|keys|join(',') }}",
+    "{{ [1]|country_name }}",
+    "{{ 'DE'|country_name([1]) }}",
+    "{{ country_timezones(null)|length }}",
+    "{{ language_names([1])|length }}",
+    "{{ language_names('en_US_POSIX')|length }}",
     // IntlExtensionTest::testNumberFormatterCacheIsBounded: 250 formatters
     "{% for i in 0..249 %}{{ 1|format_number({multiplier: i + 1}, 'decimal', 'default', 'en_US') }} {% endfor %}",
 ]);
