@@ -45,3 +45,11 @@ symfony/service-contracts	https://github.com/symfony/service-contracts.git	15e6a
 psr/cache	https://github.com/php-fig/cache.git	3.0.0
 psr/log	https://github.com/php-fig/log.git	3.0.2
 symfony/polyfill-deepclone	https://github.com/symfony/polyfill-deepclone.git	82274308b59f6e96f53a3fb37fc40877d843e5a5
+# twig/cssinliner-extra: extra/cssinliner-extra of the twig/twig v3.30.0
+# monorepo, which php2rust-twig-cssinliner-extra ports, and the inliner it
+# calls (the cssinliner-extra recorder loads them; php2rust's
+# tijsverkoyen--CssToInlineStyles-rs ports the inliner):
+# tijsverkoyen/css-to-inline-styles v2.4.0 and symfony/css-selector v8.1.6.
+twig/cssinliner-extra	https://github.com/twigphp/Twig.git	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+tijsverkoyen/css-to-inline-styles	https://github.com/tijsverkoyen/CssToInlineStyles.git	f0292ccf0ec75843d65027214426b6b163b48b41
+symfony/css-selector	https://github.com/symfony/css-selector.git	08e2905152a39cf3fd1745d83f8c483e258887d9
