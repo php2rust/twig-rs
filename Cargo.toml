@@ -40,8 +40,9 @@ serde_json = "1.0.154"
 # because its build script compiles templates that call the core crate.
 # ext/ holds the PHP extensions upstream gets from PHP and only this
 # repository uses: ext/dom, ext-dom's HTML parser and serializer (libxml2
-# 2.9.14, for two extras), and ext/iconv, iconv() (for the core's
-# convert_encoding).
+# 2.9.14, for two extras), ext/iconv, iconv() (for the core's
+# convert_encoding), and ext/intl, IntlDateFormatter on ICU4X (for
+# intl-extra).
 members = [
     ".",
     "tests/integration",
@@ -51,6 +52,7 @@ members = [
     "extra/string-extra",
     "ext/dom",
     "ext/iconv",
+    "ext/intl",
 ]
 # `cargo build`/`cargo test` at the root cover every member, as before.
 default-members = [
@@ -62,6 +64,7 @@ default-members = [
     "extra/string-extra",
     "ext/dom",
     "ext/iconv",
+    "ext/intl",
 ]
 resolver = "3"
 
@@ -73,6 +76,9 @@ resolver = "3"
 php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "27c43aa41360132db7a8d5778a6a184dc23d7226" }
 php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", rev = "27c43aa41360132db7a8d5778a6a184dc23d7226" }
 php-date = { package = "php2rust-date", git = "https://github.com/php2rust/compatibility-tools", rev = "27c43aa41360132db7a8d5778a6a184dc23d7226" }
+# php2rust-intl is newer than the rest: the others stay at the rev
+# psr-container uses, so that both see one php2rust-value.
+php-intl = { package = "php2rust-intl", git = "https://github.com/php2rust/compatibility-tools", rev = "152bb9d1ddbea3cc2223688fbbdd1a752adc9066" }
 # PHP's ext-dom HTML parser and serializer (ext/dom) and iconv() (ext/iconv),
 # in this repository: their only users are the packages here.
 php-dom-html = { package = "php2rust-dom-html", path = "ext/dom" }

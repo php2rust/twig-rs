@@ -187,6 +187,14 @@ serializer, was written here, spent a short time in compatibility-tools
 (#25), and is now `ext/dom` beside the extras, so that markdown-extra's
 `html_to_markdown` (which uses it) and cssinliner-extra share the same
 `DOMDocument::loadHTML()`.
+For intl-extra, `ext/intl` (php2rust-ext-intl) ports PHP's
+`IntlDateFormatter` on ICU4X 2.3 (CLDR 48, the CLDR of ICU 78.3), with
+ICU's style patterns, day periods, quarters and GMT formats recorded per
+locale from PHP on ICU 78.3 (`oracle/icu78.Dockerfile`); every recorded
+case it formats is equal (about 58,000), and what it refuses is listed in
+its README. Next: intl-extra's `format_date`, `format_time` and
+`format_datetime` on it, then `NumberFormatter` on `icu_decimal` and
+`icu_experimental` (spellout, ordinal, duration and scientific refused).
 
 ### Phase 8: close out
 
