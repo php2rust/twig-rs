@@ -1,8 +1,11 @@
 # php2rust-ext-intl
 
-PHP 8.4's `IntlDateFormatter` and `NumberFormatter` as they format on ICU
-78.3, for intl-extra's `format_date`, `format_time`, `format_datetime`,
-`format_number`, `format_*_number` and `format_currency`. Written from answers
+PHP 8.4's `IntlDateFormatter`, `NumberFormatter` and `IntlCalendar` as
+they format on ICU 78.3, for intl-extra's `format_date`, `format_time`,
+`format_datetime`, `format_number`, `format_*_number` and
+`format_currency`, and the prototype formatters intl-extra reads its
+defaults from (`new IntlExtension($dateFormatterPrototype,
+$numberFormatterPrototype)`). Written from answers
 recorded from PHP (`oracle/icu78.Dockerfile`, the compose service
 `php-icu78`); no PHP or ICU source code is used. BSD-3-Clause
 ([LICENSE](LICENSE)).
@@ -27,18 +30,43 @@ How it works:
 
 `scripts/record.sh intl-date` records `tests/data/date.json`;
 `scripts/intl_date_patterns.py` writes the three tables from it.
+`scripts/record.sh intl-getters` records `tests/data/getters.json` (the
+getters and setters, `IntlCalendar`); `scripts/intl_date_actual.py`
+writes `data/date_actual.tsv` from it.
 
 ## IntlDateFormatter
 
 | Contract | Evidence |
 |---|---|
 | `new IntlDateFormatter($locale, $dateType, $timeType, $timezone, $calendar, $pattern)`: the locale ICU picks for a locale string (aliases, likely scripts, truncation, `@numbers=`), `Locale::getDefault()` and `date_default_timezone_get()` for `null`, the style pattern for an empty pattern, `ValueError` for a locale ICU has no data for, `IntlException` with PHP's messages for a bad date or time type, calendar, time zone or locale length | `probes` (28 locale strings), `errors` (10 calls) |
-| `getPattern()`, `getLocale()` (the ICU locale), `getDateType()`, `getTimeType()`, `getCalendar()`, `getTimeZoneId()` | `styles`, `probes` |
+| `getPattern()`, `getLocale()` (the locale ICU found the patterns in, `data/date_actual.tsv`; `root` for `NONE`/`NONE`), `getDateType()`, `getTimeType()`, `getCalendar()` (`false` for a calendar object), `getTimeZoneId()` | `styles`, `probes`; getters.json `calendars` (906 locales and 19 probes) |
+| `@calendar=gregorian` where the locale's calendar is the Gregorian one: the same patterns | getters.json `gregorian_keyword`: 15,600 equal |
+| An `IntlCalendar` as `$calendar` (`new_with_calendar()`) and `setCalendar()` (a type, or an object, whose zone it takes); `getCalendarObject()`; the week fields (`w`, `W`, `Y`, `e`, `c`) with the calendar's first day of the week and minimal days | getters.json `formatters` (61), `weeks`: 49 week settings x 64 days, all 3,136 equal |
 | The 25 style patterns of each of ICU's 906 locales | `styles`: 15,800 equal, the refused locales below aside |
 | `format()` with an int, a float (`NAN` is `""`) or a `DateTimeInterface` (its instant, in the formatter's zone) | `inputs` (6) |
 | Every field ICU knows in every width: eras, years (`y`, `Y`, `u`, `r`), quarters, months, weeks, days, weekdays (`E`, `e`, `c`), AM/PM (`a`), noon (`b`), flexible day periods (`B`), hours (`h`, `H`, `k`, `K`), minutes, seconds, fractions, milliseconds in the day (`A`), Julian days (`g`); `j`, `J`, `C` write nothing; quoting | `corpus`: 110 patterns x 30 locales x 7 instants (1653 to 9999), all 22,680 equal; `periods`: 8 patterns x 10 locales x 11 times around noon and midnight, all equal |
 | Time zones: `z`...`zzzz` (with ICU's fallback to the GMT format where a locale has no name, and before 1970), `Z`...`ZZZZZ`, `O`, `OOOO`, `V`, `VV`, `VVV`, `X`...`XXXXX`, `x`...`xxxxx`; IANA zones, their aliases, `GMT+hh:mm` zones | `zones`: 27 fields x 10 locales x 19 zones, winter and summer: all 9,120 of the supported fields equal |
 | `TRADITIONAL` for a locale whose calendar is the Gregorian one | `traditional`: 624 equal |
+
+## IntlCalendar
+
+| Contract | Evidence |
+|---|---|
+| `IntlCalendar::createInstance($timezone, $locale)`: `getType()` (the `@calendar=` keyword's, else the locale's region's calendar), `getLocale(Locale::VALID_LOCALE)`, `getFirstDayOfWeek()`, `getMinimalDaysInFirstWeek()` (the region's, or the likely region's), `getTimeZone()->getID()`; `setFirstDayOfWeek()`, `setMinimalDaysInFirstWeek()` and their `ValueError`s | getters.json `calendars`: 906 locales and 19 probes, all equal but the refused; `calendar_setters` |
+
+The valid locale is the one ICU's week data is looked up with: the
+locale with its likely region where it names none, found as ICU finds a
+bundle (`date_patterns::locate()`); 12 locales ICU ships have their
+parent's (`VALID_PARENTS` in `src/calendar.rs`, from the recording).
+
+### Differences
+
+- `getLocale(Locale::ACTUAL_LOCALE)` (the locale ICU found the month
+  names in), the calendar fields and arithmetic (`get()`, `add()`,
+  `set()`, ...) and the other methods: not written (`Error::Unsupported`
+  or absent);
+- a locale whose language ICU has no data for (ICU falls back to its
+  default locale), an unknown `@calendar=` value or zone: refused.
 
 ### Differences
 
@@ -55,14 +83,17 @@ These are refused (`Error::Unsupported`), never formatted differently:
 - the `RELATIVE_*` date types (ICU's "today", "yesterday");
 - `TRADITIONAL` where the locale's calendar is not the Gregorian one
   (Buddhist for `th`, Persian for `fa` and `ps`, and others);
-- locale keywords other than `numbers` (`@calendar=`, `@hours=`, ...),
-  the POSIX locales (`C`, `POSIX`), grandfathered tags and `iw` (whose
-  ICU patterns are not `he`'s);
+- locale keywords other than `numbers` and `calendar=gregorian`
+  (`@hours=`, other calendars, ...), `@calendar=gregorian` where the
+  locale's calendar is another one (its Gregorian patterns are not
+  recorded), the POSIX locales (`C`, `POSIX`), grandfathered tags and
+  `iw` (whose ICU patterns are not `he`'s);
 - dates before 1582-10-15 (ICU's calendar is Julian before) and after the
   year 9999;
-- `IntlCalendar` objects as the calendar, `setPattern()`, `setTimeZone()`,
-  `parse()` and the other methods: not written yet (intl-extra does not
-  call them).
+- `IntlCalendar` objects of another calendar than the Gregorian one
+  (Hebrew, Buddhist, Japanese, ...);
+- `setPattern()`, `setTimeZone()`, `parse()` and the other methods: not
+  written yet (intl-extra does not call them).
 
 ## NumberFormatter
 
@@ -94,6 +125,9 @@ How it works:
 | `formatCurrency($amount, $currency)`: each locale's symbols, ICU's currency spacing, the currency's fraction digits and separators, codes taken as ICU takes them (the first three letters, uppercased, `""` is `XXX`; `false` otherwise) | `corpus`: 38 amounts x 9 currencies x 30 locales (with the styles, all 13,680 equal); `locales` (spacing in every locale), `specific`, `codes`: all equal |
 | `format($num, $type)` with `TYPE_DEFAULT`, `TYPE_INT32` (wraps), `TYPE_INT64`, `TYPE_DOUBLE`; `ValueError` for `TYPE_CURRENCY` | `types` |
 | `setAttribute()` with each attribute intl-extra sets: grouping, the integer, fraction and significant digits, the multiplier, the rounding mode and increment, the format width and padding position, the decimal separator always shown; its `true` or `false` | `attributes`: 19 attributes x 3 to 7 values x 3 styles x 5 locales x 8 numbers, all 8,280 equal |
+| `getAttribute()` of every attribute (0 to 20) after `setAttribute()`: the digits ICU formats with, the multiplier, the increment it rounds to (0 when it ignores one), PHP's `false` for ICU's -1 | getters.json `number`: 8 locales x 3 styles x 86 sequences, every getter and 10 formats, all 121,968 equal |
+| `getTextAttribute()` and `setTextAttribute()`: the prefixes and suffixes (as the pattern writes them, or the text set, written as it is), the padding character, the currency code (`XXX` but for the currency style; `""` is `XXX`, three characters uppercased, `false` otherwise); `false` for the rule sets | getters.json `text`: 4 locales x 3 styles x 8 attributes x 14 values and 5 sets of affixes, all 83,016 equal |
+| `getSymbol()` and `setSymbol()` of the 18 `*_SYMBOL`s: what each changes in `format()` and `formatCurrency()` (a zero digit that is a digit brings the nine after it, other text replaces the zero only; the currency symbols only for the formatter's own currency; `formatCurrency()` writes the monetary separators whatever the style) | getters.json `symbols`: 3 locales x 3 styles x 18 symbols x 10 values, all 95,580 equal |
 
 ### Differences
 
@@ -109,10 +143,11 @@ These are refused (`Error::Unsupported`), never formatted differently:
   rounding mode `ROUND_UNNECESSARY` and padding positions ICU does not
   know;
 - floats out of the `int` range as `TYPE_INT32` or `TYPE_INT64`;
-- `getPattern()` after `setAttribute()` (ICU writes a new pattern),
-  `setPattern()`, `setSymbol()`, `setTextAttribute()`, `getAttribute()`,
-  `parse()`, `parseCurrency()`: not written yet (intl-extra calls them
-  only with a prototype formatter, which is not written yet either).
+- `getPattern()` after `setAttribute()` or `setTextAttribute()` (ICU
+  writes a new pattern), `setPattern()`, `parse()`, `parseCurrency()`:
+  not written yet (intl-extra does not call them);
+- `getSymbol()` and `setSymbol()` of ICU's digit symbols (after
+  `MONETARY_GROUPING_SEPARATOR_SYMBOL`).
 
 Dependencies: `icu_calendar`, `icu_datetime`, `icu_decimal`,
 `icu_locale`, `icu_locale_core`, `icu_properties`, `icu_time` (all `~2.3`, kept below 2.4,

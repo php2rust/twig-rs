@@ -4,8 +4,6 @@
 //!
 //! Upstream: none (PHP's ext/intl)
 
-use icu_calendar::types::Weekday;
-
 /// The regions whose first week needs four days (CLDR 48
 /// supplementalData.xml, `<minDays count="4">`); every other region's
 /// needs one.
@@ -63,22 +61,22 @@ const fn year_length(year: i64) -> i64 {
 }
 
 impl WeekRules {
-    pub(crate) fn new(first: Weekday, region: Option<&str>) -> Self {
-        let first = match first {
-            Weekday::Monday => 0,
-            Weekday::Tuesday => 1,
-            Weekday::Wednesday => 2,
-            Weekday::Thursday => 3,
-            Weekday::Friday => 4,
-            Weekday::Saturday => 5,
-            Weekday::Sunday => 6,
-        };
-        let min_days = if region.is_some_and(|r| MIN_DAYS_4.contains(&r)) {
+    /// The days a region's first week needs (CLDR's `minDays`).
+    pub(crate) fn min_days_of(region: Option<&str>) -> i32 {
+        if region.is_some_and(|r| MIN_DAYS_4.contains(&r)) {
             4
         } else {
             1
-        };
-        Self { first, min_days }
+        }
+    }
+
+    /// The rules of a first day as ICU numbers it (1 for Sunday ... 7
+    /// for Saturday) and a minimum of days.
+    pub(crate) fn from_icu(first_day: i32, min_days: i32) -> Self {
+        Self {
+            first: (i64::from(first_day) + 5).rem_euclid(7),
+            min_days: i64::from(min_days),
+        }
     }
 
     /// A day's place in its week, 0 for the first day.

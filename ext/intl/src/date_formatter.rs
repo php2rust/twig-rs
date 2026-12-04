@@ -1,21 +1,17 @@
 //! `IntlDateFormatter`: `new IntlDateFormatter($locale, $dateType,
-//! $timeType, $timezone, $calendar, $pattern)`, `format()` and the getters.
+//! $timeType, $timezone, $calendar, $pattern)`, `format()`, the getters and
+//! `setCalendar()`.
 //!
 //! Upstream: none (PHP's ext/intl)
 
 use icu_calendar::AnyCalendarKind;
 use icu_calendar::preferences::CalendarPreferences;
-use icu_calendar::types::Weekday;
-use icu_calendar::week::WeekInformation;
-use icu_locale::LocaleExpander;
-use icu_locale_core::subtags::Region;
 use icu_time::TimeZone;
 use jiff::tz::{Offset, TimeZone as JiffZone};
 
-use crate::Error;
 use crate::date_pattern::{Compiled, Instant};
 use crate::date_patterns::{self, STYLES};
-use crate::week::{self, WeekRules};
+use crate::{Error, IntlCalendar, week};
 
 /// The formatter's time zone.
 #[derive(Debug, Clone)]
@@ -28,13 +24,27 @@ struct Zone {
     icu: TimeZone,
 }
 
+/// The `$calendar` of `new IntlDateFormatter()` and `setCalendar()`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Calendar {
+    /// `IntlDateFormatter::GREGORIAN` or `TRADITIONAL`.
+    Type(i32),
+    /// An `IntlCalendar` (cloned, as ICU clones it).
+    Object(IntlCalendar),
+}
+
 /// `IntlDateFormatter`.
 #[derive(Debug)]
 pub struct IntlDateFormatter {
     locale: &'static str,
+    /// The locale string it was made with (its calendar's locale).
+    requested: String,
     date_type: i32,
     time_type: i32,
-    calendar: i32,
+    /// `getCalendar()`: `None` (PHP's `false`) for a calendar object.
+    calendar: Option<i32>,
+    /// `getCalendarObject()`, its zone aside (the formatter's).
+    calendar_object: IntlCalendar,
     zone: Zone,
     pattern: String,
     compiled: Compiled,
@@ -76,6 +86,14 @@ fn custom_offset(id: &str) -> Option<i32> {
     }
     let (h, m): (i32, i32) = (h.parse().ok()?, m.parse().ok()?);
     (h <= 23 && m <= 59).then_some(sign * (h * 3600 + m * 60))
+}
+
+/// Whether ICU knows a zone (an `IntlCalendar`'s); `Error::Unsupported`
+/// for one it does not.
+pub fn check_zone(id: &str) -> Result<(), Error> {
+    zone(id)
+        .map(drop)
+        .map_err(|_| Error::Unsupported(format!("the time zone \"{id}\" of an IntlCalendar")))
 }
 
 fn zone(id: &str) -> Result<Zone, Error> {
@@ -124,12 +142,61 @@ impl IntlDateFormatter {
     /// `date_default_timezone_get()`; `None` for the calendar is
     /// `GREGORIAN`; `None` or `""` for the pattern is the locale's pattern
     /// for the date and time types.
+    ///
+    /// # Errors
+    ///
+    /// PHP's `IntlException` and `ValueError`; `Error::Unsupported` for
+    /// what this port does not format (README.md, Differences).
     pub fn new(
         locale: Option<&str>,
         date_type: i32,
         time_type: i32,
         timezone: Option<&str>,
         calendar: Option<i32>,
+        pattern: Option<&str>,
+    ) -> Result<Self, Error> {
+        Self::create(
+            locale,
+            date_type,
+            time_type,
+            timezone,
+            Calendar::Type(calendar.unwrap_or(Self::GREGORIAN)),
+            pattern,
+        )
+    }
+
+    /// `new IntlDateFormatter($locale, $dateType, $timeType, $timezone,
+    /// $calendar, $pattern)` with an `IntlCalendar`: the formatter's zone
+    /// is `$timezone`, or the calendar's for `None`.
+    ///
+    /// # Errors
+    ///
+    /// As [`Self::new`]; `Error::Unsupported` for a calendar other than
+    /// the Gregorian one.
+    pub fn new_with_calendar(
+        locale: Option<&str>,
+        date_type: i32,
+        time_type: i32,
+        timezone: Option<&str>,
+        calendar: IntlCalendar,
+        pattern: Option<&str>,
+    ) -> Result<Self, Error> {
+        Self::create(
+            locale,
+            date_type,
+            time_type,
+            timezone,
+            Calendar::Object(calendar),
+            pattern,
+        )
+    }
+
+    fn create(
+        locale: Option<&str>,
+        date_type: i32,
+        time_type: i32,
+        timezone: Option<&str>,
+        calendar: Calendar,
         pattern: Option<&str>,
     ) -> Result<Self, Error> {
         let locale = match locale {
@@ -155,13 +222,16 @@ impl IntlDateFormatter {
                 )));
             }
         }
-        let zone_id = match timezone {
-            Some(z) => z.to_owned(),
-            None => php_date::date_default_timezone_get().get_name(),
+        let zone_id = match (timezone, &calendar) {
+            (Some(z), _) => z.to_owned(),
+            (None, Calendar::Object(c)) => c.get_time_zone_id().to_owned(),
+            (None, Calendar::Type(_)) => php_date::date_default_timezone_get().get_name(),
         };
         let zone = zone(&zone_id)?;
-        let calendar = calendar.unwrap_or(Self::GREGORIAN);
-        if calendar != Self::GREGORIAN && calendar != Self::TRADITIONAL {
+        if let Calendar::Type(c) = calendar
+            && c != Self::GREGORIAN
+            && c != Self::TRADITIONAL
+        {
             return Err(Error::IntlException("datefmt_create: Invalid value for calendar type; it must be one of IntlDateFormatter::TRADITIONAL (locale's default calendar) or IntlDateFormatter::GREGORIAN. Alternatively, it can be an IntlCalendar object: U_ILLEGAL_ARGUMENT_ERROR".to_owned()));
         }
         let invalid = || {
@@ -177,12 +247,15 @@ impl IntlDateFormatter {
         }
         let icu_locale = icu_locale_core::Locale::try_from_str(&bcp47)
             .map_err(|_| Error::Unsupported(format!("the locale \"{locale}\" in ICU4X")))?;
-        if calendar == Self::TRADITIONAL {
+        // The recorded patterns are those of the locale's calendar; with
+        // `@calendar=gregorian` they are the Gregorian calendar's, the
+        // same where that is the locale's.
+        if resolved.gregorian_keyword {
             let kind = AnyCalendarKind::try_new(CalendarPreferences::from(&icu_locale))
                 .unwrap_or(AnyCalendarKind::Gregorian);
             if kind != AnyCalendarKind::Gregorian {
                 return Err(Error::Unsupported(format!(
-                    "the {kind:?} calendar (TRADITIONAL for \"{locale}\")"
+                    "@calendar=gregorian for \"{locale}\", whose calendar is the {kind:?} one"
                 )));
             }
         }
@@ -199,55 +272,131 @@ impl IntlDateFormatter {
             },
         };
         debug_assert_eq!(resolved.patterns.len(), STYLES);
-        let region = if let Some(r) = icu_locale.id.region {
-            Some(r)
-        } else {
-            let mut id = icu_locale.id.clone();
-            LocaleExpander::new_extended().maximize(&mut id);
-            id.region
-        };
-        let first = WeekInformation::try_new((&icu_locale).into())
-            .map_or(Weekday::Monday, |w| w.first_weekday);
-        let week = WeekRules::new(first, region.as_ref().map(Region::as_str));
+        let (calendar, calendar_object) = Self::calendar_of(&locale, &icu_locale, calendar)?;
         let gmt = [0, 1, 2].map(|i| resolved.gmt.get(i).copied().unwrap_or_default().to_owned());
-        let compiled = Compiled::new(&pattern, &icu_locale, week, gmt, resolved.names)?;
+        let compiled = Compiled::new(
+            &pattern,
+            &icu_locale,
+            calendar_object.week(),
+            gmt,
+            resolved.names,
+        )?;
         Ok(Self {
-            locale: resolved.id,
+            locale: date_patterns::actual(resolved.id),
+            requested: locale,
             date_type,
             time_type,
             calendar,
+            calendar_object,
             zone,
             pattern,
             compiled,
         })
     }
 
+    /// The calendar a formatter of a locale formats with: `getCalendar()`
+    /// and its calendar object. Only the Gregorian calendar is written.
+    fn calendar_of(
+        locale: &str,
+        icu_locale: &icu_locale_core::Locale,
+        calendar: Calendar,
+    ) -> Result<(Option<i32>, IntlCalendar), Error> {
+        match calendar {
+            Calendar::Type(c) => {
+                if c == Self::TRADITIONAL {
+                    let kind = AnyCalendarKind::try_new(CalendarPreferences::from(icu_locale))
+                        .unwrap_or(AnyCalendarKind::Gregorian);
+                    if kind != AnyCalendarKind::Gregorian {
+                        return Err(Error::Unsupported(format!(
+                            "the {kind:?} calendar (TRADITIONAL for \"{locale}\")"
+                        )));
+                    }
+                }
+                let object = IntlCalendar::of(locale, Some("gregorian"), String::new())?;
+                Ok((Some(c), object))
+            }
+            Calendar::Object(object) => {
+                if object.get_type() != "gregorian" {
+                    return Err(Error::Unsupported(format!(
+                        "the {} calendar (an IntlCalendar)",
+                        object.get_type()
+                    )));
+                }
+                Ok((None, object))
+            }
+        }
+    }
+
+    /// `setCalendar($calendar)`: `false` for a type other than
+    /// `GREGORIAN` and `TRADITIONAL`. A calendar object brings its zone.
+    ///
+    /// # Errors
+    ///
+    /// `Error::Unsupported` for a calendar other than the Gregorian one.
+    pub fn set_calendar(&mut self, calendar: Calendar) -> Result<bool, Error> {
+        if let Calendar::Type(c) = calendar
+            && c != Self::GREGORIAN
+            && c != Self::TRADITIONAL
+        {
+            return Ok(false);
+        }
+        if let Calendar::Object(object) = &calendar {
+            self.zone = zone(object.get_time_zone_id())?;
+        }
+        let icu_locale = self.compiled.locale().clone();
+        let (calendar, object) = Self::calendar_of(&self.requested, &icu_locale, calendar)?;
+        self.compiled.set_week(object.week());
+        self.calendar = calendar;
+        self.calendar_object = object;
+        Ok(true)
+    }
+
     /// `getPattern()`.
+    #[must_use]
     pub fn get_pattern(&self) -> &str {
         &self.pattern
     }
 
-    /// `getLocale(Locale::ACTUAL_LOCALE)`: the ICU locale formatting.
+    /// `getLocale(Locale::ACTUAL_LOCALE)`: the locale ICU found the
+    /// patterns in (`fr` for `fr_FR`); `root` for the date and time types
+    /// `NONE`, as ICU reports it.
+    #[must_use]
     pub const fn get_locale(&self) -> &str {
-        self.locale
+        if self.date_type == Self::NONE && self.time_type == Self::NONE {
+            "root"
+        } else {
+            self.locale
+        }
     }
 
     /// `getDateType()`.
+    #[must_use]
     pub const fn get_date_type(&self) -> i32 {
         self.date_type
     }
 
     /// `getTimeType()`.
+    #[must_use]
     pub const fn get_time_type(&self) -> i32 {
         self.time_type
     }
 
-    /// `getCalendar()`.
-    pub const fn get_calendar(&self) -> i32 {
+    /// `getCalendar()`: `None` (PHP's `false`) for a calendar object.
+    #[must_use]
+    pub const fn get_calendar(&self) -> Option<i32> {
         self.calendar
     }
 
+    /// `getCalendarObject()`: a copy, in the formatter's zone.
+    #[must_use]
+    pub fn get_calendar_object(&self) -> IntlCalendar {
+        let mut object = self.calendar_object.clone();
+        object.set_time_zone_id(&self.zone.id);
+        object
+    }
+
     /// `getTimeZoneId()`.
+    #[must_use]
     pub fn get_time_zone_id(&self) -> &str {
         &self.zone.id
     }

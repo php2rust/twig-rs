@@ -17,6 +17,7 @@
 #   scripts/record.sh twig-cssinliner-extra    extra/cssinliner-extra/tests/data/cssinliner_extra.json (edge-case templates of the inline_css filter and the cssinliner-extra fixtures)
 #   scripts/record.sh iconv                    ext/iconv/tests/data/iconv.json (iconv() between UTF-8 and the charsets of ext/iconv, glibc's iconv in the oracle)
 #   scripts/record.sh intl-number              ext/intl/tests/data/number.json (NumberFormatter on ICU 78.3: every locale's patterns, symbols and currency symbols, a corpus, attributes, types, errors)
+#   scripts/record.sh intl-getters             ext/intl/tests/data/getters.json (NumberFormatter's and IntlDateFormatter's getters and setters, IntlCalendar, on ICU 78.3: what intl-extra reads from its prototypes)
 #   scripts/record.sh intl-date                ext/intl/tests/data/date.json (IntlDateFormatter on ICU 78.3: every locale's style patterns, a pattern corpus, time zones, inputs, errors)
 #   scripts/record.sh all
 #
@@ -77,6 +78,11 @@ intl_number() {
     service=php-icu78 record ext/intl/tests/data/number.json intl_number.php
 }
 
+intl_getters() {
+    docker compose -f oracle/compose.yaml build php-icu78 >&2
+    service=php-icu78 record ext/intl/tests/data/getters.json intl_getters.php
+}
+
 intl_date() {
     docker compose -f oracle/compose.yaml build php-icu78 >&2
     service=php-icu78 record ext/intl/tests/data/date.json intl_date.php
@@ -99,6 +105,7 @@ case "${1:-}" in
     iconv) php_iconv ;;
     intl-date) intl_date ;;
     intl-number) intl_number ;;
-    all) twig_lexer; twig_parser; twig_integration; twig_callable_parameters; twig_findings; twig_markdown_extra; twig_html_extra; twig_string_extra; twig_extra_bundle; twig_intl_extra; twig_inky_extra; twig_cache_extra; twig_cssinliner_extra; php_iconv; intl_date; intl_number ;;
-    *) echo "usage: scripts/record.sh twig-lexer|twig-parser|twig-integration|twig-callable-parameters|twig-findings|twig-markdown-extra|twig-html-extra|twig-string-extra|twig-extra-bundle|twig-intl-extra|twig-inky-extra|twig-cache-extra|twig-cssinliner-extra|iconv|intl-date|intl-number|all" >&2; exit 2 ;;
+    intl-getters) intl_getters ;;
+    all) twig_lexer; twig_parser; twig_integration; twig_callable_parameters; twig_findings; twig_markdown_extra; twig_html_extra; twig_string_extra; twig_extra_bundle; twig_intl_extra; twig_inky_extra; twig_cache_extra; twig_cssinliner_extra; php_iconv; intl_date; intl_number; intl_getters ;;
+    *) echo "usage: scripts/record.sh twig-lexer|twig-parser|twig-integration|twig-callable-parameters|twig-findings|twig-markdown-extra|twig-html-extra|twig-string-extra|twig-extra-bundle|twig-intl-extra|twig-inky-extra|twig-cache-extra|twig-cssinliner-extra|iconv|intl-date|intl-number|intl-getters|all" >&2; exit 2 ;;
 esac

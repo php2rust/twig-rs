@@ -1,5 +1,6 @@
 //! `NumberFormatter`: `new NumberFormatter($locale, $style)`, `format()`,
-//! `formatCurrency()`, `setAttribute()` and the getters.
+//! `formatCurrency()`, the getters and the setters of the attributes, the
+//! text attributes and the symbols.
 //!
 //! The numbers are exact decimals (`fixed_decimal`): a float is its
 //! shortest round-trip decimal, as ICU takes it, and rounds as ICU rounds
@@ -13,7 +14,7 @@ use fixed_decimal::{RoundingIncrement, UnsignedDecimal, UnsignedRoundingMode};
 use icu_properties::CodePointMapData;
 use icu_properties::props::GeneralCategory;
 
-use crate::number_data::{self, Locale};
+use crate::number_data::{self, Locale, SYMBOLS};
 use crate::number_pattern::{self, Pattern, Properties, Token};
 use crate::{Error, date_patterns};
 
@@ -26,6 +27,7 @@ pub enum Number {
 
 /// `NumberFormatter`.
 #[derive(Debug, Clone)]
+#[expect(clippy::struct_excessive_bools, reason = "ICU's parse flags")]
 pub struct NumberFormatter {
     locale: &'static str,
     style: i32,
@@ -33,11 +35,23 @@ pub struct NumberFormatter {
     pattern: Pattern,
     /// The style's pattern, while no attribute changed it.
     pattern_text: Option<&'static str>,
+    /// The positive prefix and suffix, the negative prefix and suffix
+    /// `setTextAttribute()` set: written as they are.
+    affixes: [Option<String>; 4],
+    /// The currency `setTextAttribute(CURRENCY_CODE)` set.
+    currency: Option<String>,
+    /// The symbols `setSymbol()` set.
+    symbols: [Option<String>; SYMBOLS],
+    /// `PARSE_INT_ONLY` and `LENIENT_PARSE` (parsing is not written).
+    parse_int_only: bool,
+    lenient_parse: bool,
 }
 
 /// The symbols' indexes (`NumberFormatter::*_SYMBOL`).
 mod symbol {
     pub const DECIMAL_SEPARATOR: usize = 0;
+    pub const CURRENCY: usize = 8;
+    pub const INTL_CURRENCY: usize = 9;
     pub const GROUPING_SEPARATOR: usize = 1;
     pub const PERCENT: usize = 3;
     pub const ZERO_DIGIT: usize = 4;
@@ -52,6 +66,18 @@ mod symbol {
 
 /// ICU's largest number of digits (`kMaxIntFracSig`).
 const MAX_DIGITS: i32 = 999;
+
+/// The largest number of integer digits `getAttribute()` reports
+/// (`NumberFormat`'s default maximum).
+const DEFAULT_MAX_INTEGER_DIGITS: i64 = 2_000_000_000;
+
+/// A prefix or suffix: from the pattern, or as `setTextAttribute()` set
+/// it.
+#[derive(Clone, Copy)]
+enum Affix<'a> {
+    Pattern(&'a [Token]),
+    Literal(&'a str),
+}
 
 /// The currency a number is formatted in.
 struct Currency<'a> {
@@ -124,6 +150,34 @@ impl NumberFormatter {
     pub const PAD_BEFORE_SUFFIX: i32 = 2;
     pub const PAD_AFTER_SUFFIX: i32 = 3;
 
+    pub const POSITIVE_PREFIX: i32 = 0;
+    pub const POSITIVE_SUFFIX: i32 = 1;
+    pub const NEGATIVE_PREFIX: i32 = 2;
+    pub const NEGATIVE_SUFFIX: i32 = 3;
+    pub const PADDING_CHARACTER: i32 = 4;
+    pub const CURRENCY_CODE: i32 = 5;
+    pub const DEFAULT_RULESET: i32 = 6;
+    pub const PUBLIC_RULESETS: i32 = 7;
+
+    pub const DECIMAL_SEPARATOR_SYMBOL: i32 = 0;
+    pub const GROUPING_SEPARATOR_SYMBOL: i32 = 1;
+    pub const PATTERN_SEPARATOR_SYMBOL: i32 = 2;
+    pub const PERCENT_SYMBOL: i32 = 3;
+    pub const ZERO_DIGIT_SYMBOL: i32 = 4;
+    pub const DIGIT_SYMBOL: i32 = 5;
+    pub const MINUS_SIGN_SYMBOL: i32 = 6;
+    pub const PLUS_SIGN_SYMBOL: i32 = 7;
+    pub const CURRENCY_SYMBOL: i32 = 8;
+    pub const INTL_CURRENCY_SYMBOL: i32 = 9;
+    pub const MONETARY_SEPARATOR_SYMBOL: i32 = 10;
+    pub const EXPONENTIAL_SYMBOL: i32 = 11;
+    pub const PERMILL_SYMBOL: i32 = 12;
+    pub const PAD_ESCAPE_SYMBOL: i32 = 13;
+    pub const INFINITY_SYMBOL: i32 = 14;
+    pub const NAN_SYMBOL: i32 = 15;
+    pub const SIGNIFICANT_DIGIT_SYMBOL: i32 = 16;
+    pub const MONETARY_GROUPING_SEPARATOR_SYMBOL: i32 = 17;
+
     /// `new NumberFormatter($locale, $style)`: `None` or `""` is
     /// `Locale::getDefault()`. The `DECIMAL`, `PERCENT` and `CURRENCY`
     /// styles are written; the others ICU knows are refused.
@@ -173,6 +227,11 @@ impl NumberFormatter {
             data,
             pattern,
             pattern_text: Some(pattern_text),
+            affixes: Default::default(),
+            currency: None,
+            symbols: Default::default(),
+            parse_int_only: false,
+            lenient_parse: false,
         })
     }
 
@@ -205,7 +264,14 @@ impl NumberFormatter {
         let int = int32(value)?;
         let p = &mut self.pattern.properties;
         match attribute {
-            Self::PARSE_INT_ONLY | Self::LENIENT_PARSE => {}
+            Self::PARSE_INT_ONLY => {
+                self.parse_int_only = int != 0;
+                return Ok(true);
+            }
+            Self::LENIENT_PARSE => {
+                self.lenient_parse = int != 0;
+                return Ok(true);
+            }
             Self::GROUPING_USED => p.grouping_used = int != 0,
             Self::DECIMAL_ALWAYS_SHOWN => p.decimal_always_shown = int != 0,
             Self::MAX_INTEGER_DIGITS => set_max(&mut p.min_int, &mut p.max_int, int),
@@ -275,14 +341,8 @@ impl NumberFormatter {
                 ));
             }
         };
-        let code = self.data.currency;
-        let currency = Currency {
-            code,
-            symbol: self.data.currency_symbol(code),
-            digits: i32::from(number_data::currency_digits(code)),
-            separators: self.data.currency_separators(code),
-        };
-        self.write(number, &currency).map(Some)
+        let currency = self.currency_of(self.currency_code());
+        self.write(number, &currency, false).map(Some)
     }
 
     /// `formatCurrency($amount, $currency)`: `None` (PHP's `false`) for a
@@ -298,24 +358,230 @@ impl NumberFormatter {
             }
             code.to_ascii_uppercase()
         };
-        let currency = Currency {
-            code: &code,
-            symbol: self.data.currency_symbol(&code),
-            digits: i32::from(number_data::currency_digits(&code)),
-            separators: self.data.currency_separators(&code),
-        };
-        self.write(Number::Float(amount), &currency).map(Some)
+        let currency = self.currency_of(&code);
+        self.write(Number::Float(amount), &currency, true).map(Some)
     }
 
-    const fn symbol(&self, index: usize) -> &'static str {
-        self.data.symbols[index]
+    /// The formatter's currency: the one `setTextAttribute(CURRENCY_CODE)`
+    /// set, else the locale's region's.
+    fn currency_code(&self) -> &str {
+        match &self.currency {
+            Some(code) => code,
+            None if self.style == Self::CURRENCY => self.data.currency,
+            None => "XXX",
+        }
+    }
+
+    /// A currency's symbol, code and digits, as the formatter writes it:
+    /// the symbols `setSymbol()` set win for the formatter's own currency.
+    fn currency_of<'a>(&'a self, code: &'a str) -> Currency<'a> {
+        let own = code == self.currency_code();
+        let custom = |index: usize| {
+            if own {
+                self.symbols[index].as_deref()
+            } else {
+                None
+            }
+        };
+        Currency {
+            code: custom(symbol::INTL_CURRENCY).unwrap_or(code),
+            symbol: custom(symbol::CURRENCY).unwrap_or_else(|| self.data.currency_symbol(code)),
+            digits: i32::from(number_data::currency_digits(code)),
+            separators: self.data.currency_separators(code),
+        }
+    }
+
+    fn symbol(&self, index: usize) -> &str {
+        self.symbols[index]
+            .as_deref()
+            .unwrap_or(self.data.symbols[index])
+    }
+
+    /// `getAttribute($attribute)`: `None` (PHP's `false`) for an attribute
+    /// ICU does not know or does not have a value for (`-1`). The digit
+    /// counts are the ones ICU formats with.
+    #[must_use]
+    pub fn get_attribute(&self, attribute: i32) -> Option<Number> {
+        let p = &self.pattern.properties;
+        let int = |v: i32| Some(Number::Int(i64::from(v)));
+        let flag = |b: bool| Some(Number::Int(i64::from(b)));
+        let currency = self.currency_of(self.currency_code());
+        let (precision, min_int, max_int, min_frac, max_frac) = self.precision(&currency);
+        // An increment ICU rounds to shows no more fraction digits than
+        // its minimum; one it ignores is reported as 0.
+        let (min_frac, max_frac, increment) = match precision {
+            Precision::Increment {
+                increment,
+                min_frac,
+            } => (min_frac, min_frac, increment),
+            _ => (min_frac, max_frac, 0.0),
+        };
+        let significant = (p.min_sig != -1 || p.max_sig != -1).then(|| {
+            let min = p.min_sig.clamp(1, MAX_DIGITS);
+            let max = if p.max_sig < 0 {
+                MAX_DIGITS
+            } else {
+                p.max_sig.clamp(min, MAX_DIGITS)
+            };
+            (min, max)
+        });
+        let value = match attribute {
+            Self::PARSE_INT_ONLY => flag(self.parse_int_only),
+            Self::GROUPING_USED => flag(p.grouping_used),
+            Self::DECIMAL_ALWAYS_SHOWN => flag(p.decimal_always_shown),
+            Self::MAX_INTEGER_DIGITS => Some(Number::Int(if max_int < 0 {
+                DEFAULT_MAX_INTEGER_DIGITS
+            } else {
+                i64::from(max_int)
+            })),
+            Self::MIN_INTEGER_DIGITS | Self::INTEGER_DIGITS => int(min_int),
+            Self::MAX_FRACTION_DIGITS => int(max_frac),
+            Self::MIN_FRACTION_DIGITS | Self::FRACTION_DIGITS => int(min_frac),
+            Self::MULTIPLIER => {
+                let mut m = i64::from(p.multiplier);
+                for _ in 0..p.magnitude_multiplier {
+                    m *= 10;
+                }
+                Some(Number::Int(m))
+            }
+            Self::GROUPING_SIZE => int(p.grouping_size.max(0)),
+            Self::SECONDARY_GROUPING_SIZE => int(p.secondary_grouping_size.max(0)),
+            Self::ROUNDING_MODE => int(p.rounding_mode),
+            Self::ROUNDING_INCREMENT => Some(Number::Float(increment)),
+            Self::FORMAT_WIDTH => int(p.format_width),
+            Self::PADDING_POSITION => int(p.pad_position.unwrap_or(Self::PAD_BEFORE_PREFIX)),
+            Self::SIGNIFICANT_DIGITS_USED => flag(p.min_sig != -1 || p.max_sig != -1),
+            Self::MIN_SIGNIFICANT_DIGITS => significant.and_then(|(min, _)| int(min)),
+            Self::MAX_SIGNIFICANT_DIGITS => significant.and_then(|(_, max)| int(max)),
+            Self::LENIENT_PARSE => flag(self.lenient_parse),
+            _ => None,
+        };
+        // PHP reports ICU's -1 as false.
+        value.filter(|v| *v != Number::Int(-1))
+    }
+
+    /// `getTextAttribute($attribute)`: the prefixes and suffixes (with the
+    /// symbols and the formatter's currency), the padding character, the
+    /// currency code; `None` (PHP's `false`) for the rule sets and an
+    /// attribute ICU does not know.
+    ///
+    /// # Errors
+    ///
+    /// `Error::Unsupported` for a pattern with plural currency names.
+    pub fn get_text_attribute(&self, attribute: i32) -> Result<Option<String>, Error> {
+        let index = match attribute {
+            Self::POSITIVE_PREFIX..=Self::NEGATIVE_SUFFIX => {
+                usize::try_from(attribute).unwrap_or(0)
+            }
+            Self::PADDING_CHARACTER => {
+                return Ok(Some(self.pattern.properties.pad.to_string()));
+            }
+            Self::CURRENCY_CODE => return Ok(Some(self.currency_code().to_owned())),
+            _ => return Ok(None),
+        };
+        let currency = self.currency_of(self.currency_code());
+        let mut out = String::new();
+        let (affix, sign) = self.affix_of(index);
+        if sign {
+            out.push_str(self.symbol(symbol::MINUS_SIGN));
+        }
+        self.affix_text(affix, &currency, &mut out)?;
+        Ok(Some(out))
+    }
+
+    /// `setTextAttribute($attribute, $value)`: `false` for the rule sets
+    /// and an attribute ICU does not know.
+    pub fn set_text_attribute(&mut self, attribute: i32, value: &str) -> bool {
+        match attribute {
+            Self::POSITIVE_PREFIX..=Self::NEGATIVE_SUFFIX => {
+                let index = usize::try_from(attribute).unwrap_or(0);
+                self.affixes[index] = Some(value.to_owned());
+            }
+            Self::PADDING_CHARACTER => {
+                if let Some(c) = value.chars().next() {
+                    self.pattern.properties.pad = c;
+                }
+            }
+            Self::CURRENCY_CODE => {
+                // ICU takes three characters, uppercased; "" is no
+                // currency (XXX).
+                let code = match value.chars().count() {
+                    0 => "XXX".to_owned(),
+                    3 => value.to_ascii_uppercase(),
+                    _ => return false,
+                };
+                self.currency = Some(code);
+            }
+            _ => return false,
+        }
+        self.pattern_text = None;
+        true
+    }
+
+    /// `getSymbol($symbol)`.
+    ///
+    /// # Errors
+    ///
+    /// `Error::Unsupported` for a symbol after
+    /// `MONETARY_GROUPING_SEPARATOR_SYMBOL` (ICU's digit symbols).
+    pub fn get_symbol(&self, symbol: i32) -> Result<Option<String>, Error> {
+        let index = symbol_index(symbol)?;
+        let text = match (index, &self.currency) {
+            (symbol::CURRENCY, Some(code)) if self.symbols[index].is_none() => {
+                self.data.currency_symbol(code).to_owned()
+            }
+            (symbol::INTL_CURRENCY, Some(code)) if self.symbols[index].is_none() => code.clone(),
+            _ => self.symbol(index).to_owned(),
+        };
+        Ok(Some(text))
+    }
+
+    /// `setSymbol($symbol, $value)`.
+    ///
+    /// # Errors
+    ///
+    /// As [`Self::get_symbol`].
+    pub fn set_symbol(&mut self, symbol: i32, value: &str) -> Result<bool, Error> {
+        let index = symbol_index(symbol)?;
+        self.symbols[index] = Some(value.to_owned());
+        Ok(true)
+    }
+
+    /// A prefix or suffix (0 to 3: positive prefix, positive suffix,
+    /// negative prefix, negative suffix) and whether the minus sign goes
+    /// before it (a negative prefix the pattern does not have).
+    fn affix_of(&self, index: usize) -> (Affix<'_>, bool) {
+        if let Some(text) = &self.affixes[index] {
+            return (Affix::Literal(text), false);
+        }
+        let pattern = &self.pattern;
+        match (index, &pattern.negative) {
+            (0, _) | (2, None) => (Affix::Pattern(&pattern.positive_prefix), index == 2),
+            (_, None) | (1, Some(_)) => (Affix::Pattern(&pattern.positive_suffix), false),
+            (2, Some((prefix, _))) => (Affix::Pattern(prefix), false),
+            (_, Some((_, suffix))) => (Affix::Pattern(suffix), false),
+        }
+    }
+
+    /// Whether the number is an amount of money: the pattern has a
+    /// currency sign (prefixes and suffixes set as text do not change it).
+    fn has_currency(&self) -> bool {
+        let pattern = &self.pattern;
+        let currency = |tokens: &[Token]| tokens.iter().any(|t| matches!(t, Token::Currency(_)));
+        currency(&pattern.positive_prefix)
+            || currency(&pattern.positive_suffix)
+            || pattern
+                .negative
+                .as_ref()
+                .is_some_and(|(p, s)| currency(p) || currency(s))
     }
 
     /// The precision and integer width ICU formats with
-    /// (`NumberPropertyMapper::oldToNew`).
-    fn precision(&self, currency: &Currency<'_>) -> (Precision, i32, i32) {
+    /// (`NumberPropertyMapper::oldToNew`), and the fraction digits it
+    /// reports.
+    fn precision(&self, currency: &Currency<'_>) -> (Precision, i32, i32, i32, i32) {
         let p = &self.pattern.properties;
-        let use_currency = self.pattern.has_currency();
+        let use_currency = self.has_currency();
         let (mut min_frac, mut max_frac) = (p.min_frac, p.max_frac);
         let explicit_frac = min_frac != -1 || max_frac != -1;
         let explicit_sig = p.min_sig != -1 || p.max_sig != -1;
@@ -396,20 +662,27 @@ impl NumberFormatter {
                 max: currency.digits,
             }
         };
-        (precision, min_int, max_int)
+        (precision, min_int, max_int, min_frac, max_frac)
     }
 
-    /// Formats a number: scale, round, digits, affixes, padding.
-    fn write(&self, number: Number, currency: &Currency<'_>) -> Result<String, Error> {
+    /// Formats a number: scale, round, digits, affixes, padding. An amount
+    /// (`formatCurrency()`) has the monetary separators whatever the
+    /// pattern.
+    fn write(
+        &self,
+        number: Number,
+        currency: &Currency<'_>,
+        amount: bool,
+    ) -> Result<String, Error> {
         let p = &self.pattern.properties;
-        let use_currency = self.pattern.has_currency();
+        let use_currency = self.has_currency();
         let (negative, digits) = match number {
             Number::Float(f) if f.is_nan() => {
                 return self.decorate(false, self.symbol(symbol::NAN).to_owned(), currency);
             }
             Number::Float(f) if f.is_infinite() => {
-                let negative =
-                    f < 0.0 && multiplier_sign(p) > 0 || f > 0.0 && multiplier_sign(p) < 0;
+                // ICU's multiplier leaves an infinity's sign.
+                let negative = f < 0.0;
                 return self.decorate(negative, self.symbol(symbol::INFINITY).to_owned(), currency);
             }
             Number::Float(f) => {
@@ -422,7 +695,7 @@ impl NumberFormatter {
             Number::Int(i) => (i < 0, UnsignedDecimal::from(i.unsigned_abs())),
         };
         let (negative, mut value) = scale(negative, digits, p)?;
-        let (precision, min_int, max_int) = self.precision(currency);
+        let (precision, min_int, max_int, _, _) = self.precision(currency);
         let mode = |negative: bool| rounding_mode(p.rounding_mode, negative);
         let min_frac_shown;
         let mut min_int_shown = min_int;
@@ -465,7 +738,7 @@ impl NumberFormatter {
                 min_frac_shown = min_frac;
             }
         }
-        let separators = use_currency.then(|| {
+        let separators = (use_currency || amount).then(|| {
             currency.separators.unwrap_or_else(|| {
                 (
                     self.symbol(symbol::MONETARY_SEPARATOR),
@@ -506,13 +779,16 @@ impl NumberFormatter {
         }
         let high = high.max(min_int - 1);
         let low = low.min(0).min(-min_frac);
-        let zero = self
-            .symbol(symbol::ZERO_DIGIT)
-            .chars()
-            .next()
+        // A zero digit set to a digit zero brings the nine digits after
+        // it; any other text replaces the zero only.
+        let zero_text = self.symbol(symbol::ZERO_DIGIT);
+        let zero = digit_zero(zero_text)
+            .or_else(|| self.data.symbols[symbol::ZERO_DIGIT].chars().next())
             .map_or_else(|| u32::from('0'), u32::from);
-        let digit = |magnitude: i32| {
-            char::from_u32(zero + u32::from(value.digit_at(position(magnitude)))).unwrap_or('0')
+        let mut out = String::new();
+        let digit = |out: &mut String, magnitude: i32| match value.digit_at(position(magnitude)) {
+            0 => out.push_str(zero_text),
+            d => out.push(char::from_u32(zero + u32::from(d)).unwrap_or('0')),
         };
         let (decimal, grouping) = separators.unwrap_or_else(|| {
             (
@@ -531,9 +807,8 @@ impl NumberFormatter {
             };
             (g1, if g2 > 0 { g2 } else { g1 })
         };
-        let mut out = String::new();
         for magnitude in (0..=high).rev() {
-            out.push(digit(magnitude));
+            digit(&mut out, magnitude);
             // ICU's Grouper::groupAtPosition: a separator before the
             // digit at this position, written from the right.
             if p.grouping_used && grouping1 > 0 && magnitude > 0 {
@@ -547,10 +822,10 @@ impl NumberFormatter {
             out.push_str(decimal);
         }
         for magnitude in (low..0).rev() {
-            out.push(digit(magnitude));
+            digit(&mut out, magnitude);
         }
         if out.is_empty() {
-            out.push(digit(0));
+            digit(&mut out, 0);
         }
         out
     }
@@ -563,34 +838,24 @@ impl NumberFormatter {
         number: String,
         currency: &Currency<'_>,
     ) -> Result<String, Error> {
-        let pattern = &self.pattern;
-        let (prefix, suffix, sign) = match (&pattern.negative, negative) {
-            (Some((prefix, suffix)), true) => (prefix.as_slice(), suffix.as_slice(), false),
-            (None, true) => (
-                pattern.positive_prefix.as_slice(),
-                pattern.positive_suffix.as_slice(),
-                true,
-            ),
-            (_, false) => (
-                pattern.positive_prefix.as_slice(),
-                pattern.positive_suffix.as_slice(),
-                false,
-            ),
-        };
+        let (prefix, sign) = self.affix_of(if negative { 2 } else { 0 });
+        let (suffix, _) = self.affix_of(if negative { 3 } else { 1 });
         let mut prefix_text = String::new();
         if sign {
             prefix_text.push_str(self.symbol(symbol::MINUS_SIGN));
         }
-        let prefix_currency = self.affix(prefix, currency, &mut prefix_text)?;
+        let prefix_currency = self.affix_text(prefix, currency, &mut prefix_text)?;
         let mut suffix_text = String::new();
-        let suffix_currency = self.affix(suffix, currency, &mut suffix_text)?;
-        let prefix_ends_in_currency = prefix
-            .last()
-            .is_some_and(|t| matches!(t, Token::Currency(_)));
-        let suffix_starts_with_currency = suffix
-            .first()
-            .is_some_and(|t| matches!(t, Token::Currency(_)));
-        let p = &pattern.properties;
+        let suffix_currency = self.affix_text(suffix, currency, &mut suffix_text)?;
+        let prefix_ends_in_currency = matches!(
+            prefix,
+            Affix::Pattern(tokens) if matches!(tokens.last(), Some(Token::Currency(_)))
+        );
+        let suffix_starts_with_currency = matches!(
+            suffix,
+            Affix::Pattern(tokens) if matches!(tokens.first(), Some(Token::Currency(_)))
+        );
+        let p = &self.pattern.properties;
         let count = |s: &str| i32::try_from(s.chars().count()).unwrap_or(i32::MAX);
         let padding = if p.format_width > 0 {
             p.format_width - count(&prefix_text) - count(&suffix_text) - count(&number)
@@ -632,12 +897,19 @@ impl NumberFormatter {
     }
 
     /// Writes an affix; returns the text of its last currency sign.
-    fn affix<'a>(
+    fn affix_text<'a>(
         &self,
-        tokens: &[Token],
+        affix: Affix<'_>,
         currency: &Currency<'a>,
         out: &mut String,
     ) -> Result<Option<&'a str>, Error> {
+        let tokens = match affix {
+            Affix::Literal(text) => {
+                out.push_str(text);
+                return Ok(None);
+            }
+            Affix::Pattern(tokens) => tokens,
+        };
         let mut last = None;
         for token in tokens {
             match token {
@@ -663,6 +935,14 @@ impl NumberFormatter {
         }
         Ok(last)
     }
+}
+
+/// The index of a `*_SYMBOL` constant.
+fn symbol_index(symbol: i32) -> Result<usize, Error> {
+    usize::try_from(symbol)
+        .ok()
+        .filter(|&i| i < SYMBOLS)
+        .ok_or_else(|| Error::Unsupported(format!("the symbol {symbol}")))
 }
 
 /// ICU's currency spacing (CLDR's `currencySpacing`, the same in every
@@ -723,8 +1003,28 @@ const fn set_multiplier(p: &mut Properties, multiplier: i32) {
     }
 }
 
-const fn multiplier_sign(p: &Properties) -> i32 {
-    p.multiplier.signum()
+/// The text of a zero digit symbol if it is one character, a digit
+/// whose value is 0 (Unicode's decimal digits come in runs of ten from
+/// a zero).
+fn digit_zero(text: &str) -> Option<char> {
+    let mut chars = text.chars();
+    let c = chars.next()?;
+    if chars.next().is_some() {
+        return None;
+    }
+    let category = CodePointMapData::<GeneralCategory>::new();
+    let is_digit = |u: u32| {
+        char::from_u32(u).is_some_and(|c| category.get(c) == GeneralCategory::DecimalNumber)
+    };
+    let code = u32::from(c);
+    if !is_digit(code) {
+        return None;
+    }
+    let mut start = code;
+    while start > 0 && is_digit(start - 1) {
+        start -= 1;
+    }
+    ((code - start) % 10 == 0).then_some(c)
 }
 
 /// Multiplies by the multipliers (`%` is 100); zero keeps its sign.

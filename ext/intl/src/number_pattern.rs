@@ -61,20 +61,6 @@ pub struct Pattern {
     pub properties: Properties,
 }
 
-impl Pattern {
-    /// Whether the affixes have a currency sign (the number is then an
-    /// amount of money).
-    pub fn has_currency(&self) -> bool {
-        let currency = |tokens: &[Token]| tokens.iter().any(|t| matches!(t, Token::Currency(_)));
-        currency(&self.positive_prefix)
-            || currency(&self.positive_suffix)
-            || self
-                .negative
-                .as_ref()
-                .is_some_and(|(p, s)| currency(p) || currency(s))
-    }
-}
-
 /// What one subpattern has.
 #[derive(Debug, Default)]
 #[expect(clippy::struct_excessive_bools, reason = "ICU's pattern info")]
