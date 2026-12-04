@@ -47,6 +47,7 @@ their own Composer packages.
 | [`extra/intl-extra/`](extra/intl-extra) | php2rust-twig-intl-extra | twig/intl-extra (the date, number and name filters; README) |
 | [`extra/markdown-extra/`](extra/markdown-extra) | php2rust-twig-markdown-extra | twig/markdown-extra, with league/html-to-markdown |
 | [`extra/string-extra/`](extra/string-extra) | php2rust-twig-string-extra | twig/string-extra |
+| [`extra/twig-extra-bundle/`](extra/twig-extra-bundle) | php2rust-twig-extra-bundle | twig/extra-bundle: the extra packages' catalog and the missing-extension suggestor (the Symfony bundle itself is not ported; README) |
 | [`ext/iconv/`](ext/iconv) | php2rust-iconv | PHP's `iconv()` as glibc converts, for a set of charsets; used by the core's `convert_encoding` |
 | [`ext/intl/`](ext/intl) | php2rust-ext-intl | PHP's `IntlDateFormatter` on ICU4X (CLDR 48, ICU 78.3's), for intl-extra |
 | [`ext/dom/`](ext/dom) | php2rust-dom-html | PHP's ext-dom `DOMDocument::loadHTML()`/`saveHTML()` (libxml2 2.9.14's HTML parser and serializer), which upstream takes from PHP; used by inky-extra and markdown-extra |
@@ -85,7 +86,9 @@ The small Twig extra packages (`twig/intl-extra`, `twig/string-extra`,
 others) live under Twig's upstream `extra/` directory and go into this
 repository's `extra/` as crates named from the PHP package: `php2rust-twig-markdown-extra`,
 `php2rust-twig-html-extra`, `php2rust-twig-string-extra` and
-`php2rust-twig-inky-extra` are ported, `php2rust-twig-intl-extra` in part
+`php2rust-twig-inky-extra` are ported, `php2rust-twig-intl-extra` and
+`php2rust-twig-extra-bundle` (`extra/twig-extra-bundle`, as upstream lays
+it out) in part
 (each crate's README lists its contract and known differences);
 `parity/packages.tsv` lists the others.
 

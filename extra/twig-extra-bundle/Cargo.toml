@@ -1,0 +1,35 @@
+[package]
+name = "php2rust-twig-extra-bundle"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Port of twig/extra-bundle: the extra packages' catalog and the missing-extension suggestor"
+# The tests build as one binary (tests/main.rs) instead of one per file:
+# one link and one set of build artifacts.
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"
+
+[lib]
+name = "twig_extra_bundle"
+
+[dependencies]
+twig = { package = "php2rust-twig", path = "../.." }
+
+[dev-dependencies]
+php-value = { workspace = true }
+serde_json = "1.0.154"
+# ExtensionsTest loads every extra package the catalog lists that is
+# ported (twig/cache-extra and twig/cssinliner-extra are not: their cases
+# are skipped, as upstream skips a package that is not installed).
+twig-html-extra = { package = "php2rust-twig-html-extra", path = "../html-extra" }
+twig-inky-extra = { package = "php2rust-twig-inky-extra", path = "../inky-extra" }
+twig-intl-extra = { package = "php2rust-twig-intl-extra", path = "../intl-extra" }
+twig-markdown-extra = { package = "php2rust-twig-markdown-extra", path = "../markdown-extra" }
+twig-string-extra = { package = "php2rust-twig-string-extra", path = "../string-extra" }
+
+[lints]
+workspace = true

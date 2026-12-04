@@ -3,9 +3,9 @@ DependencyInjection/Compiler/MissingExtensionSuggestorPass.php	MissingExtensionS
 DependencyInjection/Compiler/TwigCachePoolPass.php	TwigCachePoolPass	29	pending	
 DependencyInjection/Configuration.php	Configuration	79	pending	
 DependencyInjection/TwigExtraExtension.php	TwigExtraExtensionTrait TwigExtraExtensionTrait TwigExtraExtension	50	pending	
-Extensions.php	Extensions	113	pending	
+Extensions.php	Extensions	113	ported	extra/twig-extra-bundle/src/extensions.rs
 LeagueCommonMarkConverterFactory.php	LeagueCommonMarkConverterFactory	21	pending	
-MissingExtensionSuggestor.php	MissingExtensionSuggestor	26	pending	
+MissingExtensionSuggestor.php	MissingExtensionSuggestor	26	ported	extra/twig-extra-bundle/src/missing_extension_suggestor.rs
 Resources/config/cache.php	-	29	pending	
 Resources/config/cssinliner.php	-	8	pending	
 Resources/config/html.php	-	8	pending	
