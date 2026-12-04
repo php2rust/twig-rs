@@ -46,6 +46,7 @@ serde_json = "1.0.154"
 members = [
     ".",
     "tests/integration",
+    "extra/cache-extra",
     "extra/html-extra",
     "extra/inky-extra",
     "extra/intl-extra",
@@ -60,6 +61,7 @@ members = [
 default-members = [
     ".",
     "tests/integration",
+    "extra/cache-extra",
     "extra/html-extra",
     "extra/inky-extra",
     "extra/intl-extra",
@@ -97,6 +99,12 @@ symfony-string = { git = "https://github.com/php2rust/symfony--symfony-rs", rev 
 # symfony/intl (the names of countries, currencies, languages, locales,
 # scripts and time zones), for intl-extra.
 symfony-intl = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "15104f15c0e1628b6ebcb8e2807cafc988f8ffb2" }
+# symfony/cache (`ArrayAdapter`, `CacheItem`) and symfony/cache-contracts
+# (`CacheInterface`), for cache-extra's `CacheRuntime`.
+symfony-cache = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "15104f15c0e1628b6ebcb8e2807cafc988f8ffb2" }
+symfony-cache-contracts = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "15104f15c0e1628b6ebcb8e2807cafc988f8ffb2" }
+# psr/cache (PSR-6), the errors of cache-extra's pools.
+psr-cache = { git = "https://github.com/php2rust/php-fig--cache-rs", rev = "1b17f66c5b967bc6c7d66f80fd0020b4c2692d15" }
 # psr/container (PSR-11), for `ContainerRuntimeLoader`.
 psr-container = { git = "https://github.com/php2rust/php-fig--container-rs", rev = "75602a0142d15be4a1fb55a89003f5233119a724" }
 

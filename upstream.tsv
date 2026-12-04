@@ -29,3 +29,19 @@ lorenzo/pinky	https://github.com/lorenzo/pinky.git	1.1.0
 # Languages, Locales, Scripts and Timezones of twig/intl-extra's name
 # filters and functions (the intl-extra recorder loads it).
 symfony/intl	https://github.com/symfony/intl.git	9a8ba3a0af4db32bf228ca841c319d5dc97f7d02
+# twig/cache-extra: extra/cache-extra of the twig/twig v3.30.0 monorepo, which
+# php2rust-twig-cache-extra ports, and the ArrayAdapter its tests cache in
+# (the cache-extra recorder loads them; php2rust/symfony--symfony-rs's
+# symfony-cache and symfony-cache-contracts port the two cache packages):
+# symfony/cache v8.1.10, symfony/cache-contracts v3.7.1, symfony/var-exporter
+# v8.1.10 (DeepCloner) with symfony/polyfill-deepclone v1.43.2 (its
+# deepclone_to_array()), symfony/service-contracts v3.7.3 (ResetInterface),
+# psr/cache 3.0.0 and psr/log 3.0.2.
+twig/cache-extra	https://github.com/twigphp/Twig.git	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+symfony/cache	https://github.com/symfony/cache.git	385f37a95296a9d4bc0204c9c49ee4765d4fe989
+symfony/cache-contracts	https://github.com/symfony/cache-contracts.git	9789738bc19af1106dc54d6afba9a0b467516cf2
+symfony/var-exporter	https://github.com/symfony/var-exporter.git	e94442cdefc1df995528d26acb40d25c2d50504d
+symfony/service-contracts	https://github.com/symfony/service-contracts.git	15e6a07ec2a2c75ceb1b21dd98105ee8456d2257
+psr/cache	https://github.com/php-fig/cache.git	3.0.0
+psr/log	https://github.com/php-fig/log.git	3.0.2
+symfony/polyfill-deepclone	https://github.com/symfony/polyfill-deepclone.git	82274308b59f6e96f53a3fb37fc40877d843e5a5

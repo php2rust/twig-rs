@@ -1,11 +1,11 @@
 package	upstream file	upstream test	declaration	status	audit note
-twig/cache-extra	extra/cache-extra/Tests/FunctionalTest.php	FunctionalTest::testIsCached	26	source_reviewed_not_ported	Cache body/TTL/tags and loader integration.
-twig/cache-extra	extra/cache-extra/Tests/FunctionalTest.php	FunctionalTest::testTtlNoArgs	36	source_reviewed_not_ported	Cache body/TTL/tags and loader integration.
-twig/cache-extra	extra/cache-extra/Tests/FunctionalTest.php	FunctionalTest::testTtlTooManyArgs	44	source_reviewed_not_ported	Cache body/TTL/tags and loader integration.
-twig/cache-extra	extra/cache-extra/Tests/FunctionalTest.php	FunctionalTest::testTagsNoArgs	52	source_reviewed_not_ported	Cache body/TTL/tags and loader integration.
-twig/cache-extra	extra/cache-extra/Tests/FunctionalTest.php	FunctionalTest::testTagsTooManyArgs	60	source_reviewed_not_ported	Cache body/TTL/tags and loader integration.
-twig/cache-extra	extra/cache-extra/Tests/IntegrationTest.php	IntegrationTest::testIntegration	inherited: src/Test/IntegrationTestCase.php:130	source_reviewed_not_ported	Cache body/TTL/tags and loader integration. Fixture cases: parity/extra-fixture-audit.tsv.
-twig/cache-extra	extra/cache-extra/Tests/IntegrationTest.php	IntegrationTest::testLegacyIntegration	inherited: src/Test/IntegrationTestCase.php:143	source_reviewed_not_ported	Cache body/TTL/tags and loader integration. Fixture cases: parity/extra-fixture-audit.tsv.
+twig/cache-extra	extra/cache-extra/Tests/FunctionalTest.php	FunctionalTest::testIsCached	26	ported	Ported in extra/cache-extra (parity/twig/cache-extra.tsv).
+twig/cache-extra	extra/cache-extra/Tests/FunctionalTest.php	FunctionalTest::testTtlNoArgs	36	ported	Ported in extra/cache-extra (parity/twig/cache-extra.tsv).
+twig/cache-extra	extra/cache-extra/Tests/FunctionalTest.php	FunctionalTest::testTtlTooManyArgs	44	ported	Ported in extra/cache-extra (parity/twig/cache-extra.tsv).
+twig/cache-extra	extra/cache-extra/Tests/FunctionalTest.php	FunctionalTest::testTagsNoArgs	52	ported	Ported in extra/cache-extra (parity/twig/cache-extra.tsv).
+twig/cache-extra	extra/cache-extra/Tests/FunctionalTest.php	FunctionalTest::testTagsTooManyArgs	60	ported	Ported in extra/cache-extra (parity/twig/cache-extra.tsv).
+twig/cache-extra	extra/cache-extra/Tests/IntegrationTest.php	IntegrationTest::testIntegration	inherited: src/Test/IntegrationTestCase.php:130	ported	Ported in extra/cache-extra (parity/twig/cache-extra.tsv).
+twig/cache-extra	extra/cache-extra/Tests/IntegrationTest.php	IntegrationTest::testLegacyIntegration	inherited: src/Test/IntegrationTestCase.php:143	n/a	No .legacy.test fixture in the package; the data provider is empty (parity/twig/cache-extra.tsv).
 twig/cssinliner-extra	extra/cssinliner-extra/Tests/FunctionalTest.php	FunctionalTest::testInlineCssIsNotSafeInJsContext	21	source_reviewed_not_ported	Pre-escape HTML, JS safety and legacy delegate.
 twig/cssinliner-extra	extra/cssinliner-extra/Tests/FunctionalTest.php	FunctionalTest::testInlineCssPreEscapesUnsafeInput	35	source_reviewed_not_ported	Pre-escape HTML, JS safety and legacy delegate.
 twig/cssinliner-extra	extra/cssinliner-extra/Tests/IntegrationTest.php	IntegrationTest::testIntegration	inherited: src/Test/IntegrationTestCase.php:130	source_reviewed_not_ported	Pre-escape HTML, JS safety and legacy delegate. Fixture cases: parity/extra-fixture-audit.tsv.

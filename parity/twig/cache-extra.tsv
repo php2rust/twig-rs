@@ -1,0 +1,8 @@
+# twig/cache-extra (extra/cache-extra of the twig/twig monorepo at 8c737079b726af72ff8ef3c595be9f6a810ea1ef): upstream test	method	status	rust test
+extra/cache-extra/Tests/FunctionalTest.php	FunctionalTest::testIsCached	ported	extra/cache-extra/tests/functional_test.rs::testIsCached
+extra/cache-extra/Tests/FunctionalTest.php	FunctionalTest::testTagsNoArgs	ported	extra/cache-extra/tests/functional_test.rs::testTagsNoArgs
+extra/cache-extra/Tests/FunctionalTest.php	FunctionalTest::testTagsTooManyArgs	ported	extra/cache-extra/tests/functional_test.rs::testTagsTooManyArgs
+extra/cache-extra/Tests/FunctionalTest.php	FunctionalTest::testTtlNoArgs	ported	extra/cache-extra/tests/functional_test.rs::testTtlNoArgs
+extra/cache-extra/Tests/FunctionalTest.php	FunctionalTest::testTtlTooManyArgs	ported	extra/cache-extra/tests/functional_test.rs::testTtlTooManyArgs
+extra/cache-extra/Tests/IntegrationTest.php	IntegrationTest::testIntegration	ported	extra/cache-extra/tests/integration_test.rs::testIntegration
+extra/cache-extra/Tests/IntegrationTest.php	IntegrationTest::testLegacyIntegration	n/a: the package has no .legacy.test fixture, so the data provider is empty	

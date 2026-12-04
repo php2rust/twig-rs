@@ -1,4 +1,10 @@
 # rust file	package	upstream path	reference
+extra/cache-extra/src/extension.rs	twig/cache-extra	extra/cache-extra/CacheExtension.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+extra/cache-extra/src/node.rs	twig/cache-extra	extra/cache-extra/Node/CacheNode.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+extra/cache-extra/src/runtime.rs	twig/cache-extra	extra/cache-extra/CacheRuntime.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+extra/cache-extra/src/token_parser.rs	twig/cache-extra	extra/cache-extra/TokenParser/CacheTokenParser.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+extra/cache-extra/tests/functional_test.rs	twig/cache-extra	extra/cache-extra/Tests/FunctionalTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
+extra/cache-extra/tests/integration_test.rs	twig/cache-extra	extra/cache-extra/Tests/IntegrationTest.php	8c737079b726af72ff8ef3c595be9f6a810ea1ef
 extra/html-extra/src/callables.rs	twig/html-extra	HtmlExtension.php	7147611979df81edb78baf7d003860b72e335c3f
 extra/html-extra/src/cva.rs	twig/html-extra	Cva.php	7147611979df81edb78baf7d003860b72e335c3f
 extra/html-extra/src/extension.rs	twig/html-extra	HtmlExtension.php	7147611979df81edb78baf7d003860b72e335c3f

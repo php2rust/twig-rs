@@ -1,0 +1,36 @@
+[package]
+name = "php2rust-twig-cache-extra"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Port of twig/cache-extra: the cache tag, over symfony-cache's pools"
+# The tests build as one binary (tests/main.rs) instead of one per file:
+# one link and one set of build artifacts.
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"
+
+[lib]
+# Compiled templates name the tag's functions `::twig_cache_extra::`.
+name = "twig_cache_extra"
+
+[dependencies]
+php-value = { workspace = true }
+psr-cache = { workspace = true }
+symfony-cache = { workspace = true }
+symfony-cache-contracts = { workspace = true }
+twig = { package = "php2rust-twig", path = "../.." }
+
+[build-dependencies]
+php-value = { workspace = true }
+serde_json = "1.0.154"
+twig = { package = "php2rust-twig", path = "../.." }
+
+[dev-dependencies]
+serde_json = "1.0.154"
+
+[lints]
+workspace = true
