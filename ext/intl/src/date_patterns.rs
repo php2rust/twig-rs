@@ -11,7 +11,7 @@ use std::sync::OnceLock;
 use icu_locale::{LocaleCanonicalizer, LocaleExpander};
 use icu_locale_core::LanguageIdentifier;
 
-use crate::date_formatter::Error;
+use crate::Error;
 
 /// The number of patterns per locale: date type x time type, each NONE,
 /// FULL, LONG, MEDIUM, SHORT.
@@ -30,12 +30,12 @@ pub const NAMES: usize = 3 * 25 + 6 * 4;
 
 /// Every locale ICU ships, with its own values or `None` (its truncation
 /// parent's).
-struct Table {
+pub struct Table {
     rows: HashMap<&'static str, Option<Vec<&'static str>>>,
 }
 
 impl Table {
-    fn read(text: &'static str, width: usize) -> Self {
+    pub fn read(text: &'static str, width: usize) -> Self {
         let mut rows = HashMap::new();
         for line in text.lines() {
             let mut fields = line.split('\t');
@@ -48,8 +48,25 @@ impl Table {
         Self { rows }
     }
 
+    /// A table whose lines have any number of values: the locale alone
+    /// is its truncation parent's, the locale and a tab its own (none).
+    pub fn read_variable(text: &'static str) -> Self {
+        let mut rows = HashMap::new();
+        for line in text.lines() {
+            let mut fields = line.split('\t');
+            let Some(locale) = fields.next() else {
+                continue;
+            };
+            let own = line
+                .contains('\t')
+                .then(|| fields.filter(|f| !f.is_empty()).collect());
+            rows.insert(locale, own);
+        }
+        Self { rows }
+    }
+
     /// A locale's values: its own, or its truncation parent's.
-    fn values(&self, id: &str) -> Option<Vec<&'static str>> {
+    pub fn values(&self, id: &str) -> Option<Vec<&'static str>> {
         let mut key = id;
         loop {
             if let Some(Some(values)) = self.rows.get(key) {
@@ -216,28 +233,28 @@ fn available(key: &str) -> Option<&'static str> {
     table().rows.get_key_value(key).map(|(k, _)| *k)
 }
 
-/// The ICU locale a locale string selects, as ICU 78.3 finds it: the
-/// locale itself if ICU ships it, else with its likely script (`zh_TW` is
-/// `zh_Hant_TW`), else its truncations (`fr_XX` is `fr`). A string whose
-/// language ICU has no data for is PHP's `ValueError`.
-#[expect(clippy::too_many_lines, reason = "ICU's lookup steps, in ICU's order")]
-pub fn resolve(locale: &str, invalid: impl Fn() -> Error) -> Result<Resolved, Error> {
+/// An ICU locale and the keywords of the locale string that selected it.
+pub type Located = (&'static str, Vec<(String, String)>);
+
+/// The ICU locale a locale string selects, as ICU 78.3 finds it, with its
+/// keywords (`@numbers=latn` is `("numbers", "latn")`, keys lowercased):
+/// the locale itself if ICU ships it, else with its likely script (`zh_TW`
+/// is `zh_Hant_TW`), else its truncations (`fr_XX` is `fr`). A string
+/// whose language ICU has no data for is PHP's `ValueError`.
+pub fn locate(locale: &str, invalid: impl Fn() -> Error) -> Result<Located, Error> {
     let (base, keywords) = match locale.split_once('@') {
         Some((base, keywords)) => (base, Some(keywords)),
         None => (locale, None),
     };
-    let mut numbers = None;
-    for keyword in keywords.into_iter().flat_map(|k| k.split(';')) {
-        let (key, value) = keyword.split_once('=').unwrap_or((keyword, ""));
-        if key.trim().eq_ignore_ascii_case("numbers") {
-            numbers = Some(value.trim().to_ascii_lowercase());
-        } else if !key.trim().is_empty() {
-            return Err(Error::Unsupported(format!(
-                "the locale keyword \"{}\" (ICU changes the patterns for it)",
-                key.trim()
-            )));
-        }
-    }
+    let keywords = keywords
+        .into_iter()
+        .flat_map(|k| k.split(';'))
+        .filter_map(|keyword| {
+            let (key, value) = keyword.split_once('=').unwrap_or((keyword, ""));
+            let key = key.trim();
+            (!key.is_empty()).then(|| (key.to_ascii_lowercase(), value.trim().to_owned()))
+        })
+        .collect();
     let parts = php_intl::locale_parse(base).ok_or_else(&invalid)?;
     let get = |name: &str| {
         parts
@@ -253,10 +270,6 @@ pub fn resolve(locale: &str, invalid: impl Fn() -> Error) -> Result<Resolved, Er
     let language = get("language").ok_or_else(&invalid)?;
     if language.eq_ignore_ascii_case("c") || language.eq_ignore_ascii_case("posix") {
         return Err(Error::Unsupported(format!("the POSIX locale \"{locale}\"")));
-    }
-    // ICU's iw (he) has other hour patterns than he's.
-    if language.eq_ignore_ascii_case("iw") {
-        return Err(Error::Unsupported(format!("the legacy code \"{locale}\"")));
     }
     // ICU's aliases (iw is he, in is id): CLDR's, through ICU4X.
     let mut bcp47 = language.to_owned();
@@ -322,6 +335,30 @@ pub fn resolve(locale: &str, invalid: impl Fn() -> Error) -> Result<Resolved, Er
         }
     }
     let id = found.ok_or_else(&invalid)?;
+    Ok((id, keywords))
+}
+
+/// The ICU locale a locale string selects for `IntlDateFormatter`
+/// ([`locate`]), with its date data: refused where the data is not ICU's.
+pub fn resolve(locale: &str, invalid: impl Fn() -> Error) -> Result<Resolved, Error> {
+    // ICU's iw (he) has other hour patterns than he's.
+    if php_intl::locale_parse(locale.split('@').next().unwrap_or_default())
+        .and_then(|parts| parts.into_iter().find(|(k, _)| k == "language"))
+        .is_some_and(|(_, language)| language.eq_ignore_ascii_case("iw"))
+    {
+        return Err(Error::Unsupported(format!("the legacy code \"{locale}\"")));
+    }
+    let (id, keywords) = locate(locale, &invalid)?;
+    let mut numbers = None;
+    for (key, value) in keywords {
+        if key == "numbers" {
+            numbers = Some(value.to_ascii_lowercase());
+        } else {
+            return Err(Error::Unsupported(format!(
+                "the locale keyword \"{key}\" (ICU changes the patterns for it)"
+            )));
+        }
+    }
     if ICU4X_GAPS.iter().any(|gap| {
         id.strip_prefix(gap)
             .is_some_and(|rest| rest.is_empty() || rest.starts_with('_'))

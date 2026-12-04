@@ -16,7 +16,7 @@ use icu_time::zone::{UtcOffset, ZoneNameTimestamp};
 use icu_time::{Time, TimeZone, TimeZoneInfo, ZonedDateTime};
 use writeable::TryWriteable;
 
-use crate::date_formatter::Error;
+use crate::Error;
 use crate::week::{self, WeekRules};
 
 /// One piece of a pattern.
