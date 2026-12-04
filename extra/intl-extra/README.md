@@ -36,7 +36,6 @@ or Symfony.
 | Area | PHP | This port | Why |
 |---|---|---|---|
 | The `*_names` functions with `en_US_POSIX` | the names in ICU's POSIX order | a `RuntimeError` saying so | php-intl's `Collator` does not provide the POSIX collation ([symfony-intl's README](https://github.com/php2rust/symfony--symfony-rs/blob/main/src/Symfony/Component/Intl/README.md)); 1 template is refused |
-| The order of names the collator calls equal in the `*_names` functions (`timezone_names`: "Argentina Time (Buenos Aires)" twice) | where PHP's `zend_sort()` leaves them | another order | symfony-intl's README, "Differences" |
 | The `scientific`, `spellout`, `ordinal` and `duration` styles (`format_scientific_number`, `format_spellout_number`, ...) | ICU's scientific notation and rule-based formats | a `RuntimeError` saying so | ext/intl's `NumberFormatter` writes the decimal, percent and currency styles only ([its README](../../ext/intl/README.md)); `format_number.test` (a spellout line) and 2 templates are refused |
 | The `relative_*` date formats | ICU's "today", "yesterday" | refused (`RuntimeError`) | ext/intl does not have ICU's relative day names yet; `format_date_php8_ICU72.test` is refused |
 | What ext/intl refuses (some low-data locales, generic zone names `v`, non-Gregorian `traditional` calendars, dates before 1582) | formatted | a `RuntimeError` saying so | [ext/intl's README](../../ext/intl/README.md) |
