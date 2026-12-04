@@ -4,7 +4,7 @@
 //! and `ByteString` its `toCodePointString()` and `toByteString()`
 //! return, as PHP objects whose public methods templates call
 //! (`'title'|u.truncate(8, '...')`). The methods are symfony-string's
-//! ports of the classes (php2rust/symfony-console-rs); this module checks
+//! ports of the classes (php2rust/symfony--symfony-rs); this module checks
 //! and coerces each call's arguments as PHP does for the declared
 //! parameters ([`crate::methods`]) and turns what the method returns
 //! into PHP values: a string result is a new object of the class, as
