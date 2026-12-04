@@ -75,10 +75,10 @@ resolver = "3"
 # work on both repositories, override the git source with a local path in
 # an uncommitted .cargo/config.toml (see README.md).
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "152bb9d1ddbea3cc2223688fbbdd1a752adc9066" }
-php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", rev = "152bb9d1ddbea3cc2223688fbbdd1a752adc9066" }
-php-date = { package = "php2rust-date", git = "https://github.com/php2rust/compatibility-tools", rev = "152bb9d1ddbea3cc2223688fbbdd1a752adc9066" }
-php-intl = { package = "php2rust-intl", git = "https://github.com/php2rust/compatibility-tools", rev = "152bb9d1ddbea3cc2223688fbbdd1a752adc9066" }
+php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "6207ffc46b4bb957696a34d370370a10729def8b" }
+php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", rev = "6207ffc46b4bb957696a34d370370a10729def8b" }
+php-date = { package = "php2rust-date", git = "https://github.com/php2rust/compatibility-tools", rev = "6207ffc46b4bb957696a34d370370a10729def8b" }
+php-intl = { package = "php2rust-intl", git = "https://github.com/php2rust/compatibility-tools", rev = "6207ffc46b4bb957696a34d370370a10729def8b" }
 # PHP's ext-dom HTML parser and serializer (ext/dom), iconv() (ext/iconv)
 # and IntlDateFormatter (ext/intl),
 # in this repository: their only users are the packages here.
@@ -87,13 +87,16 @@ php-iconv = { package = "php2rust-iconv", path = "ext/iconv" }
 php-ext-intl = { package = "php2rust-ext-intl", path = "ext/intl" }
 # symfony/deprecation-contracts (`trigger_deprecation()`). One git source
 # for every port, so that one deprecation handler sees all of them.
-symfony-deprecation-contracts = { package = "php2rust-symfony-deprecation-contracts", git = "https://github.com/php2rust/symfony--symfony-rs", rev = "64442d1e24a46909f9b92dd7c4c6dae11e244469" }
+symfony-deprecation-contracts = { package = "php2rust-symfony-deprecation-contracts", git = "https://github.com/php2rust/symfony--symfony-rs", rev = "dfbac7656240bbb2837a025fec5684dc69c6d792" }
 # symfony/mime (`MimeTypes`), for html-extra's `data_uri` filter.
-symfony-mime = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "64442d1e24a46909f9b92dd7c4c6dae11e244469" }
+symfony-mime = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "dfbac7656240bbb2837a025fec5684dc69c6d792" }
 # symfony/string (`UnicodeString`, the inflectors), for string-extra.
-symfony-string = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "64442d1e24a46909f9b92dd7c4c6dae11e244469" }
+symfony-string = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "dfbac7656240bbb2837a025fec5684dc69c6d792" }
+# symfony/intl (the names of countries, currencies, languages, locales,
+# scripts and time zones), for intl-extra.
+symfony-intl = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "dfbac7656240bbb2837a025fec5684dc69c6d792" }
 # psr/container (PSR-11), for `ContainerRuntimeLoader`.
-psr-container = { git = "https://github.com/php2rust/php-fig--container-rs", rev = "2439d431d9ee2ee478f6ff935d7c08f82fa9b7ce" }
+psr-container = { git = "https://github.com/php2rust/php-fig--container-rs", rev = "22cf878be3dd726366a660a9c2ca94e6a3037da2" }
 
 # Lints for every member (`[lints] workspace = true`), the same rule set as
 # symfony-rs and php2rust/compatibility-tools, plus the Google Rust style

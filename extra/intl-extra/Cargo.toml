@@ -24,6 +24,8 @@ php-intl = { workspace = true }
 # IntlDateFormatter (ext/intl).
 php-ext-intl = { workspace = true }
 twig = { package = "php2rust-twig", path = "../.." }
+# Countries, Currencies, Languages, Locales, Scripts and Timezones.
+symfony-intl = { workspace = true }
 
 [build-dependencies]
 php-value = { workspace = true }
