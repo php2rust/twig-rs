@@ -989,6 +989,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "php2rust-twig-extra-bundle"
+version = "0.1.0"
+dependencies = [
+ "php2rust-twig",
+ "php2rust-twig-html-extra",
+ "php2rust-twig-inky-extra",
+ "php2rust-twig-intl-extra",
+ "php2rust-twig-markdown-extra",
+ "php2rust-twig-string-extra",
+ "php2rust-value",
+ "serde_json",
+]
+
+[[package]]
 name = "php2rust-twig-html-extra"
 version = "0.1.0"
 dependencies = [
