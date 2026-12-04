@@ -85,6 +85,14 @@ pub fn save_html(doc: &Document, format_output: bool) -> Result<Vec<u8>, SaveErr
     serializer::serialize(doc, format_output).ok_or(SaveError)
 }
 
+/// `$doc->saveHTML($node)` with `$doc->formatOutput`: the node and its
+/// descendants as libxml's `htmlNodeDumpFormatOutput()` writes them with
+/// no encoding, so characters above U+007F stay UTF-8.
+#[must_use]
+pub fn save_html_node(doc: &Document, node: NodeId, format_output: bool) -> Vec<u8> {
+    serializer::serialize_node(doc, node, format_output)
+}
+
 /// [`save_html`] refused the document: its `<meta>` charset is one libxml
 /// would convert to with iconv.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -223,6 +231,27 @@ impl Document {
     #[must_use]
     pub fn parent(&self, id: NodeId) -> Option<NodeId> {
         self.nodes[id].parent
+    }
+
+    /// `$doc->documentElement`: the document's first element child.
+    #[must_use]
+    pub fn document_element(&self) -> Option<NodeId> {
+        self.children(0)
+            .iter()
+            .copied()
+            .find(|&c| matches!(self.kind(c), Kind::Element { .. }))
+    }
+
+    /// `$parent->removeChild($child)`: detaches the child (its node stays
+    /// in [`Document::nodes`], out of the tree); `false` when it is not a
+    /// child of `parent`.
+    pub fn remove_child(&mut self, parent: NodeId, child: NodeId) -> bool {
+        let Some(i) = self.nodes[parent].children.iter().position(|&c| c == child) else {
+            return false;
+        };
+        self.nodes[parent].children.remove(i);
+        self.nodes[child].parent = None;
+        true
     }
 
     /// The element's name, or `None` for another node.

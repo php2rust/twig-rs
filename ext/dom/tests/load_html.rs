@@ -2,12 +2,15 @@
 //! (`data/load_html.json`, `scripts/record.sh dom-html`): every recorded
 //! input, loaded as lorenzo/pinky loads it (`mb_encode_numericentity()`,
 //! all ASCII) and as league/html-to-markdown loads it (`<?xml
-//! encoding="UTF-8">` first), saved with and without `formatOutput`.
+//! encoding="UTF-8">` first), saved with and without `formatOutput`; its
+//! document element saved alone (`saveHTML($documentElement)`), and the
+//! document saved once that element is removed (`removeChild()`), as
+//! tijsverkoyen/css-to-inline-styles writes its result.
 //!
 //! Upstream: none
 
 use php_value::base64;
-use php2rust_dom_html::{LoadError, SaveError, load_html, save_html};
+use php2rust_dom_html::{LoadError, SaveError, load_html, save_html, save_html_node};
 use serde_json::Value as Json;
 
 fn data() -> Json {
@@ -48,6 +51,38 @@ fn differences(cases: &Json, mode: &str) -> Vec<String> {
             if got != expected {
                 failures.push(format!(
                     "{mode} #{i} {what}\n  source:   {:?}\n  expected: {:?}\n  got:      {:?}",
+                    show(&source),
+                    show(&expected),
+                    show(&got)
+                ));
+            }
+        }
+        let mut doc = doc;
+        let element = doc.document_element();
+        if case["element"].is_null() {
+            if element.is_some() {
+                failures.push(format!("{mode} #{i}: expected no document element"));
+            }
+            continue;
+        }
+        let Some(element) = element else {
+            failures.push(format!("{mode} #{i}: no document element"));
+            continue;
+        };
+        let mut got = vec![
+            ("element", save_html_node(&doc, element, true)),
+            ("element_plain", save_html_node(&doc, element, false)),
+        ];
+        assert!(doc.remove_child(0, element));
+        got.push(("without_element", save_html(&doc, true).unwrap()));
+        for (what, got) in got {
+            let expected = bytes(&case[what]);
+            if got != expected {
+                failures.push(format!(
+                    "{mode} #{i} {what}
+  source:   {:?}
+  expected: {:?}
+  got:      {:?}",
                     show(&source),
                     show(&expected),
                     show(&got)
