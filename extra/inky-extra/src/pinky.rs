@@ -145,9 +145,12 @@ impl Run<'_> {
             .filter(|&p| self.src.name(p) == Some(name))
     }
 
-    /// `@name` as a string (`''` when there is none).
+    /// `@name` as a string (`''` when there is none). The source is a
+    /// loaded document, whose values the parser keeps as UTF-8.
     fn attr(&self, id: NodeId, name: &str) -> &str {
-        self.src.attribute(id, name).map_or("", Attribute::value)
+        self.src
+            .attribute(id, name)
+            .map_or("", |a| str::from_utf8(a.value()).unwrap_or_default())
     }
 
     fn has(&self, id: NodeId, name: &str) -> bool {
@@ -190,7 +193,7 @@ impl Run<'_> {
             id,
             Attribute {
                 name: name.to_owned(),
-                value: Some(value.to_owned()),
+                value: Some(value.as_bytes().to_vec()),
             },
         );
     }
@@ -426,7 +429,7 @@ impl General<'_> {
                 || (matches!(src.kind(c), Kind::Element { .. })
                     && src
                         .attribute(c, "class")
-                        .is_some_and(|a| a.value().contains(".row")))
+                        .is_some_and(|a| a.value().windows(4).any(|w| w == b".row")))
         });
         let full = number(&large) == COLUMN_COUNT;
         let expander = !has_row

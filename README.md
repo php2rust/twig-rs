@@ -52,7 +52,6 @@ their own Composer packages.
 | [`extra/twig-extra-bundle/`](extra/twig-extra-bundle) | php2rust-twig-extra-bundle | twig/extra-bundle: the extra packages' catalog and the missing-extension suggestor (the Symfony bundle itself is not ported; README) |
 | [`ext/iconv/`](ext/iconv) | php2rust-iconv | PHP's `iconv()` as glibc converts, for a set of charsets; used by the core's `convert_encoding` |
 | [`ext/intl/`](ext/intl) | php2rust-ext-intl | PHP's `IntlDateFormatter` on ICU4X (CLDR 48, ICU 78.3's), for intl-extra |
-| [`ext/dom/`](ext/dom) | php2rust-dom-html | PHP's ext-dom `DOMDocument::loadHTML()`/`saveHTML()` (libxml2 2.9.14's HTML parser and serializer), which upstream takes from PHP; used by inky-extra and markdown-extra |
 
 **Status.** Work in progress: see the [contract table](#core-twigtwig), the
 list of known differences from PHP, and the test manifest `parity/twig/twig.tsv`

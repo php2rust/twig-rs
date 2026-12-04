@@ -6,7 +6,7 @@ source code is used. MIT ([LICENSE](LICENSE)).
 
 It came from php2rust/compatibility-tools, with its git history: only
 this repository's core (`convert_encoding`) uses it, so it sits in `ext/`
-beside `ext/dom`, as PHP's iconv extension.
+beside `ext/intl`, as PHP's iconv extension.
 
 | Contract | Evidence |
 |---|---|

@@ -20,8 +20,8 @@ thread_local! {
 ///
 /// `DOMDocument::loadHTML()`'s `ValueError` for an empty body, the
 /// `RuntimeException` of a body without an element; a `RuntimeException`
-/// for what php2rust-css-to-inline-styles refuses (README.md, "Known
-/// differences").
+/// for HTML php2rust-dom-html would refuse (none: css-to-inline-styles
+/// makes the body ASCII first).
 pub fn inline_css(body: &[u8], css: &[&[u8]]) -> Result<Vec<u8>, Error> {
     let css = css.join(&b'\n');
     INLINER

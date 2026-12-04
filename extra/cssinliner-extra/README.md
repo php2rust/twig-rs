@@ -15,17 +15,15 @@ twig/cssinliner-extra is copyright (c) Fabien Potencier, MIT
 The filter calls `TijsVerkoyen\CssToInlineStyles\CssToInlineStyles`,
 ported as php2rust-css-to-inline-styles in
 [php2rust/tijsverkoyen--CssToInlineStyles-rs](https://github.com/php2rust/tijsverkoyen--CssToInlineStyles-rs)
-(by git rev in the root `Cargo.toml`). That crate loads and saves the
-HTML with this repository's `ext/dom` by git rev, **TEMPORARY** until the
-parser moves to php2rust-compatibility-tools, so the build compiles
-php2rust-dom-html twice for now (once from the path, once from git); only
-bytes pass between them.
+(by git rev in the root `Cargo.toml`), which loads and saves the HTML with
+php2rust-compatibility-tools' php2rust-dom-html, as inky-extra and
+markdown-extra do.
 
 ## Contract
 
 | Contract | Source | Evidence |
 |---|---|---|
-| `CssInlinerExtension`: the `inline_css` filter, HTML-safe, pre-escaping its input as HTML; `inlineCss(string $body, string ...$css)` (scalars and `Stringable` coerced, otherwise the `TypeError`, which names a variadic argument by number), the style sheets joined by newlines, one inliner for the process | `CssInlinerExtension.php` | IntegrationTest (`inline_css.test`), FunctionalTest; 34 edge-case templates recorded from PHP 8.4.27 (escaping strategies, `raw`, several style sheets, argument types, errors) |
+| `CssInlinerExtension`: the `inline_css` filter, HTML-safe, pre-escaping its input as HTML; `inlineCss(string $body, string ...$css)` (scalars and `Stringable` coerced, otherwise the `TypeError`, which names a variadic argument by number), the style sheets joined by newlines, one inliner for the process | `CssInlinerExtension.php` | IntegrationTest (`inline_css.test`), FunctionalTest; 36 edge-case templates recorded from PHP 8.4.27 (escaping strategies, `raw`, several style sheets, argument types, errors, CSS bytes that are not UTF-8) |
 | `twig_inline_css()`: the deprecation, then `CssInlinerExtension::inlineCss()` | `Resources/functions.php` | LegacyFunctionsTest |
 
 `tests/data/cssinliner_extra.json` is recorded by
@@ -34,6 +32,6 @@ bytes pass between them.
 
 ## Known differences from PHP
 
-| PHP | Here |
-|---|---|
-| CSS bytes that are not UTF-8 reaching a `style` attribute are written as they are | a `RuntimeException` naming the refusal (php2rust-css-to-inline-styles' `Error::NonUtf8Style`: php2rust-dom-html's attribute values are `String`s). Pending: when the parser moves to php2rust-compatibility-tools, its attribute values become bytes and this case matches PHP (the owner's decision) |
+None recorded: CSS bytes that are not UTF-8 reaching a `style` attribute
+are written as they are, as in PHP (php2rust-dom-html keeps attribute
+values as bytes).
